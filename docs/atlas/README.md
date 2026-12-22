@@ -43,7 +43,7 @@ flowchart LR
 
 - **In the UI:** Open `☰` menu → click the **`ℹ`** button next to any workbench → switch to the **`Atlas`** tab (default tab for workbenches). Filter by **Domain** (`General` is always first!), **Workbench scope** (`This Workbench` vs. `All Workbenches in Domain`), **Level (`L0–L3`)**, or search text — and inspect collapsible **Strength Ladders**, **Common Formats (Corporate & OSS)**, and **Precautions**.
 - **Via `Ctrl+K`:** Type any term (`functor`, `isomorphism`, `bpmn`, `xlsx`, `stan`, `bond graph`, `ocel`, `linkml`, `openeval`, `a11y-gate`, `sortyard`, `inkboard`) to jump straight to its Atlas page.
-- **In Git / Agents:** Read [strength-ladders.md](strength-ladders.md) and [domains-and-formats.md](domains-and-formats.md) directly, keeping **Meta / Reference** strictly separated from **Implementation**.
+- **In Git / Agents:** Read [strength-ladders.md](strength-ladders.md), [domains-and-formats.md](domains-and-formats.md), [meta-verification-arena.md](meta-verification-arena.md) (`V0–V4+` decision matrix), and [ontology-and-meta-verification-d1-d5.md](ontology-and-meta-verification-d1-d5.md) (full populated **`D1–D5`** recursive index) directly.
 
 ## 3. Honesty Status Legend
 
@@ -52,7 +52,8 @@ flowchart LR
 - `reference` — Indexed so you know it exists, when to use it, and its caveats — pull on demand when a real workflow needs it.
 
 ## 4. Notes & Remaining Atlas Upgrades
-- Expose `haha atlas` CLI subcommand and `haha_atlas_lookup` MCP tool so agents can check strength ladders & precautions mid-turn automatically.
+- **`haha atlas` CLI & `haha_atlas_lookup` MCP *(shipped)*:** Agents query disjoint kinds, strength ladders, precautions, and terminology guardrails mid-turn.
+- **`ontologyKind` alignment *(shipped)*:** `src/core/atlas.ts` classifies `default`, `dimension` (`geospatial-temporal`), `lens` (`systems-cybernetics`, `physics-dynamics`, `knowledge-ontology`, `evaluation-decisions`, `design-a11y-publishing`), and `domain` (`business-process`, `software-sdlc`, `sustainability-mfa`, `education-learning`), enforced by `tests/ontology.completeness.test.ts`.
 - Add optional external reference URLs per `AtlasEntry` so clicking an entry opens its canonical spec/repo.
 - Support user-editable local Atlas overlay JSON (custom domains/terms without modifying `src/core/atlas.ts`).
 - Keep `src/core/atlas.ts` and `docs/atlas/*.md` generated/synced from one source later if drift appears.

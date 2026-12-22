@@ -8,6 +8,8 @@
 > 2. **`VerificationTier` (`V0–V4+` — This Table):** What a verification/schema tool *proves*.
 > 3. **`ArchitectureLayer` (`L0–L3` — `README.md` / `capabilityGraph.ts`):** HAHA Workbench's own software stack layers.
 > 4. **`WorkLayer` (`Layer M` vs. `Layer I` — `AGENTS.md`):** Process separation between Meta/Ontology design and Code Implementation.
+>
+> **Full Recursive `D1 → D2 → D3 → D4 → D5` Map:** See [`ontology-and-meta-verification-d1-d5.md`](ontology-and-meta-verification-d1-d5.md) for the populated 8-family (`D2.1–D2.8`) index mapped directly onto this repo. This page is the concise **`V0–V4+` active decision matrix**.
 
 ---
 
