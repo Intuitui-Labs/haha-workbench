@@ -7,3 +7,4 @@ export * from './nudges.js';
 export * from './registry.js';
 export * from './workbenches.js';
 export * from './capabilityGraph.js';
+export * from './atlas.js';

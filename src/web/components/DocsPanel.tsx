@@ -6,7 +6,9 @@ import {
   renderSimpleMarkdown,
   saveDocSlot,
   type DocEntry,
+  type DocsTabId,
 } from '../moduleDocs.js';
+import { AtlasBrowser } from './AtlasBrowser.js';
 import {
   CloseIcon,
   DownloadIcon,
@@ -18,7 +20,7 @@ import {
 } from './Icons.js';
 import { Button, Pill } from './ui.js';
 
-type DocsTab = 'readme' | 'code';
+type DocsTab = DocsTabId;
 type DocsLayout = 'side' | 'modal';
 
 const htmlStorageKey = (entry: DocEntry) => `haha.docs.${entry.kind}.${entry.id}.html`;
@@ -78,7 +80,7 @@ export function DocsPanel({
     setEditing(false);
     setRawMode(false);
     setDirtyCode(false);
-    setTab('readme');
+    setTab(entry.initialTab ?? (entry.kind === 'workbench' || entry.kind === 'atlas' ? 'atlas' : 'readme'));
   }, [entry]);
 
   useEffect(() => {
@@ -207,6 +209,9 @@ export function DocsPanel({
         </div>
 
         <div className="haha-tray-tabs">
+          <button className={`haha-tray-tab${tab === 'atlas' ? ' active' : ''}`} onClick={() => setTab('atlas')}>
+            Atlas
+          </button>
           <button className={`haha-tray-tab${tab === 'readme' ? ' active' : ''}`} onClick={() => setTab('readme')}>
             README{editing ? ' (editing)' : ''}
           </button>
@@ -238,6 +243,14 @@ export function DocsPanel({
         )}
 
         <div className="docs-body">
+          {tab === 'atlas' && (
+            <AtlasBrowser
+              workbenchId={entry.kind === 'workbench' ? entry.id : undefined}
+              initialDomainId={entry.initialAtlasDomainId ?? 'general'}
+              onNotify={onNotify}
+            />
+          )}
+
           {tab === 'readme' && !editing && (
             <div
               className="docs-md-body"
@@ -294,6 +307,11 @@ export function DocsPanel({
               <Button onClick={() => setEditing(true)}>
                 <PencilIcon size={14} /> Edit inline
               </Button>
+            )}
+            {tab === 'atlas' && (
+              <span className="ui-muted" style={{ fontSize: '0.76rem', alignSelf: 'center' }}>
+                Reference index (read-only) · use <strong>README</strong> for notes
+              </span>
             )}
             {tab === 'code' && (
               <>

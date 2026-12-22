@@ -1550,6 +1550,239 @@ kbd {
   outline: none;
 }
 
+/* ── Reference Atlas Browser ── */
+.atlas-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.atlas-domain-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+}
+
+.atlas-chip,
+.atlas-mini-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.22rem 0.62rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background 120ms ease, border-color 120ms ease;
+}
+
+.atlas-chip:hover,
+.atlas-mini-btn:hover {
+  border-color: var(--accent);
+}
+
+.atlas-chip.is-active,
+.atlas-mini-btn.is-active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.atlas-chip-muted {
+  border-style: dashed;
+  color: var(--text-muted);
+}
+
+.atlas-summary-card {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.atlas-summary-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.atlas-inline-pill {
+  margin-left: 0.4rem;
+}
+
+.atlas-summary-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.45;
+}
+
+.atlas-controls {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.atlas-search {
+  width: 100%;
+  font-size: 0.82rem;
+}
+
+.atlas-level-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.atlas-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+}
+
+.atlas-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.atlas-section {
+  border: 1px solid var(--border);
+  border-radius: var(--haha-radius);
+  background: var(--bg);
+  padding: 0.5rem 0.75rem;
+}
+
+.atlas-section-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  cursor: pointer;
+  list-style: none;
+  font-size: 0.86rem;
+}
+
+.atlas-section-summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-level-desc {
+  margin: 0.35rem 0 0.5rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.atlas-entry-list {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.atlas-entry {
+  border: 1px solid var(--border);
+  border-radius: calc(var(--haha-radius) - 2px);
+  background: var(--surface);
+  padding: 0.5rem 0.65rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.atlas-entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+
+.atlas-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.atlas-entry-summary {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.atlas-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+}
+
+.atlas-precaution {
+  margin-top: 0.15rem;
+  padding: 0.28rem 0.5rem;
+  border-left: 3px solid #b45309;
+  background: rgba(245, 158, 11, 0.1);
+  font-size: 0.74rem;
+  line-height: 1.4;
+  border-radius: 3px;
+}
+
+.atlas-ladder {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--border);
+}
+
+.atlas-ladder:first-of-type {
+  border-top: none;
+  padding-top: 0.15rem;
+}
+
+.atlas-ladder-title {
+  font-size: 0.82rem;
+}
+
+.atlas-ladder-list {
+  margin: 0.3rem 0 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.28rem;
+  font-size: 0.76rem;
+  line-height: 1.4;
+}
+
+.atlas-watchout {
+  font-size: 0.72rem;
+  color: #9a3412;
+  margin-top: 0.1rem;
+}
+
+.atlas-table-wrap {
+  overflow-x: auto;
+  margin-top: 0.4rem;
+}
+
+.atlas-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.74rem;
+}
+
+.atlas-table th,
+.atlas-table td {
+  text-align: left;
+  padding: 0.32rem 0.4rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.atlas-precaution-list {
+  margin: 0.4rem 0 0.1rem;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
 /* ── Custom Theme & Advanced Settings ── */
 .settings-advanced {
   border: 1px dashed var(--border);

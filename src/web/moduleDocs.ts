@@ -1,7 +1,9 @@
+import { getAtlasDomainById, getAtlasDomainsForWorkbench, renderAtlasDomainMarkdown } from '../core/atlas.js';
 import type { HahaCartridge } from '../core/registry.js';
 import type { WorkbenchProfile } from '../core/workbenches.js';
 
-export type DocEntityKind = 'workbench' | 'module';
+export type DocEntityKind = 'workbench' | 'module' | 'atlas';
+export type DocsTabId = 'atlas' | 'readme' | 'code';
 
 export interface DocEntry {
   kind: DocEntityKind;
@@ -11,9 +13,12 @@ export interface DocEntry {
   defaultMarkdown: string;
   defaultCode: string;
   codeLanguage: string;
+  initialTab?: DocsTabId;
+  initialAtlasDomainId?: string;
 }
 
 export function buildWorkbenchDocEntry(wb: WorkbenchProfile): DocEntry {
+  const atlasDomains = getAtlasDomainsForWorkbench(wb.id);
   const defaultMarkdown = [
     `# ${wb.label} Workbench`,
     ``,
@@ -28,11 +33,14 @@ export function buildWorkbenchDocEntry(wb: WorkbenchProfile): DocEntry {
     `## Supported Codecs`,
     ...wb.codecs.map((c) => `- \`${c}\``),
     ``,
+    `## Reference Atlas Domains`,
+    ...atlasDomains.map((d) => `- **${d.label}** (\`${d.id}\`) — ${d.summary}`),
+    ``,
     `## Data Sources`,
     ...wb.dataSources.map((d) => `- **${d.label}** (\`${d.kind}\`: \`${d.ref}\`)`),
     ``,
     `## Notes`,
-    `Edit this README in the **Edit Notes** tab — changes save automatically to localStorage for this workbench.`,
+    `Open the **Atlas** tab for the full domain × level (` + '`L0–L3`' + `) capability map, strength ladders, corporate/OSS formats, and precautions. Edit this README to keep personal notes in localStorage.`,
   ].join('\n');
 
   const defaultCode = JSON.stringify(
@@ -43,6 +51,7 @@ export function buildWorkbenchDocEntry(wb: WorkbenchProfile): DocEntry {
       views: wb.views,
       modules: wb.cartridges,
       codecs: wb.codecs,
+      atlasDomains: atlasDomains.map((d) => d.id),
       commands: wb.commands,
       dataSources: wb.dataSources,
     },
@@ -58,6 +67,23 @@ export function buildWorkbenchDocEntry(wb: WorkbenchProfile): DocEntry {
     defaultMarkdown,
     defaultCode,
     codeLanguage: 'json',
+    initialTab: 'atlas',
+    initialAtlasDomainId: 'general',
+  };
+}
+
+export function buildAtlasDocEntry(domainId = 'general'): DocEntry {
+  const domain = getAtlasDomainById(domainId) ?? getAtlasDomainsForWorkbench('canvas')[0]!;
+  return {
+    kind: 'atlas',
+    id: domain.id,
+    title: `${domain.label} — Atlas`,
+    summary: domain.summary,
+    defaultMarkdown: renderAtlasDomainMarkdown(domain),
+    defaultCode: JSON.stringify(domain, null, 2),
+    codeLanguage: 'json',
+    initialTab: 'atlas',
+    initialAtlasDomainId: domain.id,
   };
 }
 

@@ -1,9 +1,10 @@
+import { searchAtlasIndex } from '../core/atlas.js';
 import { isGraphDoc, type AnyHahaDoc } from '../core/payloads.js';
 import type { CartridgeRegistry } from '../core/registry.js';
 import { BUILTIN_WORKBENCH_PROFILES, type WorkbenchViewId } from '../core/workbenches.js';
 import type { SearchItem } from './components/SearchPalette.js';
 import type { ActiveStageView } from './components/TopBar.js';
-import { buildModuleDocEntry, type DocEntry } from './moduleDocs.js';
+import { buildAtlasDocEntry, buildModuleDocEntry, type DocEntry } from './moduleDocs.js';
 import { SAMPLE_WORKSPACES } from './samples.js';
 
 export function buildSearchItems({
@@ -60,6 +61,17 @@ export function buildSearchItems({
       subtitle: mod.description,
       keywords: `${mod.id} ${(mod.handlesKinds ?? []).join(' ')}`,
       run: () => onOpenDocs(buildModuleDocEntry(mod)),
+    });
+  }
+
+  for (const hit of searchAtlasIndex()) {
+    list.push({
+      id: hit.id,
+      group: 'Atlas',
+      label: hit.label,
+      subtitle: hit.subtitle,
+      keywords: hit.keywords,
+      run: () => onOpenDocs(buildAtlasDocEntry(hit.domainId)),
     });
   }
 

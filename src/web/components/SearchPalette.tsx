@@ -4,7 +4,7 @@ import { Pill } from './ui.js';
 
 export interface SearchItem {
   id: string;
-  group: 'Workbenches' | 'Modules' | 'Artifacts' | 'Nodes & Edges' | 'Views & Actions';
+  group: 'Workbenches' | 'Modules' | 'Atlas' | 'Artifacts' | 'Nodes & Edges' | 'Views & Actions';
   label: string;
   subtitle?: string;
   keywords?: string;
