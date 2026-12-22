@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SORTYARD — Waste Design System Specimen</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .sy-stage-paper {
+      --stage-bg: #F6F2E9;
+      --stage-grid: #E4DCCD;
+      --stage-card: #FFFDF8;
+      --stage-ink: #23201D;
+      --stage-muted: #635B52;
+      --stage-rule: #CFC5B4;
+      --stage-formal: #3B4A54;
+      --stage-private: #9A5236;
+      --stage-informal: #C4881A;
+      --stage-informal-bg: #FDF3DC;
+      --stage-recovery: #2F7A4D;
+      --stage-recovery-bg: #E6F2EA;
+      --stage-land: #6E5D4E;
+      --stage-land-bg: #EEE7DF;
+      --stage-hazard: #B83227;
+      --stage-hazard-bg: #FBE9E7;
+      --stage-water: #1B6FA8;
+      --stage-water-bg: #D8ECF7;
+      --stage-water-wave: #67A9D4;
+      --stage-shadow: #23201D;
+    }
+    .sy-stage-dark {
+      --stage-bg: #1F1D1A;
+      --stage-grid: #2E2A25;
+      --stage-card: #2A2622;
+      --stage-ink: #F2ECE1;
+      --stage-muted: #B0A698;
+      --stage-rule: #4A433A;
+      --stage-formal: #95ABB8;
+      --stage-private: #D98A6C;
+      --stage-informal: #E8B34A;
+      --stage-informal-bg: #3A311D;
+      --stage-recovery: #6EC08D;
+      --stage-recovery-bg: #1E3326;
+      --stage-land: #B39E8B;
+      --stage-land-bg: #332C26;
+      --stage-hazard: #EE7A6F;
+      --stage-hazard-bg: #3B2320;
+      --stage-water: #5FB3EA;
+      --stage-water-bg: #152D3F;
+      --stage-water-wave: #337CAC;
+      --stage-shadow: #0F0E0C;
+    }
+    .sy-grid-bg {
+      background-color: var(--stage-bg);
+      background-image: radial-gradient(var(--stage-grid) 1.25px, transparent 1.25px);
+      background-size: 18px 18px;
+    }
+    .sy-node {
+      cursor: pointer;
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+    .sy-node:hover {
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.16));
+    }
+    .sy-flow {
+      cursor: pointer;
+      transition: opacity 150ms ease, stroke-width 150ms ease;
+    }
+    .sy-flow:hover {
+      opacity: 1 !important;
+    }
+    .sy-stamp-badge {
+      border: 2px dashed var(--stage-ink);
+      color: var(--stage-ink);
+      background: var(--stage-card);
+      box-shadow: 2px 2px 0 var(--stage-shadow);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
+      <div class="space-y-1.5 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">
+            SORTYARD v0.1
+          </span>
+          <span class="text-xs text-[var(--muted-foreground)] font-mono">
+            WasteFlow IR · Dual-Layer Specimen
+          </span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">
+          One Reality Model, Multiple Skins
+        </h1>
+        <p class="text-sm text-[var(--muted-foreground)] max-w-2xl">
+          The exact same <code class="font-mono text-xs px-1 py-0.5 rounded bg-[var(--card)] border border-[var(--border)]">WasteFlow IR</code> dataset drives a playful civic sorting-yard diagram, a neutral engineering schematic, and raw interoperable JSON. Blue is <strong>strictly quarantined</strong> to the real canal where plastic leaks.
+        </p>
+      </div>
+
+      <!-- Primary Section Tabs -->
+      <div class="flex items-center gap-1 p-1 rounded-lg bg-[var(--card)] border border-[var(--border)] overflow-x-auto whitespace-nowrap self-start md:self-auto" role="tablist">
+        <button id="tab-canvas" data-tab="canvas" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+          Live Model
+        </button>
+        <button id="tab-grammar" data-tab="grammar" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+          Visual Grammar
+        </button>
+        <button id="tab-tokens" data-tab="tokens" class="tab-btn px-3 py-1.5 rounded-md text-xs font-semibold transition-colors">
+          Tokens &amp; Copy Kit
+        </button>
+      </div>
+    </header>
+
+    <!-- TAB 1: LIVE MODEL -->
+    <section id="panel-canvas" class="space-y-4">
+
+      <!-- Controls Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+        <!-- View Mode Toggle -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-[var(--muted-foreground)] uppercase tracking-wider mr-1">Render As</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden">
+            <button data-view="sortyard" class="view-btn px-3 py-1.5 text-xs font-semibold transition-colors">
+              SORTYARD Skin
+            </button>
+            <button data-view="neutral" class="view-btn px-3 py-1.5 text-xs font-semibold border-l border-[var(--border)] transition-colors">
+              Neutral Schematic
+            </button>
+            <button data-view="json" class="view-btn px-3 py-1.5 text-xs font-semibold border-l border-[var(--border)] transition-colors">
+              Raw JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Reality vs Formal-Only Toggle + Paper Mode -->
+        <div class="flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+            <input id="toggle-formal-only" type="checkbox" class="accent-[var(--primary)] w-4 h-4 rounded" />
+            <span>Hide informal &amp; leakage <span class="text-[var(--muted-foreground)]">(simulate "prescriptive" view)</span></span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer select-none">
+            <input id="toggle-pips" type="checkbox" checked class="accent-[var(--primary)] w-4 h-4 rounded" />
+            <span>ISOTYPE bale pips</span>
+          </label>
+          <button id="toggle-stage-theme" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium hover:opacity-85 transition-opacity">
+            Stage: Light Print
+          </button>
+        </div>
+      </div>
+
+      <!-- Formal-only warning banner -->
+      <div id="formal-warning" class="hidden rounded-xl border border-[var(--warning)] bg-[var(--card)] px-4 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+        <span>
+          <strong>Notice how reality disappeared:</strong> Hiding informal buyers, uncollected waste, and canal leakage erases <strong><span id="hidden-tonnes">0</span> t/month (<span id="hidden-pct">0</span>%)</strong> of actual material flow — the classic failure of "should-be" diagrams.
+        </span>
+        <button id="restore-reality" class="font-semibold underline text-[var(--primary)]">Restore full reality</button>
+      </div>
+
+      <!-- Main Grid: Diagram + Inspector -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Stage Container (8 cols) -->
+        <div class="lg:col-span-8 min-w-0">
+          <!-- Diagram Surface -->
+          <div id="diagram-wrapper" class="sy-stage-paper rounded-2xl border border-[var(--border)] overflow-hidden">
+            <div class="sy-grid-bg p-3 sm:p-4 overflow-x-auto">
+              <svg id="model-svg" viewBox="0 0 920 500" class="w-full min-w-[700px] h-auto block" role="img" aria-label="WasteFlow interactive diagram"></svg>
+            </div>
+            <!-- Compact Legend Strip -->
+            <div id="diagram-legend" class="px-4 py-2.5 bg-[var(--card)] border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-x-5 gap-y-2 text-xs text-[var(--muted-foreground)]">
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-1 rounded" style="background:#3B4A54"></span>Municipal</span>
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-1 rounded" style="background:#9A5236"></span>Private</span>
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-1 rounded" style="background:#C4881A"></span>Informal</span>
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-1 rounded" style="background:#2F7A4D"></span>Recovered</span>
+                <span class="inline-flex items-center gap-1.5"><span class="inline-block w-5 h-1 rounded" style="background:#1B6FA8"></span>Real waterway only</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono">
+                <span>━━ observed</span>
+                <span>╌╌ surveyed</span>
+                <span>···· estimated</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Raw JSON Surface -->
+          <div id="json-wrapper" class="hidden rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)]">
+              <span class="text-xs font-mono font-semibold text-[var(--muted-foreground)]">
+                ward04_as_is.wasteflow.json (Layer 1 — Zero colors, zero layout coordinates)
+              </span>
+              <button id="copy-json" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-[var(--border)] hover:opacity-80">
+                Copy JSON
+              </button>
+            </div>
+            <pre id="json-pre" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-[520px] overflow-y-auto text-[var(--code-foreground)]"></pre>
+          </div>
+        </div>
+
+        <!-- Inspector & Summary (4 cols) -->
+        <aside class="lg:col-span-4 space-y-4 min-w-0">
+          <!-- KPI Strip -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Mapped Generation</div>
+              <div id="kpi-total" class="text-xl font-bold tabular-nums mt-0.5">240 t</div>
+              <div class="text-xs text-[var(--muted-foreground)]">per month (Ward 04)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[var(--card)] border border-[var(--border)]">
+              <div class="text-xs text-[var(--muted-foreground)]">Real Canal Leak</div>
+              <div id="kpi-leak" class="text-xl font-bold tabular-nums mt-0.5" style="color:var(--link)">11 t</div>
+              <div class="text-xs text-[var(--muted-foreground)]">plastic film · est.</div>
+            </div>
+          </div>
+
+          <!-- Selection Inspector -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Inspector</span>
+              <span id="insp-kind" class="text-xs font-mono px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)]">Click any node or flow</span>
+            </div>
+            <div id="insp-body" class="space-y-3 text-sm">
+              <p class="text-[var(--muted-foreground)] text-xs leading-relaxed">
+                Select any <strong>station</strong> or <strong>flow ribbon</strong> on the map to inspect its real-world custody, mass balance, evidence tier, and mapped global standards (<code class="font-mono">ÖNORM S 2096</code>, <code class="font-mono">WFD</code>, <code class="font-mono">ISO 59014</code>, <code class="font-mono">R/D codes</code>).
+              </p>
+            </div>
+          </div>
+
+          <!-- Honest Mass Balance -->
+          <div class="p-4 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Data Honesty Mix</span>
+              <span class="text-xs font-mono text-[var(--muted-foreground)]">240 t accounted</span>
+            </div>
+            <div id="confidence-bar" class="h-3 rounded-full overflow-hidden flex border border-[var(--border)]"></div>
+            <div id="confidence-legend" class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-[var(--muted-foreground)]"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: VISUAL GRAMMAR -->
+    <section id="panel-grammar" class="hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Why not cascade -->
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-2.5">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Metaphor Decision</div>
+          <h2 class="text-lg font-bold">Why We Retired “Cascade”</h2>
+          <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
+            Water literally cascades. In a domain where plastics leak into canals, drains, and rivers, naming a waste diagram a <em>cascade</em> conflates dry waste handling with hydrology. <strong>SORTYARD</strong> draws from <em>parcel-sorting yards, transit switchboards, and civic stamp cards</em> — warm, dry, tactile, and loop-friendly.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2 text-xs">
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border)] font-medium">✓ Dry kraft/ink palette</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border)] font-medium">✓ Blue quarantined to real water</span>
+            <span class="px-2.5 py-1 rounded-full border border-[var(--border)] font-medium">✓ Shape + stroke dual-encoding</span>
+          </div>
+        </div>
+
+        <!-- Eupicto Modular Tiles -->
+        <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Fraction Stamp Tiles (Eupicto “Lego Brick” Logic)</div>
+          <div id="fraction-tiles" class="grid grid-cols-4 gap-2.5"></div>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            Notice glass uses muted <strong>olive-bottle green</strong> instead of cyan/blue so water remains visually unambiguous everywhere.
+          </p>
+        </div>
+      </div>
+
+      <!-- Node Shapes Catalog -->
+      <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-lg font-bold">Physical Role Silhouettes (Shape = What Happens There)</h2>
+          <span class="text-xs text-[var(--muted-foreground)]">Readable even in black-and-white printouts</span>
+        </div>
+        <div id="shape-catalog" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3"></div>
+      </div>
+
+      <!-- Confidence & Custody Lines -->
+      <div class="p-5 rounded-xl bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <h2 class="text-lg font-bold">Honesty Line Grammar (Confidence = Stroke Style)</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <svg viewBox="0 0 180 24" class="w-full h-6"><line x1="8" y1="12" x2="172" y2="12" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+            <div class="font-bold">Observed (Solid)</div>
+            <div class="text-[var(--muted-foreground)]">Weighbridge tickets, metered receipts, verified logs.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <svg viewBox="0 0 180 24" class="w-full h-6"><line x1="8" y1="12" x2="172" y2="12" stroke="currentColor" stroke-width="6" stroke-dasharray="16 8" stroke-linecap="round"/></svg>
+            <div class="font-bold">Surveyed (Long-Dash)</div>
+            <div class="text-[var(--muted-foreground)]">Picker interviews, waste audits, field transects.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <svg viewBox="0 0 180 24" class="w-full h-6"><line x1="8" y1="12" x2="172" y2="12" stroke="currentColor" stroke-width="5" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
+            <div class="font-bold">Estimated (Dotted)</div>
+            <div class="text-[var(--muted-foreground)]">Secondary ratios, factors, or mass-balance residuals.</div>
+          </div>
+          <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-2">
+            <svg viewBox="0 0 180 24" class="w-full h-6">
+              <line x1="8" y1="12" x2="172" y2="12" stroke="currentColor" stroke-width="7" stroke-linecap="round" opacity="0.28"/>
+              <line x1="8" y1="12" x2="172" y2="12" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="90" y="16" text-anchor="middle" font-size="12" font-weight="bold" fill="currentColor">?</text>
+            </svg>
+            <div class="font-bold">Unknown Volume</div>
+            <div class="text-[var(--muted-foreground)]">Pathway confirmed in reality, quantity not yet measured.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TOKENS & COPY KIT -->
+    <section id="panel-tokens" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)]">
+            <span class="text-xs font-mono font-semibold">sortyard-tokens.css</span>
+            <button id="copy-css" class="px-2.5 py-1 rounded-md text-xs font-semibold border border-[var(--border)] hover:opacity-80">Copy CSS</button>
+          </div>
+          <pre id="css-tokens-pre" class="p-4 text-xs font-mono overflow-x-auto leading-relaxed text-[var(--code-foreground)]"></pre>
+        </div>
+
+        <div class="rounded-xl bg-[var(--card)] border border-[var(--border)] overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-[var(--border)]">
+            <span class="text-xs font-mono font-semibold">Swatches &amp; Quarantine Policy</span>
+          </div>
+          <div id="swatch-grid" class="p-4 grid grid-cols-2 gap-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // -------------------------------------------------------------------------
+    // LAYER 1: CANONICAL SEMANTIC MODEL (Zero styling, zero pixel coordinates)
+    // -------------------------------------------------------------------------
+    const wasteflowIR = {
+      schema: "wasteflow-ir/0.1",
+      meta: {
+        title: "Ward 04 — Monthly As-Is Snapshot",
+        mode: "as_is_observed",
+        unit: "tonnes/month",
+        period: "2026-11",
+        aligned_with: ["ÖNORM S 2096-1", "GIZ/Eawag WFD", "SFD Credibility", "ISO 59014:2024", "EU WFD R/D Codes", "Eupicto"]
+      },
+      nodes: [
+        {
+          id: "n_households",
+          label: "Households & Shops",
+          sub: "240 t generated",
+          role: "origin",
+          sector: "community",
+          stock_change: 0,
+          standards: { wfd_stage: "generation", low_chapter: "20 01 / 20 03" },
+          notes: "Baseline empirical generation from 4-week ward sampling + shop logbooks."
+        },
+        {
+          id: "n_informal_pickers",
+          label: "Doorstep Buyers",
+          sub: "Informal recyclers",
+          role: "junction",
+          sector: "informal",
+          stock_change: 0,
+          standards: { op_code: "R12", iso59014: "subsistence_independent", wfd_stage: "informal_collection" },
+          notes: "Trishaw/bike buyers purchasing clean paper, PET, and metal directly before municipal trucks arrive."
+        },
+        {
+          id: "n_transfer_yard",
+          label: "Ward Transfer Yard",
+          sub: "+12 t held in yard",
+          role: "yard_stock",
+          sector: "municipal",
+          stock_change: 12,
+          standards: { op_code: "R13 / D15", onorm: "stock_delta_+12t", wfd_stage: "collection_transfer" },
+          notes: "Delayed haulage leaves 12 t/month staged inside the yard — explicitly tracked as stock change."
+        },
+        {
+          id: "n_scrap_yard",
+          label: "Private Scrap & Baler",
+          sub: "Clean dry stream",
+          role: "processor",
+          sector: "private",
+          stock_change: 0,
+          standards: { op_code: "R3 / R4 / R5", iso59014: "secondary_material_recovery" },
+          notes: "Sorts, compacts, and bales clean recyclables for regional mills. Minor sorting rejects forwarded to dump."
+        },
+        {
+          id: "n_compost_bay",
+          label: "Compost & Bio-Bay",
+          sub: "Source-sep. organics",
+          role: "processor",
+          sector: "municipal",
+          stock_change: 0,
+          standards: { op_code: "R3", fraction: "ORG" },
+          notes: "Municipal windrow pad processing market & kitchen organics (~50% moisture/process loss accounted as vapor/CO2)."
+        },
+        {
+          id: "n_return_loop",
+          label: "Secondary Materials",
+          sub: "Back to industry",
+          role: "return_loop",
+          sector: "private",
+          stock_change: 0,
+          standards: { iso59020: "circular_outflow", iso59014: "verified_recovered" },
+          notes: "Recovered bales + finished compost returning to productive use."
+        },
+        {
+          id: "n_land_dump",
+          label: "Open / Controlled Dump",
+          sub: "Mixed residual fate",
+          role: "land_sink",
+          sector: "municipal",
+          stock_change: 139,
+          standards: { op_code: "D1 (partial)", wfd_fate: "disposal_site" },
+          notes: "Primary resting sink for unseparated residual waste and baler rejects."
+        },
+        {
+          id: "n_open_burn",
+          label: "Backyard Burning",
+          sub: "Air compartment",
+          role: "boundary_leak",
+          compartment: "air",
+          sector: "unmanaged",
+          stock_change: 0,
+          standards: { wfd_fate: "open_burning_air" },
+          notes: "Uncollected garden & plastic waste burned evenings in outer lanes."
+        },
+        {
+          id: "n_canal_leak",
+          label: "East Drainage Canal",
+          sub: "REAL WATERWAY",
+          role: "boundary_leak",
+          compartment: "waterway",
+          sector: "unmanaged",
+          stock_change: 0,
+          standards: { wfd_fate: "aquatic_environment" },
+          notes: "Confirmed stormwater-driven plastic film leakage entering the real East Canal. Quarantined blue is used HERE ONLY."
+        }
+      ],
+      flows: [
+        { id: "f_hh_informal", from: "n_households", to: "n_informal_pickers", amount: 42, fraction: "PAP/MET", custody: "informal", confidence: "surveyed", evidence: "picker_interviews_n18" },
+        { id: "f_hh_transfer", from: "n_households", to: "n_transfer_yard", amount: 180, fraction: "MIX", custody: "municipal", confidence: "observed", evidence: "weighbridge_tickets" },
+        { id: "f_hh_burn", from: "n_households", to: "n_open_burn", amount: 7, fraction: "ORG/PLS", custody: "unmanaged", confidence: "estimated", evidence: "ward_survey_ratio" },
+        { id: "f_hh_canal", from: "n_households", to: "n_canal_leak", amount: 11, fraction: "PLS", custody: "unmanaged", confidence: "estimated", evidence: "wfd_visual_transect", leakage_compartment: "waterway" },
+        { id: "f_inf_scrap", from: "n_informal_pickers", to: "n_scrap_yard", amount: 42, fraction: "PAP/MET", custody: "informal", confidence: "surveyed", evidence: "dealer_receipts" },
+        { id: "f_tr_compost", from: "n_transfer_yard", to: "n_compost_bay", amount: 38, fraction: "ORG", custody: "municipal", confidence: "observed", evidence: "pad_gate_log" },
+        { id: "f_tr_dump", from: "n_transfer_yard", to: "n_land_dump", amount: 130, fraction: "MIX", custody: "municipal", confidence: "observed", evidence: "landfill_scale_log" },
+        { id: "f_scrap_loop", from: "n_scrap_yard", to: "n_return_loop", amount: 33, fraction: "PAP/MET", custody: "recovery", confidence: "observed", evidence: "mill_dispatch_notes" },
+        { id: "f_scrap_dump", from: "n_scrap_yard", to: "n_land_dump", amount: 9, fraction: "MIX", custody: "private", confidence: "surveyed", evidence: "reject_skip_count" },
+        { id: "f_compost_loop", from: "n_compost_bay", to: "n_return_loop", amount: 19, fraction: "ORG", custody: "recovery", confidence: "observed", evidence: "bagged_compost_count" }
+      ]
+    };
+
+    // -------------------------------------------------------------------------
+    // LAYER 2: LAYOUT / DI COORDINATES (Separable — could be elkjs output!)
+    // -------------------------------------------------------------------------
+    const layoutDI = {
+      n_households:       { x: 30,  y: 165, w: 158, h: 86 },
+      n_informal_pickers: { x: 255, y: 42,  w: 162, h: 72 },
+      n_transfer_yard:    { x: 255, y: 165, w: 162, h: 86 },
+      n_open_burn:        { x: 255, y: 310, w: 162, h: 64 },
+      n_canal_leak:       { x: 245, y: 405, w: 235, h: 66 },
+      n_scrap_yard:       { x: 492, y: 34,  w: 164, h: 78 },
+      n_compost_bay:      { x: 492, y: 150, w: 164, h: 78 },
+      n_return_loop:      { x: 728, y: 84,  w: 162, h: 86 },
+      n_land_dump:        { x: 728, y: 242, w: 162, h: 84 }
+    };
+
+    const flowPaths = {
+      f_hh_informal:  { d: "M 188 182 C 218 182, 222 78, 255 78", lx: 215, ly: 108 },
+      f_hh_transfer:  { d: "M 188 208 L 255 208", lx: 221, ly: 196 },
+      f_hh_burn:      { d: "M 160 251 C 175 305, 200 342, 255 342", lx: 196, ly: 325 },
+      f_hh_canal:     { d: "M 118 251 C 118 395, 165 438, 245 438", lx: 152, ly: 422 },
+      f_inf_scrap:    { d: "M 417 75 L 492 75", lx: 454, ly: 63 },
+      f_tr_compost:   { d: "M 417 190 L 492 190", lx: 454, ly: 178 },
+      f_tr_dump:      { d: "M 417 228 C 525 228, 595 288, 728 288", lx: 575, ly: 274 },
+      f_scrap_loop:   { d: "M 656 68 C 690 68, 695 110, 728 110", lx: 690, ly: 74 },
+      f_scrap_dump:   { d: "M 622 112 C 675 160, 682 260, 728 260", lx: 678, ly: 186 },
+      f_compost_loop: { d: "M 656 188 C 692 188, 695 142, 728 142", lx: 690, ly: 175 }
+    };
+
+    // Design Kit Data
+    const cssTokensText = `/* SORTYARD Design System Tokens v0.1 */
+:root {
+  /* Paper & Ink Surfaces (Warm civic field guide) */
+  --sy-paper:       #F6F2E9;
+  --sy-card:        #FFFDF8;
+  --sy-ink:         #23201D;
+  --sy-ink-muted:   #635B52;
+  --sy-rule:        #CFC5B4;
+
+  /* Custody Accents (Dry — zero water collision) */
+  --sy-formal:      #3B4A54; /* Municipal / public utility */
+  --sy-private:     #9A5236; /* Private licensed processor */
+  --sy-informal:    #C4881A; /* Informal / community buyers */
+  --sy-recovery:    #2F7A4D; /* Verified secondary loop */
+  --sy-land:        #6E5D4E; /* Land disposal / soil */
+  --sy-hazard:      #B83227; /* Open burning / hazardous */
+
+  /* QUARANTINED: ONLY for real waterways! */
+  --sy-water-strip: #1B6FA8;
+  --sy-water-tint:  #D8ECF7;
+
+  /* Stamp & Grid Rhythm */
+  --sy-stroke-base: 2px;
+  --sy-shadow-stamp: 2px 2px 0 #23201D;
+}`;
+
+    const swatches = [
+      { name: "Paper Ground", token: "--sy-paper", hex: "#F6F2E9", use: "Canvas backdrop" },
+      { name: "Charcoal Ink", token: "--sy-ink", hex: "#23201D", use: "Strokes, stamps & type" },
+      { name: "Formal Slate", token: "--sy-formal", hex: "#3B4A54", use: "Municipal custody" },
+      { name: "Private Clay", token: "--sy-private", hex: "#9A5236", use: "Licensed private yards" },
+      { name: "Informal Amber", token: "--sy-informal", hex: "#C4881A", use: "Doorstep buyers & pickers" },
+      { name: "Recovery Sage", token: "--sy-recovery", hex: "#2F7A4D", use: "Compost & secondary loop" },
+      { name: "Hazard Vermilion", token: "--sy-hazard", hex: "#B83227", use: "Open burn / hazardous" },
+      { name: "Waterway Blue ★", token: "--sy-water-strip", hex: "#1B6FA8", use: "QUARANTINED: real water only" }
+    ];
+
+    const fractionDefs = [
+      { code: "ORG", label: "Organics", color: "#3E7B55", glyph: "M12 20c0-5 3-10 8-12-2 6-5 10-8 12zm0 0C11 14 8 10 4 9c2 6 5 9 8 11z" },
+      { code: "PAP", label: "Paper", color: "#B97F3A", glyph: "M6 4h9l3 3v13H6zM15 4v3h3" },
+      { code: "PLS", label: "Plastics", color: "#C95D3A", glyph: "M9 3h6v3l2 3v11H7V9l2-3zM7 13h10" },
+      { code: "MET", label: "Metals", color: "#66707A", glyph: "M6 17l3-9h6l3 9zM8 12h8" },
+      { code: "GLS", label: "Glass*", color: "#5D7A6E", glyph: "M10 3h4v4l3 4v9H7v-9l3-4z" },
+      { code: "MIX", label: "Mixed", color: "#4A4642", glyph: "M8 7l2-3h4l2 3 3 12H5zM9 7h6" },
+      { code: "HAZ", label: "Hazard", color: "#B83227", glyph: "M12 3l9 16H3zM12 9v5M12 16.5v.5" },
+      { code: "TXL", label: "Textiles", color: "#7C4F6E", glyph: "M4 8l4-3h8l4 3-2 4-2-1v9H8v-9l-2 1z" }
+    ];
+
+    const shapeCatalog = [
+      { role: "origin", name: "Origin", sub: "Ticket notch" },
+      { role: "junction", name: "Junction", sub: "Switch pill" },
+      { role: "yard_stock", name: "Yard / Stock", sub: "Crate + Δ bar" },
+      { role: "processor", name: "Processor", sub: "Chamfered bay" },
+      { role: "return_loop", name: "Return Loop", sub: "Double seal" },
+      { role: "land_sink", name: "Land Sink", sub: "Basin mound" },
+      { role: "boundary_leak", name: "Water Leak", sub: "Wave strip ★" }
+    ];
+
+    // -------------------------------------------------------------------------
+    // APP STATE
+    // -------------------------------------------------------------------------
+    const state = {
+      tab: "canvas",
+      view: "sortyard",
+      formalOnly: false,
+      showPips: true,
+      stageDark: document.documentElement.classList.contains("dark") || false,
+      selectedType: null,
+      selectedId: null
+    };
+
+    const hiddenWhenFormalOnly = new Set(["n_informal_pickers", "n_open_burn", "n_canal_leak"]);
+
+    function custodyColor(custody) {
+      const dark = state.stageDark;
+      const map = {
+        municipal: dark ? "#95ABB8" : "#3B4A54",
+        private:   dark ? "#D98A6C" : "#9A5236",
+        informal:  dark ? "#E8B34A" : "#C4881A",
+        recovery:  dark ? "#6EC08D" : "#2F7A4D",
+        unmanaged: dark ? "#EE7A6F" : "#B83227",
+        waterway:  dark ? "#5FB3EA" : "#1B6FA8"
+      };
+      return map[custody] || (dark ? "#B0A698" : "#635B52");
+    }
+
+    function confidenceDash(conf) {
+      if (conf === "surveyed") return "12 6";
+      if (conf === "estimated") return "3 7";
+      return "none";
+    }
+
+    function strokeWidth(amount) {
+      return Math.max(2.5, Math.min(18, Math.round(amount / 9)));
+    }
+
+    // SVG Helpers
+    function el(tag, attrs = {}, parent = null) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+      Object.entries(attrs).forEach(([k, v]) => node.setAttribute(k, v));
+      if (parent) parent.appendChild(node);
+      return node;
+    }
+
+    function renderDiagram() {
+      const svg = document.getElementById("model-svg");
+      svg.innerHTML = "";
+      const isNeutral = state.view === "neutral";
+      const dark = state.stageDark;
+
+      const stageWrap = document.getElementById("diagram-wrapper");
+      stageWrap.classList.toggle("sy-stage-dark", dark);
+      stageWrap.classList.toggle("sy-stage-paper", !dark);
+
+      const ink = dark ? "#F2ECE1" : "#23201D";
+      const muted = dark ? "#B0A698" : "#635B52";
+      const card = dark ? "#2A2622" : "#FFFDF8";
+      const waterBg = dark ? "#152D3F" : "#D8ECF7";
+      const waterInk = dark ? "#5FB3EA" : "#1B6FA8";
+      const shadow = dark ? "#0F0E0C" : "#23201D";
+
+      // Defs for arrow markers
+      const defs = el("defs", {}, svg);
+      ["municipal", "private", "informal", "recovery", "unmanaged", "waterway", "neutral"].forEach(k => {
+        const m = el("marker", {
+          id: `arr-${k}`, viewBox: "0 0 10 10", refX: "8", refY: "5",
+          markerWidth: "5.5", markerHeight: "5.5", orient: "auto-start-reverse"
+        }, defs);
+        el("path", { d: "M 0 1.5 L 8.5 5 L 0 8.5 z", fill: k === "neutral" ? muted : custodyColor(k) }, m);
+      });
+
+      // Boundary Header Frame & Honest Stamp (SORTYARD mode)
+      if (!isNeutral) {
+        // Subtle dashed system boundary enclosing managed/formal/informal ward ops
+        el("rect", {
+          x: 16, y: 16, width: 888, height: 274, rx: 14,
+          fill: "none", stroke: dark ? "#4A433A" : "#CFC5B4",
+          "stroke-width": "1.5", "stroke-dasharray": "6 5"
+        }, svg);
+        const bt = el("text", { x: 30, y: 34, fill: muted, "font-size": "12", "font-weight": "600" }, svg);
+        bt.textContent = "WARD 04 · AS-IS OBSERVED BOUNDARY  (Chronological handoff order →)";
+
+        // Escaped / Environment zone below fence
+        el("line", {
+          x1: 16, y1: 300, x2: 904, y2: 300,
+          stroke: dark ? "#6E5A55" : "#C6B2A8", "stroke-width": "1.5", "stroke-dasharray": "4 4"
+        }, svg);
+        const ez = el("text", { x: 30, y: 294, fill: muted, "font-size": "12" }, svg);
+        ez.textContent = "OUTSIDE SYSTEM BOUNDARY — Environmental Leakage Fates";
+
+        // Honest Corner Postal Stamp
+        const stG = el("g", { transform: "translate(686, 360)" }, svg);
+        el("rect", { x: 2, y: 2, width: 204, height: 108, rx: 8, fill: shadow, opacity: "0.22" }, stG);
+        el("rect", { x: 0, y: 0, width: 204, height: 108, rx: 8, fill: card, stroke: ink, "stroke-width": "2", "stroke-dasharray": "6 3" }, stG);
+        const s1 = el("text", { x: 14, y: 24, fill: ink, "font-size": "12", "font-weight": "800" }, stG);
+        s1.textContent = "HONEST STAMP · 2026-11";
+        el("line", { x1: 14, y1: 32, x2: 190, y2: 32, stroke: ink, "stroke-width": "1", opacity: "0.35" }, stG);
+        [
+          "MODE: As-Is Observed",
+          "METAPHOR: Sortyard (Dry)",
+          "BLUE RULE: Real water only",
+          "SOURCE: WasteFlow IR v0.1"
+        ].forEach((line, i) => {
+          const lt = el("text", { x: 14, y: 51 + i * 16, fill: muted, "font-size": "12", "font-family": "monospace" }, stG);
+          lt.textContent = line;
+        });
+      }
+
+      // Compute visible flows/nodes
+      const visNodes = wasteflowIR.nodes.filter(n => !(state.formalOnly && hiddenWhenFormalOnly.has(n.id)));
+      const visNodeIds = new Set(visNodes.map(n => n.id));
+      const visFlows = wasteflowIR.flows.filter(f => visNodeIds.has(f.from) && visNodeIds.has(f.to));
+
+      // Draw Flows first
+      visFlows.forEach(f => {
+        const p = flowPaths[f.id];
+        if (!p) return;
+        const isWater = f.leakage_compartment === "waterway" && !isNeutral;
+        const colorKey = isNeutral ? "neutral" : (isWater ? "waterway" : f.custody);
+        const color = isNeutral ? muted : custodyColor(colorKey);
+        const w = isNeutral ? 2.2 : strokeWidth(f.amount);
+        const isSelected = state.selectedType === "flow" && state.selectedId === f.id;
+
+        const g = el("g", { class: "sy-flow", opacity: state.selectedId && !isSelected ? "0.42" : "0.95" }, svg);
+        g.addEventListener("click", () => selectItem("flow", f.id));
+
+        // Informal woven double edge
+        if (!isNeutral && f.custody === "informal") {
+          el("path", { d: p.d, fill: "none", stroke: card, "stroke-width": w + 4, "stroke-linecap": "round" }, g);
+        }
+
+        // Main flow line
+        el("path", {
+          d: p.d, fill: "none", stroke: color,
+          "stroke-width": isSelected ? w + 3 : w,
+          "stroke-dasharray": isNeutral ? "none" : confidenceDash(f.confidence),
+          "stroke-linecap": "round",
+          "marker-end": `url(#arr-${colorKey})`
+        }, g);
+
+        // Quantity pill label
+        const label = `${f.amount}t`;
+        const pw = label.length * 8 + 14;
+        el("rect", {
+          x: p.lx - pw / 2, y: p.ly - 10, width: pw, height: 20, rx: 10,
+          fill: card, stroke: isSelected ? ink : color, "stroke-width": isSelected ? "2.5" : "1.5"
+        }, g);
+        const txt = el("text", {
+          x: p.lx, y: p.ly + 4, "text-anchor": "middle",
+          fill: ink, "font-size": "12", "font-weight": "700", "font-family": "monospace"
+        }, g);
+        txt.textContent = label;
+
+        // ISOTYPE bale pips (1 pip ≈ 20t, max 4)
+        if (!isNeutral && state.showPips) {
+          const pips = Math.min(4, Math.max(1, Math.round(f.amount / 35)));
+          const totalW = pips * 7 - 2;
+          for (let i = 0; i < pips; i++) {
+            el("rect", {
+              x: p.lx - totalW / 2 + i * 7, y: p.ly + 12, width: 5, height: 5, rx: 1,
+              fill: color
+            }, g);
+          }
+        }
+      });
+
+      // Draw Nodes
+      visNodes.forEach(n => {
+        const box = layoutDI[n.id];
+        if (!box) return;
+        const isSelected = state.selectedType === "node" && state.selectedId === n.id;
+        const isWater = n.compartment === "waterway";
+        const g = el("g", { class: "sy-node", transform: `translate(${box.x}, ${box.y})` }, svg);
+        g.addEventListener("click", () => selectItem("node", n.id));
+
+        if (isNeutral) {
+          // Neutral box-and-arrow engineering schematic
+          el("rect", {
+            x: 0, y: 0, width: box.w, height: box.h, rx: 4,
+            fill: card, stroke: isSelected ? ink : muted, "stroke-width": isSelected ? "2.5" : "1.5"
+          }, g);
+          const t1 = el("text", { x: 12, y: 26, fill: ink, "font-size": "12", "font-weight": "700" }, g);
+          t1.textContent = n.label;
+          const t2 = el("text", { x: 12, y: 46, fill: muted, "font-size": "12", "font-family": "monospace" }, g);
+          t2.textContent = n.standards.op_code || n.role;
+          return;
+        }
+
+        // SORTYARD DRESSED SILHOUETTES
+        const accent = isWater ? waterInk : (
+          n.role === "return_loop" ? custodyColor("recovery") :
+          n.role === "boundary_leak" ? custodyColor("unmanaged") :
+          custodyColor(n.sector === "community" ? "municipal" : n.sector)
+        );
+        const fillTint = isWater ? waterBg : card;
+        const sw = isSelected ? "3" : "2";
+
+        // Tactile print offset shadow
+        const drawShape = (target, ox, oy, fill, stroke, strokeW, dash = "none") => {
+          const t = `translate(${ox},${oy})`;
+          if (n.role === "origin") {
+            el("path", { transform: t, d: `M 14 0 H ${box.w - 8} A 8 8 0 0 1 ${box.w} 8 V ${box.h - 8} A 8 8 0 0 1 ${box.w - 8} ${box.h} H 14 L 0 ${box.h / 2} Z`, fill, stroke, "stroke-width": strokeW }, target);
+          } else if (n.role === "junction") {
+            el("rect", { transform: t, x: 0, y: 0, width: box.w, height: box.h, rx: box.h / 2, fill, stroke, "stroke-width": strokeW }, target);
+          } else if (n.role === "processor") {
+            const c = 12;
+            el("path", { transform: t, d: `M ${c} 0 H ${box.w - c} L ${box.w} ${c} V ${box.h - c} L ${box.w - c} ${box.h} H ${c} L 0 ${box.h - c} V ${c} Z`, fill, stroke, "stroke-width": strokeW }, target);
+          } else if (n.role === "return_loop") {
+            el("rect", { transform: t, x: 0, y: 0, width: box.w, height: box.h, rx: 20, fill, stroke, "stroke-width": strokeW }, target);
+          } else if (n.role === "land_sink") {
+            el("path", { transform: t, d: `M 0 10 L 14 0 H ${box.w - 14} L ${box.w} 10 V ${box.h} H 0 Z`, fill, stroke, "stroke-width": strokeW }, target);
+          } else if (n.role === "boundary_leak") {
+            el("rect", { transform: t, x: 0, y: 0, width: box.w, height: box.h, rx: 10, fill, stroke, "stroke-width": strokeW, "stroke-dasharray": dash }, target);
+          } else {
+            // yard_stock
+            el("rect", { transform: t, x: 0, y: 0, width: box.w, height: box.h, rx: 10, fill, stroke, "stroke-width": strokeW }, target);
+          }
+        };
+
+        drawShape(g, 3, 3, shadow, "none", "0");
+        drawShape(g, 0, 0, fillTint, isSelected ? ink : accent, sw, n.role === "boundary_leak" ? "7 4" : "none");
+
+        // Extra role signifiers
+        if (n.role === "return_loop") {
+          el("rect", { x: 5, y: 5, width: box.w - 10, height: box.h - 10, rx: 15, fill: "none", stroke: accent, "stroke-width": "1.2", "stroke-dasharray": "4 3" }, g);
+        }
+        if (n.role === "yard_stock") {
+          // inner stock level bar
+          el("rect", { x: 14, y: box.h - 16, width: box.w - 28, height: 7, rx: 3.5, fill: dark ? "#3B352E" : "#E8E0D2" }, g);
+          el("rect", { x: 14, y: box.h - 16, width: Math.round((box.w - 28) * 0.48), height: 7, rx: 3.5, fill: accent }, g);
+        }
+        if (isWater) {
+          // Quarantined wave motif — ONLY here!
+          el("path", {
+            d: `M 14 ${box.h - 13} Q 34 ${box.h - 21} 54 ${box.h - 13} T 94 ${box.h - 13} T 134 ${box.h - 13} T 174 ${box.h - 13} T 218 ${box.h - 13}`,
+            fill: "none", stroke: dark ? "#337CAC" : "#67A9D4", "stroke-width": "2.2", "stroke-linecap": "round"
+          }, g);
+        }
+
+        // Top badge tag
+        const codeTag = isWater ? "WATERWAY ★" : (n.standards.op_code || n.sector.toUpperCase());
+        const tagX = n.role === "origin" ? 20 : (n.role === "junction" ? 18 : 14);
+        const tagTxt = el("text", { x: tagX, y: 21, fill: accent, "font-size": "12", "font-weight": "800", "font-family": "monospace" }, g);
+        tagTxt.textContent = codeTag;
+
+        const title = el("text", { x: tagX, y: 42, fill: ink, "font-size": "13", "font-weight": "700" }, g);
+        title.textContent = n.label;
+
+        const sub = el("text", { x: tagX, y: 58, fill: isWater ? waterInk : muted, "font-size": "12" }, g);
+        sub.textContent = n.sub;
+      });
+
+      // Update Warning + KPIs
+      const formalWarn = document.getElementById("formal-warning");
+      if (state.formalOnly) {
+        const hiddenMass = 42 + 7 + 11; // informal + burn + canal
+        document.getElementById("hidden-tonnes").textContent = hiddenMass;
+        document.getElementById("hidden-pct").textContent = Math.round((hiddenMass / 240) * 100);
+        formalWarn.classList.remove("hidden");
+        document.getElementById("kpi-leak").textContent = "Hidden";
+      } else {
+        formalWarn.classList.add("hidden");
+        document.getElementById("kpi-leak").textContent = "11 t";
+      }
+      renderConfidenceBar();
+    }
+
+    function renderConfidenceBar() {
+      const totals = { observed: 0, surveyed: 0, estimated: 0 };
+      wasteflowIR.flows.forEach(f => {
+        if (state.formalOnly && (hiddenWhenFormalOnly.has(f.from) || hiddenWhenFormalOnly.has(f.to))) return;
+        totals[f.confidence] = (totals[f.confidence] || 0) + f.amount;
+      });
+      const sum = totals.observed + totals.surveyed + totals.estimated || 1;
+      const bar = document.getElementById("confidence-bar");
+      const leg = document.getElementById("confidence-legend");
+      bar.innerHTML = "";
+      leg.innerHTML = "";
+      const colors = { observed: "#2F7A4D", surveyed: "#C4881A", estimated: "#B83227" };
+      ["observed", "surveyed", "estimated"].forEach(k => {
+        const pct = Math.round((totals[k] / sum) * 100);
+        const seg = document.createElement("div");
+        seg.style.width = `${pct}%`;
+        seg.style.background = colors[k];
+        bar.appendChild(seg);
+        const li = document.createElement("span");
+        li.innerHTML = `<span class="inline-block w-2 h-2 rounded-full mr-1" style="background:${colors[k]}"></span>${k} <strong>${pct}%</strong>`;
+        leg.appendChild(li);
+      });
+    }
+
+    function selectItem(type, id) {
+      state.selectedType = type;
+      state.selectedId = id;
+      const kindBadge = document.getElementById("insp-kind");
+      const body = document.getElementById("insp-body");
+
+      if (type === "node") {
+        const n = wasteflowIR.nodes.find(x => x.id === id);
+        kindBadge.textContent = `NODE · ${n.role}`;
+        const stdRows = Object.entries(n.standards || {})
+          .map(([k, v]) => `<div class="flex justify-between gap-2 text-xs py-1 border-b border-[var(--border)]"><span class="font-mono text-[var(--muted-foreground)]">${k}</span><span class="font-mono font-semibold">${v}</span></div>`)
+          .join("");
+        body.innerHTML = `
+          <div>
+            <div class="text-base font-bold">${n.label}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">Sector: <strong class="capitalize">${n.sector}</strong> · Stock Δ: <strong class="font-mono">${n.stock_change > 0 ? "+" : ""}${n.stock_change} t/mo</strong></div>
+          </div>
+          <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${n.notes}</p>
+          <div class="pt-1">
+            <div class="text-xs font-semibold mb-1">Standards Hooks</div>
+            ${stdRows}
+          </div>
+        `;
+      } else {
+        const f = wasteflowIR.flows.find(x => x.id === id);
+        const src = wasteflowIR.nodes.find(x => x.id === f.from)?.label;
+        const dst = wasteflowIR.nodes.find(x => x.id === f.to)?.label;
+        kindBadge.textContent = `FLOW · ${f.confidence}`;
+        body.innerHTML = `
+          <div>
+            <div class="text-base font-bold tabular-nums">${f.amount} tonnes/month</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${src} → ${dst}</div>
+          </div>
+          <div class="space-y-1 text-xs">
+            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span class="font-mono text-[var(--muted-foreground)]">fraction</span><span class="font-mono font-semibold">${f.fraction}</span></div>
+            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span class="font-mono text-[var(--muted-foreground)]">custody</span><span class="font-mono font-semibold">${f.custody}</span></div>
+            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span class="font-mono text-[var(--muted-foreground)]">confidence</span><span class="font-mono font-semibold">${f.confidence}</span></div>
+            <div class="flex justify-between py-1 border-b border-[var(--border)]"><span class="font-mono text-[var(--muted-foreground)]">evidence</span><span class="font-mono font-semibold">${f.evidence}</span></div>
+          </div>
+          ${f.leakage_compartment === "waterway" ? `<div class="p-2.5 rounded-lg text-xs border" style="border-color:#1B6FA8;color:var(--link)"><strong>Waterway Quarantine Active:</strong> Rendered in blue specifically because plastic enters a real canal here.</div>` : ""}
+        `;
+      }
+      renderDiagram();
+    }
+
+    function updateTabUI() {
+      ["canvas", "grammar", "tokens"].forEach(t => {
+        document.getElementById(`panel-${t}`).classList.toggle("hidden", state.tab !== t);
+        const btn = document.getElementById(`tab-${t}`);
+        if (state.tab === t) {
+          btn.className = "tab-btn px-3 py-1.5 rounded-md text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] transition-colors";
+        } else {
+          btn.className = "tab-btn px-3 py-1.5 rounded-md text-xs font-semibold text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition-colors";
+        }
+      });
+    }
+
+    function updateViewUI() {
+      document.querySelectorAll(".view-btn").forEach(btn => {
+        const active = btn.dataset.view === state.view;
+        btn.classList.toggle("bg-[var(--primary)]", active);
+        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+      const showJson = state.view === "json";
+      document.getElementById("diagram-wrapper").classList.toggle("hidden", showJson);
+      document.getElementById("json-wrapper").classList.toggle("hidden", !showJson);
+      document.getElementById("diagram-legend").classList.toggle("hidden", state.view !== "sortyard");
+      if (!showJson) renderDiagram();
+    }
+
+    function populateStaticKits() {
+      document.getElementById("json-pre").textContent = JSON.stringify(wasteflowIR, null, 2);
+      document.getElementById("css-tokens-pre").textContent = cssTokensText;
+
+      const fracWrap = document.getElementById("fraction-tiles");
+      fractionDefs.forEach(fr => {
+        const tile = document.createElement("div");
+        tile.className = "flex flex-col items-center justify-center p-2.5 rounded-xl border border-[var(--border)] bg-[var(--background)] gap-1";
+        tile.innerHTML = `
+          <div class="w-10 h-10 rounded-lg flex items-center justify-center" style="background:${fr.color}">
+            <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${fr.glyph}"/></svg>
+          </div>
+          <span class="text-xs font-mono font-bold">${fr.code}</span>
+          <span class="text-xs text-[var(--muted-foreground)]">${fr.label}</span>
+        `;
+        fracWrap.appendChild(tile);
+      });
+
+      const shapeWrap = document.getElementById("shape-catalog");
+      shapeCatalog.forEach(sh => {
+        const card = document.createElement("div");
+        card.className = "p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] flex flex-col items-center text-center gap-2";
+        const isW = sh.role === "boundary_leak";
+        const st = isW ? "#1B6FA8" : "#3B4A54";
+        const fill = isW ? "#D8ECF7" : "#FFFDF8";
+        let pathSvg = `<rect x="8" y="10" width="64" height="32" rx="6" fill="${fill}" stroke="${st}" stroke-width="2.5"/>`;
+        if (sh.role === "origin") pathSvg = `<path d="M 16 10 H 68 A 4 4 0 0 1 72 14 V 38 A 4 4 0 0 1 68 42 H 16 L 6 26 Z" fill="${fill}" stroke="${st}" stroke-width="2.5"/>`;
+        if (sh.role === "junction") pathSvg = `<rect x="8" y="11" width="64" height="30" rx="15" fill="${fill}" stroke="#C4881A" stroke-width="2.5"/>`;
+        if (sh.role === "yard_stock") pathSvg = `<rect x="8" y="10" width="64" height="32" rx="6" fill="${fill}" stroke="${st}" stroke-width="2.5"/><rect x="15" y="31" width="28" height="5" rx="2.5" fill="${st}"/>`;
+        if (sh.role === "processor") pathSvg = `<path d="M 16 10 H 64 L 72 18 V 34 L 64 42 H 16 L 8 34 V 18 Z" fill="${fill}" stroke="#9A5236" stroke-width="2.5"/>`;
+        if (sh.role === "return_loop") pathSvg = `<rect x="8" y="10" width="64" height="32" rx="14" fill="${fill}" stroke="#2F7A4D" stroke-width="2.5"/><rect x="12" y="14" width="56" height="24" rx="10" fill="none" stroke="#2F7A4D" stroke-width="1.2" stroke-dasharray="3 2"/>`;
+        if (sh.role === "land_sink") pathSvg = `<path d="M 8 18 L 18 10 H 62 L 72 18 V 42 H 8 Z" fill="${fill}" stroke="#6E5D4E" stroke-width="2.5"/>`;
+        if (sh.role === "boundary_leak") pathSvg = `<rect x="8" y="10" width="64" height="32" rx="6" fill="${fill}" stroke="${st}" stroke-width="2.5" stroke-dasharray="5 3"/><path d="M 15 32 Q 28 24 40 32 T 65 32" fill="none" stroke="#1B6FA8" stroke-width="2"/>`;
+        card.innerHTML = `
+          <svg viewBox="0 0 80 52" class="w-full h-12">${pathSvg}</svg>
+          <div>
+            <div class="text-xs font-bold">${sh.name}</div>
+            <div class="text-xs text-[var(--muted-foreground)]">${sh.sub}</div>
+          </div>
+        `;
+        shapeWrap.appendChild(card);
+      });
+
+      const swWrap = document.getElementById("swatch-grid");
+      swatches.forEach(s => {
+        const d = document.createElement("div");
+        d.className = "flex items-center gap-2.5 p-2 rounded-lg bg-[var(--background)] border border-[var(--border)]";
+        d.innerHTML = `
+          <div class="w-9 h-9 rounded-lg border border-[var(--border)] shrink-0" style="background:${s.hex}"></div>
+          <div class="min-w-0">
+            <div class="font-semibold truncate">${s.name}</div>
+            <div class="font-mono text-[var(--muted-foreground)]">${s.hex}</div>
+            <div class="text-[var(--muted-foreground)] truncate">${s.use}</div>
+          </div>
+        `;
+        swWrap.appendChild(d);
+      });
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.tab = btn.dataset.tab; updateTabUI(); });
+    });
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.view = btn.dataset.view; updateViewUI(); });
+    });
+    document.getElementById("toggle-formal-only").addEventListener("change", e => {
+      state.formalOnly = e.target.checked;
+      renderDiagram();
+    });
+    document.getElementById("restore-reality").addEventListener("click", () => {
+      state.formalOnly = false;
+      document.getElementById("toggle-formal-only").checked = false;
+      renderDiagram();
+    });
+    document.getElementById("toggle-pips").addEventListener("change", e => {
+      state.showPips = e.target.checked;
+      renderDiagram();
+    });
+    document.getElementById("toggle-stage-theme").addEventListener("click", e => {
+      state.stageDark = !state.stageDark;
+      e.target.textContent = state.stageDark ? "Stage: Dark Field" : "Stage: Light Print";
+      renderDiagram();
+    });
+    document.getElementById("copy-json").addEventListener("click", e => {
+      navigator.clipboard?.writeText(JSON.stringify(wasteflowIR, null, 2));
+      e.target.textContent = "Copied!";
+      setTimeout(() => e.target.textContent = "Copy JSON", 1400);
+    });
+    document.getElementById("copy-css").addEventListener("click", e => {
+      navigator.clipboard?.writeText(cssTokensText);
+      e.target.textContent = "Copied!";
+      setTimeout(() => e.target.textContent = "Copy CSS", 1400);
+    });
+
+    window.addEventListener("themechange", () => {
+      state.stageDark = !document.documentElement.classList.contains("light") && document.documentElement.classList.contains("dark");
+      document.getElementById("toggle-stage-theme").textContent = state.stageDark ? "Stage: Dark Field" : "Stage: Light Print";
+      renderDiagram();
+    });
+
+    // Init
+    populateStaticKits();
+    document.getElementById("toggle-stage-theme").textContent = state.stageDark ? "Stage: Dark Field" : "Stage: Light Print";
+    updateTabUI();
+    updateViewUI();
+  </script>
+</body>
+</html>
