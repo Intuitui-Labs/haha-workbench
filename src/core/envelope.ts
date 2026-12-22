@@ -1,9 +1,31 @@
 export type ConfidenceLevel = 'observed' | 'surveyed' | 'estimated' | 'unknown';
 
+export type TimeScale =
+  | 'tick'
+  | 'second'
+  | 'minute'
+  | 'hour'
+  | 'day'
+  | 'month'
+  | 'year'
+  | 'decade'
+  | 'atemporal';
+
+/**
+ * 4-axis TemporalRange matching `#TemporalFrame` in `ontology/atlas.cue`:
+ * - valid_time: `validFrom` / `validTo`
+ * - recorded_time (provenance): `recordedAt`
+ * - sim_time & delay: `simTime` / `delay`
+ * - time_scale & serialOrder: `timeScale` / `serialOrder`
+ */
 export interface TemporalRange {
   validFrom?: string;
   validTo?: string;
   recordedAt: string;
+  simTime?: number;
+  delay?: number;
+  timeScale?: TimeScale;
+  serialOrder?: number;
 }
 
 export interface ObserverFrame {
