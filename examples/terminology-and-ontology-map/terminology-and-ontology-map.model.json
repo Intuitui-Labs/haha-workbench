@@ -1,0 +1,76 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "terminology-and-ontology-map",
+    "title": "Terminology Drift Fix, D1–D5 Domain Indexing & Built Verification Stack",
+    "kind": "graph",
+    "description": "Canonical HAHA Workbench canvas showing (1) the overloaded 'level/layer' drift caught and split into 4 disjoint axes, (2) the universal D1–D5 domain-indexing depth cap with two worked tracks, and (3) the live CUE v0.18.1 + completeness gate + dual-port V1 architecture stack.",
+    "cartridges": ["generic", "cybernetics-frame", "ontology-dag"],
+    "tags": ["ontology", "drift-fix", "d1-d5", "verification", "meta-layer"],
+    "confidence": "observed",
+    "observer": {
+      "observerId": "agent:antigravity",
+      "versionTag": "v0.3.0",
+      "lens": "layer-m-ontology-and-drift",
+      "boundaryNote": "Maps architectural & conceptual inventory (core, ports, cartridges, workbenches, views, components, direct deps, canonical terms). Excludes line-by-line CSS/helper AST mirroring."
+    },
+    "time": {
+      "validFrom": "2026-12-22",
+      "recordedAt": "2026-12-22T19:35:00.000Z"
+    },
+    "evidence": [
+      { "label": "ontology/atlas.cue", "ref": "ontology/atlas.cue" },
+      { "label": "meta-verification-arena.md", "ref": "docs/atlas/meta-verification-arena.md" },
+      { "label": "ontology.completeness.test.ts", "ref": "tests/ontology.completeness.test.ts" },
+      { "label": "arch.dual.test.ts", "ref": "tests/arch/arch.dual.test.ts" }
+    ],
+    "meta": {}
+  },
+  "payload": {
+    "kind": "graph",
+    "nodes": [
+      { "id": "grp_drift", "kind": "generic:group", "label": "1. Terminology Drift Caught ('level' / 'layer' Collision)", "confidence": "observed" },
+      { "id": "drift_old", "kind": "generic:node", "label": "BEFORE: Overloaded '5 levels'", "subtitle": "Conflated taxonomy cap, tool tiers & stack layers", "parentId": "grp_drift", "confidence": "observed" },
+      { "id": "axis_d", "kind": "generic:node", "label": "IndexingDepth (D1–D5, MAX 5)", "subtitle": "User rule: cap any exhaustive domain tree at <= 5", "parentId": "grp_drift", "confidence": "observed" },
+      { "id": "axis_v", "kind": "generic:node", "label": "VerificationTier (V0–V4+)", "subtitle": "What a tool proves: code · arch · CUE · OWL · MC · proof", "parentId": "grp_drift", "confidence": "observed" },
+      { "id": "axis_l", "kind": "generic:node", "label": "ArchitectureLayer (L0–L3)", "subtitle": "HAHA stack: Core/Ports · Workbenches · Cartridges · Caps", "parentId": "grp_drift", "confidence": "observed" },
+      { "id": "axis_w", "kind": "generic:node", "label": "WorkLayer (M vs. I)", "subtitle": "Process split: Meta/Ontology first, Implementation second", "parentId": "grp_drift", "confidence": "observed" },
+
+      { "id": "grp_d1d5", "kind": "generic:group", "label": "2. Universal D1–D5 Domain Indexing Skeleton", "confidence": "observed" },
+      { "id": "d1", "kind": "generic:node", "label": "D1: Domain / Arena", "subtitle": "e.g. Waste & MFA | Meta-Verification", "parentId": "grp_d1d5", "confidence": "observed" },
+      { "id": "d2", "kind": "generic:node", "label": "D2: Sub-discipline / Job", "subtitle": "e.g. Mass Balance | Import Boundaries", "parentId": "grp_d1d5", "confidence": "observed" },
+      { "id": "d3", "kind": "generic:node", "label": "D3: Standard / Paradigm", "subtitle": "e.g. ISO 14040 / STAN | Hexagonal Rules", "parentId": "grp_d1d5", "confidence": "observed" },
+      { "id": "d4", "kind": "generic:node", "label": "D4: Tool / Format / Spec", "subtitle": "e.g. olca-schema | ArchUnitTS / depcruise / CUE", "parentId": "grp_d1d5", "confidence": "observed" },
+      { "id": "d5", "kind": "generic:node", "label": "D5: Variant / Binding / Version", "subtitle": "HARD CAP — e.g. archunit@2.6.0 Vitest API", "parentId": "grp_d1d5", "confidence": "observed" },
+      { "id": "facets", "kind": "generic:node", "label": "Orthogonal Facets (Not D6+)", "subtitle": "Time (4-axis) · Space · Observer · License · Runtime · Churn", "parentId": "grp_d1d5", "confidence": "observed" },
+
+      { "id": "grp_built", "kind": "generic:group", "label": "3. Built Verification & Non-Partiality Stack (Live)", "confidence": "observed" },
+      { "id": "cue", "kind": "generic:node", "label": "ontology/atlas.cue (v0.3.0)", "subtitle": "CUE v0.18.1 · closed disjoint kinds · repoInventory", "parentId": "grp_built", "confidence": "observed" },
+      { "id": "gate", "kind": "generic:node", "label": "ontology.completeness.test.ts", "subtitle": "M⇄I gate: unregistered item = FAIL · forbidden phrases", "parentId": "grp_built", "confidence": "observed" },
+      { "id": "port_arch", "kind": "generic:node", "label": "IArchRulePort (zero-dep)", "subtitle": "src/ports/IArchRulePort.ts", "parentId": "grp_built", "confidence": "observed" },
+      { "id": "ad_arch", "kind": "generic:node", "label": "archunit@2.6.0", "subtitle": "3990 ms · catches empty selectors loudly", "parentId": "grp_built", "confidence": "observed" },
+      { "id": "ad_dep", "kind": "generic:node", "label": "dependency-cruiser@18.9.1", "subtitle": "1138 ms (~3.5× faster) · module-count guard added", "parentId": "grp_built", "confidence": "observed" },
+      { "id": "code", "kind": "generic:node", "label": "Repo Code (TS 7.1.2)", "subtitle": "10 core · 12 ports · 7 cartridges · 5 wb · 19 UI · 18 deps", "parentId": "grp_built", "confidence": "observed" }
+    ],
+    "edges": [
+      { "id": "e_split_d", "from": "drift_old", "to": "axis_d", "label": "split into", "semantic": "derives" },
+      { "id": "e_split_v", "from": "drift_old", "to": "axis_v", "label": "split into", "semantic": "derives" },
+      { "id": "e_split_l", "from": "drift_old", "to": "axis_l", "label": "split into", "semantic": "derives" },
+      { "id": "e_split_w", "from": "drift_old", "to": "axis_w", "label": "split into", "semantic": "derives" },
+      { "id": "e_d1_d2", "from": "d1", "to": "d2", "label": "contains", "semantic": "part_of" },
+      { "id": "e_d2_d3", "from": "d2", "to": "d3", "label": "solved by", "semantic": "derives" },
+      { "id": "e_d3_d4", "from": "d3", "to": "d4", "label": "instantiated by", "semantic": "derives" },
+      { "id": "e_d4_d5", "from": "d4", "to": "d5", "label": "bound as", "semantic": "derives" },
+      { "id": "e_d5_fac", "from": "d5", "to": "facets", "label": "overflow → facets", "semantic": "constrains" },
+      { "id": "e_axis_d_d1", "from": "axis_d", "to": "d1", "label": "governs", "semantic": "governs" },
+      { "id": "e_axis_v_cue", "from": "axis_v", "to": "cue", "label": "V2 closed schema", "semantic": "governs" },
+      { "id": "e_cue_gate", "from": "cue", "to": "gate", "label": "cue vet + export", "semantic": "governs" },
+      { "id": "e_gate_code", "from": "gate", "to": "code", "label": "M⇄I non-partial check", "semantic": "constrains" },
+      { "id": "e_port_arch", "from": "port_arch", "to": "ad_arch", "label": "adapter A", "semantic": "depends_on" },
+      { "id": "e_port_dep", "from": "port_arch", "to": "ad_dep", "label": "adapter B", "semantic": "depends_on" },
+      { "id": "e_ad_arch_code", "from": "ad_arch", "to": "code", "label": "V1 check (0 viol)", "semantic": "constrains" },
+      { "id": "e_ad_dep_code", "from": "ad_dep", "to": "code", "label": "V1 check (0 viol)", "semantic": "constrains" },
+      { "id": "e_axis_w_cue", "from": "axis_w", "to": "cue", "label": "Layer M gates Layer I", "semantic": "governs" }
+    ]
+  }
+}

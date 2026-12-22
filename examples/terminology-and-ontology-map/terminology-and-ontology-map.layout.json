@@ -1,0 +1,172 @@
+{
+  "artifactId": "terminology-and-ontology-map",
+  "nodes": {
+    "ad_arch": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 252,
+      "y": 168
+    },
+    "ad_dep": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 252,
+      "y": 52
+    },
+    "axis_d": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 272,
+      "y": 284
+    },
+    "axis_l": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 272,
+      "y": 52
+    },
+    "axis_v": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 272,
+      "y": 400
+    },
+    "axis_w": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 272,
+      "y": 168
+    },
+    "code": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 482,
+      "y": 168
+    },
+    "cue": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 22,
+      "y": 284
+    },
+    "d1": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 22,
+      "y": 52
+    },
+    "d2": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 252,
+      "y": 52
+    },
+    "d3": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 482,
+      "y": 52
+    },
+    "d4": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 712,
+      "y": 52
+    },
+    "d5": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 942,
+      "y": 52
+    },
+    "drift_old": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 22,
+      "y": 75
+    },
+    "facets": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 1172,
+      "y": 52
+    },
+    "gate": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 252,
+      "y": 284
+    },
+    "grp_built": {
+      "h": 382,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 714,
+      "x": 598,
+      "y": 202
+    },
+    "grp_d1d5": {
+      "h": 150,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 1404,
+      "x": 598,
+      "y": 12
+    },
+    "grp_drift": {
+      "h": 498,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 504,
+      "x": 12,
+      "y": 99
+    },
+    "port_arch": {
+      "h": 76,
+      "pinMode": "none",
+      "pinned": false,
+      "w": 210,
+      "x": 22,
+      "y": 65
+    }
+  },
+  "schemaVersion": "0.1",
+  "updatedAt": "2026-12-22T19:37:55.891Z",
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  }
+}
