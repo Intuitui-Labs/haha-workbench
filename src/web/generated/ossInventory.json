@@ -101,6 +101,22 @@
       "url": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme"
     },
     {
+      "name": "archunit",
+      "version": "2.6.0",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "ArchUnit TypeScript is an architecture testing library, to specify and assert architecture rules in your TypeScript app",
+      "url": "https://lukasniessen.github.io/ArchUnitTS/"
+    },
+    {
+      "name": "dependency-cruiser",
+      "version": "18.9.1",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD.",
+      "url": "https://github.com/sverweij/dependency-cruiser"
+    },
+    {
       "name": "tsx",
       "version": "4.23.16",
       "license": "MIT",
