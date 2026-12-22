@@ -5,7 +5,12 @@
 
 package atlas
 
+// #AtlasLevel = HAHA Workbench ArchitectureLayer (L0 Core .. L3 Capabilities).
+// Do NOT confuse with #IndexingDepth (D1..D5) or #VerificationTier (V0..V4+).
 #AtlasLevel: "L0" | "L1" | "L2" | "L3"
+#IndexingDepth: "D1" | "D2" | "D3" | "D4" | "D5"
+#VerificationTier: "V0" | "V1" | "V2" | "V3" | "V4" | "V4+"
+#WorkLayer: "M" | "I"
 #AtlasStatus: "built" | "partial" | "reference"
 #RationaleStatus: "verified" | "unverified_seed"
 #InclusionBasis:
@@ -227,9 +232,38 @@ package atlas
 	verifiedBy: string & !=""
 }
 
+#TerminologyDisambiguation: {
+	canonicalTerm:  string & !=""
+	meaning:        string & !=""
+	disjointFrom:   [...string & !=""]
+	forbiddenForms: [...string & !=""]
+	rationale:      string & !=""
+}
+
+#IndexingLevelSpec: {
+	depth:           #IndexingDepth
+	name:            string & !=""
+	question:        string & !=""
+	wasteExample:    string & !=""
+	metaVerExample:  string & !=""
+	overflowRule:    string & !=""
+}
+
+#RepoInventory: {
+	coreModules:   [string & !="", ...string & !=""]
+	ports:         [string & !="", ...string & !=""]
+	cartridges:    [string & !="", ...string & !=""]
+	workbenchIds:  [string & !="", ...string & !=""]
+	webViews:      [string & !="", ...string & !=""]
+	webComponents: [string & !="", ...string & !=""]
+	runtimeDeps:   [string & !="", ...string & !=""]
+	devDeps:       [string & !="", ...string & !=""]
+	forbiddenPhrases: [...string & !=""]
+}
+
 // ── Strictly Disjoint Catalog Maps (closed schema!) ──
 catalog: {
-	schemaVersion: "0.2.0"
+	schemaVersion: "0.3.0"
 
 	// 1. Cross-Cutting Dimensions (universal — NOT application domains)
 	dimensions: [string]: #CrossCuttingDimension
@@ -787,12 +821,157 @@ catalog: {
 	rulings: [string]: #InvariantRuling
 	rulings: {
 		R1: { title: "Disjoint Ontological Kinds", statement: "Dimensions, Lenses, Domains, Contexts, Workbenches, and Entries live in disjoint typed maps.", verifiedBy: "ontology/atlas.cue" }
-		R2: { title: "Built Requires Repo Path", statement: "status=built entries must declare non-empty implementedBy paths existing on disk.", verifiedBy: "ontology/atlas.cue + tests/arch.dual.test.ts" }
+		R2: { title: "Built Requires Repo Path", statement: "status=built entries must declare non-empty implementedBy paths existing on disk.", verifiedBy: "ontology/atlas.cue + tests/ontology.completeness.test.ts" }
 		R3: { title: "No Fake Certainty", statement: "rationaleStatus=verified requires rationale, inclusionBasis, and nonClaims.", verifiedBy: "ontology/atlas.cue" }
-		R4: { title: "IDP = Internal Developer Platform", statement: "Use canonical Internal Developer Platform; Portal is one UI surface inside it.", verifiedBy: "ontology/atlas.cue" }
+		R4: { title: "IDP = Internal Developer Platform", statement: "Use canonical Internal Developer Platform; Portal is one UI surface inside it.", verifiedBy: "ontology/atlas.cue + tests/ontology.completeness.test.ts" }
 		R5: { title: "Time & Space Are Orthogonal Dimensions", statement: "Time (4 axes) and Space are CrossCuttingDimensions, never sibling domains.", verifiedBy: "ontology/atlas.cue" }
-		R6: { title: "Core & Ports Zero-Dep Purity", statement: "src/core and src/ports import zero external runtime packages.", verifiedBy: "tests/purity.test.ts + tests/arch.dual.test.ts" }
-		R7: { title: "Dual-Port L4 Verification", statement: "Run both archunit and dependency-cruiser behind IArchRulePort and compare outputs.", verifiedBy: "tests/arch.dual.test.ts" }
+		R6: { title: "Core & Ports Zero-Dep Purity", statement: "src/core and src/ports import zero external runtime packages.", verifiedBy: "tests/purity.test.ts + tests/arch/arch.dual.test.ts" }
+		R7: { title: "Dual-Port V1 Architecture Verification", statement: "Run both archunit and dependency-cruiser behind IArchRulePort and compare outputs.", verifiedBy: "tests/arch/arch.dual.test.ts" }
+		R8: { title: "Universal Domain Indexing Cap (D1-D5)", statement: "Any exhaustive domain taxonomy stays <= 5 depths (D1..D5); orthogonal facets and release churn live on separate axes.", verifiedBy: "ontology/atlas.cue + docs/atlas/meta-verification-arena.md" }
+		R9: { title: "Non-Partial Architectural Inventory", statement: "Every core module, port, cartridge, workbench, web view/component, and direct package dep/devDep must be declared in catalog.repoInventory; unregistered items fail loudly.", verifiedBy: "tests/ontology.completeness.test.ts" }
+	}
+
+	terminologyDisambiguations: [string]: #TerminologyDisambiguation
+	terminologyDisambiguations: {
+		"term:indexing-depth": {
+			canonicalTerm:  "IndexingDepth (D1–D5)"
+			meaning:        "Universal maximum taxonomy depth (<= 5) for organizing any domain exhaustively."
+			disjointFrom: ["VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)", "WorkLayer (M / I)"]
+			forbiddenForms: ["5 levels of verification tools (when referring to D1–D5)"]
+			rationale:      "Separates human/agent domain-indexing breadth control from software layering and verification rigor."
+		}
+		"term:verification-tier": {
+			canonicalTerm:  "VerificationTier (V0–V4+)"
+			meaning:        "What a verification/schema tool proves (ground code, static arch, closed-world CUE, OWL/traceability, bounded model checking, theorem proving)."
+			disjointFrom: ["IndexingDepth (D1–D5)", "ArchitectureLayer (L0–L3)", "WorkLayer (M / I)"]
+			forbiddenForms: ["L0–L4 verification levels (use V0–V4+)"]
+			rationale:      "Prevents collision with HAHA Workbench's L0–L3 ArchitectureLayer and the user's D1–D5 IndexingDepth."
+		}
+		"term:architecture-layer": {
+			canonicalTerm:  "ArchitectureLayer (L0–L3)"
+			meaning:        "HAHA Workbench's own software stack layers: L0 Core & Ports, L1 Workbenches, L2 Cartridges/Modules, L3 Capabilities."
+			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "WorkLayer (M / I)"]
+			forbiddenForms: []
+			rationale:      "Matches buildHahaCapabilityGraph() and README.md."
+		}
+		"term:work-layer": {
+			canonicalTerm:  "WorkLayer (M / I)"
+			meaning:        "Process separation between Meta/Ontology specification (Layer M) and Implementation/code (Layer I)."
+			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)"]
+			forbiddenForms: []
+			rationale:      "Prevents running ontology design and code refactoring in the same hurried pass (Placid lesson)."
+		}
+		"term:idp": {
+			canonicalTerm:  "IDP = Internal Developer Platform"
+			meaning:        "Platform layer for repo topology, deps, docs, drift checks, and golden paths; a read-only Portal is one UI surface inside it."
+			disjointFrom: ["read-only Developer Portal UI"]
+			forbiddenForms: ["Internal Developer Portal", "IDP (Portal)"]
+			rationale:      "Canonical industry acronym and explicit user ruling."
+		}
+	}
+
+	indexingSchema: [string]: #IndexingLevelSpec
+	indexingSchema: {
+		D1: { depth: "D1", name: "Domain / Arena", question: "What bounded topic or real-world arena are we mapping?", wasteExample: "Waste & Material Flow Analysis (MFA)", metaVerExample: "Meta-Verification & Ontology Tooling", overflowRule: "Create a sibling D1 entry instead of nesting unrelated domains." }
+		D2: { depth: "D2", name: "Sub-discipline / Problem Family", question: "What distinct class of job or question lives inside D1?", wasteExample: "Circular Mass Balance & Reconciliation", metaVerExample: "Static Architecture & Import Boundaries", overflowRule: "Split broad families laterally at D2." }
+		D3: { depth: "D3", name: "Standard / Paradigm / Method", question: "What formal frame, standard, or methodological school solves D2?", wasteExample: "ISO 14040 / STAN / ecoinvent MFA", metaVerExample: "Hexagonal Layer & Cycle Rules", overflowRule: "Represent cross-cutting properties (Time, Space, License) as orthogonal facets." }
+		D4: { depth: "D4", name: "Tool / Format / Language / Spec", question: "What concrete OSS/commercial tool, DSL, or interchange format instantiates D3?", wasteExample: "olca-schema JSON-LD / scipy STAN", metaVerExample: "ArchUnitTS / dependency-cruiser / CUE", overflowRule: "Link competing D4 items with competes_with / complemented_by edges." }
+		D5: { depth: "D5", name: "Variant / Surface / Binding / Version", question: "What operational binding, CLI/API/MCP surface, or version slice applies?", wasteExample: "Python sidecar vs JSON-LD export", metaVerExample: "archunit@2.6.0 Vitest API vs depcruise@18.9.1 CLI", overflowRule: "HARD CAP — never add D6+. Move release churn to recorded_time and properties to facets." }
+	}
+
+	repoInventory: #RepoInventory
+	repoInventory: {
+		coreModules: [
+			"atlas",
+			"capabilityGraph",
+			"diff",
+			"envelope",
+			"nudges",
+			"patch",
+			"payloads",
+			"registry",
+			"serialize",
+			"workbenches",
+		]
+		ports: [
+			"IAgentBridgePort",
+			"IArchRulePort",
+			"ICanvasViewPort",
+			"ICodecPort",
+			"ILayoutPort",
+			"INudgePinPort",
+			"IPortalDataPort",
+			"IRuntimePort",
+			"ISchemaValidator",
+			"ISidePanelPort",
+			"IStoragePort",
+			"IWorkbenchProfilePort",
+		]
+		cartridges: [
+			"cybernetics-frame",
+			"generic",
+			"idp-portal",
+			"ontology-dag",
+			"oscillators",
+			"placid-sdlc",
+			"qca-sets",
+		]
+		workbenchIds: [
+			"canvas",
+			"math",
+			"ontology",
+			"idp",
+			"placid",
+		]
+		webViews: [
+			"DrawView",
+			"FieldSimView",
+			"GraphView",
+			"IdpPortalView",
+			"MatrixTableView",
+			"OssLicensesView",
+			"SettingsView",
+		]
+		webComponents: [
+			"AccessibilityControls",
+			"AtlasBrowser",
+			"DocsPanel",
+			"Icons",
+			"JsonTreeView",
+			"MenuDrawer",
+			"SearchPalette",
+			"SidePanelHost",
+			"StageRouter",
+			"TopBar",
+			"TrayPanel",
+			"ui",
+		]
+		runtimeDeps: [
+			"@excalidraw/excalidraw",
+			"@modelcontextprotocol/server",
+			"@xyflow/react",
+			"elkjs",
+			"react",
+			"react-dom",
+			"yaml",
+			"zod",
+		]
+		devDeps: [
+			"@types/node",
+			"@types/react",
+			"@types/react-dom",
+			"@vitejs/plugin-react",
+			"archunit",
+			"dependency-cruiser",
+			"tsx",
+			"typescript",
+			"vite",
+			"vitest",
+		]
+		forbiddenPhrases: [
+			"Internal Developer Portal",
+			"IDP (Portal)",
+		]
 	}
 
 	edges: [...#TypedEdge]

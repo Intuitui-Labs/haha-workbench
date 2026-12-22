@@ -4,7 +4,7 @@ import type { IArchRulePort } from '../../src/ports/IArchRulePort.js';
 import { ArchUnitTSAdapter } from './ArchUnitTSAdapter.js';
 import { DependencyCruiserAdapter } from './DependencyCruiserAdapter.js';
 
-describe('Dual-Port L4 Architecture Verification (ArchUnitTS vs. dependency-cruiser)', () => {
+describe('Dual-Port V1 Architecture Verification (ArchUnitTS vs. dependency-cruiser)', () => {
   const repoRoot = path.resolve('.');
   const adapters: IArchRulePort[] = [new ArchUnitTSAdapter(), new DependencyCruiserAdapter()];
 
@@ -25,7 +25,7 @@ describe('Dual-Port L4 Architecture Verification (ArchUnitTS vs. dependency-crui
     });
 
     // Surface live comparative benchmark data clearly in test output
-    console.log('\n[Dual-Port L4 Comparison]');
+    console.log('\n[Dual-Port V1 Comparison]');
     console.log(`  ${arch.adapterId}: ${arch.totalDurationMs} ms`);
     console.log(`  ${dep.adapterId}: ${dep.totalDurationMs} ms`);
     console.table(comparison);

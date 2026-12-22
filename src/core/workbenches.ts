@@ -77,7 +77,7 @@ export const BUILTIN_WORKBENCH_PROFILES: WorkbenchProfile[] = [
   },
   {
     id: 'idp',
-    label: 'IDP (Portal)',
+    label: 'IDP (Platform)',
     description: 'Repo walkthrough, deps, drift & docs backed by Sovereign Portal (:4242) or JSON snapshot.',
     cartridges: ['generic', 'idp-portal'],
     codecs: ['table-json', 'haha-json'],

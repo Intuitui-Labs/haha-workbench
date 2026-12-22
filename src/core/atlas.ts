@@ -528,9 +528,9 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       {
         id: 'sw-idp',
         level: 'L2',
-        name: 'Internal Developer Portal (Backstage / Sovereign Portal)',
+        name: 'Internal Developer Platform (Backstage / Sovereign Portal UI)',
         kind: 'tool',
-        summary: 'Repo catalog, walkthrough, dependency health, docs freshness, and drift checks.',
+        summary: 'Repo catalog, walkthrough, dependency health, docs freshness, and drift checks; a read-only Portal is one UI surface inside an IDP.',
         workbenches: ['idp', 'placid'],
         status: 'built',
         ecosystem: 'both',
