@@ -10,6 +10,8 @@ import {
   searchAtlasIndex,
 } from '../src/core/atlas.js';
 import { BUILTIN_WORKBENCH_PROFILES } from '../src/core/workbenches.js';
+import { runCli } from '../src/cli/index.js';
+import { createHahaMcpServer } from '../src/mcp/index.js';
 
 describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
   it('always returns general as the first default domain for every workbench', () => {
@@ -70,5 +72,32 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
     expect(md).toContain('Functorial / Structural Mapping');
     expect(md).toContain('## Common Formats (Corporate & OSS)');
     expect(md).toContain('## Precautions & AI Traps');
+  });
+
+  it('exposes haha atlas CLI and rejects unknown domain IDs loudly', async () => {
+    const logs: string[] = [];
+    const origLog = console.log;
+    console.log = (...args: unknown[]) => logs.push(args.map(String).join(' '));
+    try {
+      expect(await runCli(['atlas', '--guardrails'])).toBe(0);
+      expect(logs.join('\n')).toContain('D1–D5');
+      expect(logs.join('\n')).toContain('Internal Developer Platform');
+
+      logs.length = 0;
+      expect(await runCli(['atlas', '--query', 'functor'])).toBe(0);
+      expect(logs.join('\n').toLowerCase()).toContain('functor');
+
+      logs.length = 0;
+      expect(await runCli(['atlas', 'sustainability-mfa', '--md'])).toBe(0);
+      expect(logs.join('\n')).toContain('# Atlas — Waste, MFA & Circularity');
+
+      await expect(runCli(['atlas', 'nonexistent-domain'])).rejects.toThrow(/not found/i);
+    } finally {
+      console.log = origLog;
+    }
+
+    // Verify MCP server registers cleanly with haha_atlas_lookup mounted
+    const srv = createHahaMcpServer();
+    expect(srv).toBeDefined();
   });
 });

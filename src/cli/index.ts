@@ -6,6 +6,16 @@ import { ElkLayoutAdapter } from '../adapters/layout/ElkLayoutAdapter.js';
 import { PureSchemaAdapter } from '../adapters/schema/PureSchemaAdapter.js';
 import { loadDocByFilePath, writeCanonicalJsonFile } from '../adapters/storage/FsGitStorageAdapter.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
+import {
+  ATLAS_TERMINOLOGY_GUARDRAILS,
+  filterAtlasEntries,
+  getAllAtlasDomains,
+  getAtlasDomainById,
+  getAtlasDomainsByKind,
+  getAtlasEntryRationaleStatus,
+  renderAtlasDomainMarkdown,
+  searchAtlasIndex,
+} from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout } from '../core/envelope.js';
 import { createEmptyNudges, resolveNudge } from '../core/nudges.js';
@@ -42,7 +52,8 @@ Commands:
   diff <base.model.json> <next.model.json>
   nudges <model.json>
   resolve-nudge <model.json> --id <nudgeId> --patch <patchId> [--by <author>] [--note <text>]
-  export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]`);
+  export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]
+  atlas [domainId] [--workbench <id>] [--query <text>] [--guardrails] [--md]`);
     return 0;
   }
 
@@ -214,6 +225,74 @@ Commands:
     } else {
       process.stdout.write(output);
     }
+    return 0;
+  }
+
+  if (cmd === 'atlas') {
+    const showGuardrails = rest.includes('--guardrails');
+    const asMd = rest.includes('--md');
+    const workbenchId = getFlag(rest, '--workbench');
+    const query = getFlag(rest, '--query');
+    const flagValues = new Set([workbenchId, query].filter(Boolean));
+    const domainId = rest.find((a) => !a.startsWith('--') && !flagValues.has(a));
+
+    if (showGuardrails) {
+      console.log(JSON.stringify({ guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+      return 0;
+    }
+
+    if (query) {
+      const q = query.trim().toLowerCase();
+      const hits = searchAtlasIndex().filter((h) => {
+        if (domainId && h.domainId !== domainId) return false;
+        const hay = `${h.label} ${h.subtitle} ${h.keywords} ${h.domainLabel}`.toLowerCase();
+        return hay.includes(q);
+      });
+      console.log(JSON.stringify({ query, count: hits.length, hits: hits.slice(0, 40), guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+      return 0;
+    }
+
+    if (domainId) {
+      const domain = getAtlasDomainById(domainId);
+      if (!domain) {
+        const valid = getAllAtlasDomains().map((d) => d.id).join(', ');
+        throw new Error(`Atlas domain "${domainId}" not found. Valid IDs: ${valid}`);
+      }
+      if (asMd) {
+        console.log(renderAtlasDomainMarkdown(domain, workbenchId));
+      } else {
+        const entries = filterAtlasEntries(domain, { workbenchId }).map((e) => ({
+          ...e,
+          rationaleStatus: getAtlasEntryRationaleStatus(e),
+        }));
+        console.log(JSON.stringify({
+          id: domain.id,
+          label: domain.label,
+          ontologyKind: domain.ontologyKind,
+          rationaleStatus: domain.rationaleStatus ?? 'unverified_seed',
+          workbenches: domain.workbenches,
+          entries,
+          strengthLadders: workbenchId
+            ? domain.strengthLadders.filter((l) => l.workbenches.includes(workbenchId as never))
+            : domain.strengthLadders,
+          commonFormats: domain.commonFormats,
+          precautions: domain.precautions,
+          guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        }, null, 2));
+      }
+      return 0;
+    }
+
+    const byKind = getAtlasDomainsByKind();
+    console.log(JSON.stringify({
+      guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+      byOntologyKind: Object.fromEntries(
+        Object.entries(byKind).map(([kind, list]) => [
+          kind,
+          list.map((d) => ({ id: d.id, label: d.label, rationaleStatus: d.rationaleStatus ?? 'unverified_seed', entries: d.entries.length, ladders: d.strengthLadders.length })),
+        ])
+      ),
+    }, null, 2));
     return 0;
   }
 

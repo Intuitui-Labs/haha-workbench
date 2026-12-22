@@ -7,6 +7,16 @@ import { createDefaultCodecs, detectCodec } from '../adapters/codecs/index.js';
 import { PureSchemaAdapter } from '../adapters/schema/PureSchemaAdapter.js';
 import { loadDocByFilePath, writeCanonicalJsonFile } from '../adapters/storage/FsGitStorageAdapter.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
+import {
+  ATLAS_TERMINOLOGY_GUARDRAILS,
+  filterAtlasEntries,
+  getAllAtlasDomains,
+  getAtlasDomainById,
+  getAtlasDomainsByKind,
+  getAtlasEntryRationaleStatus,
+  renderAtlasDomainMarkdown,
+  searchAtlasIndex,
+} from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
 import { resolveNudge } from '../core/nudges.js';
 import { applyPatchBatch, type PatchOp } from '../core/patch.js';
@@ -159,6 +169,65 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
       const html = exportStandaloneHtml(doc, layout, nudges);
       await fs.writeFile(outHtmlPath, html, 'utf8');
       return textResult({ ok: true, outHtmlPath, bytes: Buffer.byteLength(html, 'utf8') });
+    }
+  );
+
+  server.registerTool(
+    'haha_atlas_lookup',
+    {
+      description: 'Look up HAHA Reference Atlas domains, disjoint ontology kinds, strength ladders (e.g. analogy -> functor -> isomorphism), formats, precautions, unverified_seed flags, and terminology guardrails (D1-D5 vs V0-V4+ vs L0-L3 vs M/I, IDP = Platform).',
+      inputSchema: z.object({
+        domainId: z.string().optional(),
+        workbenchId: z.string().optional(),
+        query: z.string().optional(),
+        format: z.enum(['json', 'markdown']).default('json'),
+      }),
+    },
+    async ({ domainId, workbenchId, query, format }) => {
+      if (query) {
+        const q = query.trim().toLowerCase();
+        const hits = searchAtlasIndex().filter((h) => {
+          if (domainId && h.domainId !== domainId) return false;
+          const hay = `${h.label} ${h.subtitle} ${h.keywords} ${h.domainLabel}`.toLowerCase();
+          return hay.includes(q);
+        });
+        return textResult({ query, count: hits.length, hits: hits.slice(0, 40), guardrails: ATLAS_TERMINOLOGY_GUARDRAILS });
+      }
+      if (domainId) {
+        const domain = getAtlasDomainById(domainId);
+        if (!domain) {
+          return textResult({ ok: false, error: `Unknown domainId "${domainId}"`, validIds: getAllAtlasDomains().map((d) => d.id) });
+        }
+        if (format === 'markdown') {
+          return { content: [{ type: 'text' as const, text: renderAtlasDomainMarkdown(domain, workbenchId) }] };
+        }
+        return textResult({
+          id: domain.id,
+          label: domain.label,
+          ontologyKind: domain.ontologyKind,
+          rationaleStatus: domain.rationaleStatus ?? 'unverified_seed',
+          entries: filterAtlasEntries(domain, { workbenchId }).map((e) => ({
+            ...e,
+            rationaleStatus: getAtlasEntryRationaleStatus(e),
+          })),
+          strengthLadders: workbenchId
+            ? domain.strengthLadders.filter((l) => l.workbenches.includes(workbenchId as never))
+            : domain.strengthLadders,
+          commonFormats: domain.commonFormats,
+          precautions: domain.precautions,
+          guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        });
+      }
+      const byKind = getAtlasDomainsByKind();
+      return textResult({
+        guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        byOntologyKind: Object.fromEntries(
+          Object.entries(byKind).map(([k, list]) => [
+            k,
+            list.map((d) => ({ id: d.id, label: d.label, rationaleStatus: d.rationaleStatus ?? 'unverified_seed', entries: d.entries.length, ladders: d.strengthLadders.length })),
+          ])
+        ),
+      });
     }
   );
 
