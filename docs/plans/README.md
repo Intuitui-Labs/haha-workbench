@@ -67,8 +67,8 @@ flowchart LR
 
 ### Remaining Items (Pull On Demand — One Clean Layer at a Time)
 1. **Common corporate & OSS export codecs (`ICodecPort`):** `.csv` / `.xlsx` export for `TablePayload` (matrices, QCA, inventories, `openeval`), plus vector `.svg` / `.pdf` snapshot export and optional `.drawio` / `.bpmn` / `.geojson` / `.jsonld` (`olca-schema`) adapters as real workflows demand them.
-2. **Atlas CLI & MCP surface:** `haha atlas` command + `haha_atlas_lookup` MCP tool so agents check strength ladders & precautions mid-turn automatically; optional external reference URLs per entry and user-editable local overlay JSON.
-3. **Install `cue` in GitHub Actions CI (`.github/workflows/ci.yml`):** Wire `CUE v0.18.1` binary install so `tests/ontology.completeness.test.ts` runs unconditionally on both `ubuntu-latest` and `windows-latest`.
+2. **Atlas CLI & MCP surface *(shipped)*:** `haha atlas` CLI (`[domainId]`, `--workbench`, `--query`, `--guardrails`, `--md`) + `haha_atlas_lookup` MCP tool wired directly to `src/core/atlas.ts` (zero new deps). *Optional follow-up:* external reference URLs and user-editable local overlay JSON.
+3. **Install `cue` in GitHub Actions CI *(shipped)*:** `CUE v0.18.1` installs on both `ubuntu-latest` and `windows-latest` in `.github/workflows/ci.yml` (verified green on `5cb31de` and `94ee6af`).
 4. **Full Layer I `atlas.ts` + `envelope.ts` alignment *(shipped)*:** `TemporalRange` 4-axis facets, disjoint `ontologyKind` (`default` / `dimension` / `lens` / `domain` / `research_context`), `AtlasBrowser.tsx` kind/guardrail/`unverified_seed` badges, and `tests/ontology.completeness.test.ts` (9/9 rails, 39/39 total tests green; CI `5cb31de` passed). *Optional follow-up:* individually audit legacy `unverified_seed` entries inside `src/core/atlas.ts` to populate `runtimeDeps`/`surfaces`/`role`/`rationaleStatus: 'verified'`.
 5. **Live browser visual check:** Verify the **`Atlas`** tab and new **`terminology-and-ontology-map`** canvas visually in the dev server.
 6. **Placid & `Intuitui-Labs` integrations (incremental, never all at once):**
