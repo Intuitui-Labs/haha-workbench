@@ -1,6 +1,7 @@
 # Portable Android & Personal Self-Hosting Plan
 
-> **Series Context:** Final operational layer for [ikea_modular_cybernetic_workbench.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/ikea_modular_cybernetic_workbench.md) — keeping **one codebase** reachable from your **Android phone**, your **laptop**, and your **AI agents**, with **$0 SaaS cost** and **no commercialization**.
+> [!NOTE]
+> **Active reference (portability, voice-first continuity & MCP/ACP/A2A).** Any archived origin-seed references live under [archive/seed-origin/](archive/seed-origin/). Current spec: [INTENT.md](INTENT.md) and [implementation_plan.md](implementation_plan.md).
 
 ---
 

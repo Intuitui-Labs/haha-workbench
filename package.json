@@ -1,0 +1,128 @@
+{
+  "name": "@intuitui-labs/haha-workbench",
+  "version": "0.1.0",
+  "description": "Domain-free, hexagonal, modular Human ↔ Agent visual & executable workbench.",
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "packageManager": "pnpm@12.30.1",
+  "bin": {
+    "haha": "./dist/cli/index.js",
+    "haha-mcp": "./dist/mcp/index.js"
+  },
+  "main": "./dist/core/index.js",
+  "types": "./dist/core/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    },
+    "./ports": {
+      "types": "./dist/ports/index.d.ts",
+      "import": "./dist/ports/index.js"
+    },
+    "./schema": {
+      "types": "./dist/adapters/schema/index.d.ts",
+      "import": "./dist/adapters/schema/index.js"
+    },
+    "./patch": {
+      "types": "./dist/core/patch.d.ts",
+      "import": "./dist/core/patch.js"
+    },
+    "./diff": {
+      "types": "./dist/core/diff.d.ts",
+      "import": "./dist/core/diff.js"
+    },
+    "./nudges": {
+      "types": "./dist/core/nudges.d.ts",
+      "import": "./dist/core/nudges.js"
+    },
+    "./runtime": {
+      "types": "./dist/cartridges/runtime.d.ts",
+      "import": "./dist/cartridges/runtime.js"
+    },
+    "./codecs": {
+      "types": "./dist/adapters/codecs/index.d.ts",
+      "import": "./dist/adapters/codecs/index.js"
+    },
+    "./layout": {
+      "types": "./dist/adapters/layout/index.d.ts",
+      "import": "./dist/adapters/layout/index.js"
+    },
+    "./storage-fs": {
+      "types": "./dist/adapters/storage/FsGitStorageAdapter.d.ts",
+      "import": "./dist/adapters/storage/FsGitStorageAdapter.js"
+    },
+    "./cartridges/generic": {
+      "types": "./dist/cartridges/generic/index.d.ts",
+      "import": "./dist/cartridges/generic/index.js"
+    },
+    "./cartridges/cybernetics-frame": {
+      "types": "./dist/cartridges/cybernetics-frame/index.d.ts",
+      "import": "./dist/cartridges/cybernetics-frame/index.js"
+    },
+    "./cartridges/qca-sets": {
+      "types": "./dist/cartridges/qca-sets/index.d.ts",
+      "import": "./dist/cartridges/qca-sets/index.js"
+    },
+    "./cartridges/oscillators": {
+      "types": "./dist/cartridges/oscillators/index.d.ts",
+      "import": "./dist/cartridges/oscillators/index.js"
+    },
+    "./portal-bricks": {
+      "types": "./dist/adapters/portal/index.d.ts",
+      "import": "./dist/adapters/portal/index.js"
+    },
+    "./export": {
+      "types": "./dist/export/htmlExport.d.ts",
+      "import": "./dist/export/htmlExport.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
+    },
+    "./mcp": {
+      "types": "./dist/mcp/index.d.ts",
+      "import": "./dist/mcp/index.js"
+    }
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:lib": "tsc -p tsconfig.lib.json",
+    "build": "pnpm run build:lib && pnpm run build:web",
+    "preview": "vite preview",
+    "check-types": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "haha": "node ./dist/cli/index.js",
+    "mcp": "node ./dist/mcp/index.js"
+  },
+  "dependencies": {
+    "@excalidraw/excalidraw": "^0.18.1",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "@xyflow/react": "^13.0.2",
+    "elkjs": "^0.12.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.8",
+    "vitest": "^5.1.1"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

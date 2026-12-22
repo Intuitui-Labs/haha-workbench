@@ -1,6 +1,7 @@
 # Generalized Diagramming & Modeling Platform: Architecture, OSS Audit & TypeScript vs. Python
 
-> **Companion to:** [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md) & [sortyard_design_system_specimen.html](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/sortyard_design_system_specimen.html)
+> [!NOTE]
+> **Active reference (architecture & license audit).** Any `WasteFlow IR` / `SORTYARD` / waste-domain references below come from the archived origin seed ([archive/seed-origin/](archive/seed-origin/)). Current domain-free intent and hexagonal v0.1 spec live in [INTENT.md](INTENT.md) and [implementation_plan.md](implementation_plan.md).
 
 ---
 

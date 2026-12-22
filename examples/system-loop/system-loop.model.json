@@ -1,0 +1,48 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "system-loop",
+    "title": "HAHA Core Feedback Loop",
+    "kind": "graph",
+    "description": "Domain-free reference diagram showing the bidirectional Human <-> Agent loop with nested grouping and 2nd-order observer frame.",
+    "cartridges": ["generic", "cybernetics-frame"],
+    "tags": ["reference", "core-loop"],
+    "confidence": "observed",
+    "observer": {
+      "observerId": "human:self",
+      "versionTag": "v1",
+      "lens": "substrate-architecture",
+      "boundaryNote": "Includes canonical IR, human visual steering, and agent receipts. Excludes domain-specific runtimes and hosting."
+    },
+    "time": {
+      "validFrom": "2026-12-22",
+      "recordedAt": "2026-12-22T10:50:00.000Z"
+    },
+    "evidence": [
+      { "label": "INTENT.md", "ref": "docs/INTENT.md" },
+      { "label": "implementation_plan.md", "ref": "docs/implementation_plan.md" }
+    ],
+    "meta": {}
+  },
+  "payload": {
+    "kind": "graph",
+    "nodes": [
+      { "id": "grp_kernel", "kind": "generic:group", "label": "Canonical Substrate (S)" },
+      { "id": "n_env", "kind": "generic:node", "label": "ArtifactEnvelope", "subtitle": "observer · time · evidence", "parentId": "grp_kernel", "confidence": "observed" },
+      { "id": "n_ports", "kind": "generic:node", "label": "Hexagonal Ports", "subtitle": "Standard Schema v1 · ILayout · IStorage", "parentId": "grp_kernel", "confidence": "observed" },
+      { "id": "n_human", "kind": "generic:node", "label": "Human Surface (H)", "subtitle": "Graph · Matrix/Table · Field · Pins", "confidence": "observed" },
+      { "id": "n_nudges", "kind": "generic:node", "label": "Nudge Queue", "subtitle": "anchored comments · pins · receipts", "confidence": "observed" },
+      { "id": "n_agent", "kind": "generic:node", "label": "Agent Spine (M)", "subtitle": "CLI · MCP · atomic patch + undo", "confidence": "observed" },
+      { "id": "n_verify", "kind": "generic:node", "label": "Deterministic Check", "subtitle": "validate · diff · hash receipt", "confidence": "surveyed" }
+    ],
+    "edges": [
+      { "id": "e1", "from": "n_env", "to": "n_human", "label": "project" },
+      { "id": "e2", "from": "n_human", "to": "n_nudges", "label": "pin / comment / propose" },
+      { "id": "e3", "from": "n_nudges", "to": "n_agent", "label": "nudge bundle" },
+      { "id": "e4", "from": "n_agent", "to": "n_ports", "label": "atomic patch" },
+      { "id": "e5", "from": "n_ports", "to": "n_verify", "label": "validate" },
+      { "id": "e6", "from": "n_verify", "to": "n_nudges", "label": "receipt (patchId)" },
+      { "id": "e7", "from": "n_ports", "to": "n_env", "label": "canonical commit" }
+    ]
+  }
+}

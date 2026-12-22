@@ -1,0 +1,41 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "qca-policy-cases",
+    "title": "Crisp-Set QCA: Adoption Conditions",
+    "kind": "table",
+    "description": "Runnable csQCA truth table testing which combinations of Low Friction (F), Visual Feedback (V), and Verifiable Receipts (R) yield Sustained Use (Y).",
+    "cartridges": ["generic", "qca-sets", "cybernetics-frame"],
+    "tags": ["qca", "set-theory", "runnable"],
+    "confidence": "estimated",
+    "observer": {
+      "observerId": "human:self",
+      "versionTag": "v1",
+      "lens": "set-theoretic-csqca",
+      "boundaryNote": "Illustrative 8-case synthetic set for proving the pure-TS csQCA runtime."
+    },
+    "time": { "recordedAt": "2026-12-22T10:50:00.000Z" },
+    "evidence": [],
+    "meta": {}
+  },
+  "payload": {
+    "kind": "table",
+    "columns": [
+      { "key": "case_label", "label": "Case", "type": "string", "role": "id" },
+      { "key": "F", "label": "Low Friction (F)", "type": "set", "role": "condition" },
+      { "key": "V", "label": "Visual Steering (V)", "type": "set", "role": "condition" },
+      { "key": "R", "label": "Receipts (R)", "type": "set", "role": "condition" },
+      { "key": "Y", "label": "Sustained Use (Y)", "type": "set", "role": "outcome" }
+    ],
+    "rows": [
+      { "id": "c1", "cells": { "case_label": "Tool A", "F": 1, "V": 1, "R": 1, "Y": 1 } },
+      { "id": "c2", "cells": { "case_label": "Tool B", "F": 1, "V": 1, "R": 0, "Y": 1 } },
+      { "id": "c3", "cells": { "case_label": "Tool C", "F": 1, "V": 0, "R": 1, "Y": 1 } },
+      { "id": "c4", "cells": { "case_label": "Tool D", "F": 0, "V": 1, "R": 1, "Y": 1 } },
+      { "id": "c5", "cells": { "case_label": "Tool E", "F": 1, "V": 0, "R": 0, "Y": 0 } },
+      { "id": "c6", "cells": { "case_label": "Tool F", "F": 0, "V": 1, "R": 0, "Y": 0 } },
+      { "id": "c7", "cells": { "case_label": "Tool G", "F": 0, "V": 0, "R": 1, "Y": 0 } },
+      { "id": "c8", "cells": { "case_label": "Tool H", "F": 0, "V": 0, "R": 0, "Y": 0 } }
+    ]
+  }
+}

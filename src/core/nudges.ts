@@ -1,0 +1,123 @@
+import { contentHash } from './serialize.js';
+
+export type NudgeTargetType = 'node' | 'edge' | 'cell' | 'row' | 'entity' | 'region' | 'view' | 'doc';
+export type NudgeAction = 'comment' | 'move_nudge' | 'edit_proposal' | 'question' | 'approve' | 'reject';
+export type NudgeStatus = 'open' | 'addressed' | 'dismissed';
+
+export interface NudgeTarget {
+  type: NudgeTargetType;
+  id: string;
+  field?: string;
+}
+
+export interface NudgeReceipt {
+  patchId: string;
+  beforeHash?: string;
+  afterHash?: string;
+  resolvedBy: string;
+  resolvedAt: string;
+  note?: string;
+}
+
+export interface NudgeItem {
+  id: string;
+  target: NudgeTarget;
+  action: NudgeAction;
+  text: string;
+  author: string;
+  createdAt: string;
+  status: NudgeStatus;
+  hintPos?: { x: number; y: number };
+  proposedValue?: unknown;
+  receipt?: NudgeReceipt;
+}
+
+export interface NudgeDoc {
+  schemaVersion: '0.1';
+  artifactId: string;
+  items: NudgeItem[];
+}
+
+export function createEmptyNudges(artifactId: string): NudgeDoc {
+  return { schemaVersion: '0.1', artifactId, items: [] };
+}
+
+export function addNudge(
+  doc: NudgeDoc,
+  input: Omit<NudgeItem, 'id' | 'createdAt' | 'status'> & { id?: string; createdAt?: string }
+): { next: NudgeDoc; item: NudgeItem } {
+  const createdAt = input.createdAt ?? new Date().toISOString();
+  const id = input.id ?? `ndg_${contentHash(`${input.target.type}:${input.target.id}:${input.text}:${createdAt}`).slice(6, 14)}`;
+  const item: NudgeItem = {
+    id,
+    target: input.target,
+    action: input.action,
+    text: input.text,
+    author: input.author,
+    createdAt,
+    status: 'open',
+    hintPos: input.hintPos,
+    proposedValue: input.proposedValue,
+  };
+  return {
+    next: { ...doc, items: [...doc.items, item] },
+    item,
+  };
+}
+
+export function resolveNudge(
+  doc: NudgeDoc,
+  nudgeId: string,
+  receipt: NudgeReceipt
+): NudgeDoc {
+  const found = doc.items.some((i) => i.id === nudgeId);
+  if (!found) throw new Error(`Nudge "${nudgeId}" not found`);
+  return {
+    ...doc,
+    items: doc.items.map((item) =>
+      item.id === nudgeId ? { ...item, status: 'addressed', receipt } : item
+    ),
+  };
+}
+
+export function dismissNudge(
+  doc: NudgeDoc,
+  nudgeId: string,
+  by: string,
+  note?: string,
+  now = new Date().toISOString()
+): NudgeDoc {
+  const found = doc.items.some((i) => i.id === nudgeId);
+  if (!found) throw new Error(`Nudge "${nudgeId}" not found`);
+  return {
+    ...doc,
+    items: doc.items.map((item) =>
+      item.id === nudgeId
+        ? {
+            ...item,
+            status: 'dismissed',
+            receipt: { patchId: 'dismissed', resolvedBy: by, resolvedAt: now, note },
+          }
+        : item
+    ),
+  };
+}
+
+export function formatAgentRef(ids: string[]): string {
+  return ids.map((id) => `@${id}`).join(' ');
+}
+
+export function buildNudgeBundle(doc: NudgeDoc, selectionIds: string[] = []): {
+  artifactId: string;
+  selectionRef: string;
+  openCount: number;
+  items: NudgeItem[];
+} {
+  const open = doc.items.filter((i) => i.status === 'open');
+  return {
+    artifactId: doc.artifactId,
+    selectionRef: formatAgentRef(selectionIds),
+    openCount: open.length,
+    items: open,
+  };
+}

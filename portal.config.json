@@ -1,0 +1,23 @@
+{
+  "name": "HAHA Workbench",
+  "port": 4242,
+  "githubRepo": "Intuitui-Labs/haha-workbench",
+  "adapters": ["pnpm-node"],
+  "toolCategories": ["runtime"],
+  "apps": [
+    {
+      "id": "haha-workbench",
+      "name": "HAHA Workbench",
+      "path": "package.json",
+      "ecosystem": "npm",
+      "desc": "Domain-free, hexagonal, IKEA-modular Human <-> Agent visual & executable workbench"
+    }
+  ],
+  "verifySteps": [
+    { "label": "Typecheck", "cmd": "pnpm", "args": ["run", "check-types"] },
+    { "label": "Test suite (ports, QCA, purity, layout)", "cmd": "pnpm", "args": ["test"] },
+    { "label": "Build library & web shell", "cmd": "pnpm", "args": ["run", "build"] }
+  ],
+  "data": {},
+  "tabs": ["walkthrough", "deps", "drift", "docs", "intel"]
+}

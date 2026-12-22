@@ -1,286 +1,227 @@
-# Implementation Plan: `loopboard` — Atomic Human ↔ Agent Visual Loop
+# Implementation Plan: `haha-workbench` v0.1
 
-## Goal Description
+> **Status:** Ready for review & build approval (post-`/grill-me` `2026-12-22`).
+> **Intent:** See [INTENT.md](INTENT.md) — **zero waste coupling**, real hexagonal ports, tree-shakable umbrella package, Portal Lego reuse, runnable QCA/math support, and low-friction agent rails with verifiable receipts.
 
-Build the **smallest, cleanest, genuinely reusable version** of the vision distilled across Turns 1–10:
+---
 
-> **Core loop:** *"Visualize what the agent codes quickly → I edit, comment, change & nudge → the agent works again → repeat. Toolsets (cartridges) snap in and out cleanly."*
-
-Nothing bloated. **No auth, no billing, no Tailscale daemon, no database server, no mobile APK.** Just a **100% permissive TypeScript monorepo** (MIT core + EPL-2.0 `elkjs`) that runs:
-1. **Locally** via CLI (`npx`/bin) + **MCP server** + live file watcher,
-2. **In any agent chat** (Antigravity phone/desktop, Claude Code, Cursor, Zed) via `SKILL.md` + **self-contained single-file HTML snapshot export** (`render --html`), *and*
-3. **As a `$0` static website** (Vite build) where you can drag-drop files, edit/drag/comment/nudge, and export a compact **Nudge Bundle** back to the agent!
+## 1. Architecture Overview (3 Orthogonal Axes + Real Hexagonal Core)
 
 ```mermaid
-flowchart LR
-    AGENT["Any Agent (Antigravity / Voice / CLI / MCP)"]
-    FILES["Plain Git Files on Disk<br/>doc.model.json · doc.layout.json · doc.nudges.json"]
-    CORE["@loopboard/core (Tiny Immutable Kernel)<br/>Schema · Patch · Diff · Bitemporal · Observer · Cartridge Registry"]
-    VIEW["@loopboard/web + HTML Export<br/>(React Flow + elkjs + Pluggable Cartridge Skins)"]
-    PACKS["Detachable Cartridges (Zero cross-imports!)<br/>generic · waste-sortyard · cybernetics-2nd · (+ future VSM, BondGraph, Oscillators, Geo)"]
+flowchart TB
+    subgraph CORE["Zero-Dep Kernel (@intuitui-labs/haha-workbench/core & /ports)"]
+        ENV["ArtifactEnvelope<br/>(id · kind · observer? · time? · confidence? · evidence? · source?)"]
+        P_GRAPH["Graph Payload<br/>(recursive parentId · ports · nodes · edges)"]
+        P_TABLE["Table / Relation Payload<br/>(columns · rows · matrix — QCA, sets, DSM, evals)"]
+        P_FIELD["Field / State Payload<br/>(params · entities · grid/phase — sims, EM)"]
+        OPS["Patch + Inverse Undo · Semantic Diff · Nudge Queue + Receipts · Canonical JSON"]
+        PORTS["Hexagonal Ports (zero vendor types!)<br/>ISchemaValidator · IStoragePort · ILayoutPort · ICodecPort<br/>IRuntimePort · ICanvasViewPort · INudgePinPort · ISidePanelPort · IAgentBridgePort"]
+    end
 
-    AGENT <-->|"CLI / MCP patch · validate · read_nudges · render"| CORE
-    CORE <--> FILES
-    CORE <--> VIEW
-    VIEW -->|"Edit · Drag (pin) · Comment · Nudge"| FILES
-    PACKS -.->|"snap in / unplug"| CORE
+    subgraph ADAPTERS["Swappable Adapters (≥2 per port in v0.1!)"]
+        SCHEMA["PureSchemaAdapter · StandardSchemaAdapter (Zod/Valibot/ArkType)"]
+        STORE["MemoryStorageAdapter · FsGitStorageAdapter · LocalStorageAdapter"]
+        LAYOUT["ManualPinnedLayoutAdapter · ElkLayoutAdapter (parent-relative pins!)"]
+        CODEC["HahaJsonCodec · JsonCanvasCodec · MermaidCodec · TableJsonCodec · PlacidImportCodec"]
+        RUNTIME["QcaSetsRuntime (pure TS!) · KuramotoRuntime (pure TS RK4!)"]
+        PORTAL_BRICKS["Vendored Portal Lego Bricks<br/>auditPin.js · sidePanel.js · Swiss-Silk theme.css"]
+    end
+
+    subgraph SHELL["Unified Host & Agent Spine"]
+        WEB["Web Shell (React + Vite + Tailwind)<br/>View: Graph / Matrix-Table / Field-Sim / JSON-Diff<br/>Skin: Swiss-Silk Light · Blueprint Dark · Print Mono"]
+        CLI["CLI (`haha`) + stdio MCP Server + Lean Single-File HTML Export + SKILL.md"]
+    end
+
+    subgraph CARTRIDGES["Detachable IKEA Cartridges (Zero cross-imports!)"]
+        C1["generic (always-on fallback)"]
+        C2["cybernetics-frame (2nd-order observer boundary, v1/v2 diff, provenance)"]
+        C3["qca-sets (csQCA truth table, consistency, coverage, Boolean minimization)"]
+        C4["oscillators (Canvas2D/rAF Kuramoto ring over Field/State)"]
+    end
+
+    CORE <--> PORTS
+    PORTS <--> ADAPTERS
+    PORTS <--> SHELL
+    CARTRIDGES -.->|"snap in / unplug"| CORE
 ```
 
----
-
-## User Review Required
-
-> [!IMPORTANT]
-> **Minimalist scope guard:** This plan builds ONLY **Phase 1 (the Atomic Core Loop + 2 proof cartridges + single-file HTML export + CLI/MCP/`SKILL.md`)**. Heavy future cartridges (`pack-beer-vsm`, `pack-bond-graph`, `pack-em-fields`, `pack-oscillators`, `pack-bitemporal-geo`, `pack-linkml-schema`) are intentionally deferred — *we prove the IKEA slot works first by cleanly attaching and detaching our 2 starter cartridges plus a smoke-test `pack-hello`!*
-
-> [!NOTE]
-> **Plain Git Files (No Database):** Every workspace is a folder of 3 readable, deterministic JSON files:
-> - `<name>.model.json` — semantic truth (nodes, ports, edges, groups, observer frame, `valid_time`/`recorded_time`, domain meta)
-> - `<name>.layout.json` — positions, `pinned: boolean` flags, viewport (disposable & re-generable via `elkjs`)
-> - `<name>.nudges.json` — ID-anchored comments, drag-nudges, and human review status (`open` / `addressed` / `rejected`)
-
-> [!WARNING]
-> **No code has been written yet.** Please review and approve this plan (and answer the open questions below) before any files are created in `/home/antigravity`.
+### The 3 Orthogonal Axes (Never Blurred)
+| Axis | Question | v0.1 Options |
+| :--- | :--- | :--- |
+| **View (Projection)** | *What geometry & scale fit this artifact?* | `Graph` (`@xyflow/react`, auto-warns `>300` nodes), `Matrix / Table` (scales to thousands of rows/edges), `Field / Sim` (Canvas2D/`rAF`), `Raw JSON / Diff` |
+| **Skin (Dressing)** | *How should it look?* | `Swiss-Silk Light` (vendored Portal tokens), `Blueprint Dark`, `Print Mono` |
+| **Cartridge (Domain)** | *What schemas, adapters, validators, runtimes & MCP tools are mounted?* | `generic`, `cybernetics-frame`, `qca-sets`, `oscillators` |
 
 ---
 
-## Open Questions
+## 2. Package Shape & Tree-Shakable Subpath Exports
 
-> [!IMPORTANT]
-> **Q1. Repo / Package Name:** Is **`loopboard`** (at `/home/antigravity/loopboard`) a good working name, or do you prefer another name (e.g., `loom`, `workbench`, `sortyard-lab`, `lensboard`)?
-
-> [!IMPORTANT]
-> **Q2. First 2 Proof Cartridges:** I propose starting with:
-> 1. **`pack-waste-sortyard`** (custom SVG silhouettes, dry palette, **quarantined blue waterways**, mass-balance validator, Eupicto-style fraction badges)
-> 2. **`pack-cybernetics-2nd`** (cross-cutting **Observer Frame** badge/enclosure, boundary-cut note, `v1`/`v2` stance tag — proves one cartridge can decorate *another*!)
->
-> Would you like to swap either of those for a tiny **`pack-oscillators`** (live Kuramoto preview) or keep those two first?
-
-> [!NOTE]
-> **Q3. GitHub Repository:** After scaffolding and verifying locally in `/home/antigravity/loopboard`, should we leave it purely local until you're ready, or do you plan to attach/connect GitHub later so Antigravity can sync directly to your private repo?
-
-> [!NOTE]
-> **Q4. Static Standalone HTML Renderer:** Should `loopboard render <doc> --out preview.html` emit a **read+comment+nudge self-contained HTML file** (so you can literally *tap nodes, add comments/nudges, and copy the Nudge JSON back into Antigravity on your phone* even without a running server)? **Recommended: YES** — it makes mobile voice/chat + visual loop work instantly with zero hosting!
-
----
-
-## Proposed Changes
-
-Clean **npm workspaces** TypeScript monorepo at `/home/antigravity/loopboard` (zero build-system bloat: Node 22 + TypeScript + Vite + Vitest + Zod + `@xyflow/react` + `elkjs` + `@modelcontextprotocol/sdk`).
+**Monorepo (`pnpm` workspaces) + single flagship umbrella package `@intuitui-labs/haha-workbench`** (`"sideEffects": false`), matching `rn-terrain`'s proven consumption model.
 
 ```text
-/home/antigravity/loopboard/
-├── package.json
+haha-workbench/
+├── package.json                  # Umbrella exports map + pnpm workspace root scripts
+├── pnpm-workspace.yaml
 ├── tsconfig.base.json
-├── packages/
-│   ├── core/          # @loopboard/core — Kernel IR, Patch Ops, Diff, Nudges, Cartridge Contract, Canonical Serializer
-│   ├── layout/        # @loopboard/layout — elkjs auto-layout + manual pin-lock reconciliation
-│   ├── cli-mcp/       # @loopboard/cli-mcp — CLI commands + stdio/HTTP MCP server + standalone HTML bundler
-│   └── web/           # @loopboard/web — Vite + React Flow interactive canvas + visual diff + nudge tray
-├── cartridges/
-│   ├── generic/       # Always-on fallback cartridge (plain boxes, edges, notes)
-│   ├── waste-sortyard/# Detachable SORTYARD cartridge + mass-balance validator + waterway rule
-│   └── cybernetics-2nd/# Detachable cross-cutting 2nd-order observer/boundary lens
+├── vitest.config.ts
+├── portal.config.json            # Sovereign Dev Portal (C:\x:4242) config for this repo
+├── src/
+│   ├── core/                     # Zero external deps! ArtifactEnvelope, 3 payload IRs, canonical JSON
+│   │   ├── envelope.ts
+│   │   ├── payloads.ts           # Graph, Table/Relation, Field/State
+│   │   ├── patch.ts              # Atomic batch ops + inverseOps + hash receipt
+│   │   ├── diff.ts               # Semantic field-level diff (Visual PR overlay)
+│   │   ├── nudges.ts             # Anchored nudges (node/edge/cell/row/region/view/doc) + receipts
+│   │   ├── registry.ts           # Cartridge registry + guaranteed generic fallback
+│   │   └── serialize.ts          # Canonical sorted-key JSON + FNV/SHA content hash
+│   ├── ports/                    # Zero external deps! Pure hexagonal port interfaces
+│   │   ├── ISchemaValidator.ts   # Standard Schema v1 (~standard) compatible — zero Zod imports!
+│   │   ├── IStoragePort.ts       # load/save/list/watch for model/layout/nudges
+│   │   ├── ILayoutPort.ts        # computeLayout(graph, layout) honoring parent-relative pins
+│   │   ├── ICodecPort.ts         # decode/encode external formats <-> ArtifactEnvelope
+│   │   ├── IRuntimePort.ts       # pure deterministic evaluate(artifact, params) / step(state, dt)
+│   │   ├── ICanvasViewPort.ts    # view mount/update/selection contract (decouples @xyflow/react!)
+│   │   ├── INudgePinPort.ts      # contextual DOM comment pin adapter contract (auditPin.js!)
+│   │   ├── ISidePanelPort.ts     # slide-out inspector adapter contract (sidePanel.js!)
+│   │   └── IAgentBridgePort.ts   # CLI / MCP / clipboard bundle transport contract
+│   ├── adapters/
+│   │   ├── schema/
+│   │   │   ├── PureSchemaAdapter.ts       # 0-dep built-in structural validator
+│   │   │   └── StandardSchemaAdapter.ts   # Accepts ANY Standard Schema v1 (Zod, Valibot, ArkType, etc.)
+│   │   ├── storage/
+│   │   │   ├── MemoryStorageAdapter.ts
+│   │   │   ├── FsGitStorageAdapter.ts     # Plain Git JSON files + safe path containment
+│   │   │   └── LocalStorageAdapter.ts     # Browser offline fallback
+│   │   ├── layout/
+│   │   │   ├── ManualPinnedLayoutAdapter.ts # 0-dep passthrough + grid fallback honoring pins
+│   │   │   └── ElkLayoutAdapter.ts          # elkjs compound layout with parent-relative pin reconciliation
+│   │   ├── codecs/
+│   │   │   ├── HahaJsonCodec.ts
+│   │   │   ├── JsonCanvasCodec.ts         # Bidirectional Obsidian .canvas (MIT)
+│   │   │   ├── MermaidCodec.ts            # Mermaid flowchart <-> GraphPayload
+│   │   │   ├── TableJsonCodec.ts          # Generic JSON array <-> TablePayload (replaces 1-off HTML reports!)
+│   │   │   └── PlacidImportCodec.ts       # Read-only import of placid graphs & YAML/JSON packs
+│   │   └── portal/                        # Vendored zero-dep bricks from C:\x\tooling\portal\ui\
+│   │       ├── vendor/auditPin.js         # Vendored verbatim + source header/commit note
+│   │       ├── vendor/sidePanel.js        # Vendored verbatim + source header/commit note
+│   │       ├── vendor/theme.css           # Swiss-Silk APCA design tokens
+│   │       ├── AuditPinPortAdapter.ts     # Implements INudgePinPort (apiBase: null or :4242!)
+│   │       └── SidePanelPortAdapter.ts    # Implements ISidePanelPort with required DOM mount
+│   ├── cartridges/               # Zero cross-cartridge imports! Only import ../core & ../ports
+│   │   ├── generic/              # Always-on Graph + Table/Matrix + JSON/Diff fallback
+│   │   ├── cybernetics-frame/    # Observer boundary overlay, v1/v2 stance diff, provenance check, cyber_set_frame
+│   │   ├── qca-sets/             # Pure-TS csQCA truth table, consistency/coverage, Quine-McCluskey minimization
+│   │   └── oscillators/          # Pure-TS Kuramoto RK4 solver + Canvas2D view over Field/State
+│   ├── cli/                      # `haha` binary (init, import, validate, run, patch, layout, diff, nudges, export)
+│   ├── mcp/                      # Stdio MCP server (`haha_*` + auto-mounted cartridge tools)
+│   ├── export/                   # Lean single-file HTML snapshot bundler (sanitized JSON payload + nudge composer)
+│   └── web/                      # Vite + React + Tailwind shell (@xyflow/react behind ICanvasViewPort!)
 ├── examples/
-│   └── ward04/        # Sample doc (.model.json + .layout.json + .nudges.json)
+│   ├── system-loop/              # Neutral Graph demo + observer frame + open nudges + diff fixture
+│   ├── qca-policy-cases/         # Crisp-set QCA truth table runnable from CLI, /runtime, AND Web Table view
+│   └── kuramoto-ring/            # Live Kuramoto Field/State demo
 └── skills/
-    └── loopboard/
-        └── SKILL.md   # Portable agent skill (works in Antigravity, Claude Code, Cursor, etc.)
+    └── haha-workbench/
+        └── SKILL.md              # Low-friction agent guidance (single entry + receipt contract)
 ```
 
----
+### Subpath Exports Map (`package.json`)
+| Subpath | Pulls in React / DOM? | Pulls in `elkjs` / `@xyflow/react`? | Pulls in Node `fs`? |
+| :--- | :---: | :---: | :---: |
+| `.` / `./core` | No | No | No |
+| `./ports` | No | No | No |
+| `./schema` | No | No | No |
+| `./patch` · `./diff` · `./nudges` | No | No | No |
+| `./runtime` *(incl. `qca-sets`, `kuramoto` math!)* | No | No | No |
+| `./codecs` *(browser-pure)* | No | No | No |
+| `./layout` | No | `elkjs` only | No |
+| `./canvas` / `./web` | Yes | Yes | No |
+| `./portal-bricks` | DOM only | No | No |
+| `./storage-fs` · `./cli` · `./mcp` | No | Optional | Yes |
 
-### Component 1 — `@loopboard/core` (The Tiny Immutable Kernel)
-
-Defines the **4 universal primitives**, atomic patch ops, deterministic JSON serialization, semantic diffing, ID-anchored nudge queue, and the **5-slot Cartridge Contract**. Zero React, zero DOM, zero cartridge imports.
-
-#### [NEW] [package.json](file:///home/antigravity/loopboard/packages/core/package.json)
-#### [NEW] [schema.ts](file:///home/antigravity/loopboard/packages/core/src/schema.ts)
-Core `Zod` schemas producing runtime validators, TypeScript types, and exportable JSON Schema:
-
-```ts
-export const TemporalRangeSchema = z.object({
-  validFrom: z.string().optional(),     // ISO date/time when true in reality
-  validTo: z.string().optional(),
-  recordedAt: z.string(),               // ISO timestamp when recorded/patched
-});
-
-export const ObserverFrameSchema = z.object({
-  observerId: z.string(),               // e.g. "human:self" | "agent:antigravity"
-  versionTag: z.string().optional(),    // e.g. "v2"
-  lens: z.string().optional(),          // e.g. "as_is_observed"
-  boundaryNote: z.string().optional(),  // explicit 2nd-order distinction/cut
-});
-
-export const KernelNodeSchema = z.object({
-  id: z.string().min(1),
-  kind: z.string(),                     // namespaced e.g. "sortyard:yard_stock" | "generic:box"
-  label: z.string(),
-  parentId: z.string().optional(),      // recursive nesting (VSM, sub-processes, groups!)
-  ports: z.array(z.object({ id: z.string(), side: z.enum(["l","r","t","b"]).optional(), role: z.string().optional() })).default([]),
-  meta: z.record(z.unknown()).default({}),
-  time: TemporalRangeSchema.optional(),
-  observer: ObserverFrameSchema.optional(),
-  confidence: z.enum(["observed", "surveyed", "estimated", "unknown"]).optional(),
-  evidence: z.array(z.object({ label: z.string(), ref: z.string() })).default([]),
-});
-
-export const KernelEdgeSchema = z.object({
-  id: z.string().min(1),
-  from: z.string(),
-  fromPort: z.string().optional(),
-  to: z.string(),
-  toPort: z.string().optional(),
-  kind: z.string().default("generic:flow"),
-  label: z.string().optional(),
-  value: z.number().optional(),
-  unit: z.string().optional(),
-  meta: z.record(z.unknown()).default({}),
-  confidence: z.enum(["observed", "surveyed", "estimated", "unknown"]).optional(),
-  observer: ObserverFrameSchema.optional(),
-});
-
-export const NudgeSchema = z.object({
-  id: z.string(),
-  targetType: z.enum(["node", "edge", "doc"]),
-  targetId: z.string(),
-  action: z.enum(["comment", "move_nudge", "edit_request", "question", "approve", "reject"]),
-  text: z.string(),
-  author: z.string(),
-  createdAt: z.string(),
-  status: z.enum(["open", "addressed", "dismissed"]).default("open"),
-  hintPos: z.object({ x: z.number(), y: z.number() }).optional(),
-});
-```
-
-#### [NEW] [cartridge.ts](file:///home/antigravity/loopboard/packages/core/src/cartridge.ts)
-Defines `LoopboardCartridge` (the 5-slot IKEA contract: `schemas`, `validate`, `renderers` [optional], `runtime` [optional], `mcpTools` [optional]) + `createRegistry()` that **always falls back to `generic`** when a requested cartridge is detached or absent.
-
-#### [NEW] [patch.ts](file:///home/antigravity/loopboard/packages/core/src/patch.ts)
-Atomic, reversible patch operations (never blind full-file rewrites!):
-- `add_node`, `update_node`, `remove_node`
-- `add_edge`, `update_edge`, `remove_edge`
-- `set_meta`, `add_nudge`, `resolve_nudge`
-- `applyBatch(doc, ops, observer)` → validates via `Zod`, bumps `recordedAt`, returns `{ nextDoc, inverseOps, diff }` (atomic single undo step, borrowing Inkboard's best MCP idea!).
-
-#### [NEW] [diff.ts](file:///home/antigravity/loopboard/packages/core/src/diff.ts)
-Semantic diffing (`added`, `modified`, `removed` nodes/edges with field-level deltas) powering the **Visual PR Overlay** on the canvas.
-
-#### [NEW] [serialize.ts](file:///home/antigravity/loopboard/packages/core/src/serialize.ts)
-Canonical sorted-key JSON serializer + **`JSON Canvas` (`.canvas`, MIT)** exporter so every diagram also opens in Obsidian or diffs cleanly in Git.
-
-#### [NEW] [core.test.ts](file:///home/antigravity/loopboard/packages/core/src/core.test.ts)
-Vitest suite covering schema validation, atomic batch apply + inverse undo, semantic diffing, detached-cartridge fallback, and deterministic serialization / `.canvas` export.
+*(A pure math/QCA script importing `@intuitui-labs/haha-workbench/runtime` + `/core` gets **zero** UI, layout, or Node FS dependencies!)*
 
 ---
 
-### Component 2 — `@loopboard/layout` (Hybrid `elkjs` + Manual Pin Locks)
+## 3. Exact Companion File Contract (3 Plain Git Files)
 
-Separates geometry completely from semantic truth so dragging a node **never** corrupts `model.json` and auto-layout **never** overwrites pinned nodes.
-
-#### [NEW] [layout.ts](file:///home/antigravity/loopboard/packages/layout/src/layout.ts)
-- Converts `KernelDoc` → `ElkGraph` (`layered`, left-to-right, compound parent groups, ports).
-- Honors `layout.nodes[id].pinned === true` — preserves user X/Y coordinates while placing newly added unpinned nodes cleanly.
-- Exports `applyPin(layout, id, x, y)` and `unpinAll(layout)`.
-
-#### [NEW] [layout.test.ts](file:///home/antigravity/loopboard/packages/layout/src/layout.test.ts)
-Verifies deterministic layout output and confirms pinned nodes retain exact coordinates when new nodes are inserted.
-
----
-
-### Component 3 — Detachable Cartridges (`cartridges/*`)
-
-Zero cross-cartridge imports — every cartridge imports **only** `@loopboard/core`!
-
-#### [NEW] [cartridges/generic](file:///home/antigravity/loopboard/cartridges/generic)
-Minimal always-on fallback renderer, inspector, and validator so **any** document renders cleanly even if all domain cartridges are deleted.
-
-#### [NEW] [cartridges/waste-sortyard](file:///home/antigravity/loopboard/cartridges/waste-sortyard)
-- `nodeSchema` / `edgeSchema` for `origin`, `junction`, `yard_stock`, `processor`, `return_loop`, `land_sink`, `boundary_leak` (with `compartment: "waterway" | "air" | "soil"`), `custody`, `fraction`, `evidence`.
-- **Mass-balance validator** (`sortyard:mass_balance`) emitting warnings (never hard crashes!) when `sum(in) != sum(out) + stock_change`.
-- **Waterway Quarantine validator** (`sortyard:waterway_blue_check`) ensuring water compartment flags stay strictly on real water leakage.
-- **SORTYARD SVG/HTML theme tokens** + node shapes + confidence stroke dashes + ISOTYPE bale pips.
-- Namespaced MCP tool: `sortyard_check_balance`.
-
-#### [NEW] [cartridges/cybernetics-2nd](file:///home/antigravity/loopboard/cartridges/cybernetics-2nd)
-- Cross-cutting **Observer Frame** overlay (draws subtle dashed distinction boundary enclosing the active doc, displaying `observerId`, `versionTag`, `lens`, `boundaryNote`, and count of `open` nudges!).
-- **Observer-completeness validator** flagging nodes/flows missing `observer` or `confidence` provenance.
-- Namespaced MCP tool: `cyber_set_frame`.
+1. **`<name>.model.json`** — `ArtifactEnvelope` wrapping one payload:
+   - `envelope`: `{ schemaVersion, id, title, kind: 'graph' | 'table' | 'field', observer?, time?: { validFrom?, validTo?, recordedAt }, confidence?, evidence: [{ label, ref }], source?: { codec, originPath? } }`
+   - `payload`: discriminated union (`graph` | `table` | `field`)
+2. **`<name>.layout.json`** — geometry **strictly separated** from truth:
+   - `nodes[id]`: `{ x, y, w?, h?, pinned: boolean, pinMode: 'none' | 'pos' | 'size' | 'pos+size' }`
+   - **Parent-relative coordinates:** children inside a `parentId` group store coordinates relative to that parent, so `elkjs` relayout preserves pinned children accurately.
+3. **`<name>.nudges.json`** — human-to-agent steering + verifiable closure:
+   - `target`: `{ type: 'node' | 'edge' | 'cell' | 'row' | 'region' | 'view' | 'doc', id, field? }`
+   - `action`: `'comment' | 'move_nudge' | 'edit_proposal' | 'question' | 'approve' | 'reject'`
+   - `status`: `'open' | 'addressed' | 'dismissed'`
+   - `receipt?`: `{ patchId, beforeHash, afterHash, resolvedBy, resolvedAt, note? }`
 
 ---
 
-### Component 4 — `@loopboard/web` (Versatile Canvas + Nudge Loop + Static Export)
+## 4. Portal (`C:\x:4242`) Integration Plan
 
-Single Vite + React + TypeScript + Tailwind app built on **`@xyflow/react` (MIT)** with **graceful cartridge loading**.
-
-#### [NEW] [src/App.tsx](file:///home/antigravity/loopboard/packages/web/src/App.tsx)
-- **Top Bar:** Document title, Skin/Lens switcher (`SORTYARD` / `Neutral` / `Raw JSON`), **Observer Frame toggle** (from `cybernetics-2nd`), **Visual PR Diff toggle** (when a `base` doc is loaded), **Cartridge Manager drawer** (toggle cartridges on/off live to prove IKEA detachability!).
-- **Canvas:** `@xyflow/react` with drag-to-move (auto-sets `pinned: true` in `layout.json`), node/edge click selection, **box-select → "Copy Agent Ref"**, and Visual PR coloring (`+added` green, `~changed` amber, `-removed` dashed red).
-- **Right Drawer:** Node/Edge Inspector + **ID-Anchored Comment / Nudge Composer** + **Open Nudges Queue** with 1-click **"Copy Nudge Bundle for Agent"** button (and optional save-to-file via File System Access API or download).
-- **Mobile / Narrow Responsive Layout:** Clean tabbed Inspector + Nudge tray so phone review stays crisp and usable without desktop drag friction!
-
----
-
-### Component 5 — `@loopboard/cli-mcp` + Portable `SKILL.md`
-
-Turns the exact same core into an **agent-native CLI & MCP server** + zero-server HTML snapshot generator.
-
-#### [NEW] [src/cli.ts](file:///home/antigravity/loopboard/packages/cli-mcp/src/cli.ts)
-Commands:
-- `loopboard init <dir>` — creates a clean starter `.model.json` / `.layout.json` / `.nudges.json`
-- `loopboard validate <file>` — runs kernel + active cartridge validators (shows warnings/errors)
-- `loopboard patch <file> --ops <ops.json|->` — applies atomic batch ops with provenance
-- `loopboard layout <file>` — runs `elkjs` respecting pinned nodes
-- `loopboard diff <base> <next>` — prints semantic diff JSON or summary
-- `loopboard nudges <file>` — lists open human comments/nudges for the agent
-- `loopboard export <file> --format json-canvas|html` — exports Obsidian `.canvas` OR **self-contained interactive HTML snapshot** (click nodes, leave comments/nudges, copy JSON back into chat!)
-
-#### [NEW] [src/mcp.ts](file:///home/antigravity/loopboard/packages/cli-mcp/src/mcp.ts)
-Stdio MCP server exposing:
-- `lb_read_doc`, `lb_validate`, `lb_patch_batch`, `lb_get_nudges`, `lb_resolve_nudge`, `lb_diff`, `lb_export_canvas`, `lb_list_cartridges`, plus **auto-mounted cartridge tools** (`sortyard_check_balance`, `cyber_set_frame`).
-
-#### [NEW] [skills/loopboard/SKILL.md](file:///home/antigravity/loopboard/skills/loopboard/SKILL.md)
-Teaches **any** agent (Antigravity, Claude Code, Cursor, Codex) the exact 4-step loop: *read doc + open nudges → propose atomic patch → validate & layout → render updated interactive HTML preview*.
+1. **Immediate repo visibility (`portal.config.json`):** Add `haha-workbench/portal.config.json` mirroring `C:\x\portal.config.json`'s schema (port `4242`, `adapters: ["pnpm-node"]`, `apps: [{ id: "haha-workbench", path: "package.json", ecosystem: "npm" }]`, auto-enabled tabs: `walkthrough`, `deps`, `drift`, `docs`, `intel`).
+2. **Direct Lego brick reuse (no duplicate code):** Vendor `auditPin.js`, `sidePanel.js`, and `theme.css` into `src/adapters/portal/vendor/` with explicit provenance header comments (`Source: C:\x\tooling\portal\ui\...` + date).
+   - `AuditPinPortAdapter` mounts `initAuditPin({ apiBase: configuredOrNull, storagePrefix: 'haha.notes' })` — works pure-local offline in standalone HAHA, *or* syncs straight to Portal's `/api/portal/notes` when Portal is running!
+   - `SidePanelPortAdapter` mounts the required DOM IDs cleanly inside the shell so `SidePanel` works unmodified behind `ISidePanelPort`.
+   - `theme.css` supplies the default **Swiss-Silk Light/Dark** APCA tokens so HAHA and Portal look cohesive from Day 1.
+3. **Standalone safety:** Zero runtime imports pointing at `C:\x`. Deleting/stopping Portal never breaks HAHA.
 
 ---
 
-### Component 6 — Example Workspace (`examples/ward04`)
+## 5. Low-Friction Agent Rails & Receipts (Anti-Bypass)
 
-#### [NEW] [ward04.model.json](file:///home/antigravity/loopboard/examples/ward04/ward04.model.json)
-Realistic Sri Lanka–inspired Ward 04 sample (households, cross-boundary informal doorstep buyers, transfer yard with stock delta, compost bay, scrap baler, dump, open burn, **real drainage canal leakage**).
-#### [NEW] [ward04.nudges.json](file:///home/antigravity/loopboard/examples/ward04/ward04.nudges.json)
-Sample open nudges demonstrating the exact human → agent steering loop!
+Directly addresses `placid`'s `observed-process-bypass.md` without recreating a bureaucratic cathedral:
+
+1. **Single obvious entry (`haha` CLI + stdio MCP):**
+   - CLI: `haha init`, `haha import <file> --from <codec>`, `haha validate <file>`, `haha run <file> [--cartridge qca-sets]`, `haha patch <file> --ops <json|->`, `haha layout <file>`, `haha diff <base> <next>`, `haha nudges <file>`, `haha resolve-nudge <file> --id <id> --patch <patchId>`, `haha export <file> --format html|json-canvas|mermaid`.
+   - MCP tools: `haha_read`, `haha_import`, `haha_validate`, `haha_run`, `haha_patch_batch` (atomic single undo + hash receipt), `haha_get_nudges`, `haha_resolve_nudge`, `haha_diff`, `haha_list_cartridges`, plus auto-mounted namespaced cartridge tools (`cyber_set_frame`, `qca_analyze`, `osc_step`).
+2. **Verifiable receipts, zero blocking on reads:** Quick reads/inspections require zero ceremony. Mutations via `patch` emit `{ patchId, beforeHash, afterHash, inverseOps, validationSummary }` — and `resolve-nudge` links directly to that `patchId` so the human sees **closed-loop proof** on canvas.
+3. **Portable `skills/haha-workbench/SKILL.md`:** Concise 4-step workflow (*read + open nudges → atomic patch/run → validate + layout → export/render snapshot + resolve receipt*).
 
 ---
 
-## Verification Plan
+## 6. Hexagonal Proof Rule (Every Port Ships With ≥2 Real Adapters)
 
-### Automated Tests
-1. Install dependencies & type-check across all workspaces:
-   ```bash
-   npm install
-   npm run typecheck
+| Port | Adapter A | Adapter B (+ extras) |
+| :--- | :--- | :--- |
+| `ISchemaValidator` | `PureSchemaAdapter` (0-dep) | `StandardSchemaAdapter` (tested with Zod v4 *and* a custom mock Standard Schema v1 object!) |
+| `IStoragePort` | `MemoryStorageAdapter` | `FsGitStorageAdapter` + `LocalStorageAdapter` |
+| `ILayoutPort` | `ManualPinnedLayoutAdapter` | `ElkLayoutAdapter` (parent-relative pin test!) |
+| `ICodecPort` | `HahaJsonCodec` | `JsonCanvasCodec`, `MermaidCodec`, `TableJsonCodec`, `PlacidImportCodec` |
+| `IRuntimePort` | `QcaSetsRuntime` | `KuramotoRuntime` |
+| `ICanvasViewPort` | `ReactFlowGraphView` (`<300` nodes) | `MatrixTableView` (scales large graphs & QCA/tables) + `KuramotoCanvasView` |
+| `INudgePinPort` | `AuditPinPortAdapter` (vendored Portal brick) | `InMemoryNudgePinAdapter` (tests + headless HTML) |
+| `ISidePanelPort` | `SidePanelPortAdapter` (vendored Portal brick) | `NullSidePanelAdapter` (tests / narrow mobile) |
+
+---
+
+## 7. Phased Build & Verification Plan
+
+### Build Sequence
+1. **Phase A — Core, Ports, Adapters & Tree-Shake Purity:** `package.json`, `pnpm-workspace.yaml`, `tsconfig.base.json`, `portal.config.json`, `src/core/*`, `src/ports/*`, `src/adapters/{schema,storage,layout,codecs}/*`.
+2. **Phase B — Detachable Cartridges & Examples:** `generic`, `cybernetics-frame`, `qca-sets`, `oscillators`, plus `examples/{system-loop,qca-policy-cases,kuramoto-ring}`.
+3. **Phase C — CLI, MCP, Single-File HTML Export & `SKILL.md`:** `src/cli/*`, `src/mcp/*`, `src/export/*`, `skills/haha-workbench/SKILL.md`.
+4. **Phase D — Web Shell & Vendored Portal Bricks:** `src/adapters/portal/*`, `src/web/*` (View/Skin/Overlay/Cartridge switchers, Nudge & Receipt tray, Selection-to-Agent-Ref, `<300` node scale hint → Matrix/Table).
+
+### Verification Gates
+1. **TypeScript strict check (PowerShell UTF-8 output):**
+   ```powershell
+   pnpm run check-types 2>&1 | Out-File -Encoding utf8 .\tsc_haha.txt; Get-Content -Encoding utf8 .\tsc_haha.txt
    ```
-2. Run unit tests (`core` schema/patch/undo/diff/detachable-fallback/JSON-Canvas export + `layout` `elkjs` pin-lock preservation + `waste-sortyard` mass-balance & waterway checks):
-   ```bash
-   npm test
-   ```
-3. Build static web app + CLI/MCP bundle:
-   ```bash
-   npm run build
-   ```
-4. End-to-end CLI smoke test on `examples/ward04`:
-   ```bash
-   node packages/cli-mcp/dist/cli.js validate examples/ward04/ward04.model.json
-   node packages/cli-mcp/dist/cli.js layout examples/ward04/ward04.model.json
-   node packages/cli-mcp/dist/cli.js export examples/ward04/ward04.model.json --format json-canvas --out /tmp/ward04.canvas
-   node packages/cli-mcp/dist/cli.js export examples/ward04/ward04.model.json --format html --out /tmp/ward04.html
-   ```
-
-### Manual Verification
-1. Open the built `@loopboard/web` app (and `/tmp/ward04.html` standalone export) in the browser subagent to verify:
-   - `SORTYARD` skin renders cleanly with **blue strictly quarantined to the East Drainage Canal**.
-   - **IKEA detachability test:** Toggle `waste-sortyard` and `cybernetics-2nd` **OFF** inside the Cartridge Manager → confirm the exact same `ward04` doc falls back gracefully to `generic` with **zero errors/crashes**, then toggle back ON.
-   - **Loop test:** Select a node, add a comment/nudge, drag a node (marks `pinned`), click **"Copy Nudge Bundle"** → apply via CLI `patch` → re-open diff view to confirm **Visual PR highlights** appear properly.
-   - Verify clean **responsive layout** at narrow/mobile width (~390px) and both light/dark themes.
-2. Create a `walkthrough.md` summarizing built files, test outputs, and screenshots of the live loop.
+2. **Unit & hexagonal-swap suite (`Vitest`):**
+   - Core IR, canonical JSON hash, atomic batch undo, semantic diff, nudge receipts.
+   - **Swap tests** exercising ≥2 real adapters for every port (including custom Standard Schema v1 object with zero Zod!).
+   - Parent-relative pin-lock preservation across `ElkLayoutAdapter` relayout with nested `parentId` groups.
+   - `qca-sets` csQCA math verification (known textbook truth table: consistency, coverage, prime implicants, minimization).
+   - `PlacidImportCodec` test against a real sample extracted graph/pack shape (confirming auto-route hint to `Matrix/Table` when `>300` nodes).
+   - **Detached-cartridge test:** removing `cybernetics-frame`, `qca-sets`, `oscillators` leaves all example docs valid in `generic`.
+3. **Tree-shaking & browser purity check:**
+   - Static import graph check on built `dist/core/*`, `dist/ports/*`, `dist/runtime/*` confirming **zero** imports of `react`, `@xyflow/react`, `elkjs`, `zod`, `@modelcontextprotocol/*`, or `node:*`.
+4. **Build + CLI end-to-end smoke:**
+   - `pnpm run build`
+   - `haha validate`, `haha run examples/qca-policy-cases/policy.model.json`, `haha layout`, `haha export --format html|json-canvas|mermaid`, `haha import` on Mermaid + `.canvas` + sample JSON table + sample `placid` graph.
+   - Verify exported HTML snapshot size stays lean (no multi-MB data bloat) and script-tag escaping holds.
+5. **Live Browser Verification:**
+   - Open built Web Shell + exported standalone HTML snapshot: test View switcher (`Graph` / `Matrix-Table` / `Field-Sim` / `JSON-Diff`), Skin switcher (`Swiss-Silk Light` / `Blueprint Dark` / `Print Mono`), drag-to-pin + relayout preservation, `cybernetics-frame` overlay toggle, runnable `qca-sets` truth table, live `oscillators` Kuramoto ring, vendored `auditPin.js` comment pin + Nudge Bundle copy, and live Cartridge Manager detach/re-attach.

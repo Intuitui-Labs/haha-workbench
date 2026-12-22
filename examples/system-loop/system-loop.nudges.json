@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "0.1",
+  "artifactId": "system-loop",
+  "items": [
+    {
+      "id": "ndg_seed_01",
+      "target": { "type": "node", "id": "n_verify" },
+      "action": "comment",
+      "text": "Keep quick reads zero-ceremony; emit hash receipts only on mutations.",
+      "author": "human:self",
+      "createdAt": "2026-12-22T10:50:00.000Z",
+      "status": "open"
+    },
+    {
+      "id": "ndg_seed_02",
+      "target": { "type": "edge", "id": "e3" },
+      "action": "question",
+      "text": "Should selection refs include cell/row IDs for Table/QCA views as well?",
+      "author": "human:self",
+      "createdAt": "2026-12-22T10:50:00.000Z",
+      "status": "open"
+    }
+  ]
+}

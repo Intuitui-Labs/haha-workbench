@@ -1,10 +1,7 @@
 # Grok OSS Canvas Evaluation & Full-Level Abstraction Analysis
 
-> **Series Context:** Saved separately per request as companion to:
-> - [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md)
-> - [diagram_platform_architecture_and_stack.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/diagram_platform_architecture_and_stack.md)
-> - [commercial_tools_global_vs_sri_lanka.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/commercial_tools_global_vs_sri_lanka.md)
-> - [human_agent_bidirectional_canvas_blueprint.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/human_agent_bidirectional_canvas_blueprint.md)
+> [!NOTE]
+> **Active reference (OSS canvas audit & projectional seam thesis).** Links to archived origin seed docs now live under [archive/seed-origin/](archive/seed-origin/). Current domain-free spec: [INTENT.md](INTENT.md) & [implementation_plan.md](implementation_plan.md).
 
 ---
 

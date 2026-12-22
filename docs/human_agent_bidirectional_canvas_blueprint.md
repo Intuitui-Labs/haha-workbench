@@ -1,6 +1,7 @@
 # The Personal Human ↔ Agent Bidirectional Canvas Blueprint
 
-> **Series Context:** Final synthesis tying together [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md), [diagram_platform_architecture_and_stack.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/diagram_platform_architecture_and_stack.md), and [commercial_tools_global_vs_sri_lanka.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/commercial_tools_global_vs_sri_lanka.md).
+> [!NOTE]
+> **Active reference (`H ⇄ S ⇄ M` loop & OSS canvas audit).** Origin-seed references (`waste-sortyard`, `SORTYARD`, `ward04`) are superseded by the domain-free architecture in [INTENT.md](INTENT.md) and [implementation_plan.md](implementation_plan.md). Archived seed docs live in [archive/seed-origin/](archive/seed-origin/).
 
 ---
 

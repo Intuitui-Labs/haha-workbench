@@ -1,0 +1,230 @@
+#!/usr/bin/env node
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createDefaultCodecs, detectCodec } from '../adapters/codecs/index.js';
+import { ElkLayoutAdapter } from '../adapters/layout/ElkLayoutAdapter.js';
+import { PureSchemaAdapter } from '../adapters/schema/PureSchemaAdapter.js';
+import { loadDocByFilePath, writeCanonicalJsonFile } from '../adapters/storage/FsGitStorageAdapter.js';
+import { createDefaultRegistry } from '../cartridges/runtime.js';
+import { diffDocs } from '../core/diff.js';
+import { createEmptyLayout } from '../core/envelope.js';
+import { createEmptyNudges, resolveNudge } from '../core/nudges.js';
+import { applyPatchBatch, type PatchOp } from '../core/patch.js';
+import { isGraphDoc, type AnyHahaDoc } from '../core/payloads.js';
+import { canonicalStringify } from '../core/serialize.js';
+import { exportStandaloneHtml } from '../export/htmlExport.js';
+
+function getFlag(args: string[], name: string): string | undefined {
+  const idx = args.indexOf(name);
+  if (idx === -1) return undefined;
+  return args[idx + 1];
+}
+
+async function readStdin(): Promise<string> {
+  const chunks: Buffer[] = [];
+  for await (const chunk of process.stdin) {
+    chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+  }
+  return Buffer.concat(chunks).toString('utf8');
+}
+
+export async function runCli(argv: string[]): Promise<number> {
+  const [cmd, ...rest] = argv;
+  if (!cmd || cmd === '--help' || cmd === '-h') {
+    console.log(`haha — HAHA Workbench CLI (v0.1.0)
+Commands:
+  init <dir> [--id <id>] [--kind graph|table|field]
+  import <file> [--from <codec>] [--out <out.model.json>]
+  validate <model.json>
+  run <model.json> [--cartridge qca-sets|oscillators] [--steps N] [--K N] [--threshold N]
+  patch <model.json> --ops <ops.json|-> [--author <name>] [--note <text>]
+  layout <model.json> [--direction RIGHT|DOWN]
+  diff <base.model.json> <next.model.json>
+  nudges <model.json>
+  resolve-nudge <model.json> --id <nudgeId> --patch <patchId> [--by <author>] [--note <text>]
+  export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]`);
+    return 0;
+  }
+
+  const registry = createDefaultRegistry();
+  const codecs = createDefaultCodecs();
+  const validator = new PureSchemaAdapter();
+
+  if (cmd === 'init') {
+    const dir = rest[0] ?? '.';
+    const id = getFlag(rest, '--id') ?? path.basename(path.resolve(dir)).toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+    const kind = (getFlag(rest, '--kind') ?? 'graph') as 'graph' | 'table' | 'field';
+    const now = new Date().toISOString();
+    const doc: AnyHahaDoc =
+      kind === 'table'
+        ? {
+            envelope: { schemaVersion: '0.1', id, title: id, kind: 'table', cartridges: ['generic'], time: { recordedAt: now }, evidence: [], meta: {} },
+            payload: { kind: 'table', columns: [{ key: 'name', label: 'Name', type: 'string', role: 'id' }], rows: [] },
+          }
+        : kind === 'field'
+          ? {
+              envelope: { schemaVersion: '0.1', id, title: id, kind: 'field', cartridges: ['generic', 'oscillators'], time: { recordedAt: now }, evidence: [], meta: {} },
+              payload: { kind: 'field', model: 'kuramoto', params: { K: 1.8 }, t: 0, entities: [] },
+            }
+          : {
+              envelope: { schemaVersion: '0.1', id, title: id, kind: 'graph', cartridges: ['generic'], time: { recordedAt: now }, evidence: [], meta: {} },
+              payload: { kind: 'graph', nodes: [{ id: 'n1', kind: 'generic:node', label: 'Start' }], edges: [] },
+            };
+    await writeCanonicalJsonFile(path.join(dir, `${id}.model.json`), doc);
+    await writeCanonicalJsonFile(path.join(dir, `${id}.layout.json`), createEmptyLayout(id, now));
+    await writeCanonicalJsonFile(path.join(dir, `${id}.nudges.json`), createEmptyNudges(id));
+    console.log(`Initialized ${id} (${kind}) in ${path.resolve(dir)}`);
+    return 0;
+  }
+
+  if (cmd === 'import') {
+    const file = rest[0];
+    if (!file) throw new Error('Usage: haha import <file> [--from <codec>] [--out <out.model.json>]');
+    const raw = await fs.readFile(file, 'utf8');
+    const fromId = getFlag(rest, '--from');
+    const codec = fromId
+      ? codecs.find((c) => c.id === fromId)
+      : detectCodec(raw, codecs, { originPath: file });
+    if (!codec) throw new Error(`No matching codec found for ${file}`);
+    const baseName = path.basename(file).replace(/\.[^.]+$/, '');
+    const doc = codec.decode(raw, { originPath: file, id: baseName.replace(/[^a-zA-Z0-9._-]/g, '-'), title: baseName });
+    const outPath = getFlag(rest, '--out');
+    if (outPath) {
+      await writeCanonicalJsonFile(outPath, doc);
+      console.log(`Imported via ${codec.id} → ${path.resolve(outPath)} (${doc.envelope.kind})`);
+    } else {
+      console.log(canonicalStringify(doc, 2));
+    }
+    return 0;
+  }
+
+  if (cmd === 'validate') {
+    const file = rest[0];
+    if (!file) throw new Error('Usage: haha validate <model.json>');
+    const { doc } = await loadDocByFilePath(file);
+    const structural = await validator.validate(doc);
+    if (!structural.ok) {
+      console.error(JSON.stringify({ ok: false, issues: structural.issues }, null, 2));
+      return 1;
+    }
+    const diagnostics = registry.validateDoc(doc);
+    const errors = diagnostics.filter((d) => d.severity === 'error');
+    console.log(JSON.stringify({ ok: errors.length === 0, artifactId: doc.envelope.id, kind: doc.envelope.kind, diagnostics }, null, 2));
+    return errors.length > 0 ? 1 : 0;
+  }
+
+  if (cmd === 'run') {
+    const file = rest[0];
+    if (!file) throw new Error('Usage: haha run <model.json> [--module <id>]');
+    const { doc } = await loadDocByFilePath(file);
+    const targetId = getFlag(rest, '--module') ?? getFlag(rest, '--cartridge') ?? (doc.envelope.kind === 'table' ? 'qca-sets' : doc.envelope.kind === 'field' ? 'oscillators' : undefined);
+    if (!targetId) throw new Error(`No default runtime for kind "${doc.envelope.kind}". Pass --module.`);
+    const runtime = registry.getRuntime(targetId);
+    if (!runtime) throw new Error(`Runtime "${targetId}" not found.`);
+    const params: Record<string, number> = {};
+    for (const k of ['threshold', 'steps', 'dt', 'K']) {
+      const v = getFlag(rest, `--${k}`);
+      if (v !== undefined) params[k] = Number(v);
+    }
+    console.log(JSON.stringify(runtime.evaluate(doc, params), null, 2));
+    return 0;
+  }
+
+  if (cmd === 'patch') {
+    const file = rest[0];
+    const opsArg = getFlag(rest, '--ops');
+    if (!file || !opsArg) throw new Error('Usage: haha patch <model.json> --ops <ops.json|->');
+    const { doc } = await loadDocByFilePath(file);
+    const rawOps = opsArg === '-' ? await readStdin() : await fs.readFile(opsArg, 'utf8');
+    const ops = JSON.parse(rawOps) as PatchOp[];
+    const result = applyPatchBatch(doc, ops, {
+      author: getFlag(rest, '--author') ?? 'agent:cli',
+      note: getFlag(rest, '--note'),
+    });
+    await writeCanonicalJsonFile(file, result.nextDoc);
+    console.log(JSON.stringify({ receipt: result.receipt, inverseOps: result.inverseOps }, null, 2));
+    return 0;
+  }
+
+  if (cmd === 'layout') {
+    const file = rest[0];
+    if (!file) throw new Error('Usage: haha layout <model.json>');
+    const { doc, layout, layoutPath } = await loadDocByFilePath(file);
+    if (!isGraphDoc(doc)) throw new Error(`Layout only applies to graph docs, got "${doc.envelope.kind}"`);
+    const engine = new ElkLayoutAdapter();
+    const direction = getFlag(rest, '--direction') === 'DOWN' ? 'DOWN' : 'RIGHT';
+    const nextLayout = await engine.computeLayout(doc.envelope.id, doc.payload, layout, { direction });
+    await writeCanonicalJsonFile(layoutPath, nextLayout);
+    console.log(`Laid out ${Object.keys(nextLayout.nodes).length} node(s) → ${layoutPath}`);
+    return 0;
+  }
+
+  if (cmd === 'diff') {
+    const [baseFile, nextFile] = rest;
+    if (!baseFile || !nextFile) throw new Error('Usage: haha diff <base.model.json> <next.model.json>');
+    const base = await loadDocByFilePath(baseFile);
+    const next = await loadDocByFilePath(nextFile);
+    console.log(JSON.stringify(diffDocs(base.doc, next.doc), null, 2));
+    return 0;
+  }
+
+  if (cmd === 'nudges') {
+    const file = rest[0];
+    if (!file) throw new Error('Usage: haha nudges <model.json>');
+    const { nudges } = await loadDocByFilePath(file);
+    console.log(JSON.stringify(nudges, null, 2));
+    return 0;
+  }
+
+  if (cmd === 'resolve-nudge') {
+    const file = rest[0];
+    const nudgeId = getFlag(rest, '--id');
+    const patchId = getFlag(rest, '--patch');
+    if (!file || !nudgeId || !patchId) throw new Error('Usage: haha resolve-nudge <model.json> --id <nudgeId> --patch <patchId>');
+    const { nudges, nudgesPath } = await loadDocByFilePath(file);
+    const next = resolveNudge(nudges, nudgeId, {
+      patchId,
+      resolvedBy: getFlag(rest, '--by') ?? 'agent:cli',
+      resolvedAt: new Date().toISOString(),
+      note: getFlag(rest, '--note'),
+    });
+    await writeCanonicalJsonFile(nudgesPath, next);
+    console.log(`Resolved ${nudgeId} with receipt ${patchId}`);
+    return 0;
+  }
+
+  if (cmd === 'export') {
+    const file = rest[0];
+    const format = getFlag(rest, '--format');
+    if (!file || !format) throw new Error('Usage: haha export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]');
+    const { doc, layout, nudges } = await loadDocByFilePath(file);
+    let output: string;
+    if (format === 'html') {
+      output = exportStandaloneHtml(doc, layout, nudges);
+    } else {
+      const codec = codecs.find((c) => c.id === format);
+      if (!codec?.encode) throw new Error(`Format "${format}" does not support encoding.`);
+      output = codec.encode(doc);
+    }
+    const outPath = getFlag(rest, '--out');
+    if (outPath) {
+      await fs.mkdir(path.dirname(path.resolve(outPath)), { recursive: true });
+      await fs.writeFile(outPath, output, 'utf8');
+      console.log(`Exported (${format}, ${Buffer.byteLength(output, 'utf8')} bytes) → ${path.resolve(outPath)}`);
+    } else {
+      process.stdout.write(output);
+    }
+    return 0;
+  }
+
+  throw new Error(`Unknown command "${cmd}". Run "haha --help".`);
+}
+
+if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
+  runCli(process.argv.slice(2))
+    .then((code) => process.exit(code))
+    .catch((err: unknown) => {
+      console.error(err instanceof Error ? err.message : String(err));
+      process.exit(1);
+    });
+}

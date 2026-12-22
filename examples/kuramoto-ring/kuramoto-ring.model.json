@@ -1,0 +1,41 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "kuramoto-ring",
+    "title": "Kuramoto Oscillator Ring (N=12)",
+    "kind": "field",
+    "description": "Live RK4 coupled-oscillator field proving HAHA's Field/State primitive and dynamical runtime slot.",
+    "cartridges": ["generic", "oscillators", "cybernetics-frame"],
+    "tags": ["dynamics", "kuramoto", "runnable"],
+    "confidence": "observed",
+    "observer": {
+      "observerId": "human:self",
+      "versionTag": "v1",
+      "lens": "dynamical-systems",
+      "boundaryNote": "Mean-field all-to-all sine coupling with fixed natural frequencies."
+    },
+    "time": { "recordedAt": "2026-12-22T10:50:00.000Z" },
+    "evidence": [],
+    "meta": {}
+  },
+  "payload": {
+    "kind": "field",
+    "model": "kuramoto",
+    "params": { "K": 2.2 },
+    "t": 0,
+    "entities": [
+      { "id": "osc_01", "label": "θ1", "phase": 0.1, "omega": -0.6 },
+      { "id": "osc_02", "label": "θ2", "phase": 1.1, "omega": -0.4 },
+      { "id": "osc_03", "label": "θ3", "phase": 2.3, "omega": -0.25 },
+      { "id": "osc_04", "label": "θ4", "phase": 3.4, "omega": -0.1 },
+      { "id": "osc_05", "label": "θ5", "phase": 4.2, "omega": 0.0 },
+      { "id": "osc_06", "label": "θ6", "phase": 5.1, "omega": 0.15 },
+      { "id": "osc_07", "label": "θ7", "phase": 0.7, "omega": 0.25 },
+      { "id": "osc_08", "label": "θ8", "phase": 1.8, "omega": 0.4 },
+      { "id": "osc_09", "label": "θ9", "phase": 2.9, "omega": 0.55 },
+      { "id": "osc_10", "label": "θ10", "phase": 4.8, "omega": -0.5 },
+      { "id": "osc_11", "label": "θ11", "phase": 5.7, "omega": 0.3 },
+      { "id": "osc_12", "label": "θ12", "phase": 3.9, "omega": -0.15 }
+    ]
+  }
+}

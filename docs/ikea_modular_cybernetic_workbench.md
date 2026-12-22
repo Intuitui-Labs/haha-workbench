@@ -1,9 +1,7 @@
 # The IKEA-Modular Cybernetic Workbench: Unifying All Your Worlds
 
-> **Series Context:** Personal architecture extension connecting:
-> - [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md) (`SORTYARD` + `WasteFlow IR`)
-> - [human_agent_bidirectional_canvas_blueprint.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/human_agent_bidirectional_canvas_blueprint.md) (Bidirectional `H ⇄ S ⇄ M` loop)
-> - [grok_oss_canvas_eval_and_first_principles.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/grok_oss_canvas_eval_and_first_principles.md) (Projectional interface thesis)
+> [!NOTE]
+> **Active reference (primitives & IKEA cartridge model).** Updated for zero domain coupling in [INTENT.md](INTENT.md) and [implementation_plan.md](implementation_plan.md) (`Envelope + Graph / Table-Relation / Field-State`, hexagonal ports, `qca-sets` & `oscillators`). Origin seed docs live in [archive/seed-origin/](archive/seed-origin/).
 
 ---
 
