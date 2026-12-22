@@ -15,17 +15,19 @@ type IdpTab = 'overview' | 'deps' | 'docs' | 'structure' | 'git';
  * Connects to ANY local repo path — ZERO dependency on an external Portal server on :4242.
  */
 export function IdpPortalView({
-  defaultRepoPath = 'c:/projects/haha-workbench',
+  defaultRepoPath = '',
   onOpenSample,
 }: {
   defaultRepoPath?: string;
   onOpenSample: (sampleId: string) => void;
 }) {
+  const initialTarget = defaultRepoPath.trim() || '.';
   const [presets, setPresets] = useState<RepoPreset[]>([]);
-  const [repoPath, setRepoPath] = useState(defaultRepoPath);
-  const [inputPath, setInputPath] = useState(defaultRepoPath);
+  const [repoPath, setRepoPath] = useState(initialTarget);
+  const [inputPath, setInputPath] = useState(initialTarget);
   const [report, setReport] = useState<RepoIdpReport | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [errorHints, setErrorHints] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [tab, setTab] = useState<IdpTab>('overview');
   const [depQuery, setDepQuery] = useState('');
@@ -40,15 +42,29 @@ export function IdpPortalView({
   }, []);
 
   const loadRepo = (target: string) => {
-    const trimmed = target.trim();
-    if (!trimmed) return;
+    const trimmed = target.trim() || '.';
     setLoading(true);
     setError(null);
+    setErrorHints([]);
     void fetch(`/api/haha/idp?path=${encodeURIComponent(trimmed)}`)
       .then(async (r) => {
-        const body = await r.json();
-        if (!r.ok) throw new Error((body as { error?: string }).error || `HTTP ${r.status}`);
-        return body as RepoIdpReport;
+        const contentType = r.headers.get('content-type') ?? '';
+        if (!contentType.includes('application/json')) {
+          const err = new Error('Local IDP API (/api/haha/idp) is not active in this static hosting mode.') as Error & { hints?: string[] };
+          err.hints = [
+            'Run "pnpm run dev" or "pnpm run preview" locally to enable live repo scanning.',
+            'Use relative paths (e.g. "." or "../my-repo") instead of machine-specific absolute paths.',
+            'Or import a pre-generated JSON snapshot / consume the published "@intuitui-labs/haha-workbench/idp" package.',
+          ];
+          throw err;
+        }
+        const body = (await r.json()) as RepoIdpReport & { error?: string; hints?: string[] };
+        if (!r.ok) {
+          const err = new Error(body.error || `HTTP ${r.status}`) as Error & { hints?: string[] };
+          err.hints = Array.isArray(body.hints) ? body.hints : [];
+          throw err;
+        }
+        return body;
       })
       .then((data) => {
         setReport(data);
@@ -58,6 +74,16 @@ export function IdpPortalView({
       .catch((err: unknown) => {
         setReport(null);
         setError(err instanceof Error ? err.message : String(err));
+        const hints = (err as { hints?: string[] })?.hints;
+        setErrorHints(
+          Array.isArray(hints) && hints.length > 0
+            ? hints
+            : [
+                'Start the dev/preview server with "pnpm run dev" to enable /api/haha/idp.',
+                'Use a relative path like "." or "../sibling-repo" rather than a hardcoded path.',
+                'Or install/use the published "@intuitui-labs/haha-workbench/idp" export directly.',
+              ]
+        );
       })
       .finally(() => setLoading(false));
   };
@@ -86,7 +112,7 @@ export function IdpPortalView({
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center' }}>
           {presets.length > 0 && (
             <Select
-              value={presets.some((p) => p.path.toLowerCase() === repoPath.toLowerCase()) ? repoPath : ''}
+              value={presets.some((p) => p.path === repoPath) ? repoPath : ''}
               onChange={(e) => {
                 if (e.target.value) loadRepo(e.target.value);
               }}
@@ -106,7 +132,7 @@ export function IdpPortalView({
             onKeyDown={(e) => {
               if (e.key === 'Enter') loadRepo(inputPath);
             }}
-            placeholder="Path to any local repo (e.g. c:/projects/placid)"
+            placeholder="Relative path (e.g. . or ../my-repo)"
             aria-label="Target repository path"
           />
           <Button variant="primary" onClick={() => loadRepo(inputPath)} disabled={loading}>
@@ -115,7 +141,14 @@ export function IdpPortalView({
         </div>
         {error && (
           <Card tone="error" style={{ marginTop: '0.65rem' }}>
-            {error}
+            <div>{error}</div>
+            {errorHints.length > 0 && (
+              <ul className="ui-muted" style={{ margin: '0.45rem 0 0', paddingLeft: '1.2rem', fontSize: '0.82rem' }}>
+                {errorHints.map((hint, i) => (
+                  <li key={i}>{hint}</li>
+                ))}
+              </ul>
+            )}
           </Card>
         )}
       </Card>

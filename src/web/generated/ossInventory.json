@@ -1,0 +1,158 @@
+{
+  "packageName": "@intuitui-labs/haha-workbench",
+  "packageLicense": "MIT",
+  "packageVersion": "0.1.0",
+  "source": "package.json + node_modules + src/adapters/portal/vendor/",
+  "entries": [
+    {
+      "name": "@excalidraw/excalidraw",
+      "version": "0.18.1",
+      "license": "MIT",
+      "scope": "Runtime",
+      "role": "Excalidraw as a React component",
+      "url": "https://github.com/excalidraw/excalidraw/tree/master/packages/excalidraw"
+    },
+    {
+      "name": "@modelcontextprotocol/server",
+      "version": "2.6.0",
+      "license": "Apache-2.0",
+      "scope": "Runtime",
+      "role": "Model Context Protocol implementation for TypeScript - Server package",
+      "url": "https://modelcontextprotocol.io"
+    },
+    {
+      "name": "@xyflow/react",
+      "version": "13.1.0",
+      "license": "MIT",
+      "scope": "Runtime",
+      "role": "React Flow - A highly customizable React library for building node-based editors and interactive flow charts.",
+      "url": "https://reactflow.dev"
+    },
+    {
+      "name": "elkjs",
+      "version": "0.12.2",
+      "license": "EPL-2.0 OR GPL-3.0-or-later",
+      "scope": "Runtime",
+      "role": "Automatic graph layout based on Sugiyama's algorithm. Specialized for data flow diagrams and ports.",
+      "url": "https://github.com/kieler/elkjs"
+    },
+    {
+      "name": "react",
+      "version": "19.3.1",
+      "license": "MIT",
+      "scope": "Runtime",
+      "role": "React is a JavaScript library for building user interfaces.",
+      "url": "https://react.dev/"
+    },
+    {
+      "name": "react-dom",
+      "version": "19.3.1",
+      "license": "MIT",
+      "scope": "Runtime",
+      "role": "React package for working with the DOM.",
+      "url": "https://react.dev/"
+    },
+    {
+      "name": "yaml",
+      "version": "2.9.1",
+      "license": "ISC",
+      "scope": "Runtime",
+      "role": "JavaScript parser and stringifier for YAML",
+      "url": "https://eemeli.org/yaml/"
+    },
+    {
+      "name": "zod",
+      "version": "4.6.7",
+      "license": "MIT",
+      "scope": "Runtime",
+      "role": "TypeScript-first schema declaration and validation library with static type inference",
+      "url": "https://zod.dev"
+    },
+    {
+      "name": "@types/node",
+      "version": "26.6.12",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "TypeScript definitions for node",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/node"
+    },
+    {
+      "name": "@types/react",
+      "version": "19.3.4",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "TypeScript definitions for react",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react"
+    },
+    {
+      "name": "@types/react-dom",
+      "version": "19.3.0",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "TypeScript definitions for react-dom",
+      "url": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/react-dom"
+    },
+    {
+      "name": "@vitejs/plugin-react",
+      "version": "6.4.0",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "The default Vite plugin for React projects",
+      "url": "https://github.com/vitejs/vite-plugin-react/tree/main/packages/plugin-react#readme"
+    },
+    {
+      "name": "tsx",
+      "version": "4.23.16",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "TypeScript Execute (tsx): Node.js enhanced with esbuild to run TypeScript & ESM files",
+      "url": "https://tsx.hirok.io"
+    },
+    {
+      "name": "typescript",
+      "version": "7.1.2",
+      "license": "Apache-2.0",
+      "scope": "Dev / Tooling",
+      "role": "TypeScript is a language for application scale JavaScript development",
+      "url": "https://www.typescriptlang.org/"
+    },
+    {
+      "name": "vite",
+      "version": "8.4.5",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "Native-ESM powered web dev build tool",
+      "url": "https://vite.dev"
+    },
+    {
+      "name": "vitest",
+      "version": "5.1.2",
+      "license": "MIT",
+      "scope": "Dev / Tooling",
+      "role": "Next generation testing framework powered by Vite",
+      "url": "https://vitest.dev"
+    },
+    {
+      "name": "mermaid",
+      "version": "11.17.2",
+      "license": "MIT",
+      "scope": "Transitive",
+      "role": "Markdown-ish syntax for generating flowcharts, mindmaps, sequence diagrams, class diagrams, gantt charts, git graphs and more.",
+      "url": "https://github.com/mermaid-js/mermaid"
+    },
+    {
+      "name": "@excalidraw/mermaid-to-excalidraw",
+      "version": "2.2.2",
+      "license": "MIT",
+      "scope": "Transitive",
+      "role": "Mermaid to Excalidraw Diagrams"
+    },
+    {
+      "name": "Vendored Portal Bricks",
+      "version": "8 files",
+      "license": "Internal (vendored)",
+      "scope": "Vendored",
+      "role": "auditPin.js, base.css, dataTable.js, freshnessBanner.js, sidePanel.js, statsGrid.js, theme.css, typeLab.js"
+    }
+  ]
+}

@@ -220,11 +220,23 @@ Commands:
   throw new Error(`Unknown command "${cmd}". Run "haha --help".`);
 }
 
-if (process.argv[1] && import.meta.url.endsWith(path.basename(process.argv[1]))) {
-  runCli(process.argv.slice(2))
-    .then((code) => process.exit(code))
-    .catch((err: unknown) => {
-      console.error(err instanceof Error ? err.message : String(err));
-      process.exit(1);
-    });
+if (process.argv[1]) {
+  const { pathToFileURL } = await import('node:url');
+  const invokedUrl = pathToFileURL(path.resolve(process.argv[1])).href;
+  if (import.meta.url === invokedUrl) {
+    runCli(process.argv.slice(2))
+      .then((code) => process.exit(code))
+      .catch((err: unknown) => {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.error(msg);
+        if (/ENOENT|no such file/i.test(msg)) {
+          console.error('Hint: Use a relative path (e.g. ./examples/system-loop/system-loop.model.json) instead of a machine-specific absolute path.');
+          console.error('Hint: Or initialize a starter workspace with "haha init ./my-workspace".');
+        } else if (process.platform !== 'win32' && /[a-zA-Z]:[\\/]/.test(msg)) {
+          console.error(`Hint: Windows drive paths do not work on ${process.platform}. Switch to a relative path.`);
+        }
+        console.error('Hint: Published package CLI/API: @intuitui-labs/haha-workbench (run "haha --help").');
+        process.exit(1);
+      });
+  }
 }

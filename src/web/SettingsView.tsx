@@ -234,10 +234,10 @@ export function SettingsView({
             className="ui-input"
             value={defaultRepoPath}
             onChange={(e) => onChangeDefaultRepoPath(e.target.value)}
-            placeholder="c:/projects/haha-workbench"
+            placeholder=". (leave blank for current repo, or use ../sibling-repo)"
           />
           <span className="ui-muted" style={{ fontSize: '0.75rem' }}>
-            Local path and IDP path are the same folder — scanned directly by HAHA&apos;s built-in <code>/api/haha/idp</code> scanner (no external server needed).
+            Scanned directly by HAHA&apos;s built-in <code>/api/haha/idp</code> middleware (no external server needed). Prefer relative paths or set <code>HAHA_REPO_ROOTS</code> for portability.
           </span>
         </div>
 
@@ -251,8 +251,8 @@ export function SettingsView({
               onChange={onToggleObserverBanner}
             />
             <ToggleRow
-              label="Sync Audit Pin Notes to External Server (:4242)"
-              description="Optional legacy sync for C:\\x Portal (:4242). Leave OFF — HAHA works fully offline using browser localStorage."
+              label="Sync Audit Pin Notes to External Server"
+              description="Optional sync to a Portal-compatible API (configurable via VITE_PORTAL_API_BASE). Leave OFF — HAHA works fully offline using browser localStorage."
               checked={portalSync}
               onChange={onTogglePortalSync}
             />

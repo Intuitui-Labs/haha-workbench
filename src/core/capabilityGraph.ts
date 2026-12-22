@@ -207,7 +207,7 @@ export function buildHahaCapabilityGraph(input: CapabilityGraphInput): HahaDoc<G
         observerId: 'generator:buildHahaCapabilityGraph',
         versionTag: 'v0.1',
         lens: 'layered-capabilities',
-        boundaryNote: 'Reflects actual registered Workbenches, Modules, Views, Codecs, Runtimes, and MCP tools inside haha-workbench. Excludes external C:\\x LikeC4 (gurudevi.c4).',
+        boundaryNote: 'Reflects actual registered Workbenches, Modules, Views, Codecs, Runtimes, and MCP tools inside haha-workbench. Excludes external architecture repositories.',
       },
       time: { recordedAt: now },
       evidence: [

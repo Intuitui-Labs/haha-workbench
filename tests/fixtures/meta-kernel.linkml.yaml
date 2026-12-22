@@ -1,0 +1,65 @@
+id: https://intuitui.dev/linkml/meta-kernel-fixture
+name: meta-kernel
+title: Meta-Kernel Ontology (Portable Fixture)
+classes:
+  KernelModel:
+    tree_root: true
+    description: Root container holding ontological primitives.
+    attributes:
+      holons:
+        range: Holon
+        multivalued: true
+      relators:
+        range: Relator
+        multivalued: true
+  Holon:
+    description: Nested whole/part entity.
+    attributes:
+      id:
+        range: string
+      label:
+        range: string
+      status:
+        range: LifecycleState
+  Entity:
+    is_a: Holon
+    description: Concrete domain entity.
+  Stock:
+    is_a: Holon
+    description: Accumulating quantity.
+  Flow:
+    is_a: Holon
+    description: Rate connecting stocks.
+    attributes:
+      source:
+        range: Stock
+      target:
+        range: Stock
+  Relator:
+    description: First-class relation object.
+    attributes:
+      participant:
+        range: Holon
+        multivalued: true
+  KnowledgeAtom:
+    is_a: Holon
+    description: Atomic fact or constraint.
+  Ruling:
+    is_a: KnowledgeAtom
+    description: Governance decision constraining entities.
+    attributes:
+      governs:
+        range: Holon
+  ImpactEdge:
+    description: Typed directed edge between holons.
+    attributes:
+      from_holon:
+        range: Holon
+      to_holon:
+        range: Holon
+enums:
+  LifecycleState:
+    permissible_values:
+      draft:
+      active:
+      archived:

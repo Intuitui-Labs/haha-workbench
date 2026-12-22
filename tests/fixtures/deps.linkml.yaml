@@ -1,0 +1,27 @@
+id: https://intuitui.dev/linkml/deps-fixture
+name: deps
+title: Dependency Map Schema (Portable Fixture)
+classes:
+  Package:
+    description: Module or published npm package.
+    attributes:
+      name:
+        range: string
+      license:
+        range: LicenseKind
+      depends_on:
+        range: Package
+        multivalued: true
+  Workspace:
+    description: Monorepo workspace containing packages.
+    attributes:
+      packages:
+        range: Package
+        multivalued: true
+enums:
+  LicenseKind:
+    permissible_values:
+      MIT:
+      Apache-2.0:
+      EPL-2.0:
+      ISC:

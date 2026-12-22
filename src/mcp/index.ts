@@ -187,8 +187,12 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
   return server;
 }
 
-if (process.argv[1] && process.argv[1].endsWith('index.js') && process.argv[1].includes('mcp')) {
-  const server = createHahaMcpServer();
-  const transport = new StdioServerTransport();
-  void server.connect(transport);
+if (process.argv[1]) {
+  const path = await import('node:path');
+  const { pathToFileURL } = await import('node:url');
+  if (import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    const server = createHahaMcpServer();
+    const transport = new StdioServerTransport();
+    void server.connect(transport);
+  }
 }

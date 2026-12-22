@@ -91,15 +91,68 @@ function detectFrameworks(deps: RepoDepRow[], flags: { hasPyproject: boolean; ha
   return out;
 }
 
+export class RepoScanError extends Error {
+  readonly code: string;
+  readonly hints: string[];
+
+  constructor(message: string, code: string, hints: string[]) {
+    super(message);
+    this.name = 'RepoScanError';
+    this.code = code;
+    this.hints = hints;
+  }
+}
+
+const WINDOWS_DRIVE_RX = /^[a-zA-Z]:[\\/]/;
+const PUBLISHED_PKG_HINT = 'Or consume the published package API via "@intuitui-labs/haha-workbench/idp" (scanLocalRepo).';
+
+function buildPathHints(rawPath: string): string[] {
+  const hints: string[] = [];
+  if (process.platform !== 'win32' && WINDOWS_DRIVE_RX.test(rawPath)) {
+    hints.push(`"${rawPath}" looks like a Windows drive path on ${process.platform}. Use a relative path (e.g. "." or "../my-repo") or a POSIX path.`);
+  } else if (process.platform === 'win32' && rawPath.startsWith('/')) {
+    hints.push(`"${rawPath}" looks like a POSIX path on Windows. Use a relative path (e.g. "." or "..\\my-repo").`);
+  } else {
+    hints.push('Use a relative path from the workspace root (e.g. "." or "../sibling-repo") instead of a machine-specific absolute path.');
+  }
+  hints.push('Configure extra repo scan roots with the HAHA_REPO_ROOTS environment variable.');
+  hints.push(PUBLISHED_PKG_HINT);
+  return hints;
+}
+
 /**
  * Pure local IDP repository scanner — real built-in code inside HAHA Workbench.
  * Requires ZERO running external Portal server; point at any local repo path.
  */
 export async function scanLocalRepo(rawPath: string): Promise<RepoIdpReport> {
-  const repoPath = path.resolve(rawPath);
-  const stat = await fs.stat(repoPath);
+  const trimmed = rawPath.trim() || '.';
+  if (process.platform !== 'win32' && WINDOWS_DRIVE_RX.test(trimmed)) {
+    throw new RepoScanError(
+      `Unsupported Windows drive path on ${process.platform}: ${trimmed}`,
+      'UNSUPPORTED_OS_PATH',
+      buildPathHints(trimmed)
+    );
+  }
+  const repoPath = path.resolve(trimmed);
+  let stat;
+  try {
+    stat = await fs.stat(repoPath);
+  } catch {
+    throw new RepoScanError(
+      `Repository path not found: ${repoPath}`,
+      'REPO_NOT_FOUND',
+      buildPathHints(trimmed)
+    );
+  }
   if (!stat.isDirectory()) {
-    throw new Error(`Not a directory: ${repoPath}`);
+    throw new RepoScanError(
+      `Not a directory: ${repoPath}`,
+      'NOT_A_DIRECTORY',
+      [
+        'Pass the repository root directory (e.g. "."), not a file inside it.',
+        PUBLISHED_PKG_HINT,
+      ]
+    );
   }
 
   const pkg = await readJsonSafe(path.join(repoPath, 'package.json'));

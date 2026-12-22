@@ -41,7 +41,14 @@ describe('tree-shaking & zero-dep purity gate (built dist/)', () => {
       path.resolve('dist/cartridges/idp-portal'),
     ];
     for (const dir of pureDirs) {
-      const files = await listJsFiles(dir);
+      let files: string[];
+      try {
+        files = await listJsFiles(dir);
+      } catch {
+        throw new Error(
+          `Built output missing at ${path.relative(process.cwd(), dir) || dir}. Hint: run "pnpm run build:lib" before "pnpm test".`
+        );
+      }
       expect(files.length).toBeGreaterThan(0);
       for (const f of files) {
         const src = await fs.readFile(f, 'utf8');

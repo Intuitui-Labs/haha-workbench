@@ -1,0 +1,40 @@
+pack_id: sdlc-pack-fixture
+title: SDLC Pack (Portable Fixture)
+rungs:
+  - id: r_intent
+    title: Intent
+  - id: r_exec
+    title: Execution
+  - id: r_verify
+    title: Verification
+holons:
+  - id: h_spec
+    title: Specification
+    rung_id: r_intent
+  - id: h_impl
+    title: Implementation
+    rung_id: r_exec
+  - id: h_gate
+    title: Verification Gate
+    rung_id: r_verify
+relators:
+  - id: rel_traces
+    title: Traceability Link
+    participant_ids:
+      - h_spec
+      - h_impl
+atoms:
+  - id: a_portability
+    title: Cross-OS Portability
+rulings:
+  - id: rl_no_hardcode
+    title: No Machine-Specific Absolute Paths
+impact_edges:
+  - id: ie_1
+    source_id: h_spec
+    target_id: h_impl
+    edge_type: DEFINES
+  - id: ie_2
+    source_id: h_gate
+    target_id: h_impl
+    edge_type: CONSTRAINS

@@ -41,7 +41,7 @@ export class HttpPortalDataAdapter implements IPortalDataPort {
           { label: 'Portal Status', value: 'Offline' },
           { label: 'Endpoint', value: base },
         ],
-        note: `Portal unreachable (${err instanceof Error ? err.message : 'offline'}). Start Sovereign Dev Portal on :4242 or import a JSON snapshot.`,
+        note: `Portal unreachable (${err instanceof Error ? err.message : 'offline'}). Start a Portal-compatible server at ${base}, set VITE_PORTAL_API_BASE, import a JSON snapshot, or use the built-in /api/haha/idp scanner.`,
       };
     }
   }

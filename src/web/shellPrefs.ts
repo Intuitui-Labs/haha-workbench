@@ -19,7 +19,7 @@ export const DEFAULT_SHELL_PREFS: ShellPrefs = {
   bottomPanelOpen: false,
   bottomPanelHeightVh: 28,
   showObserverBanner: false,
-  defaultRepoPath: 'c:/projects/haha-workbench',
+  defaultRepoPath: '',
 };
 
 const KEY = 'haha.shellPrefs.v2';

@@ -41,6 +41,18 @@
       "types": "./dist/core/nudges.d.ts",
       "import": "./dist/core/nudges.js"
     },
+    "./workbenches": {
+      "types": "./dist/core/workbenches.d.ts",
+      "import": "./dist/core/workbenches.js"
+    },
+    "./workbenches/adapters": {
+      "types": "./dist/adapters/workbenches/ProfileAdapters.d.ts",
+      "import": "./dist/adapters/workbenches/ProfileAdapters.js"
+    },
+    "./capability-graph": {
+      "types": "./dist/core/capabilityGraph.d.ts",
+      "import": "./dist/core/capabilityGraph.js"
+    },
     "./runtime": {
       "types": "./dist/cartridges/runtime.d.ts",
       "import": "./dist/cartridges/runtime.js"
@@ -73,9 +85,29 @@
       "types": "./dist/cartridges/oscillators/index.d.ts",
       "import": "./dist/cartridges/oscillators/index.js"
     },
+    "./cartridges/ontology-dag": {
+      "types": "./dist/cartridges/ontology-dag/index.d.ts",
+      "import": "./dist/cartridges/ontology-dag/index.js"
+    },
+    "./cartridges/placid-sdlc": {
+      "types": "./dist/cartridges/placid-sdlc/index.d.ts",
+      "import": "./dist/cartridges/placid-sdlc/index.js"
+    },
+    "./cartridges/idp-portal": {
+      "types": "./dist/cartridges/idp-portal/index.d.ts",
+      "import": "./dist/cartridges/idp-portal/index.js"
+    },
+    "./idp": {
+      "types": "./dist/idp/scanRepo.d.ts",
+      "import": "./dist/idp/scanRepo.js"
+    },
     "./portal-bricks": {
       "types": "./dist/adapters/portal/index.d.ts",
       "import": "./dist/adapters/portal/index.js"
+    },
+    "./portal-data": {
+      "types": "./dist/adapters/portal/PortalDataAdapter.d.ts",
+      "import": "./dist/adapters/portal/PortalDataAdapter.js"
     },
     "./export": {
       "types": "./dist/export/htmlExport.d.ts",
@@ -91,12 +123,16 @@
     }
   },
   "scripts": {
+    "oss:generate": "node ./scripts/generate-oss-inventory.mjs",
+    "predev": "node ./scripts/generate-oss-inventory.mjs",
     "dev": "vite",
+    "prebuild": "node ./scripts/generate-oss-inventory.mjs",
     "build:web": "vite build",
     "build:lib": "tsc -p tsconfig.lib.json",
-    "build": "pnpm run build:lib && pnpm run build:web",
+    "build": "tsc -p tsconfig.lib.json && vite build",
     "preview": "vite preview",
     "check-types": "tsc --noEmit",
+    "pretest": "tsc -p tsconfig.lib.json",
     "test": "vitest run",
     "test:watch": "vitest",
     "haha": "node ./dist/cli/index.js",
@@ -113,12 +149,12 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.3.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "tsx": "^4.19.3",
-    "typescript": "^5.9.3",
+    "typescript": "^7.1.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
   },

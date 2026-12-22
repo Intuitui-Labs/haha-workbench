@@ -1,4 +1,6 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { YamlOntologyCodec } from '../src/adapters/codecs/YamlOntologyCodec.js';
 import { HttpPortalDataAdapter, StaticPortalDataAdapter } from '../src/adapters/portal/PortalDataAdapter.js';
@@ -11,11 +13,15 @@ import { buildHahaCapabilityGraph } from '../src/core/capabilityGraph.js';
 import { createDefaultRegistry } from '../src/cartridges/runtime.js';
 import type { AnyHahaDoc, GraphPayload } from '../src/core/payloads.js';
 
+const THIS_DIR = path.dirname(fileURLToPath(import.meta.url));
+const FIXTURES_DIR = path.join(THIS_DIR, 'fixtures');
+const REPO_ROOT = path.resolve(THIS_DIR, '..');
+
 describe('Plan 03: YAML ontology codec, encapsulation rollup & cycle detection', () => {
   const codec = new YamlOntologyCodec();
 
-  it('decodes real LinkML schema (placid/ontology/meta-kernel.linkml.yaml)', async () => {
-    const raw = await fs.readFile('C:/projects/placid/ontology/meta-kernel.linkml.yaml', 'utf8');
+  it('decodes LinkML meta-kernel schema fixture', async () => {
+    const raw = await fs.readFile(path.join(FIXTURES_DIR, 'meta-kernel.linkml.yaml'), 'utf8');
     const doc = codec.decode(raw, { originPath: 'meta-kernel.linkml.yaml' });
     expect(doc.payload.kind).toBe('graph');
     if (doc.payload.kind === 'graph') {
@@ -25,8 +31,8 @@ describe('Plan 03: YAML ontology codec, encapsulation rollup & cycle detection',
     }
   });
 
-  it('decodes real Meta-Atlas Pack YAML (placid/ontology/packs/sdlc/sdlc.pack.yaml)', async () => {
-    const raw = await fs.readFile('C:/projects/placid/ontology/packs/sdlc/sdlc.pack.yaml', 'utf8');
+  it('decodes Meta-Atlas Pack YAML fixture', async () => {
+    const raw = await fs.readFile(path.join(FIXTURES_DIR, 'sdlc.pack.yaml'), 'utf8');
     const doc = codec.decode(raw, { originPath: 'sdlc.pack.yaml' });
     expect(doc.payload.kind).toBe('graph');
     if (doc.payload.kind === 'graph') {
@@ -35,8 +41,8 @@ describe('Plan 03: YAML ontology codec, encapsulation rollup & cycle detection',
     }
   });
 
-  it('decodes real C:/x LinkML schema (deps.linkml.yaml)', async () => {
-    const raw = await fs.readFile('C:/x/docs/architecture/ontology/deps.linkml.yaml', 'utf8');
+  it('decodes deps LinkML schema fixture', async () => {
+    const raw = await fs.readFile(path.join(FIXTURES_DIR, 'deps.linkml.yaml'), 'utf8');
     const doc = codec.decode(raw, { originPath: 'deps.linkml.yaml' });
     expect(doc.payload.kind).toBe('graph');
     if (doc.payload.kind === 'graph') {
@@ -147,8 +153,8 @@ describe('Plan 02: composable workbenches, blast radius & Portal data port', () 
     expect(offline.note).toContain('Portal unreachable');
   });
 
-  it('scanLocalRepo scans real local repos directly with ZERO external server', async () => {
-    const report = await scanLocalRepo('c:/projects/haha-workbench');
+  it('scanLocalRepo scans the current repo directly with ZERO external server', async () => {
+    const report = await scanLocalRepo(REPO_ROOT);
     expect(report.name).toBe('@intuitui-labs/haha-workbench');
     expect(report.hasPortalConfig).toBe(true);
     expect(report.deps.length).toBeGreaterThan(5);

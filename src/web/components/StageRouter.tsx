@@ -1,0 +1,190 @@
+import type { DocDiff } from '../../core/diff.js';
+import type { LayoutDoc } from '../../core/envelope.js';
+import {
+  isFieldDoc,
+  isGraphDoc,
+  type AnyHahaDoc,
+  type GraphEdge,
+  type GraphNode,
+} from '../../core/payloads.js';
+import type { WorkbenchViewId } from '../../core/workbenches.js';
+import type { DesignConfig } from '../designTokens.js';
+import { DrawView } from '../DrawView.js';
+import { FieldSimView } from '../FieldSimView.js';
+import { GraphView } from '../GraphView.js';
+import { IdpPortalView } from '../IdpPortalView.js';
+import { MatrixTableView } from '../MatrixTableView.js';
+import { OssLicensesView } from '../OssLicensesView.js';
+import { SettingsView } from '../SettingsView.js';
+import { CloseIcon } from './Icons.js';
+import { JsonTreeView } from './JsonTreeView.js';
+import type { ActiveStageView } from './TopBar.js';
+import { Button, Card } from './ui.js';
+
+export function StageRouter({
+  view,
+  defaultView,
+  doc,
+  layout,
+  selectedIds,
+  nudgeCounts,
+  direction,
+  docDiff,
+  removedNodes,
+  removedEdges,
+  showDiff,
+  qcaActive,
+  oscActive,
+  resolvedTheme,
+  design,
+  showObserverBanner,
+  headerCollapsed,
+  portalSync,
+  defaultRepoPath,
+  onUpdateDesign,
+  onToggleObserverBanner,
+  onToggleHeaderCollapsed,
+  onTogglePortalSync,
+  onChangeDefaultRepoPath,
+  onChangeView,
+  onToggleDiff,
+  onToggleDirection,
+  onSelect,
+  onNodeMoved,
+  onToggleTableCell,
+  onOpenIdpSample,
+}: {
+  view: ActiveStageView;
+  defaultView: WorkbenchViewId;
+  doc: AnyHahaDoc;
+  layout: LayoutDoc;
+  selectedIds: string[];
+  nudgeCounts: Record<string, number>;
+  direction: 'RIGHT' | 'DOWN';
+  docDiff: DocDiff;
+  removedNodes: GraphNode[];
+  removedEdges: GraphEdge[];
+  showDiff: boolean;
+  qcaActive: boolean;
+  oscActive: boolean;
+  resolvedTheme: 'light' | 'dark';
+  design: DesignConfig;
+  showObserverBanner: boolean;
+  headerCollapsed: boolean;
+  portalSync: boolean;
+  defaultRepoPath: string;
+  onUpdateDesign: (patch: Partial<DesignConfig>) => void;
+  onToggleObserverBanner: () => void;
+  onToggleHeaderCollapsed: () => void;
+  onTogglePortalSync: () => void;
+  onChangeDefaultRepoPath: (path: string) => void;
+  onChangeView: (view: ActiveStageView) => void;
+  onToggleDiff: () => void;
+  onToggleDirection: () => void;
+  onSelect: (ids: string[], type: 'node' | 'edge' | 'row' | 'entity') => void;
+  onNodeMoved: (nodeId: string, x: number, y: number) => void;
+  onToggleTableCell: (rowId: string, colKey: string, nextValue: number) => void;
+  onOpenIdpSample: (id: string) => void;
+}) {
+  return (
+    <section className="haha-stage">
+      {showObserverBanner && view !== 'settings' && view !== 'oss' && doc.envelope.observer && (
+        <div className="haha-observer-banner">
+          <div className="haha-observer-chip">
+            <strong>Observer ({doc.envelope.observer.versionTag ?? 'v1'})</strong>:{' '}
+            <code>{doc.envelope.observer.observerId}</code>
+            {doc.envelope.observer.lens ? ` · ${doc.envelope.observer.lens}` : ''}
+          </div>
+          <Button variant="icon" onClick={onToggleObserverBanner} aria-label="Hide observer banner">
+            <CloseIcon size={14} />
+          </Button>
+        </div>
+      )}
+
+      {view === 'settings' && (
+        <SettingsView
+          design={design}
+          onUpdateDesign={onUpdateDesign}
+          showObserverBanner={showObserverBanner}
+          onToggleObserverBanner={onToggleObserverBanner}
+          headerCollapsed={headerCollapsed}
+          onToggleHeaderCollapsed={onToggleHeaderCollapsed}
+          portalSync={portalSync}
+          onTogglePortalSync={onTogglePortalSync}
+          defaultRepoPath={defaultRepoPath}
+          onChangeDefaultRepoPath={onChangeDefaultRepoPath}
+          onClose={() => onChangeView(defaultView)}
+        />
+      )}
+
+      {view === 'oss' && (
+        <OssLicensesView onClose={() => onChangeView(defaultView)} />
+      )}
+
+      {view === 'graph' && isGraphDoc(doc) && (
+        <GraphView
+          graph={doc.payload}
+          layout={layout}
+          selectedIds={selectedIds}
+          nudgeCounts={nudgeCounts}
+          direction={direction}
+          diff={docDiff}
+          removedNodes={removedNodes}
+          removedEdges={removedEdges}
+          showDiff={showDiff}
+          onToggleDiff={onToggleDiff}
+          onToggleDirection={onToggleDirection}
+          onSelect={(ids, t) => onSelect(ids, t)}
+          onNodeMoved={onNodeMoved}
+          onSwitchToMatrix={() => onChangeView('matrix')}
+        />
+      )}
+
+      {view === 'graph' && !isGraphDoc(doc) && (
+        <div className="haha-table-wrap">
+          <Card>
+            Current item is <code>{doc.envelope.kind}</code>. Open{' '}
+            <Button variant="primary" onClick={() => onChangeView(isFieldDoc(doc) ? 'field' : 'matrix')}>
+              {isFieldDoc(doc) ? 'Field/Sim' : 'Matrix/Table'}
+            </Button>.
+          </Card>
+        </div>
+      )}
+
+      {view === 'draw' && <DrawView artifactId={doc.envelope.id} theme={resolvedTheme} />}
+
+      {view === 'matrix' && (
+        <MatrixTableView
+          doc={doc}
+          qcaEnabled={qcaActive}
+          selectedIds={selectedIds}
+          onSelect={(ids, t) => onSelect(ids, t)}
+          onToggleTableCell={onToggleTableCell}
+        />
+      )}
+
+      {view === 'field' && isFieldDoc(doc) && (
+        <FieldSimView
+          field={doc.payload}
+          oscEnabled={oscActive}
+          onSelect={(ids) => onSelect(ids, 'entity')}
+        />
+      )}
+
+      {view === 'field' && !isFieldDoc(doc) && (
+        <div className="haha-table-wrap">
+          <Card>Select the Kuramoto Ring item to run live RK4 dynamics.</Card>
+        </div>
+      )}
+
+      {view === 'idp' && (
+        <IdpPortalView
+          defaultRepoPath={defaultRepoPath}
+          onOpenSample={onOpenIdpSample}
+        />
+      )}
+
+      {view === 'json' && <JsonTreeView data={doc} title={`${doc.envelope.title} — JSON`} />}
+    </section>
+  );
+}
