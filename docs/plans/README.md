@@ -56,12 +56,22 @@ flowchart LR
   - UI: **`Atlas`** default tab on every workbench's **`ℹ`** button (`AtlasBrowser.tsx` + `DocsPanel.tsx`) + `Ctrl+K` Atlas search.
   - Markdown archive: [`docs/atlas/README.md`](../atlas/README.md), [`strength-ladders.md`](../atlas/strength-ladders.md), [`domains-and-formats.md`](../atlas/domains-and-formats.md).
 
+- **Layer M `CUE v0.18.1` schema & dual-port L4 checks pushed (`9334f53` on top of `6f1fdaa`):**
+  - Rebased onto `6f1fdaa` (`TypeScript 7.1.2`, split `App.tsx`, dynamic `ossInventory.json`, CI workflow, portable `tests/plans.test.ts`). All **5/5 test files / 30/30 tests** green.
+  - Dual-port `IArchRulePort` verified side-by-side: `archunit@2.6.0` (4368 ms) vs. `dependency-cruiser@18.9.1` (1116 ms), 4/4 rules agreed, 0 violations.
+- **Disjoint terminology locked & ontology completeness gate added (pending atomic commits):**
+  - Separated **`IndexingDepth` (`D1–D5`, max 5)** vs. **`VerificationTier` (`V0–V4+`)** vs. **`ArchitectureLayer` (`L0–L3`)** vs. **`WorkLayer` (`M` / `I`)**.
+  - Canonical **`IDP = Internal Developer Platform`** applied across `workbenches.ts`, `INTENT.md`, `README.md`, and `atlas.cue`.
+  - Bidirectional completeness gate (`tests/ontology.completeness.test.ts`) fails loudly if any core module, port, cartridge, workbench, web view/component, package dep/devDep, or forbidden stale term falls outside `ontology/atlas.cue`.
+  - Canonical HAHA canvas model (`examples/terminology-and-ontology-map/`) visualizes the drift fix, `D1–D5` skeleton, and built verification stack.
+
 ### Remaining Items (Pull On Demand — One Clean Layer at a Time)
 1. **Common corporate & OSS export codecs (`ICodecPort`):** `.csv` / `.xlsx` export for `TablePayload` (matrices, QCA, inventories, `openeval`), plus vector `.svg` / `.pdf` snapshot export and optional `.drawio` / `.bpmn` / `.geojson` / `.jsonld` (`olca-schema`) adapters as real workflows demand them.
 2. **Atlas CLI & MCP surface:** `haha atlas` command + `haha_atlas_lookup` MCP tool so agents check strength ladders & precautions mid-turn automatically; optional external reference URLs per entry and user-editable local overlay JSON.
-3. **Cross-platform test fixtures:** [`tests/plans.test.ts`](../../tests/plans.test.ts) still reads 3 hardcoded Windows `C:/projects/...` / `C:/x/...` paths — replace or guard with repo-local fixtures / `it.skipIf(!exists)` so full `pnpm test` passes cleanly on Linux/CI.
-4. **Live browser visual check:** Verify the new **`Atlas`** tab (domain pills, level filter, scope toggle, collapsible sections, `Ctrl+K` jump, dark/light/print skins) visually in the dev server.
-5. **Placid & `Intuitui-Labs` integrations (incremental, never all at once):**
+3. **Install `cue` in GitHub Actions CI (`.github/workflows/ci.yml`):** Wire `CUE v0.18.1` binary install so `tests/ontology.completeness.test.ts` runs unconditionally on both `ubuntu-latest` and `windows-latest`.
+4. **Full Layer I `atlas.ts` + `envelope.ts` alignment:** Align `src/core/atlas.ts` and `AtlasBrowser.tsx` with `ontology/atlas.cue`'s 6 disjoint kinds (`dimension`, `lens`, `domain`, `research_context`, `workbench`, `entry`), `runtimeDeps`, `surfaces`, `role`, `rationaleStatus`, and add optional temporal facets to `src/core/envelope.ts`.
+5. **Live browser visual check:** Verify the **`Atlas`** tab and new **`terminology-and-ontology-map`** canvas visually in the dev server.
+6. **Placid & `Intuitui-Labs` integrations (incremental, never all at once):**
    - Continue **`placid`** properly layer-by-layer (meta ≠ implementation pass).
    - Connect sibling repos only via thin JSON/CSS/codec contracts when pulled by an active workflow: `openeval` (Evaluation/MCDA), `lk-edu-geo` (SL edu geo), `a11y-gate` (skin APCA/CVD check), `editorial` + `intuitui-web` (publishing), `form-builder` (schema forms), `anavaratha` (syntropy systems research), `rn-terrain` (RN vitality), `trube-art` (shaders/visual surfaces).
-6. **Optional heavy-math / OSS sidecars & deferred layers:** Python sidecar (`scipy` STAN reconciliation, `geopandas`, isolated AGPL `pm4py` OCEL 2.0), `BondGraphTools` / `BondGraphs.jl`, `MapLibre + deck.gl + DuckDB-Wasm` bitemporal geo cartridge, `Yjs`/`Hocuspocus`/`PWA`/`Capacitor` *only* when live multi-device sync or real multi-human collaboration is actually needed.
+7. **Optional heavy-math / OSS sidecars & deferred layers:** Python sidecar (`scipy` STAN reconciliation, `geopandas`, isolated AGPL `pm4py` OCEL 2.0), `BondGraphTools` / `BondGraphs.jl`, `MapLibre + deck.gl + DuckDB-Wasm` bitemporal geo cartridge, `Yjs`/`Hocuspocus`/`PWA`/`Capacitor` *only* when live multi-device sync or real multi-human collaboration is actually needed.

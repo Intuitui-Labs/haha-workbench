@@ -10,7 +10,7 @@
 
 Across your local projects, the same pattern keeps reappearing:
 - **Placid** was the *SDLC roles & software-factory* instance.
-- **Sovereign Dev Portal (`C:\x:4242`)** is the *Internal Developer Portal (IDP)* instance.
+- **Sovereign Dev Portal (`C:\x:4242`)** is a read-only *Portal* UI surface inside the **Internal Developer Platform (IDP)** instance.
 - **Theory Workbench / new math work (set theory, QCA)** are *formal-reasoning & runnable-model* instances.
 - **One-off HTML dashboards** (`strategy_dashboard.html`, `rn-terrain/DASHBOARD.html`, `PACKAGES.html`, specimen pages) were *quick-look* instances.
 

@@ -271,6 +271,27 @@ flowchart TD
 
 ---
 
+### Milestone — "Max 5 Levels" Terminology Drift Catch, Post-Rebase `TS 7.1.2`, & Non-Partial Ontology Invariant (`2026-12-22`)
+
+**Live Drift Caught by User (Anchoring + Word Collision):**
+- Earlier `docs/atlas/meta-verification-arena.md` misread the user's **"max 5 levels"** rule as *5 tiers of meta-verification tools*.
+- **User's actual meaning (verbatim intent):** *"the 5 layers I mentioned is not about tools or whatever but anything you gonna search or think for any domain indexing things i said I need exhaustive full domain then that's where I said max 5 levels"* — i.e., a **universal domain-indexing taxonomy depth cap (`D1–D5`)** across *any* domain.
+- **Root cause:** The word `"level"` / `"layer"` silently collided across **four disjoint axes**:
+  1. **`IndexingDepth` (`D1–D5`, max 5):** Universal domain taxonomy depth (`D1` Domain/Arena → `D2` Sub-discipline/Problem Family → `D3` Standard/Paradigm/Method → `D4` Tool/Format/Language/Spec → `D5` Variant/Surface/Binding/Version). Beyond `D5`, split into orthogonal facets (`Time`, `Space`, `Observer`, `Confidence`, `Scale`, `License`, `Runtime`) or release churn over `recorded_time` — never `D6+`.
+  2. **`VerificationTier` (`V0–V4+`):** What a verification/schema tool proves (`V0` ground code/tests → `V1` static arch/hygiene → `V2` closed-world schema `CUE` → `V3` open-world semantic inference/traceability → `V4` bounded model checking → `V4+` theorem proving). Renamed from `L0–L4` to stop colliding with `D1–D5` and `L0–L3`.
+  3. **`ArchitectureLayer` (`L0–L3`):** HAHA Workbench's own software stack layers (`L0` Core & Ports → `L1` Workbenches → `L2` Cartridges/Modules → `L3` Capabilities).
+  4. **`WorkLayer` (`Layer M` vs. `Layer I`):** Process separation between Meta/Ontology specification (`M`) and Implementation (`I`).
+
+**Reasoning on Non-Partial Ontology Invariant (*"nothing can go beyond it; if so, ontology is partial and fails"*):**
+- **Holds & MUST fail loudly** for every *architectural & conceptual unit*: `src/core/*.ts`, `src/ports/*.ts`, `src/cartridges/*/`, `BUILTIN_WORKBENCH_PROFILES`, `src/web/*View.tsx`, `src/web/components/*.tsx`, direct `package.json` `dependencies` + `devDependencies`, and forbidden canonical term drift (`"Internal Developer Portal"` / `"IDP (Portal)"`). If any exists without a declaration in `ontology/atlas.cue`, the completeness gate fails and names the missing unit.
+- **Explicit non-claim (avoiding 1:1 AST bloat):** Does *not* duplicate individual CSS rules, local helper variables, or JSX lines inside `atlas.cue`.
+
+**Live Repo Reality After Rebase (`6f1fdaa` → `9334f53` pushed to `origin/main`):**
+- Rebased cleanly onto `6f1fdaa` (split `App.tsx` into `TopBar`/`StageRouter`/`TrayPanel`/`MenuDrawer`/`SidePanelHost`/`buildSearchItems`, dynamic `ossInventory.json`, portable `tests/fixtures/`, `.github/workflows/ci.yml`, `tests/plans.test.ts` fixed).
+- **`TypeScript 7.1.2`** active in repo and green with `archunit@2.6.0` (4368 ms) and `dependency-cruiser@18.9.1` (1116 ms) — 4/4 rules agreed, 5/5 test files / 30/30 tests passing.
+
+---
+
 ## Complete Artifact Index
 
 1. [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md) — Standards funnel + `WasteFlow IR` + **SORTYARD** design system

@@ -15,6 +15,9 @@
 - [x] **Hardcoded Windows paths removed** — zero `c:/` / `C:\` matches remain in `src/` or `tests/`; portable sanitized YAML fixtures in `tests/fixtures/`; dynamic sibling discovery + `HAHA_REPO_ROOTS` in `repoApiPlugin.ts`; configurable `VITE_PORTAL_API_BASE` in `App.tsx`.
 - [x] **Actionable error hints** — `RepoScanError` (`UNSUPPORTED_OS_PATH`, `REPO_NOT_FOUND`, `NOT_A_DIRECTORY`), structured `{ error, code, hints }` API responses, static-hosting fallback hints in `IdpPortalView.tsx`, CLI relative-path / published-package hints, `PortalDataAdapter` offline hint, `purity.test.ts` missing-`dist/` hint.
 - [x] **Dynamic OSS license inventory** — `scripts/generate-oss-inventory.mjs` generates deterministic `src/web/generated/ossInventory.json` (19 entries) wired to `oss:generate`, `predev`, and `prebuild`; `OssLicensesView.tsx` has zero hardcoded versions/licenses; `PROVENANCE.md` documents all 8 vendored files.
+- [x] **Reference Atlas v1, `CUE v0.18.1` Layer M schema & dual-port L4 arch checks (`9334f53`)** — `src/core/atlas.ts` + `AtlasBrowser.tsx` + `ontology/atlas.cue` + zero-dep `IArchRulePort` verified with both `archunit@2.6.0` (4368 ms) and `dependency-cruiser@18.9.1` (1116 ms), 4/4 agreement, 30/30 tests passing on TS `7.1.2`.
+- [ ] **Install `cue v0.18.1` in `.github/workflows/ci.yml`** so `tests/ontology.completeness.test.ts` runs unconditionally in CI across Linux/Windows (not just locally).
+- [ ] **Align `src/core/atlas.ts` & `src/core/envelope.ts` to `ontology/atlas.cue` v0.3.0** (6 disjoint kinds, `runtimeDeps`, `surfaces`, `role`, `rationaleStatus`, and optional temporal facets).
 
 ---
 

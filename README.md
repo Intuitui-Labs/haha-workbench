@@ -43,7 +43,7 @@ Generated directly from code via [`buildHahaCapabilityGraph()`](src/core/capabil
 | Level | Layer | Contents |
 | :--- | :--- | :--- |
 | **L0** | **Core & Ports** *(0 runtime deps)* | `ArtifactEnvelope` (`Graph` / `Table` / `Field`), `ISchemaValidator` (Standard Schema v1), `IStoragePort`, `ILayoutPort`, `ICodecPort`, `IRuntimePort`, `applyPatchBatch` + `inverseOps`, `diffDocs`, `nudges` |
-| **L1** | **Workbenches** *(5 header profiles)* | `Canvas`, `Math & Sets`, `Ontology`, `IDP (Portal)`, `Placid (SDLC)` |
+| **L1** | **Workbenches** *(5 header profiles)* | `Canvas`, `Math & Sets`, `Ontology`, `IDP (Platform)`, `Placid (SDLC)` |
 | **L2** | **Modules** *(7 pluggable modules)* | `generic`, `cybernetics-frame`, `qca-sets`, `oscillators`, `ontology-dag`, `placid-sdlc`, `idp-portal` |
 | **L3** | **Capabilities** | **Views:** `graph`, `draw`, `matrix/dsm`, `field`, `idp`, `json` · **Codecs:** `haha-json`, `json-canvas`, `mermaid`, `yaml-ontology`, `placid-import`, `table-json` · **Runtimes:** `qca-sets` (csQCA), `oscillators` (RK4 Kuramoto) · **MCP tools** |
 | **Shell** | **UI & Agent Spine** | `TopBar` · `StageRouter` · `TrayPanel` · `MenuDrawer` · `SidePanelHost` · `Search… (Ctrl+K)` · inline WYSIWYG `DocsPanel` · `Global Settings` · `AuditPin` (`owner`/`agent`) · Local Repo Scanner (`/api/haha/idp`) · dynamic `OSS & Licenses` · `haha` CLI · `haha-mcp` · HTML snapshot export |
