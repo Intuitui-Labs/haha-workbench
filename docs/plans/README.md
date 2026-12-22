@@ -43,3 +43,25 @@ flowchart LR
 - **Next Plan 03**: gives **Ontology** and **Placid** real hierarchical rendering, YAML/LinkML ingestion, variable level sizes, and directed asymmetric edges before bundling them into Workbench Profiles.
 - **Then Plan 02**: introduces declarative `WorkbenchProfile` configs + multi-select composition inside `☰` menu, wiring **real** implementations for all 5 workbenches (Canvas, Math & Sets, Ontology, IDP, Placid).
 - **Then Plan 04**: migrates the 8 measured standalone HTML dashboards into JSON-backed HAHA codecs/views and retires the old HTML dumps cleanly.
+
+---
+
+## 4. Notes & Remaining Work (`2026-12-22`)
+
+### Shipped Since Initial Plans
+- **Placid lesson & scope corrected in [INTENT.md](../INTENT.md):** Placid stalled from execution discipline across layers (hurried work, weak design, clumsy skills, lower-tier models, running meta + doing layers simultaneously), **not** over-consolidation — Placid stays on the roadmap to build properly over time. Current operating scope is **solo + agents** (no public sharing/multiplayer yet) with context-appropriate exports to common corporate & OSS formats.
+- **Chronicle updated:** Turns 15–18 (incl. the *"Isomorphism vs. Functor"* precaution) appended verbatim to [conversation_chronicle.md](../history/conversation_chronicle.md).
+- **3-Axis Reference Atlas shipped (`Domain × Workbench × Level`, zero deps in core):**
+  - Core data & query helpers: [`src/core/atlas.ts`](../../src/core/atlas.ts) (`general` default + 10 specialist domains covering all seed/waste docs, chronicle threads, and all 11 live `Intuitui-Labs` repos).
+  - UI: **`Atlas`** default tab on every workbench's **`ℹ`** button (`AtlasBrowser.tsx` + `DocsPanel.tsx`) + `Ctrl+K` Atlas search.
+  - Markdown archive: [`docs/atlas/README.md`](../atlas/README.md), [`strength-ladders.md`](../atlas/strength-ladders.md), [`domains-and-formats.md`](../atlas/domains-and-formats.md).
+
+### Remaining Items (Pull On Demand — One Clean Layer at a Time)
+1. **Common corporate & OSS export codecs (`ICodecPort`):** `.csv` / `.xlsx` export for `TablePayload` (matrices, QCA, inventories, `openeval`), plus vector `.svg` / `.pdf` snapshot export and optional `.drawio` / `.bpmn` / `.geojson` / `.jsonld` (`olca-schema`) adapters as real workflows demand them.
+2. **Atlas CLI & MCP surface:** `haha atlas` command + `haha_atlas_lookup` MCP tool so agents check strength ladders & precautions mid-turn automatically; optional external reference URLs per entry and user-editable local overlay JSON.
+3. **Cross-platform test fixtures:** [`tests/plans.test.ts`](../../tests/plans.test.ts) still reads 3 hardcoded Windows `C:/projects/...` / `C:/x/...` paths — replace or guard with repo-local fixtures / `it.skipIf(!exists)` so full `pnpm test` passes cleanly on Linux/CI.
+4. **Live browser visual check:** Verify the new **`Atlas`** tab (domain pills, level filter, scope toggle, collapsible sections, `Ctrl+K` jump, dark/light/print skins) visually in the dev server.
+5. **Placid & `Intuitui-Labs` integrations (incremental, never all at once):**
+   - Continue **`placid`** properly layer-by-layer (meta ≠ implementation pass).
+   - Connect sibling repos only via thin JSON/CSS/codec contracts when pulled by an active workflow: `openeval` (Evaluation/MCDA), `lk-edu-geo` (SL edu geo), `a11y-gate` (skin APCA/CVD check), `editorial` + `intuitui-web` (publishing), `form-builder` (schema forms), `anavaratha` (syntropy systems research), `rn-terrain` (RN vitality), `trube-art` (shaders/visual surfaces).
+6. **Optional heavy-math / OSS sidecars & deferred layers:** Python sidecar (`scipy` STAN reconciliation, `geopandas`, isolated AGPL `pm4py` OCEL 2.0), `BondGraphTools` / `BondGraphs.jl`, `MapLibre + deck.gl + DuckDB-Wasm` bitemporal geo cartridge, `Yjs`/`Hocuspocus`/`PWA`/`Capacitor` *only* when live multi-device sync or real multi-human collaboration is actually needed.

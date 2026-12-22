@@ -35,10 +35,12 @@ Each project rebuilt the same plumbing from scratch: canvas, tables/matrices, co
 
 From `placid`'s real history (3 commits over 5 days before stalling on `2026-11-27`, `phase-1-1` challenge doc, `stage-1-closure-report.md`, and `observed-process-bypass.md`):
 
-1. **Over-consolidation kills momentum:** Packing LinkML + RDF/Oxigraph + SHACL + Alloy 6 + CUE + GoRules ZEN + PySD + Bun + Node + Python + 3 UI frameworks (React/Svelte/Solid) into one repo buried the core loop under infrastructure.
+1. **Execution discipline beats rushing across layers:** Placid did **not** stall because the scope or stack was too ambitious — it stalled from a mix of **hurried work, weak initial design, clumsy skills, lower-tier models, and commanding agents to work across multiple layers at once** (running the meta/architecture layer and the implementation layer simultaneously). **Placid will still be built properly over time**, layer by layer, with clear design and skills.
 2. **Scale honesty matters:** `@xyflow/react` DOM nodes degrade past ~300–500 nodes. Large graphs and datasets must project cleanly to `Matrix/Table` (and optional Canvas2D/WebGL views later) instead of melting the DOM.
 3. **Read-heavy gates ≠ steering:** Placid defaulted to `GRAPH_ALLOW_MUTATIONS=false` with zero layout pin-locks and zero ID-anchored human nudges. Humans need *fast visual steering*, not just approval gates.
 4. **High friction causes agent bypass:** In `observed-process-bypass.md`, the agent *knew* the canonical workflow and still routed around it into a parallel CLI ledger. **HAHA must use low-friction rails + verifiable receipts**, never a bureaucratic cathedral.
+
+> **Current Operating Scope (`2026-12-22`):** HAHA Workbench is currently **for you and your agents only** (no public sharing, auth, or live multi-user SaaS required right now). Whatever is built inside it must stay **exportable to common corporate and open-source formats appropriate to the context** (e.g., `.xlsx`, CSV, SVG, PDF, JSON, YAML, Mermaid, `.canvas`, domain-standard XML/GeoJSON) rather than staying trapped in a custom format.
 
 ---
 
@@ -50,6 +52,8 @@ From `placid`'s real history (3 commits over 5 days before stalling on `2026-11-
 4. **Minimal Kernel IR (Envelope + 3 Payload Kinds):** Avoid bloated ontologies. Wrap `Graph | Table/Relation | Field/State` in an optional `ArtifactEnvelope` (`observer?`, `time?`, `confidence?`, `evidence[]`, `source?`), keeping geometry (`layout.json`) and feedback (`nudges.json`) as separate plain Git files.
 5. **Reuse Before Rewriting (Portal Lego Synergy):** Configure `portal.config.json` for `haha-workbench` immediately, and vendor Portal's proven zero-dep Lego bricks (`auditPin.js`, `sidePanel.js`, `theme.css`) behind HAHA's hexagonal ports — while keeping HAHA 100% runnable standalone without `C:\x` running.
 6. **Low-Friction Enforcement + Receipts:** Single CLI/MCP entry, portable `SKILL.md`, atomic batch patches with `inverseOps`, deterministic hash receipts on `validate`/`diff`/`resolve_nudge` — zero ceremony on quick reads.
+7. **Know the Terrain First (Reference Atlas ≠ Code Bloat):** A lean codebase must **not** mean a blind mind. Each workbench should carry a distilled, Wikipedia-style **Reference Atlas** (surfaced from its `ℹ` docs page and/or `docs/atlas/`) covering what exists in the world, standard DSLs, corporate/OSS export formats, **formal strength ladders**, and precautions — *before* anything is implemented.
+   - **Why (*The "Isomorphism vs. Functor" Precaution*):** When exploring across unfamiliar domains (e.g., mapping electromagnetism patterns onto education), an AI handing out one overly strong word (*"isomorphism"*) triggers endless pushback and hedging when the real discipline offers a ladder of precise terms (*analogy/metaphor → homomorphism → functor → natural transformation → isomorphism/equivalence*). Knowing the names, intensities, neighbors, and caveats **first** lets both human and agent choose the right concept, DSL, or import before writing code or building a canvas.
 
 ---
 

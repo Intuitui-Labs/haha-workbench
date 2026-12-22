@@ -77,7 +77,8 @@ Generated dynamically from `package.json`, installed `node_modules/**/package.js
 | File | Purpose |
 | :--- | :--- |
 | [docs/REMAINING_CHECKLIST.md](docs/REMAINING_CHECKLIST.md) | **Prioritized remaining-work checklist** (P1–P3 + rationale + intentional non-goals) |
-| [docs/INTENT.md](docs/INTENT.md) | Ratified intent, Placid autopsy lessons, and non-negotiable principles |
+| [docs/INTENT.md](docs/INTENT.md) | Ratified intent, Placid execution lessons, solo+exports scope, and Reference Atlas principle |
+| [docs/atlas/README.md](docs/atlas/README.md) | **Reference Atlas (`Domain × Workbench × Level`):** `general` default, strength ladders, corporate/OSS formats & precautions |
 | [docs/implementation_plan.md](docs/implementation_plan.md) | v0.1 hexagonal build spec |
 | [docs/plans/README.md](docs/plans/README.md) | **Multi-plan roadmap (Plans 01–04):** viewport/collapse, composable workbenches, YAML ontology DAG, dashboard unification |
 | [docs/ikea_modular_cybernetic_workbench.md](docs/ikea_modular_cybernetic_workbench.md) | Early universal primitives & detachable module notes |

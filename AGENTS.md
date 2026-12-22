@@ -1,0 +1,30 @@
+---
+description: Universal stake-gated recursive task discipline plus HAHA Workbench core invariants.
+---
+
+# Universal Recursive Task Discipline
+
+Match depth to stakes — never apply heavy ceremony to trivial edits, and never rush load-bearing decisions.
+
+## Stake Gate
+- **Depth 0 (trivial / reversible):** Act directly. Zero meta-ceremony.
+- **Depth 1 (standard feature / fix / analysis):** Decompose the task, verify key assumptions against reality, execute one clean slice, and run an executable check.
+- **Depth 2 (load-bearing / cross-domain / irreversible / persistent rules):** Run the full 7-step operator below, then audit your own method/proposal once before executing.
+
+## The 7-Step Operator
+1. **Decompose:** Name the distinct layers/jobs and their disjoint kinds before acting. Do not force one answer or tool to cover unrelated jobs.
+2. **Check Anchoring:** Ask whether the chosen word, frame, or tool actually fits the problem — or was merely nearby, familiar, or convenient.
+3. **Survey Current Reality:** Verify live state (existing files, current tool versions, maturity, licenses, neighboring stronger/weaker terms) instead of relying on memory or habit.
+4. **Earn Every Claim:** State why chosen, what it does **not** claim, what it is distinguished from, and mark unreviewed items explicitly as `unverified` / `unverified_seed` — never fabricate justifications.
+5. **Compare Empirically When Overlapping:** When two credible options compete on a load-bearing choice, test both side-by-side (e.g., behind a clean seam/port) and report agreements and disagreements.
+6. **Make Drift Fail Loudly:** Enforce critical invariants with runnable tests, schemas, or counterexamples rather than prose rules alone.
+7. **Audit Once & Ground:** Apply steps 1–6 to your own plan or rule itself (did it over-narrow, bloat, duplicate, or miss a layer?). Stop recursing as soon as another level yields no new testable distinction — return to concrete execution or human review.
+
+---
+
+## HAHA Workbench Specifics
+- **Disjoint kinds:** Never flatten `CrossCuttingDimension` (`Time`, `Space`, `Observer`, `Confidence`, `Scale`), `DisciplineLens`, `ApplicationDomain`, `ResearchContext`, `WorkbenchProjection`, and `ExecutionRuntime`/`ToolSurface`.
+- **Canonical acronym:** **IDP = Internal Developer Platform** (a read-only *Portal* is one UI surface inside it).
+- **Two-layer discipline:** Lock Meta/Ontology (Layer M) and pause for review before refactoring Implementation (Layer I).
+- **Zero-dep core:** `src/core` and `src/ports` carry zero external runtime dependencies (`tests/purity.test.ts`).
+- **Dual-port rule:** When credible tools overlap for a load-bearing layer (e.g., `ArchUnitTS` vs. `dependency-cruiser`), wire both behind a port and compare results on the real repo.
