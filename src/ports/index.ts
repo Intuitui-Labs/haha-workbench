@@ -9,3 +9,4 @@ export * from './ISidePanelPort.js';
 export * from './IAgentBridgePort.js';
 export * from './IWorkbenchProfilePort.js';
 export * from './IPortalDataPort.js';
+export * from './IArchRulePort.js';

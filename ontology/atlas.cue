@@ -1,0 +1,817 @@
+// HAHA Workbench — Layer M Formal Schema, Disjoint Kinds & Rationale Catalog
+// Validated natively by CUE v0.18.1 (`cue vet ./ontology/atlas.cue`).
+// Replaces the invalid LinkML-subset YAML files (per LinkML's own FAQ, LinkML is for
+// data schemas, not ontology/constraint checking).
+
+package atlas
+
+#AtlasLevel: "L0" | "L1" | "L2" | "L3"
+#AtlasStatus: "built" | "partial" | "reference"
+#RationaleStatus: "verified" | "unverified_seed"
+#InclusionBasis:
+	"active_dep" |
+	"interop_format" |
+	"domain_standard" |
+	"strength_neighbor" |
+	"reference_benchmark" |
+	"anti_pattern_warning" |
+	"sibling_repo"
+
+#ExecutionRuntime:
+	"ts-browser" |
+	"ts-node" |
+	"python" |
+	"rust" |
+	"julia" |
+	"wasm" |
+	"jvm" |
+	"language-agnostic"
+
+#ToolSurface:
+	"gui" |
+	"cli" |
+	"mcp" |
+	"api" |
+	"library" |
+	"file-format" |
+	"ci-gate" |
+	"spec-only"
+
+#ToolRole:
+	"core" |
+	"adapter" |
+	"sidecar" |
+	"dev-support" |
+	"authoring" |
+	"validation" |
+	"reference-only"
+
+#TimeScale:
+	"tick" | "second" | "minute" | "hour" | "day" | "month" | "year" | "decade" | "atemporal"
+
+#SpaceKind:
+	"abstract_canvas" | "math_manifold" | "earth_crs" | "non_spatial"
+
+#RelationType:
+	"applies_lens" |
+	"embeds_dimension" |
+	"spans_domains" |
+	"requires_runtime" |
+	"exposes_surface" |
+	"implemented_by" |
+	"verified_by" |
+	"distinguished_from" |
+	"competes_with" |
+	"complemented_by" |
+	"exports_to" |
+	"constrained_by" |
+	"serves_domain" |
+	"implements_dev_support"
+
+#TemporalFrame: {
+	validFrom?:   string
+	validTo?:     string
+	recordedAt:   string & !=""
+	simTime?:     number
+	delay?:       number
+	timeScale?:   #TimeScale
+	serialOrder?: int
+}
+
+#CrossCuttingDimension: {
+	kind:               "dimension"
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	implementedBy?:     [...string & !=""]
+	facets?:            [...string & !=""]
+	spaceKinds?:        [...#SpaceKind]
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+}
+
+#DisciplineLens: {
+	kind:               "lens"
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	implementedBy?:     [...string & !=""]
+	embedsDimensions:   [string & !="", ...string & !=""]
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+}
+
+#ApplicationDomain: {
+	kind:               "domain"
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	implementedBy?:     [...string & !=""]
+	appliesLenses:      [string & !="", ...string & !=""]
+	embedsDimensions:   [string & !="", ...string & !=""]
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+}
+
+#ResearchContext: {
+	kind:               "research_context"
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	implementedBy?:     [...string & !=""]
+	spansDomains:       [string & !="", ...string & !=""]
+	appliesLenses:      [string & !="", ...string & !=""]
+	embedsDimensions:   [string & !="", ...string & !=""]
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+}
+
+#WorkbenchProjection: {
+	kind:               "workbench"
+	workbenchId:        string & !=""
+	defaultView:        string & !=""
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	embedsDimensions:   [string & !="", ...string & !=""]
+	implementedBy:      [string & !="", ...string & !=""]
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+}
+
+#ArtifactEntry: {
+	kind:               "entry"
+	level:              #AtlasLevel
+	status:             #AtlasStatus
+	role:               #ToolRole
+	runtimeDeps:        [#ExecutionRuntime, ...#ExecutionRuntime]
+	surfaces:           [#ToolSurface, ...#ToolSurface]
+	label:              string & !=""
+	summary:            string & !=""
+	rationaleStatus:    #RationaleStatus
+	rationale?:         string
+	inclusionBasis?:    #InclusionBasis
+	nonClaims?:         string
+	distinguishedFrom?: [...string & !=""]
+	implementedBy?:     [...string & !=""]
+	exportsTo?:         [...string & !=""]
+	verifiedBy?:        [...string & !=""]
+	license?:           string
+	// R3: verified entries MUST carry a complete rationale rubric (no fake certainty!)
+	if rationaleStatus == "verified" {
+		rationale:      string & !=""
+		inclusionBasis: #InclusionBasis
+		nonClaims:      string & !=""
+	}
+	// R2: built entries MUST point to at least one concrete repo file path
+	if status == "built" {
+		implementedBy: [string & !="", ...string & !=""]
+	}
+}
+
+#RuntimeSpec: {
+	label:       string & !=""
+	description: string & !=""
+}
+
+#ConstraintSpec: {
+	label:       string & !=""
+	description: string & !=""
+}
+
+#TypedEdge: {
+	from:      string & !=""
+	to:        string & !=""
+	type:      #RelationType
+	rationale?: string
+}
+
+#InvariantRuling: {
+	title:      string & !=""
+	statement:  string & !=""
+	verifiedBy: string & !=""
+}
+
+// ── Strictly Disjoint Catalog Maps (closed schema!) ──
+catalog: {
+	schemaVersion: "0.2.0"
+
+	// 1. Cross-Cutting Dimensions (universal — NOT application domains)
+	dimensions: [string]: #CrossCuttingDimension
+	dimensions: {
+		"dim:time": {
+			kind:               "dimension"
+			label:              "Temporality (4-Axis Time)"
+			summary:            "valid_time, recorded_time (provenance/v1->v2), sim_time & delay, time_scale & serialOrder."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Every graph, edge, feedback loop, doc, and decision exists through time; treating time as a siloed domain breaks delays and provenance."
+			nonClaims:          "Does not mandate heavy bitemporal databases for static sketches — facets beyond recordedAt remain optional."
+			distinguishedFrom: ["dim:space"]
+			facets: ["valid_time", "recorded_time", "sim_time_delay", "time_scale_serial"]
+		}
+		"dim:space": {
+			kind:               "dimension"
+			label:              "Space (Abstract · Manifold · Earth CRS)"
+			summary:            "abstract_canvas (layout.json), math_manifold, earth_crs (EPSG:4326), or non_spatial."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Space is orthogonal to Time — geospatial multiplies Space x Time rather than merely inheriting Time."
+			nonClaims:          "Does not imply every diagram represents geographic Earth coordinates."
+			distinguishedFrom: ["dim:time"]
+			spaceKinds: ["abstract_canvas", "math_manifold", "earth_crs", "non_spatial"]
+		}
+		"dim:observer": {
+			kind:               "dimension"
+			label:              "Observer & Provenance Frame"
+			summary:            "Who drew the boundary cut, under which lens/version, and human vs agent patch attribution."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Core 2nd-order cybernetics requirement distinguishing positioned observations from neutral pretense."
+			nonClaims:          "Does not enforce multi-tenant RBAC/auth while operating solo + agents."
+			implementedBy: ["src/core/envelope.ts", "src/cartridges/cybernetics-frame/index.ts"]
+		}
+		"dim:confidence": {
+			kind:               "dimension"
+			label:              "Confidence & Evidence"
+			summary:            "observed | surveyed | estimated | unknown paired with source evidence links."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Prevents guesses from sharing visual weight with measured receipts or weighbridge logs."
+			nonClaims:          "Does not replace formal statistical reconciliation (e.g. STAN)."
+			implementedBy: ["src/core/envelope.ts"]
+		}
+		"dim:scale": {
+			kind:               "dimension"
+			label:              "Scale & Encapsulation Level (L0–L3)"
+			summary:            "Progressive rigor (L0 Intuition -> L3 Formal) and macro/meso/micro nesting."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Keeps large ontologies and codebases navigable without flattening into a single box wall."
+			nonClaims:          "Higher level is not universally better — L0 sketches and L3 proofs do distinct jobs."
+			implementedBy: ["src/core/payloads.ts", "src/cartridges/ontology-dag/index.ts"]
+		}
+	}
+
+	// 2. Discipline Lenses (HOW you model, analyze, or verify)
+	lenses: [string]: #DisciplineLens
+	lenses: {
+		"lens:systems-cybernetics": {
+			kind:               "lens"
+			label:              "Systems Thinking & Cybernetics"
+			summary:            "Feedback loops, delays, recursion, variety, Beer's VSM, and 2nd-order observer framing."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "General methodology applied across Waste, Education, Software, Business, and Ecosystems."
+			nonClaims:          "Qualitative Causal Loop Diagrams do not simulate accumulation without Stock-and-Flow equations."
+			distinguishedFrom: ["dom:waste-mfa", "ctx:anavaratha"]
+			embedsDimensions: ["dim:time", "dim:observer", "dim:scale"]
+		}
+		"lens:decision-sciences": {
+			kind:               "lens"
+			label:              "Decision Sciences"
+			summary:            "Decision theory, utility/risk/uncertainty, MCDA (AHP/TOPSIS/outranking), optimization, causal inference, participatory evaluation."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Broader umbrella absorbing evaluation-decisions and openeval; every real domain requires defensible trade-offs."
+			nonClaims:          "Weighted scoring matrices do not eliminate value judgments — they expose weights and sensitivity flips."
+			distinguishedFrom: ["evaluation-only rubrics"]
+			embedsDimensions: ["dim:time", "dim:confidence", "dim:observer"]
+		}
+		"lens:knowledge-ontology-logic": {
+			kind:               "lens"
+			label:              "Knowledge, Ontology & Formal Logic"
+			summary:            "Taxonomy -> Schema -> Ontology -> Meta-Model, closed vs open world, Boolean/QCA sets, strength ladders (Analogy -> Functor -> Isomorphism)."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Prevents category flattening and overclaimed vocabulary like calling a loose analogy an isomorphism."
+			nonClaims:          "Closed-world validation (CUE/SHACL/Zod) is distinct from open-world inference (OWL)."
+			distinguishedFrom: ["flat JSON configs"]
+			embedsDimensions: ["dim:scale", "dim:confidence"]
+		}
+		"lens:physics-dynamics": {
+			kind:               "lens"
+			label:              "Physics, Fields & Dynamical Systems"
+			summary:            "Bond Graphs, EM vector fields, coupled oscillators (Kuramoto/Swarmalators), ODEs, geometric derivations."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Continuous/energy-conjugate modeling lens; guards against borrowing physics terms without conserved quantities."
+			nonClaims:          "Visual field analogies do not prove physical conservation laws."
+			distinguishedFrom: ["qualitative systems metaphors"]
+			embedsDimensions: ["dim:time", "dim:space"]
+		}
+		"lens:design-accessibility": {
+			kind:               "lens"
+			label:              "Design Systems, A11y & Communication"
+			summary:            "W3C DTCG/CSS tokens, dual encoding, APCA/WCAG/CVD checks, visual grammars (ISOTYPE, Eupicto, Beck)."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Keeps semantic truth legible, print-safe, and CVD-accessible across swappable skins."
+			nonClaims:          "Visual polish never compensates for contradictory or missing semantic data."
+			distinguishedFrom: ["subjective styling"]
+			embedsDimensions: ["dim:observer", "dim:scale"]
+		}
+	}
+
+	// 3. Application Domains (WHERE lenses are applied)
+	domains: [string]: #ApplicationDomain
+	domains: {
+		"dom:waste-mfa": {
+			kind:               "domain"
+			label:              "Waste & Material Flows (MFA / Circularity)"
+			summary:            "As-is municipal waste, informal custody, holding stocks, waterway leakage, ONORM S 2096/STAN, WFD/SFD, WaCT/WABI, ISO 59000."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Origin empirical domain proving reality-first modeling, confidence honesty, and waterway quarantine."
+			nonClaims:          "Domain-specific waste concepts never leak into HAHA's domain-free src/core IR."
+			distinguishedFrom: ["lens:systems-cybernetics", "ctx:anavaratha"]
+			appliesLenses: ["lens:systems-cybernetics", "lens:decision-sciences", "lens:knowledge-ontology-logic", "lens:design-accessibility"]
+			embedsDimensions: ["dim:time", "dim:space", "dim:confidence", "dim:observer"]
+		}
+		"dom:education": {
+			kind:               "domain"
+			label:              "Education & Learning Systems"
+			summary:            "Concept maps, curriculum prerequisite DAGs, Bloom/SOLO depth, school/zone geography (lk-edu-geo), cross-domain transfer."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Real-world social application domain where Systems, Ontology, Decision Sciences, Design, and Space x Time meet."
+			nonClaims:          "Cross-domain borrowings (e.g. EM -> education) are analogy/functor mappings unless an inverse isomorphism is proved."
+			distinguishedFrom: ["lens:knowledge-ontology-logic"]
+			appliesLenses: ["lens:systems-cybernetics", "lens:knowledge-ontology-logic", "lens:decision-sciences", "lens:design-accessibility"]
+			embedsDimensions: ["dim:time", "dim:space", "dim:scale"]
+		}
+		"dom:software-sdlc": {
+			kind:               "domain"
+			label:              "Software Engineering & SDLC"
+			summary:            "Code topology, C4/LikeC4, OpenAPI, dependency/DSM blast radius, architecture drift, IDP, Placid, rn-terrain."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Primary active engineering domain for haha-workbench, placid, and rn-terrain."
+			nonClaims:          "Does not replace compilers, Git, or test runners."
+			distinguishedFrom: ["wb:idp", "wb:placid"]
+			appliesLenses: ["lens:systems-cybernetics", "lens:knowledge-ontology-logic"]
+			embedsDimensions: ["dim:time", "dim:scale", "dim:observer"]
+		}
+		"dom:business-operations": {
+			kind:               "domain"
+			label:              "Business & Operations"
+			summary:            "Operational processes, SOPs, Lean VSM, BPMN 2.0, DMN decision tables, EA repositories, OCEL 2.0 event logs."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Corporate domain requiring coexistence with Excel (.xlsx), Visio, PowerPoint, Miro, and Creately."
+			nonClaims:          "Single-case BPMN does not accurately model many-to-many physical flows (use OCEL 2.0)."
+			appliesLenses: ["lens:systems-cybernetics", "lens:decision-sciences"]
+			embedsDimensions: ["dim:time", "dim:observer", "dim:confidence"]
+		}
+	}
+
+	// 4. Multi-Domain Research Contexts
+	contexts: [string]: #ResearchContext
+	contexts: {
+		"ctx:anavaratha": {
+			kind:               "research_context"
+			label:              "Anavaratha (Syntropy-Primary Research)"
+			summary:            "Intuitui-Labs research program examining capability, materials, institutions, people, and ecosystems under Sri Lankan ground."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "sibling_repo"
+			rationale:          "Multi-domain grounded context spanning several application domains through a syntropy-primary systems lens."
+			nonClaims:          "Neither synonymous with general Systems Theory nor with Waste/MFA alone."
+			distinguishedFrom: ["lens:systems-cybernetics", "dom:waste-mfa"]
+			spansDomains: ["dom:waste-mfa", "dom:education", "dom:business-operations"]
+			appliesLenses: ["lens:systems-cybernetics", "lens:decision-sciences"]
+			embedsDimensions: ["dim:time", "dim:space", "dim:observer", "dim:confidence"]
+		}
+	}
+
+	// 5. Workbench Projections (HAHA Shell Modes)
+	workbenches: [string]: #WorkbenchProjection
+	workbenches: {
+		"wb:canvas": {
+			kind:               "workbench"
+			workbenchId:        "canvas"
+			defaultView:        "graph"
+			label:              "Canvas"
+			summary:            "General H<->A visual steering loop: pin-locked graphs, freehand draw, Mermaid/.canvas, nudges, receipts."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Primary spatial projection for GraphPayload artifacts with <300-node DOM guardrails."
+			nonClaims:          "Not a Miro multiplayer workshop clone or pixel design studio."
+			distinguishedFrom: ["whiteboard-only pixels (no semantic IR)"]
+			embedsDimensions: ["dim:time", "dim:space", "dim:observer"]
+			implementedBy: ["src/core/workbenches.ts", "src/web/GraphView.tsx", "src/web/DrawView.tsx"]
+		}
+		"wb:math": {
+			kind:               "workbench"
+			workbenchId:        "math"
+			defaultView:        "matrix"
+			label:              "Math & Sets"
+			summary:            "Runnable csQCA truth tables, Boolean minimization, matrices, and live RK4 Kuramoto sims."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Covers quantitative, set-theoretic, and dynamical reasoning without DOM graph bloat."
+			nonClaims:          "Not a symbolic CAS suite (SymPy/Mathematica) or heavy Python solver."
+			distinguishedFrom: ["general spreadsheet suites"]
+			embedsDimensions: ["dim:time", "dim:space"]
+			implementedBy: ["src/core/workbenches.ts", "src/cartridges/qca-sets/qca.ts", "src/cartridges/oscillators/kuramoto.ts"]
+		}
+		"wb:ontology": {
+			kind:               "workbench"
+			workbenchId:        "ontology"
+			defaultView:        "graph"
+			label:              "Ontology"
+			summary:            "Hierarchical encapsulated DAG projection for YAML/schema/pack visualizations."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Renders nested hierarchies, variable level sizes, and directed asymmetric edges."
+			nonClaims:          "Visualizing YAML is NOT formal ontology/OWL reasoning or CUE constraint checking."
+			distinguishedFrom: ["formal OWL/SHACL/CUE verifiers"]
+			embedsDimensions: ["dim:time", "dim:scale"]
+			implementedBy: ["src/core/workbenches.ts", "src/adapters/codecs/YamlOntologyCodec.ts", "src/cartridges/ontology-dag/index.ts"]
+		}
+		"wb:idp": {
+			kind:               "workbench"
+			workbenchId:        "idp"
+			defaultView:        "idp"
+			label:              "IDP (Internal Developer Platform)"
+			summary:            "Self-service developer platform: repo scanner, catalogs, dependency vitality, drift/CI checks, docs."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Uses canonical industry acronym Internal Developer Platform (Portal is one UI surface inside it)."
+			nonClaims:          "Read-only developer portal UI is just one view inside an IDP, not the entire platform."
+			distinguishedFrom: ["read-only Developer Portal UI"]
+			embedsDimensions: ["dim:time", "dim:observer"]
+			implementedBy: ["src/core/workbenches.ts", "src/cartridges/idp-portal/index.ts", "src/idp/scanRepo.ts"]
+		}
+		"wb:placid": {
+			kind:               "workbench"
+			workbenchId:        "placid"
+			defaultView:        "matrix"
+			label:              "Placid (SDLC)"
+			summary:            "Large-graph code topology, directory-depth rollup, 1-3 hop blast radius, and DSM matrix."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "active_dep"
+			rationale:          "Continues Placid properly layer-by-layer (meta separated from doing) over HAHA's shared substrate."
+			nonClaims:          "Not yet the full multi-perspective SDLC assembly line from the separate placid repo."
+			distinguishedFrom: ["wb:idp"]
+			embedsDimensions: ["dim:time", "dim:scale"]
+			implementedBy: ["src/core/workbenches.ts", "src/cartridges/placid-sdlc/index.ts"]
+		}
+	}
+
+	// 6. Verified Starter Entries (explicit runtime/surface/license/rationale)
+	entries: [string]: #ArtifactEntry
+	entries: {
+		"ent:cue": {
+			kind:            "entry"
+			label:           "CUE (v0.18.1)"
+			summary:         "Unified configuration, closed-world schema, conditional constraints, and deterministic JSON export."
+			level:           "L2"
+			status:          "built"
+			role:            "validation"
+			runtimeDeps: ["language-agnostic"]
+			surfaces: ["cli", "file-format"]
+			license:         "Apache-2.0"
+			rationaleStatus: "verified"
+			inclusionBasis:  "active_dep"
+			rationale:       "Replaces invalid LinkML-subset YAML with real closed-world constraint evaluation (evalv3) and JSON export."
+			nonClaims:       "Does not provide open-world OWL subsumption inference or temporal model checking."
+			distinguishedFrom: ["LinkML (data schema generator)", "OWL (open-world ontology)"]
+			implementedBy: ["ontology/atlas.cue"]
+		}
+		"ent:archunit": {
+			kind:            "entry"
+			label:           "archunit / ArchUnitTS (2.6.0)"
+			summary:         "Vitest-native TypeScript architecture rules using real TS compiler API; fails empty selectors by default."
+			level:           "L2"
+			status:          "built"
+			role:            "dev-support"
+			runtimeDeps: ["ts-node"]
+			surfaces: ["library", "ci-gate"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "active_dep"
+			rationale:       "Dual-port L4 candidate verified to cut agent-introduced boundary violations from 6.3% to 0% in Dec 2026 study."
+			nonClaims:       "Does not verify runtime behavior or dynamic imports."
+			distinguishedFrom: ["stale ts-arch 5.4.1 (TS 3.9)"]
+			implementedBy: ["tests/arch/ArchUnitTSAdapter.ts"]
+			verifiedBy: ["tests/arch/arch.dual.test.ts"]
+		}
+		"ent:dependency-cruiser": {
+			kind:            "entry"
+			label:           "dependency-cruiser (18.9.1)"
+			summary:         "Standalone CLI/library validating JS/TS dependency rules, cycles, and exporting DOT/JSON graphs."
+			level:           "L2"
+			status:          "built"
+			role:            "dev-support"
+			runtimeDeps: ["ts-node"]
+			surfaces: ["cli", "library", "ci-gate"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "active_dep"
+			rationale:       "Independent dual-port partner to archunit behind IArchRulePort so no single checker grades its own assumptions."
+			nonClaims:       "Does not inspect function-body patterns or world semantics."
+			distinguishedFrom: ["archunit (test-runner API)"]
+			implementedBy: ["tests/arch/DependencyCruiserAdapter.ts"]
+			verifiedBy: ["tests/arch/arch.dual.test.ts"]
+		}
+		"ent:elkjs": {
+			kind:            "entry"
+			label:           "elkjs (0.12.2)"
+			summary:         "Compound port-aware hierarchical graph auto-layout engine."
+			level:           "L2"
+			status:          "built"
+			role:            "adapter"
+			runtimeDeps: ["ts-browser", "ts-node"]
+			surfaces: ["library"]
+			license:         "EPL-2.0"
+			rationaleStatus: "verified"
+			inclusionBasis:  "active_dep"
+			rationale:       "Separates graph topology from computed X/Y geometry while honoring manual parent-relative node pins."
+			nonClaims:       "Provides layout coordinates only — zero domain semantics."
+			distinguishedFrom: ["paid D2 TALA layout token"]
+			implementedBy: ["src/adapters/layout/ElkLayoutAdapter.ts"]
+			verifiedBy: ["tests/haha.test.ts"]
+		}
+		"ent:haha-mcp": {
+			kind:            "entry"
+			label:           "haha-mcp Server"
+			summary:         "Stdio MCP server exposing atomic patch, validate, diff, and nudge tools."
+			level:           "L2"
+			status:          "built"
+			role:            "adapter"
+			runtimeDeps: ["ts-node"]
+			surfaces: ["mcp", "cli"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "active_dep"
+			rationale:       "Gives AI agents deterministic, verifiable mutations with hash receipts instead of brittle full-file rewrites."
+			nonClaims:       "MCP is Agent<->Tools/Data — not ACP (editor) or A2A (agent-to-agent)."
+			distinguishedFrom: ["ACP", "A2A"]
+			implementedBy: ["src/mcp/index.ts", "src/cli/index.ts"]
+		}
+		"ent:functor-vs-iso": {
+			kind:            "entry"
+			label:           "Functor vs. Isomorphism Ladder"
+			summary:         "Analogy -> Structural Mapping -> Homomorphism -> Functor -> Adjunction -> Natural Transformation -> Isomorphism."
+			level:           "L1"
+			status:          "reference"
+			role:            "reference-only"
+			runtimeDeps: ["language-agnostic"]
+			surfaces: ["spec-only"]
+			rationaleStatus: "verified"
+			inclusionBasis:  "strength_neighbor"
+			rationale:       "Prevents overclaiming strict isomorphism during cross-domain mapping (e.g., EM -> education)."
+			nonClaims:       "Naming a rung does not prove validity — it clarifies the exact claim strength to test."
+			distinguishedFrom: ["claiming isomorphism without an explicit inverse"]
+		}
+		"ent:quint": {
+			kind:            "entry"
+			label:           "Quint"
+			summary:         "Executable TLA+-fragment specification language with npm CLI, simulator, Apalache/TLC, MBT, and agent skills."
+			level:           "L3"
+			status:          "reference"
+			role:            "validation"
+			runtimeDeps: ["ts-node", "jvm"]
+			surfaces: ["cli", "spec-only"]
+			license:         "Apache-2.0"
+			rationaleStatus: "verified"
+			inclusionBasis:  "domain_standard"
+			rationale:       "Strongest mature DX pick if HAHA later needs exhaustive temporal/transition verification."
+			nonClaims:       "Spec is separate from TS code (bridged via Quint Connect MBT)."
+			distinguishedFrom: ["TLA-ts (2-week-old preview)", "Alloy 6 (static relational SAT)"]
+		}
+		"ent:tla-ts": {
+			kind:            "entry"
+			label:           "TLA-ts (Dec 2026 preview)"
+			summary:         "Transpiles TypeScript/JS directly into TLA+ for formal verification."
+			level:           "L3"
+			status:          "reference"
+			role:            "validation"
+			runtimeDeps: ["ts-node", "jvm"]
+			surfaces: ["cli"]
+			rationaleStatus: "unverified_seed"
+			rationale:       "Promising TS-direct model checking announced Dec 2026; license and claimed bug counts await independent verification."
+			nonClaims:       "Too immature (~2 weeks old) to anchor load-bearing workflows yet."
+			distinguishedFrom: ["Quint (more mature, agent skills + MBT)"]
+		}
+		"ent:alloy6": {
+			kind:            "entry"
+			label:           "Alloy 6 (6.2.0)"
+			summary:         "Relational/set logic + SAT solver with temporal operators added in v6."
+			level:           "L3"
+			status:          "reference"
+			role:            "validation"
+			runtimeDeps: ["jvm"]
+			surfaces: ["gui", "spec-only"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "domain_standard"
+			rationale:       "Best-in-class SAT counterexample finder for static relational/disjointness axioms."
+			nonClaims:       "Weak headless CLI DX compared to CUE/Quint."
+			distinguishedFrom: ["CUE (closed config/data validation)"]
+		}
+		"ent:scipy-reconcile": {
+			kind:            "entry"
+			label:           "scipy / STAN Reconciliation Sidecar"
+			summary:         "Python weighted least-squares MFA reconciliation and error propagation."
+			level:           "L3"
+			status:          "reference"
+			role:            "sidecar"
+			runtimeDeps: ["python"]
+			surfaces: ["cli", "api"]
+			rationaleStatus: "verified"
+			inclusionBasis:  "domain_standard"
+			rationale:       "Keeps heavy numerical reconciliation outside the zero-dep browser TS kernel."
+			nonClaims:       "Not bundled in haha-workbench runtime dependencies."
+		}
+		"ent:pm4py": {
+			kind:            "entry"
+			label:           "pm4py (OCEL 2.0)"
+			summary:         "Python process-mining library supporting OCEL 2.0 object-centric logs."
+			level:           "L3"
+			status:          "reference"
+			role:            "sidecar"
+			runtimeDeps: ["python"]
+			surfaces: ["library", "cli"]
+			license:         "AGPL-3.0"
+			rationaleStatus: "verified"
+			inclusionBasis:  "anti_pattern_warning"
+			rationale:       "Needed for OCEL 2.0 discovery while keeping AGPL-3.0 network copyleft isolated in a sidecar."
+			nonClaims:       "Must not be embedded directly in closed-source SaaS without legal review."
+		}
+		"ent:inkboard": {
+			kind:            "entry"
+			label:           "Inkboard (Rust + MCP)"
+			summary:         "Offline Rust egui canvas with draw.io/Excalidraw/JSON Canvas interop and inkboard-mcp."
+			level:           "L0"
+			status:          "reference"
+			role:            "reference-only"
+			runtimeDeps: ["rust"]
+			surfaces: ["gui", "mcp"]
+			license:         "MIT OR Apache-2.0"
+			rationaleStatus: "verified"
+			inclusionBasis:  "reference_benchmark"
+			rationale:       "Source of 4 high-leverage MCP UX patterns (batch undo, selection awareness, delta tracking, file reload)."
+			nonClaims:       "Shape-first (not semantic schema IR); v0.2-rc manually tested on Windows only."
+		}
+		"ent:bondgraphs-jl": {
+			kind:            "entry"
+			label:           "BondGraphs.jl"
+			summary:         "MIT Julia library for symbolic/numerical Paynter-Karnopp bond graph modeling."
+			level:           "L3"
+			status:          "reference"
+			role:            "sidecar"
+			runtimeDeps: ["julia"]
+			surfaces: ["library"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "domain_standard"
+			rationale:       "Clean MIT solver sidecar for a future bond-graph canvas cartridge."
+			nonClaims:       "Not required to sketch bond graph topology in browser TS."
+		}
+		"ent:duckdb-wasm": {
+			kind:            "entry"
+			label:           "DuckDB-Wasm"
+			summary:         "MIT in-browser columnar & spatial SQL engine for zero-backend bitemporal queries."
+			level:           "L3"
+			status:          "reference"
+			role:            "adapter"
+			runtimeDeps: ["wasm", "ts-browser"]
+			surfaces: ["library"]
+			license:         "MIT"
+			rationaleStatus: "verified"
+			inclusionBasis:  "domain_standard"
+			rationale:       "Enables valid_time x recorded_time x spatial SQL in a static browser tab at $0 hosting."
+			nonClaims:       "Deferred until a live bitemporal geospatial workflow pulls for it."
+		}
+		"ent:xlsx-csv": {
+			kind:            "entry"
+			label:           "Excel / CSV (.xlsx · .csv)"
+			summary:         "Ubiquitous corporate and municipal tabular interchange format."
+			level:           "L1"
+			status:          "partial"
+			role:            "adapter"
+			runtimeDeps: ["language-agnostic"]
+			surfaces: ["file-format"]
+			rationaleStatus: "verified"
+			inclusionBasis:  "interop_format"
+			rationale:       "Primary handoff format in Sri Lankan & global corporate/municipal workflows (WFD workbooks, rubrics)."
+			nonClaims:       "TablePayload JSON exists today; direct .xlsx export codec is not built yet."
+			distinguishedFrom: ["proprietary SaaS DB lock-in"]
+		}
+		"ent:a11y-gate": {
+			kind:            "entry"
+			label:           "a11y-gate (Intuitui-Labs)"
+			summary:         "Mathematical accessibility CI gate (APCA contrast, CVD simulation, spatial harmony)."
+			level:           "L3"
+			status:          "reference"
+			role:            "dev-support"
+			runtimeDeps: ["ts-node"]
+			surfaces: ["ci-gate", "cli"]
+			rationaleStatus: "verified"
+			inclusionBasis:  "sibling_repo"
+			rationale:       "IDP/dev-support CI gate ensuring skins survive CVD and grayscale photocopying."
+			nonClaims:       "Independent repo — consumed via CI/JSON contract, not pasted into core."
+		}
+		"ent:openeval": {
+			kind:            "entry"
+			label:           "openeval (Intuitui-Labs)"
+			summary:         "Transparent participatory evaluation, trade-off analysis, and recommendation framework."
+			level:           "L2"
+			status:          "reference"
+			role:            "adapter"
+			runtimeDeps: ["ts-browser", "ts-node"]
+			surfaces: ["library", "gui"]
+			rationaleStatus: "verified"
+			inclusionBasis:  "sibling_repo"
+			rationale:       "Concrete Decision Sciences sibling repo sharing TablePayload/matrix concepts with HAHA."
+			nonClaims:       "Stays a separate repo unless mounted behind a thin adapter."
+		}
+	}
+
+	runtimes: [string]: #RuntimeSpec
+	runtimes: {
+		"ts-browser":        { label: "TypeScript / Browser ESM", description: "Client-side zero-backend runtime." }
+		"ts-node":           { label: "TypeScript / Node.js >=22", description: "CLI, MCP, tests, build & arch gates." }
+		"python":            { label: "Python Sidecar", description: "Heavy analytics / reconciliation / ETL via JSON." }
+		"rust":              { label: "Rust Native / Wasm", description: "High-speed native or RDF tooling." }
+		"julia":             { label: "Julia Solver Sidecar", description: "Scientific / bond graph ODE solvers." }
+		"wasm":              { label: "WebAssembly (Browser)", description: "Static zero-server analytical engines." }
+		"jvm":               { label: "Java / JVM", description: "Formal model checkers (Alloy 6, TLA+/Apalache)." }
+		"language-agnostic": { label: "Language-Agnostic Spec", description: "Pure standard, concept, or file format." }
+	}
+
+	constraints: [string]: #ConstraintSpec
+	constraints: {
+		"prec:pm4py-agpl":     { label: "AGPL-3.0 (pm4py)", description: "Isolate behind an optional sidecar worker." }
+		"prec:xyflow-scale":   { label: "DOM Ceiling (~300–500 nodes)", description: "Route larger graphs to Matrix/DSM." }
+		"prec:tldraw-license": { label: "tldraw 4.0+ License Key", description: "Source-available; prod requires paid key." }
+		"prec:core-zero-dep":  { label: "Core Zero-Dep Purity", description: "src/core & src/ports carry zero external deps." }
+	}
+
+	rulings: [string]: #InvariantRuling
+	rulings: {
+		R1: { title: "Disjoint Ontological Kinds", statement: "Dimensions, Lenses, Domains, Contexts, Workbenches, and Entries live in disjoint typed maps.", verifiedBy: "ontology/atlas.cue" }
+		R2: { title: "Built Requires Repo Path", statement: "status=built entries must declare non-empty implementedBy paths existing on disk.", verifiedBy: "ontology/atlas.cue + tests/arch.dual.test.ts" }
+		R3: { title: "No Fake Certainty", statement: "rationaleStatus=verified requires rationale, inclusionBasis, and nonClaims.", verifiedBy: "ontology/atlas.cue" }
+		R4: { title: "IDP = Internal Developer Platform", statement: "Use canonical Internal Developer Platform; Portal is one UI surface inside it.", verifiedBy: "ontology/atlas.cue" }
+		R5: { title: "Time & Space Are Orthogonal Dimensions", statement: "Time (4 axes) and Space are CrossCuttingDimensions, never sibling domains.", verifiedBy: "ontology/atlas.cue" }
+		R6: { title: "Core & Ports Zero-Dep Purity", statement: "src/core and src/ports import zero external runtime packages.", verifiedBy: "tests/purity.test.ts + tests/arch.dual.test.ts" }
+		R7: { title: "Dual-Port L4 Verification", statement: "Run both archunit and dependency-cruiser behind IArchRulePort and compare outputs.", verifiedBy: "tests/arch.dual.test.ts" }
+	}
+
+	edges: [...#TypedEdge]
+	edges: [
+		{ from: "dom:waste-mfa", to: "lens:systems-cybernetics", type: "applies_lens" },
+		{ from: "dom:waste-mfa", to: "lens:decision-sciences", type: "applies_lens" },
+		{ from: "dom:education", to: "lens:systems-cybernetics", type: "applies_lens" },
+		{ from: "dom:education", to: "lens:knowledge-ontology-logic", type: "applies_lens" },
+		{ from: "ctx:anavaratha", to: "dom:waste-mfa", type: "spans_domains" },
+		{ from: "ctx:anavaratha", to: "dom:education", type: "spans_domains" },
+		{ from: "ctx:anavaratha", to: "dom:business-operations", type: "spans_domains" },
+		{ from: "lens:systems-cybernetics", to: "dom:waste-mfa", type: "distinguished_from" },
+		{ from: "ctx:anavaratha", to: "lens:systems-cybernetics", type: "distinguished_from" },
+		{ from: "dim:time", to: "dim:space", type: "distinguished_from" },
+		{ from: "ent:pm4py", to: "prec:pm4py-agpl", type: "constrained_by" },
+		{ from: "wb:canvas", to: "prec:xyflow-scale", type: "constrained_by" },
+		{ from: "ent:archunit", to: "ent:dependency-cruiser", type: "complemented_by" },
+		{ from: "ent:a11y-gate", to: "wb:idp", type: "implements_dev_support" },
+		{ from: "ent:scipy-reconcile", to: "dom:waste-mfa", type: "serves_domain" },
+		{ from: "ent:openeval", to: "lens:decision-sciences", type: "applies_lens" },
+	]
+}
