@@ -1,9 +1,12 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
   ATLAS_LEVELS,
+  ATLAS_ONTOLOGY_KIND_META,
+  ATLAS_TERMINOLOGY_GUARDRAILS,
   filterAtlasEntries,
   getAllAtlasDomains,
   getAtlasDomainsForWorkbench,
+  getAtlasEntryRationaleStatus,
   renderAtlasDomainMarkdown,
   type AtlasLevel,
   type AtlasStatus,
@@ -92,8 +95,9 @@ export function AtlasBrowser({
             aria-selected={activeDomain.id === d.id}
             className={`atlas-chip${activeDomain.id === d.id ? ' is-active' : ''}`}
             onClick={() => setSelectedDomainId(d.id)}
+            title={`${ATLAS_ONTOLOGY_KIND_META[d.ontologyKind].label} — ${ATLAS_ONTOLOGY_KIND_META[d.ontologyKind].description}`}
           >
-            {d.label}
+            {d.label} <span className="ui-muted">({ATLAS_ONTOLOGY_KIND_META[d.ontologyKind].shortLabel})</span>
           </button>
         ))}
         {workbenchId && (
@@ -111,8 +115,13 @@ export function AtlasBrowser({
         <div className="atlas-summary-head">
           <div>
             <strong>{activeDomain.label}</strong>
-            {activeDomain.isDefault && (
-              <Pill tone="accent" className="atlas-inline-pill">default</Pill>
+            <Pill tone="accent" className="atlas-inline-pill">
+              {ATLAS_ONTOLOGY_KIND_META[activeDomain.ontologyKind].shortLabel}
+            </Pill>
+            {activeDomain.rationaleStatus && (
+              <Pill tone={activeDomain.rationaleStatus === 'verified' ? 'success' : 'warning'} className="atlas-inline-pill">
+                {activeDomain.rationaleStatus}
+              </Pill>
             )}
           </div>
           <Button onClick={handleDownloadAtlasMd} title="Download this Atlas view as Markdown">
@@ -129,15 +138,16 @@ export function AtlasBrowser({
             placeholder="Filter terms, DSLs, formats (.xlsx, bpmn, functor)…"
             aria-label="Filter atlas entries"
           />
-          <div className="atlas-level-row" role="group" aria-label="Abstraction level filter">
+          <div className="atlas-level-row" role="group" aria-label="Abstraction level filter (L0-L3)">
             {(['all', 'L0', 'L1', 'L2', 'L3'] as const).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 className={`atlas-mini-btn${levelFilter === lvl ? ' is-active' : ''}`}
                 onClick={() => setLevelFilter(lvl)}
+                title="L0–L3 = Abstraction / ArchitectureLayer (not D1–D5 domain indexing depth or V0–V4+ verification tier)"
               >
-                {lvl === 'all' ? 'All Levels' : lvl}
+                {lvl === 'all' ? 'All L0–L3' : lvl}
               </button>
             ))}
             {workbenchId && (
@@ -154,7 +164,15 @@ export function AtlasBrowser({
         </div>
         <div className="atlas-legend ui-muted">
           <Pill tone="success">built</Pill> runnable now · <Pill tone="warning">partial</Pill> in IR / one-way ·{' '}
-          <Pill tone="neutral">reference</Pill> indexed for pull-on-demand
+          <Pill tone="neutral">reference</Pill> indexed for pull-on-demand ·{' '}
+          <Pill tone="warning">unverified_seed</Pill> not yet Layer-M audited
+        </div>
+        <div className="atlas-legend ui-muted">
+          {ATLAS_TERMINOLOGY_GUARDRAILS.map((g) => (
+            <span key={g.token} title={g.meaning} style={{ marginRight: 8 }}>
+              <code>{g.token}</code> {g.name}
+            </span>
+          ))}
         </div>
       </Card>
 
@@ -170,30 +188,34 @@ export function AtlasBrowser({
               </summary>
               <p className="ui-muted atlas-level-desc">{lvl.description}</p>
               <div className="atlas-entry-list">
-                {items.map((item) => (
-                  <div key={item.id} className="atlas-entry">
-                    <div className="atlas-entry-head">
-                      <strong>{item.name}</strong>
-                      <div className="atlas-badges">
-                        <Pill tone={statusTone(item.status)}>{item.status}</Pill>
-                        <Pill tone="neutral">{item.kind}</Pill>
-                        {item.ecosystem && <Pill tone="accent">{item.ecosystem}</Pill>}
+                {items.map((item) => {
+                  const rStatus = getAtlasEntryRationaleStatus(item);
+                  return (
+                    <div key={item.id} className="atlas-entry">
+                      <div className="atlas-entry-head">
+                        <strong>{item.name}</strong>
+                        <div className="atlas-badges">
+                          <Pill tone={statusTone(item.status)}>{item.status}</Pill>
+                          <Pill tone={rStatus === 'verified' ? 'success' : 'warning'}>{rStatus}</Pill>
+                          <Pill tone="neutral">{item.kind}</Pill>
+                          {item.ecosystem && <Pill tone="accent">{item.ecosystem}</Pill>}
+                        </div>
                       </div>
-                    </div>
-                    <p className="atlas-entry-summary">{item.summary}</p>
-                    <div className="atlas-entry-meta ui-muted">
-                      <span>Workbenches: {item.workbenches.join(', ')}</span>
-                      {item.exportsTo && item.exportsTo.length > 0 && (
-                        <span>· Formats: <code>{item.exportsTo.join(' ')}</code></span>
+                      <p className="atlas-entry-summary">{item.summary}</p>
+                      <div className="atlas-entry-meta ui-muted">
+                        <span>Workbenches: {item.workbenches.join(', ')}</span>
+                        {item.exportsTo && item.exportsTo.length > 0 && (
+                          <span>· Formats: <code>{item.exportsTo.join(' ')}</code></span>
+                        )}
+                      </div>
+                      {item.precaution && (
+                        <div className="atlas-precaution">
+                          <strong>Precaution:</strong> {item.precaution}
+                        </div>
                       )}
                     </div>
-                    {item.precaution && (
-                      <div className="atlas-precaution">
-                        <strong>Precaution:</strong> {item.precaution}
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </details>
           );

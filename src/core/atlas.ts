@@ -1,16 +1,54 @@
 /**
- * HAHA Reference Atlas — Pure, zero-dependency 3-axis knowledge index.
+ * HAHA Reference Atlas — Pure, zero-dependency knowledge index aligned with `ontology/atlas.cue` (v0.3.0).
  *
- * Axes:
- *   1. Domain (with `general` as the always-on cross-domain default)
+ * Disjoint Axes (do NOT conflate "level" or "layer"):
+ *   1. Ontology Kind (`default` | `dimension` | `lens` | `domain` | `research_context`)
  *   2. Workbench projection (`canvas` | `math` | `ontology` | `idp` | `placid`)
- *   3. Level / Abstraction (`L0` Intuition → `L1` Descriptive → `L2` Structural → `L3` Formal/Executable)
+ *   3. Abstraction / ArchitectureLayer (`L0` Intuition -> `L3` Formal)
+ *   4. Universal Domain IndexingDepth (`D1`–`D5`, max 5) & VerificationTier (`V0`–`V4+`) live on separate axes.
  *
- * Purpose: Keep 100% epistemic clarity (standards, DSLs, strength ladders, corporate/OSS export
+ * Purpose: Keep epistemic clarity (standards, DSLs, strength ladders, corporate/OSS export
  * formats, license & scale precautions) WITHOUT bloating the core runtime.
  */
 
 export type AtlasLevel = 'L0' | 'L1' | 'L2' | 'L3';
+
+export type AtlasIndexingDepth = 'D1' | 'D2' | 'D3' | 'D4' | 'D5';
+
+export type AtlasVerificationTier = 'V0' | 'V1' | 'V2' | 'V3' | 'V4' | 'V4+';
+
+export type AtlasOntologyKind = 'default' | 'dimension' | 'lens' | 'domain' | 'research_context';
+
+export type AtlasRationaleStatus = 'verified' | 'unverified_seed';
+
+export type AtlasExecutionRuntime =
+  | 'ts-browser'
+  | 'ts-node'
+  | 'python'
+  | 'rust'
+  | 'julia'
+  | 'wasm'
+  | 'jvm'
+  | 'language-agnostic';
+
+export type AtlasToolSurface =
+  | 'gui'
+  | 'cli'
+  | 'mcp'
+  | 'api'
+  | 'library'
+  | 'file-format'
+  | 'ci-gate'
+  | 'spec-only';
+
+export type AtlasToolRole =
+  | 'core'
+  | 'adapter'
+  | 'sidecar'
+  | 'dev-support'
+  | 'authoring'
+  | 'validation'
+  | 'reference-only';
 
 export type AtlasEntryKind = 'standard' | 'dsl' | 'method' | 'tool' | 'concept' | 'format';
 
@@ -19,6 +57,45 @@ export type AtlasStatus = 'built' | 'partial' | 'reference';
 export type AtlasEcosystem = 'corporate' | 'oss' | 'open-standard' | 'both';
 
 export type AtlasWorkbenchId = 'canvas' | 'math' | 'ontology' | 'idp' | 'placid';
+
+export const ATLAS_ONTOLOGY_KIND_META: Record<
+  AtlasOntologyKind,
+  { label: string; shortLabel: string; description: string }
+> = {
+  default: {
+    label: 'Default Cross-Domain',
+    shortLabel: 'default',
+    description: 'Always-on universal formats, strength ladders, and everyday tools shared across all workbenches.',
+  },
+  dimension: {
+    label: 'Cross-Cutting Dimensions',
+    shortLabel: 'dimension',
+    description: 'Orthogonal universal axes (Time, Space, Observer, Confidence, Scale) — never sibling application domains.',
+  },
+  lens: {
+    label: 'Discipline Lenses',
+    shortLabel: 'lens',
+    description: 'Reusable analytical frames (Systems, Decision Sciences, Knowledge/Ontology, Physics, Design/A11y) applied across domains.',
+  },
+  domain: {
+    label: 'Application Domains',
+    shortLabel: 'domain',
+    description: 'Real-world subject arenas (Business, Software/SDLC, Waste/MFA, Education) where lenses and dimensions are applied.',
+  },
+  research_context: {
+    label: 'Research Contexts',
+    shortLabel: 'context',
+    description: 'Multi-domain programs (e.g., Anavaratha) spanning several domains and lenses.',
+  },
+};
+
+export const ATLAS_TERMINOLOGY_GUARDRAILS = [
+  { token: 'D1–D5', name: 'IndexingDepth', meaning: 'Max 5 taxonomy depths for organizing any domain exhaustively.' },
+  { token: 'V0–V4+', name: 'VerificationTier', meaning: 'What a verification tool proves (code · arch · CUE · OWL · MC · proof).' },
+  { token: 'L0–L3', name: 'ArchitectureLayer', meaning: 'Abstraction / HAHA stack level (never D1–D5 or V0–V4+).' },
+  { token: 'M / I', name: 'WorkLayer', meaning: 'Lock Meta/Ontology (M) before refactoring Implementation (I).' },
+  { token: 'IDP', name: 'Internal Developer Platform', meaning: 'A read-only Portal is one UI surface inside an IDP.' },
+] as const;
 
 export interface AtlasLevelMeta {
   id: AtlasLevel;
@@ -65,6 +142,11 @@ export interface AtlasEntry {
   ecosystem?: AtlasEcosystem;
   exportsTo?: string[];
   precaution?: string;
+  rationaleStatus?: AtlasRationaleStatus;
+  runtimeDeps?: AtlasExecutionRuntime[];
+  surfaces?: AtlasToolSurface[];
+  role?: AtlasToolRole;
+  indexingDepth?: AtlasIndexingDepth;
 }
 
 export interface AtlasStrengthStep {
@@ -93,6 +175,8 @@ export interface AtlasFormatSpec {
 
 export interface AtlasDomain {
   id: string;
+  ontologyKind: AtlasOntologyKind;
+  rationaleStatus?: AtlasRationaleStatus;
   label: string;
   summary: string;
   isDefault?: boolean;
@@ -106,6 +190,8 @@ export interface AtlasDomain {
 export const ATLAS_DOMAINS: AtlasDomain[] = [
   {
     id: 'general',
+    ontologyKind: 'default',
+    rationaleStatus: 'unverified_seed',
     label: 'General (Default)',
     summary:
       'Cross-domain everyday tools, universal representations, strength ladders, and common corporate/OSS formats shared across every workbench.',
@@ -324,6 +410,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'business-process',
+    ontologyKind: 'domain',
+    rationaleStatus: 'verified',
     label: 'Business & Operations',
     summary: 'Corporate processes, value streams, enterprise architecture, spreadsheets, and multi-object operational reality.',
     workbenches: ['canvas', 'ontology', 'math'],
@@ -475,6 +563,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'software-sdlc',
+    ontologyKind: 'domain',
+    rationaleStatus: 'verified',
     label: 'Software & SDLC',
     summary: 'Code topology, architecture zoom levels, APIs, databases, dependency graphs, IDP portals, and Placid SDLC artifacts.',
     workbenches: ['canvas', 'ontology', 'idp', 'placid'],
@@ -612,6 +702,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'sustainability-mfa',
+    ontologyKind: 'domain',
+    rationaleStatus: 'verified',
     label: 'Waste, MFA & Circularity',
     summary: 'Reality-first material flow analysis, informal custody, plastic leakage, circularity standards, and civic visual grammar.',
     workbenches: ['canvas', 'math', 'ontology'],
@@ -749,6 +841,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'systems-cybernetics',
+    ontologyKind: 'lens',
+    rationaleStatus: 'verified',
     label: 'Systems & Cybernetics',
     summary: 'Feedback loops, stocks & flows, Beer’s Viable System Model (VSM), and 2nd-order observer-in-the-loop framing.',
     workbenches: ['canvas', 'math', 'ontology'],
@@ -837,6 +931,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'physics-dynamics',
+    ontologyKind: 'lens',
+    rationaleStatus: 'verified',
     label: 'Physics, Fields & Oscillators',
     summary: 'Energy-conserving bond graphs, electromagnetic vector fields, coupled oscillators, ODEs, and geometric derivations.',
     workbenches: ['math', 'canvas'],
@@ -913,6 +1009,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'knowledge-ontology',
+    ontologyKind: 'lens',
+    rationaleStatus: 'verified',
     label: 'Knowledge, Ontology & Sets',
     summary: 'Taxonomies, LinkML schemas, RDF/OWL/SHACL, hierarchical DAGs, Boolean/set theory, and Qualitative Comparative Analysis (QCA).',
     workbenches: ['ontology', 'math', 'canvas'],
@@ -1005,6 +1103,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'geospatial-temporal',
+    ontologyKind: 'dimension',
+    rationaleStatus: 'verified',
     label: 'Geospatial & Bitemporal',
     summary: 'Real-world Earth coordinates paired with two time axes: valid_time (reality) × recorded_time (belief/log).',
     workbenches: ['canvas', 'math'],
@@ -1081,6 +1181,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'education-learning',
+    ontologyKind: 'domain',
+    rationaleStatus: 'verified',
     label: 'Education & Cross-Domain',
     summary: 'Concept maps, curriculum prerequisite DAGs, learning taxonomies, and rigorous cross-domain knowledge transfer.',
     workbenches: ['canvas', 'ontology', 'math'],
@@ -1159,6 +1261,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'evaluation-decisions',
+    ontologyKind: 'lens',
+    rationaleStatus: 'verified',
     label: 'Evaluation & Decisions',
     summary:
       'Transparent trade-off analysis, scoring matrices, participatory MCDA, Pareto frontiers, and recommendation frameworks (Intuitui-Labs openeval).',
@@ -1236,6 +1340,8 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
   },
   {
     id: 'design-a11y-publishing',
+    ontologyKind: 'lens',
+    rationaleStatus: 'verified',
     label: 'Design, A11y & Publishing',
     summary:
       'Visual token kits, mathematical accessibility/APCA gates, generative shaders, headless forms, and editorial publishing (Intuitui-Labs ecosystem).',
@@ -1355,6 +1461,26 @@ export function getAtlasDomainsForWorkbench(workbenchId: string, includeAll = fa
   const defaults = ATLAS_DOMAINS.filter((d) => d.isDefault);
   const matching = ATLAS_DOMAINS.filter((d) => !d.isDefault && d.workbenches.includes(wb));
   return [...defaults, ...matching];
+}
+
+/** Partition all atlas domains into strictly disjoint ontology kinds. */
+export function getAtlasDomainsByKind(domains: AtlasDomain[] = ATLAS_DOMAINS): Record<AtlasOntologyKind, AtlasDomain[]> {
+  const grouped: Record<AtlasOntologyKind, AtlasDomain[]> = {
+    default: [],
+    dimension: [],
+    lens: [],
+    domain: [],
+    research_context: [],
+  };
+  for (const d of domains) {
+    grouped[d.ontologyKind].push(d);
+  }
+  return grouped;
+}
+
+/** Honest fallback: entries without explicit Layer M audit remain `unverified_seed`. */
+export function getAtlasEntryRationaleStatus(entry: AtlasEntry): AtlasRationaleStatus {
+  return entry.rationaleStatus ?? 'unverified_seed';
 }
 
 export interface AtlasFilterOptions {
