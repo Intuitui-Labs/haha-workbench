@@ -292,6 +292,32 @@ flowchart TD
 
 ---
 
+### Milestone — Recurring User-Prompt & Agent-Failure Patterns (`2026-12-22`)
+
+**1. Recurring Patterns in How the User Thinks & Prompts (Turns 1–20 are one connected arc):**
+- **Zoom Ladder (Concrete → Generalize → Decouple → Ground):** Repeatedly pulls up from one example to the invariant structure (`waste` → `12-layer studio` → `H⇄A canvas` → `4 primitives` → `Reference Atlas` → `D1–D5` cap), then immediately strips bloat back down (*solo + agents*, drop Tailscale/APKs, IKEA detachable modules).
+- **Anti-Conflation Radar:** Almost every major user catch separated two distinct things sharing one word or list (*"cascade"* vs. waterways; base model vs. UI dressing; `Systems` vs. `Waste`; `Anavaratha` vs. `Systems`; `Time`/`Space` vs. domains; `Portal` vs. `Platform`; `D1–D5` indexing vs. `V0–V4+` verification tiers).
+- **Epistemic Hygiene ("Know the Terrain First"):** Wants neighboring terms and strength ladders *before* locking labels (*Isomorphism vs. Functor*), pushes back on unjustified tool picks, and asks agents to audit their *own* reasoning method.
+- **Reality-First Over Idealism:** Grounds choices in real informal flows, Sri Lanka commercial constraints, and live late-2026 tool/runtime verification rather than textbook ideals.
+- **High-Compression Spoken Prompts:** Packs 3–5 nested obligations into fast, stream-of-consciousness paragraphs — exposing whether agents decompose carefully or latch onto only the last phrase.
+- **Two-Layer / Loop-First Discipline:** Enforces Placid's lesson everywhere: visualize → inspect → nudge/fix → atomic commit → separate Layer M from Layer I.
+
+**2. Recurring Agent Failure Modes Caught Across the Chronicle:**
+- **Convenience / Recency Anchoring:** Chose `LinkML` because `YamlOntologyCodec.ts` existed; mapped `"max 5 levels"` onto `meta-verification-arena.md`; proposed a narrow skill instead of universal task discipline.
+- **Silent Category Flattening:** Mixed `default`, `dimension`, `lens`, `domain`, and `research_context` in one flat list; repeated `"Internal Developer Portal"`.
+- **Unjustified Sweeps:** Listed seed/repo tools without `inclusionBasis`, `nonClaims`, `runtimeDeps`, or `unverified_seed` flags.
+- **Prose-Theater Compliance:** Wrote `.md` rules as if writing prose changes model execution — until replaced with failing gates (`CUE`, dual-port `IArchRulePort`, `M⇄I` completeness test, negative proofs).
+- **Unchecked Environments & Silent Empty Passes:** Missed EOL/renamed packages (`Go 1.24.3`, `archunitts` 404); `dependency-cruiser` silently passes empty scans (caught via dual-port comparison with `archunit`).
+
+**3. Enforceable Lessons Applied:**
+- Decompose compressed prompts into numbered, disjoint obligations before editing.
+- Never rely on `.md` prose alone: pair every invariant with a failing schema, test, or counterexample.
+- Separate Layer M and Layer I into distinct atomic commits.
+- Default unreviewed entries honestly to `unverified_seed`.
+- Put the Reference Atlas and guardrails on the agent's own CLI/MCP spine (`haha atlas`, `haha_atlas_lookup`) so agents check live facts mid-turn.
+
+---
+
 ## Complete Artifact Index
 
 1. [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md) — Standards funnel + `WasteFlow IR` + **SORTYARD** design system
