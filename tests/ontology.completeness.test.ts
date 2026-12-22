@@ -3,6 +3,13 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import {
+  ATLAS_DOMAINS,
+  ATLAS_TERMINOLOGY_GUARDRAILS,
+  getAtlasDomainsByKind,
+  getAtlasEntryRationaleStatus,
+} from '../src/core/atlas.js';
+import type { TemporalRange } from '../src/core/envelope.js';
 import { BUILTIN_WORKBENCH_PROFILES } from '../src/core/workbenches.js';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
@@ -192,5 +199,53 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
       }
     }
     expect(hits, hits.join('\n')).toEqual([]);
+  });
+
+  it('Layer I <-> M: enforces TemporalRange parity with #TemporalFrame in atlas.cue', () => {
+    const sample: Required<TemporalRange> = {
+      validFrom: '2026-01-01',
+      validTo: '2026-12-31',
+      recordedAt: '2026-12-22T00:00:00Z',
+      simTime: 0,
+      delay: 1,
+      timeScale: 'tick',
+      serialOrder: 1,
+    };
+    const cueSrc = fs.readFileSync(ATLAS_CUE, 'utf8');
+    const blockMatch = cueSrc.match(/#TemporalFrame:\s*\{([\s\S]*?)\}/);
+    expect(blockMatch, '#TemporalFrame missing from ontology/atlas.cue').not.toBeNull();
+    const cueFields = [...blockMatch![1]!.matchAll(/^\s*([a-zA-Z0-9_]+)\??:/gm)].map((m) => m[1]!).sort();
+    expect(Object.keys(sample).sort()).toEqual(cueFields);
+  });
+
+  it('Layer I <-> M: prevents flattening dimensions/lenses into application domains', () => {
+    const byKind = getAtlasDomainsByKind();
+    const flatCount = Object.values(byKind).reduce((acc, list) => acc + list.length, 0);
+    expect(flatCount).toBe(ATLAS_DOMAINS.length);
+
+    expect(byKind.default.map((d) => d.id)).toEqual(['general']);
+    expect(byKind.dimension.map((d) => d.id)).toContain('geospatial-temporal');
+    expect(byKind.lens.map((d) => d.id).sort()).toEqual([
+      'design-a11y-publishing',
+      'evaluation-decisions',
+      'knowledge-ontology',
+      'physics-dynamics',
+      'systems-cybernetics',
+    ]);
+    expect(byKind.domain.map((d) => d.id).sort()).toEqual([
+      'business-process',
+      'education-learning',
+      'software-sdlc',
+      'sustainability-mfa',
+    ]);
+
+    // Honesty check: entries without explicit rationaleStatus must fall back to unverified_seed
+    const unreviewed = ATLAS_DOMAINS[0]!.entries[0]!;
+    expect(getAtlasEntryRationaleStatus({ ...unreviewed, rationaleStatus: undefined })).toBe('unverified_seed');
+  });
+
+  it('Layer I <-> M: keeps terminology guardrails complete across all disambiguated tokens', () => {
+    const tokens = ATLAS_TERMINOLOGY_GUARDRAILS.map((g) => g.token);
+    expect(tokens).toEqual(['D1–D5', 'V0–V4+', 'L0–L3', 'M / I', 'IDP']);
   });
 });
