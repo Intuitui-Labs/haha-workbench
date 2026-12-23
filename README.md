@@ -109,6 +109,7 @@ Generated dynamically from `package.json`, installed `node_modules/**/package.js
 | File | Purpose |
 | :--- | :--- |
 | [docs/INTENT.md](docs/INTENT.md) | Ratified intent, origin arc, Callstack/Expo homomorphism, Placid lessons, and Reference Atlas principle |
+| [docs/REFLECTION.md](docs/REFLECTION.md) | Honest reflection on the workbench, approach, real bug catches across 3 detector tiers, critiques, and open debt |
 | [docs/REMAINING_CHECKLIST.md](docs/REMAINING_CHECKLIST.md) | **Prioritized remaining-work checklist** (P1–P3 + rationale + intentional non-goals) |
 | [docs/atlas/README.md](docs/atlas/README.md) | **Reference Atlas (`Domain × Workbench × Level`):** `general` default, strength ladders, corporate/OSS formats & precautions |
 | [examples/waste-design-demo/](examples/waste-design-demo/) | Applied external plugin demo (real v2 illustrated actor icons + rectilinear blueprint contrast skin over the exact same IR) |
