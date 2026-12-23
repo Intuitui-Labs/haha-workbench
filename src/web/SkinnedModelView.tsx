@@ -1,12 +1,12 @@
 /**
  * Live Pluggable Visual-Skin & Animated Time View inside the React Workbench.
  * Domain-free engine: consumes any HahaDoc<GraphPayload> + any declarative VisualSkin JSON.
- * Ships with the Sri Lanka Waste Cascade doc & two swappable skins purely as applied example plugins.
+ * Ships with the Sri Lanka Waste System demo & two swappable skins purely as applied example plugins.
  */
 import { useEffect, useMemo, useState } from 'react';
-import wasteModelJson from '../../examples/waste-cascade-demo/model.json' with { type: 'json' };
-import blueprintSkinJson from '../../examples/waste-cascade-demo/skin.blueprint.json' with { type: 'json' };
-import cascadeSkinJson from '../../examples/waste-cascade-demo/skin.tank-cascade.json' with { type: 'json' };
+import wasteModelJson from '../../examples/waste-design-demo/model.json' with { type: 'json' };
+import blueprintSkinJson from '../../examples/waste-design-demo/skin.blueprint.json' with { type: 'json' };
+import illustratedSkinJson from '../../examples/waste-design-demo/skin.illustrated.json' with { type: 'json' };
 import { initStockFlowState, stepStockFlow, type StockFlowState } from '../cartridges/stock-flow/index.js';
 import {
   NUDGE_ACTION_META,
@@ -32,7 +32,7 @@ import modelingJson from './generated/modelingSystems.json' with { type: 'json' 
 import { Button, Card, Pill } from './components/ui.js';
 
 const BUILTIN_SKINS: VisualSkin[] = [
-  cascadeSkinJson as unknown as VisualSkin,
+  illustratedSkinJson as unknown as VisualSkin,
   blueprintSkinJson as unknown as VisualSkin,
 ];
 const DEMO_DOC = wasteModelJson as unknown as AnyHahaDoc & { payload: GraphPayload };

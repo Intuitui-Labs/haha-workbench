@@ -16,10 +16,10 @@ import {
 import { exportStandaloneHtml } from '../src/export/htmlExport.js';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
-const DEMO_DIR = path.join(REPO_ROOT, 'examples', 'waste-cascade-demo');
+const DEMO_DIR = path.join(REPO_ROOT, 'examples', 'waste-design-demo');
 
 const wasteDoc = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'model.json'), 'utf8')) as AnyHahaDoc & { payload: GraphPayload };
-const cascadeSkin = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'skin.tank-cascade.json'), 'utf8')) as VisualSkin;
+const illustratedSkin = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'skin.illustrated.json'), 'utf8')) as VisualSkin;
 const blueprintSkin = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'skin.blueprint.json'), 'utf8')) as VisualSkin;
 const modelingArena = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'), 'utf8')) as {
   tools: Record<string, unknown>;
@@ -35,18 +35,28 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     }
   });
 
+  it('keeps examples/waste-design-demo purged of legacy tank-cascade / wewa terms', () => {
+    const files = ['model.json', 'skin.illustrated.json', 'skin.blueprint.json'];
+    for (const file of files) {
+      const content = fs.readFileSync(path.join(DEMO_DIR, file), 'utf8').toLowerCase();
+      for (const purged of ['tank-cascade', 'cascade', 'wewa', 'වැව', 'kattakaduwa']) {
+        expect(content, `${file} contains purged term "${purged}"`).not.toContain(purged);
+      }
+    }
+  });
+
   it('maps ConfidenceLevel -> EpistemicMark and honors explicit meta.epistemicMark overrides', () => {
     expect(resolveEpistemicMark({ confidence: 'observed' })).toBe('measured');
     expect(resolveEpistemicMark({ confidence: 'surveyed' })).toBe('reported');
     expect(resolveEpistemicMark({ confidence: 'estimated' })).toBe('estimated');
     expect(resolveEpistemicMark({ confidence: 'unknown' })).toBe('gap');
     expect(resolveEpistemicMark({ confidence: 'estimated', meta: { epistemicMark: 'modelled' } })).toBe('modelled');
-    expect(resolveText({ en: 'Tank', si: 'වැව' }, 'si', 'en')).toBe('වැව');
-    expect(resolveText({ en: 'Tank' }, 'si', 'en')).toBe('Tank');
+    expect(resolveText({ en: 'Household', si: 'නිවාස' }, 'si', 'en')).toBe('නිවාස');
+    expect(resolveText({ en: 'Household' }, 'si', 'en')).toBe('Household');
   });
 
   it('validates both external skins and rejects executable XSS markup inside svgBody', () => {
-    expect(validateVisualSkin(cascadeSkin).ok).toBe(true);
+    expect(validateVisualSkin(illustratedSkin).ok).toBe(true);
     expect(validateVisualSkin(blueprintSkin).ok).toBe(true);
 
     const evilSkin = {
@@ -103,8 +113,8 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
 
   it('swaps two completely different offline HTML skins over the exact same HahaDoc with EN/SI switch and sim controls', () => {
     const nudges = createEmptyNudges(wasteDoc.envelope.id);
-    const htmlCascade = exportStandaloneHtml(wasteDoc, null, nudges, {
-      skin: cascadeSkin,
+    const htmlIllustrated = exportStandaloneHtml(wasteDoc, null, nudges, {
+      skin: illustratedSkin,
       knownTermIds: Object.keys(modelingArena.tools),
     });
     const htmlBlueprint = exportStandaloneHtml(wasteDoc, null, nudges, {
@@ -112,7 +122,7 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
       knownTermIds: Object.keys(modelingArena.tools),
     });
 
-    for (const html of [htmlCascade, htmlBlueprint]) {
+    for (const html of [htmlIllustrated, htmlBlueprint]) {
       expect(html).not.toContain('fonts.googleapis.com');
       expect(html).toContain('id="simBar"');
       expect(html).toContain('id="scrub"');
@@ -121,17 +131,17 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
       expect(html).toContain('correction');
       expect(html).toContain('terms grounded');
     }
-    expect(htmlCascade).toContain('#e8efe9');
-    expect(htmlCascade).toContain('වැව');
-    expect(htmlCascade).toContain('id="langSwitch"');
+    expect(htmlIllustrated).toContain('#e8efe9');
+    expect(htmlIllustrated).toContain('චිත්‍රිත පද්ධති සැලසුම');
+    expect(htmlIllustrated).toContain('id="langSwitch"');
     expect(htmlBlueprint).toContain('#f4f6fa');
     expect(htmlBlueprint).toContain('flow-lr');
-    expect(htmlBlueprint).not.toContain('වැව');
+    expect(htmlBlueprint).not.toContain('චිත්‍රිත පද්ධති සැලසුම');
   });
 
   it('embeds CVD-safe action pins, thread popover, and W3C oa:Annotation export in skinned HTML', () => {
     const html = exportStandaloneHtml(wasteDoc, null, createEmptyNudges(wasteDoc.envelope.id), {
-      skin: cascadeSkin,
+      skin: illustratedSkin,
       knownTermIds: Object.keys(modelingArena.tools),
     });
     expect(html).toContain('id="btnCopyOa"');

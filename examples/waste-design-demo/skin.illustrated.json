@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.1",
+  "id": "waste-illustrated",
+  "title": {
+    "en": "Illustrated Actors Skin",
+    "si": "චිත්‍රිත පද්ධති සැලසුම"
+  },
+  "description": {
+    "en": "Domain-pluggable illustrated skin reusing the real actor SVG icons from the current v2 section of Waste_design_plan-k4vcmd.html (#who).",
+    "si": "වත්මන් v2 අපද්‍රව්‍ය සැලසුමේ සැබෑ අයිකන සහිත ආකෘතිමය සැලසුම."
+  },
+  "defaultLocale": "en",
+  "availableLocales": ["en", "si"],
+  "layoutMode": "stacked-cards",
+  "palette": {
+    "paper": "#e8efe9",
+    "ink": "#122b2e",
+    "soft": "#47615f",
+    "rule": "#a9c0ba",
+    "primary": "#2a6f73",
+    "fill": "#bcd9d3",
+    "accent": "#8d4a2b",
+    "highlight": "#55702a"
+  },
+  "fontDisplay": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "fontBody": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "archetypes": {
+    "stock": {
+      "legendLabel": { "en": "Actor / Stage (Household icon)", "si": "ක්‍රියාකාරිකයා / අදියර (නිවාස අයිකනය)" },
+      "svgBody": "<rect x=\"6\" y=\"10\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#fffdf6\" stroke=\"var(--skin-ink)\" stroke-width=\"2\"/><g transform=\"translate(24,46) scale(0.28)\"><path d=\"M-48 -8L0 -46L48 -8\" fill=\"#8d4a2b\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-36 -10V42H36V-10L0 -38Z\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 42V14H10V42Z\" fill=\"#2f7f83\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+    },
+    "rule": {
+      "legendLabel": { "en": "Keeper / Rule (Institutional icon)", "si": "නීති / ආයතන (ආයතනික අයිකනය)" },
+      "svgBody": "<rect x=\"6\" y=\"10\" width=\"168\" height=\"72\" rx=\"12\" fill=\"#fffdf6\" stroke=\"var(--skin-accent)\" stroke-width=\"2.4\" stroke-dasharray=\"6 3\"/><g transform=\"translate(24,46) scale(0.28)\"><path d=\"M-46 -6L0 -30L46 -6\" fill=\"#2f7f83\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-40 -6V44H40V-6Z\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-24 6V34M0 6V34M24 6V34\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 -30V-48L20 -42L0 -36\" fill=\"#b03a2b\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g>"
+    },
+    "flow": {
+      "legendLabel": { "en": "Market / Material Entry (Market icon)", "si": "වෙළඳපොළ / ඇතුළු වීම (වෙළඳපොළ අයිකනය)" },
+      "svgBody": "<rect x=\"6\" y=\"10\" width=\"168\" height=\"72\" rx=\"12\" fill=\"var(--skin-fill)\" fill-opacity=\"0.35\" stroke=\"var(--skin-primary)\" stroke-width=\"2\"/><g transform=\"translate(24,46) scale(0.28)\"><path d=\"M-48 -18L-34 -42H34L48 -18Z\" fill=\"#f0b429\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-38 -18V44M38 -18V44M-44 18H44\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-20\" cy=\"7\" r=\"10\" fill=\"#b03a2b\" stroke=\"#122b2e\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"7\" r=\"10\" fill=\"#55802f\" stroke=\"#122b2e\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"7\" r=\"10\" fill=\"#e8781e\" stroke=\"#122b2e\" stroke-width=\"3\"/></g>"
+    }
+  },
+  "epistemicLabels": {
+    "measured": { "en": "Measured / weighed", "si": "මැන බැලූ / කිරූ" },
+    "reported": { "en": "Reported", "si": "වාර්තා කළ" },
+    "estimated": { "en": "Estimated", "si": "ඇස්තමේන්තු කළ" },
+    "modelled": { "en": "Modelled / assumed", "si": "ආදර්ශිත / උපකල්පිත" },
+    "gap": { "en": "Unknown / gap", "si": "නොදන්නා / හිස්තැන" }
+  },
+  "metaphorNonClaims": [
+    {
+      "en": "Drawn actor icons stand in for categories (e.g. 12 source types), not exact counts or physical building footprints.",
+      "si": "චිත්‍රිත අයිකන වර්ග නියෝජනය කරයි — නිශ්චිත ගණන් හෝ භෞතික මිනුම් නොවේ."
+    },
+    {
+      "en": "This interactive graph view shows the 6-step skeleton; the full 100-homes grid and waste-item drawings live in the uploaded source document.",
+      "si": "මෙය පියවර 6ක සැකිල්ල පෙන්වයි; සම්පූර්ණ නිවාස 100 ජාලය සහ චිත්‍ර මුල් ලේඛනයේ ඇත."
+    }
+  ],
+  "uiStrings": {
+    "dressed": { "en": "Illustrated (Dressed)", "si": "චිත්‍රිත සැලසුම" },
+    "plain": { "en": "Plain IR", "si": "මූලික ආකෘතිය" },
+    "json": { "en": "JSON", "si": "JSON" },
+    "play": { "en": "Play", "si": "ධාවනය" },
+    "pause": { "en": "Pause", "si": "නවතන්න" },
+    "step": { "en": "Step", "si": "පියවර" },
+    "reset": { "en": "Reset", "si": "මුලට" },
+    "legend": { "en": "Epistemic Marks", "si": "විශ්වාසනීයතා සලකුණු" },
+    "limits": { "en": "Where this skin stops", "si": "මෙම සැලසුම නොගැළපෙන තැන්" },
+    "timeline": { "en": "World Changed vs. Corrections", "si": "ලෝකය වෙනස් වීම් / නිවැරදි කිරීම්" }
+  }
+}
