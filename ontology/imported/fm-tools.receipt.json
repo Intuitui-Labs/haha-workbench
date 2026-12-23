@@ -12,11 +12,11 @@
   "unmappedKeys": [],
   "counts": {
     "mapped": 4,
-    "candidateNew": 169,
+    "candidateNew": 160,
     "excluded": 0,
-    "needsHumanReview": 0,
+    "needsHumanReview": 9,
     "conflicts": 0,
-    "proposedUpdates": 20
+    "proposedUpdates": 5
   },
   "mapped": [
     {
@@ -37,13 +37,6 @@
           "action": "propose_update"
         },
         {
-          "field": "doi",
-          "localValue": null,
-          "upstreamValue": "10.5281/zenodo.10396159",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
           "field": "inputLanguages",
           "localValue": [
             "C",
@@ -52,27 +45,6 @@
           "upstreamValue": [
             "C"
           ],
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "latestVersion",
-          "localValue": null,
-          "upstreamValue": "svcomp23",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "projectUrl",
-          "localValue": null,
-          "upstreamValue": "https://www.cprover.org/cbmc/",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/diffblue/cbmc",
           "ownership": "upstream_owned",
           "action": "propose_update"
         }
@@ -97,30 +69,9 @@
           "action": "propose_update"
         },
         {
-          "field": "doi",
-          "localValue": null,
-          "upstreamValue": "10.5281/zenodo.24339049",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "latestVersion",
-          "localValue": null,
-          "upstreamValue": "4.3",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
           "field": "projectUrl",
           "localValue": "https://cpachecker.sosy-lab.org/",
           "upstreamValue": "https://cpachecker.sosy-lab.org",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://gitlab.com/sosy-lab/software/cpachecker",
           "ownership": "upstream_owned",
           "action": "propose_update"
         }
@@ -148,71 +99,14 @@
           ],
           "ownership": "upstream_owned",
           "action": "propose_update"
-        },
-        {
-          "field": "doi",
-          "localValue": null,
-          "upstreamValue": "10.5281/zenodo.24325401",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "latestVersion",
-          "localValue": null,
-          "upstreamValue": "svcomp27",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "projectUrl",
-          "localValue": null,
-          "upstreamValue": "http://esbmc.org/",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/esbmc/esbmc",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
         }
       ]
     },
     {
       "externalId": "prism",
-      "localId": "tool:specialized-mc",
+      "localId": "tool:prism",
       "matchMethod": "external_ref_id",
-      "diffs": [
-        {
-          "field": "name",
-          "localValue": "SPIN / UPPAAL / P / Stateright / PRISM",
-          "upstreamValue": "PRISM",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "projectUrl",
-          "localValue": null,
-          "upstreamValue": "http://www.prismmodelchecker.org/",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/prismmodelchecker/prism",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "spdxLicense",
-          "localValue": null,
-          "upstreamValue": "GPL-2.0-only",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        }
-      ]
+      "diffs": []
     }
   ],
   "candidateNew": [
@@ -528,65 +422,6 @@
       "projectUrl": "https://gitlab.com/sosy-lab/software/coveriteam"
     },
     {
-      "externalId": "coveritest",
-      "name": "CoVeriTest",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://cpachecker.sosy-lab.org/"
-    },
-    {
-      "externalId": "cpa-bam-bnb",
-      "name": "CPA-BAM-BnB",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "variantHint": "cpachecker",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://cpachecker.sosy-lab.org"
-    },
-    {
-      "externalId": "cpa-bam-smg",
-      "name": "CPA-BAM-SMG",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "variantHint": "cpachecker",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://cpachecker.sosy-lab.org"
-    },
-    {
-      "externalId": "cpa-lockator",
-      "name": "CPALockator",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "variantHint": "cpachecker",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://cpachecker.sosy-lab.org"
-    },
-    {
-      "externalId": "cpa-witness2test",
-      "name": "CPA-witness2test",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "variantHint": "cpachecker",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://cpachecker.sosy-lab.org"
-    },
-    {
       "externalId": "cpv",
       "name": "CPV",
       "suggestedPool": "newcomers",
@@ -710,20 +545,6 @@
       "projectUrl": "https://github.com/ftsrg/theta"
     },
     {
-      "externalId": "esbmc-incr",
-      "name": "ESBMC-incr",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "variantHint": "esbmc",
-      "inputLanguages": [
-        "C",
-        "C++",
-        "Solidity"
-      ],
-      "repositoryUrl": "https://github.com/esbmc/esbmc",
-      "projectUrl": "http://esbmc.org/"
-    },
-    {
       "externalId": "esbmc-pathcov",
       "name": "ESBMC-PathCov",
       "suggestedPool": "newcomers",
@@ -789,17 +610,6 @@
       ],
       "repositoryUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv",
       "projectUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv"
-    },
-    {
-      "externalId": "fshell-witness2test",
-      "name": "CProver-witness2test",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "BSD-4-Clause",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://github.com/diffblue/cbmc",
-      "projectUrl": "https://www.cprover.org/cbmc/"
     },
     {
       "externalId": "function-res",
@@ -1028,17 +838,6 @@
       "projectUrl": "https://github.com/d3sformal/hornix"
     },
     {
-      "externalId": "hybridtiger",
-      "name": "HybridTiger",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "Apache-2.0",
-      "inputLanguages": [
-        "C"
-      ],
-      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
-      "projectUrl": "https://gitlab.com/sosy-lab/software/cpachecker"
-    },
-    {
       "externalId": "iekke",
       "name": "iekke",
       "suggestedPool": "newcomers",
@@ -1103,17 +902,6 @@
       ],
       "repositoryUrl": "https://github.com/jayhorn/jayhorn",
       "projectUrl": "https://github.com/jayhorn/jayhorn"
-    },
-    {
-      "externalId": "jbmc",
-      "name": "JBMC",
-      "suggestedPool": "newcomers",
-      "spdxLicense": "LicenseRef-JBMC",
-      "inputLanguages": [
-        "Java"
-      ],
-      "repositoryUrl": "https://github.com/diffblue/cbmc",
-      "projectUrl": "https://github.com/diffblue/cbmc"
     },
     {
       "externalId": "jcwit",
@@ -2126,6 +1914,72 @@
     }
   ],
   "excluded": [],
-  "needsHumanReview": [],
-  "hygieneWarnings": []
+  "needsHumanReview": [
+    {
+      "externalId": "coveritest",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "cpa-bam-bnb",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "cpa-bam-smg",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "cpa-lockator",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "cpa-witness2test",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "esbmc-incr",
+      "reason": "Normalized repositoryUrl (https://github.com/esbmc/esbmc) matches \"tool:esbmc\", which already maps to fm-tools:esbmc (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:esbmc"
+      ]
+    },
+    {
+      "externalId": "fshell-witness2test",
+      "reason": "Normalized repositoryUrl (https://github.com/diffblue/cbmc) matches \"tool:cbmc\", which already maps to fm-tools:cbmc (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cbmc"
+      ]
+    },
+    {
+      "externalId": "hybridtiger",
+      "reason": "Normalized repositoryUrl (https://gitlab.com/sosy-lab/software/cpachecker) matches \"tool:cpachecker\", which already maps to fm-tools:cpachecker (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cpachecker"
+      ]
+    },
+    {
+      "externalId": "jbmc",
+      "reason": "Normalized repositoryUrl (https://github.com/diffblue/cbmc) matches \"tool:cbmc\", which already maps to fm-tools:cbmc (likely monorepo sibling or variant fork)",
+      "candidates": [
+        "tool:cbmc"
+      ]
+    }
+  ],
+  "hygieneWarnings": [
+    "Receipt for \"fm-tools\" flagged 9 item(s) for human review"
+  ]
 }

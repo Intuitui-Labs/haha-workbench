@@ -342,8 +342,10 @@
       cadence: continuous
       latestEdition: SV-COMP 2027 data
       nextExpectedEdition: SV-COMP 2028
-    snapshotRef: doi:10.5281/zenodo.18650756
-    recordedAt: 2026-12-22
+    sourceModifiedAt: 2026-12-05
+    lastPulledAt: 2026-12-23
+    snapshotRef: 515b06d46c49b0582915c49c7981111ee1163531
+    recordedAt: 2026-12-23
     communityAcceptance: de_facto_anchor
     acceptanceBasis: Official tool-metadata backbone adopted by SV-COMP, Test-Comp (since 2024), and SAT Competition.
     coversArenas:
@@ -377,8 +379,10 @@
     sourceUrls:
       - https://fm-tools.sosy-lab.org/schema.html
       - https://zenodo.org/records/21829426
-    nonClaims: No automated full snapshot pulled into this repo yet (lastPulledAt omitted); offline 3-file sample used for
-      reconciler tests.
+      - https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/commit/515b06d46c49b0582915c49c7981111ee1163531
+    nonClaims: Archive Zenodo DOI 10.5281/zenodo.18650756 noted separately; 169 unmatched candidate entries (incl. 19
+      variant hints) remain held in ontology/imported/fm-tools.normalized.json rather than bulk-imported into core. CBMC
+      FM-Tools entry omits C++ and newer non-SV-COMP releases.
     haha:feeds_metadata_into:
       - "@id": haha:sv-comp
         rationale: FM-Tools stores canonical YAML tool metadata for SV-COMP participants.

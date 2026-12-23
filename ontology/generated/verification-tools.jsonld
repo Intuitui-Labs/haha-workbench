@@ -770,7 +770,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "CBMC",
       "summary": "Bounded model checker for C/C++ programs (CProver framework).",
+      "projectUrl": "https://www.cprover.org/cbmc/",
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "doi": "10.5281/zenodo.10396159",
       "spdxLicense": "BSD-4-Clause",
+      "latestVersion": "svcomp23",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.6",
@@ -781,8 +785,8 @@
       "maturity": "mature",
       "verificationTier": "V4",
       "repoAdoption": "reference",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
       "surfaces": [
         "cli"
       ],
@@ -797,11 +801,17 @@
         "Bounded Model Checking",
         "Bit-Precise Analysis"
       ],
+      "sourceUrls": [
+        "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/cbmc.yml",
+        "https://www.cprover.org/cbmc/"
+      ],
+      "nonClaims": "FM-Tools records only SV-COMP version 'svcomp23' and language 'C'; local inputLanguages retains 'C++' pending direct upstream GitHub release check.",
       "externalRefs": [
         {
           "catalog": "fm-tools",
           "externalId": "cbmc",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     },
@@ -925,7 +935,10 @@
       "name": "CPAchecker",
       "summary": "Configurable software-verification framework for C/SV-LIB (SV-COMP anchor).",
       "projectUrl": "https://cpachecker.sosy-lab.org/",
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "doi": "10.5281/zenodo.24339049",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "4.3",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.6",
@@ -936,8 +949,8 @@
       "maturity": "mature",
       "verificationTier": "V4",
       "repoAdoption": "reference",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
       "surfaces": [
         "cli",
         "library"
@@ -955,11 +968,17 @@
         "Bounded Model Checking",
         "Predicate Abstraction"
       ],
+      "sourceUrls": [
+        "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/cpachecker.yml",
+        "https://cpachecker.sosy-lab.org/"
+      ],
+      "nonClaims": "Metadata verified against FM-Tools YAML only; does not audit CPAchecker verifier soundness or all upstream releases.",
       "externalRefs": [
         {
           "catalog": "fm-tools",
           "externalId": "cpachecker",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     },
@@ -1244,7 +1263,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "ESBMC",
       "summary": "Context-bounded SMT model checker for C/C++/Python/Solidity.",
+      "projectUrl": "http://esbmc.org/",
+      "repositoryUrl": "https://github.com/esbmc/esbmc",
+      "doi": "10.5281/zenodo.24325401",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "svcomp27",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.6",
@@ -1255,8 +1278,8 @@
       "maturity": "active",
       "verificationTier": "V4",
       "repoAdoption": "reference",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
       "surfaces": [
         "cli"
       ],
@@ -1274,11 +1297,17 @@
         "k-Induction",
         "Concurrency Support"
       ],
+      "sourceUrls": [
+        "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/esbmc.yml",
+        "http://esbmc.org/"
+      ],
+      "nonClaims": "Metadata verified against FM-Tools YAML only; does not audit ESBMC soundness or non-competition releases.",
       "externalRefs": [
         {
           "catalog": "fm-tools",
           "externalId": "esbmc",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     },
@@ -1911,6 +1940,53 @@
       ]
     },
     {
+      "@id": "haha:tool:prism",
+      "@type": "schema:SoftwareApplication",
+      "name": "PRISM",
+      "summary": "Probabilistic model checker for Markov chains, MDPs, and timed stochastic systems (split out from tool:specialized-mc for 1:1 FM-Tools mapping).",
+      "projectUrl": "http://www.prismmodelchecker.org/",
+      "repositoryUrl": "https://github.com/prismmodelchecker/prism",
+      "spdxLicense": "GPL-2.0-only",
+      "recordedAt": "2026-12-23",
+      "depth": "D4",
+      "d2Family": "haha:D2.6",
+      "d3Paradigms": [
+        "haha:p:specialized-mc"
+      ],
+      "pool": "core",
+      "maturity": "mature",
+      "verificationTier": "V4",
+      "repoAdoption": "reference",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "surfaces": [
+        "cli",
+        "gui"
+      ],
+      "runtimes": [
+        "jvm"
+      ],
+      "sourceUrls": [
+        "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/prism.yml",
+        "http://www.prismmodelchecker.org/"
+      ],
+      "nonClaims": "FM-Tools YAML omits versions and input_languages; metadata verified against FM-Tools snapshot only.",
+      "externalRefs": [
+        {
+          "catalog": "fm-tools",
+          "externalId": "prism",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
+      "haha:complemented_by": [
+        {
+          "@id": "haha:tool:specialized-mc",
+          "rationale": "PRISM split from grouped family for 1:1 FM-Tools mapping."
+        }
+      ]
+    },
+    {
       "@id": "haha:tool:prolog-family",
       "@type": "schema:SoftwareApplication",
       "name": "XSB / SWI-Prolog / Scryer",
@@ -2392,8 +2468,8 @@
     {
       "@id": "haha:tool:specialized-mc",
       "@type": "schema:SoftwareApplication",
-      "name": "SPIN / UPPAAL / P / Stateright / PRISM",
-      "summary": "Domain-specialized checkers for protocols, timed automata, Rust actors, and probabilistic models.",
+      "name": "SPIN / UPPAAL / P / Stateright",
+      "summary": "Domain-specialized checkers for protocols, timed automata, and Rust actors.",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.6",
@@ -2415,13 +2491,6 @@
         "language-agnostic",
         "rust",
         "jvm"
-      ],
-      "externalRefs": [
-        {
-          "catalog": "fm-tools",
-          "externalId": "prism",
-          "status": "mapped"
-        }
       ]
     },
     {

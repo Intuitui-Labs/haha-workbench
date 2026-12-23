@@ -26,8 +26,10 @@
         "latestEdition": "SV-COMP 2027 data",
         "nextExpectedEdition": "SV-COMP 2028"
       },
-      "snapshotRef": "doi:10.5281/zenodo.18650756",
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-05",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Official tool-metadata backbone adopted by SV-COMP, Test-Comp (since 2024), and SAT Competition.",
       "coversArenas": [
@@ -70,11 +72,12 @@
       "evidenceKind": "primary_source_read",
       "sourceUrls": [
         "https://fm-tools.sosy-lab.org/schema.html",
-        "https://zenodo.org/records/21829426"
+        "https://zenodo.org/records/21829426",
+        "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/commit/515b06d46c49b0582915c49c7981111ee1163531"
       ],
       "rationaleStatus": "verified",
-      "rationale": "Schema and live tool catalog verified directly from fm-tools.sosy-lab.org/schema.html.",
-      "nonClaims": "No automated full snapshot pulled into this repo yet (lastPulledAt omitted); offline 3-file sample used for reconciler tests."
+      "rationale": "Schema verified from fm-tools.sosy-lab.org/schema.html and live data/schema.yml; full snapshot (173 tools) pulled into ontology/imported/fm-tools.receipt.json.",
+      "nonClaims": "Archive Zenodo DOI 10.5281/zenodo.18650756 noted separately; 169 unmatched candidate entries (incl. 19 variant hints) remain held in ontology/imported/fm-tools.normalized.json rather than bulk-imported into core. CBMC FM-Tools entry omits C++ and newer non-SV-COMP releases."
     },
     "cncf": {
       "id": "cncf",
@@ -1399,9 +1402,9 @@
     "arenaId": "arena:meta-verification",
     "recordedAt": "2026-12-22",
     "sourceCount": 26,
-    "toolCount": 79,
+    "toolCount": 80,
     "totalMappedTools": 24,
-    "overallMappedRatio": 0.3038,
+    "overallMappedRatio": 0.3,
     "byD2": [
       {
         "d2Id": "D2.1",
@@ -1468,9 +1471,9 @@
       {
         "d2Id": "D2.6",
         "name": "Bounded Model Checking, Relational SAT & SMT Solvers",
-        "toolCount": 13,
+        "toolCount": 14,
         "mappedToolCount": 9,
-        "mappedRatio": 0.6923,
+        "mappedRatio": 0.6429,
         "sourceClaimCount": 2,
         "gapStatus": "partial",
         "claims": [
@@ -1847,7 +1850,7 @@
         "d2Families": [
           "D2.6"
         ],
-        "toolCount": 1,
+        "toolCount": 2,
         "mappedToolCount": 1,
         "claims": [
           {

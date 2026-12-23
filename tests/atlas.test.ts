@@ -134,7 +134,7 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
       logs.length = 0;
       expect(await runCli(['atlas', '--coverage'])).toBe(0);
       const covOut = JSON.parse(logs.join('\n')) as { coverage: { uncoveredParadigmIds: string[]; toolCount: number }; knownUncoveredGaps: Array<{ target: string }> };
-      expect(covOut.coverage.toolCount).toBe(79);
+      expect(covOut.coverage.toolCount).toBe(80);
       expect(covOut.coverage.uncoveredParadigmIds).toContain('p:arch-boundaries');
       expect(covOut.knownUncoveredGaps.some((g) => g.target === 'p:unified-config')).toBe(true);
 

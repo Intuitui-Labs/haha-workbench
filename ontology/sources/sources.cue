@@ -153,7 +153,8 @@ metaregistry: {
 			homepageUrl: "https://fm-tools.sosy-lab.org/", machineEndpoint: "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/tree/main/data"
 			formats: ["yaml", "html"], apiProtocols: ["git-yaml", "static-html"]
 			publicationSchedule: { cadence: "continuous", latestEdition: "SV-COMP 2027 data", nextExpectedEdition: "SV-COMP 2028" }
-			snapshotRef: "doi:10.5281/zenodo.18650756", recordedAt: "2026-12-22"
+			sourceModifiedAt: "2026-12-05", lastPulledAt: "2026-12-23"
+			snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Official tool-metadata backbone adopted by SV-COMP, Test-Comp (since 2024), and SAT Competition."
 			coversArenas: ["arena:meta-verification"], coversD2Families: ["D2.6", "D2.8"]
@@ -169,9 +170,9 @@ metaregistry: {
 				scope:       "Automated C/Java/SAT/SV-LIB/MoXI tools rather than web/TS/ontology stacks."
 			}
 			evidenceKind: "primary_source_read", rationaleStatus: "verified"
-			sourceUrls: ["https://fm-tools.sosy-lab.org/schema.html", "https://zenodo.org/records/21829426"]
-			rationale: "Schema and live tool catalog verified directly from fm-tools.sosy-lab.org/schema.html."
-			nonClaims: "No automated full snapshot pulled into this repo yet (lastPulledAt omitted); offline 3-file sample used for reconciler tests."
+			sourceUrls: ["https://fm-tools.sosy-lab.org/schema.html", "https://zenodo.org/records/21829426", "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/commit/515b06d46c49b0582915c49c7981111ee1163531"]
+			rationale: "Schema verified from fm-tools.sosy-lab.org/schema.html and live data/schema.yml; full snapshot (173 tools) pulled into ontology/imported/fm-tools.receipt.json."
+			nonClaims: "Archive Zenodo DOI 10.5281/zenodo.18650756 noted separately; 169 unmatched candidate entries (incl. 19 variant hints) remain held in ontology/imported/fm-tools.normalized.json rather than bulk-imported into core. CBMC FM-Tools entry omits C++ and newer non-SV-COMP releases."
 		}
 		"cncf": {
 			id: "cncf", name: "CNCF Landscape", summary: "Cloud Native Computing Foundation interactive YAML ecosystem map (includes OPA and Cedar policy engines)."

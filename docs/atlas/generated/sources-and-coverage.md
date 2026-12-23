@@ -3,7 +3,7 @@
 # Source Metaregistry & Computed Coverage-Gap Matrix
 
 > **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `26` (`14` verified primary · `12` unverified_seed)
-> **Arena #1 External Linkage:** `24/79` tools (`30.4%`) carry an `externalRefs` link to a registered source.
+> **Arena #1 External Linkage:** `24/80` tools (`30.0%`) carry an `externalRefs` link to a registered source.
 
 ## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*
 
@@ -17,7 +17,7 @@
 | `cncf` | `landscape_catalog` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `crates-io` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `fairsharing` | `metaregistry` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_with_registration` | — | continuous | — | *(not pulled)* | `unverified_seed` |
-| `fm-tools` | `tool_registry` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | continuous · SV-COMP 2027 data | — | *(not pulled)* | `primary_source_read` |
+| `fm-tools` | `tool_registry` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | continuous · SV-COMP 2027 data | 2026-12-05 | 2026-12-23 | `primary_source_read` |
 | `github` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `gitlab` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `iso` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `paywalled_spec` | 1947 | periodic | — | *(not pulled)* | `unverified_seed` |
@@ -45,7 +45,7 @@
 | `D2.3` Static Architecture, Boundary, Coupling & Structural Lint | 13 | 2/13 (`15%`) | *(none)* | `uncovered` |
 | `D2.4` Requirements, MBSE Metamodels, Traceability & Policy-as-Code | 7 | 3/7 (`43%`) | `cncf` (partial) | `partial` |
 | `D2.5` Logic Programming, Knowledge Graphs & Rule Engines | 7 | 1/7 (`14%`) | *(none)* | `uncovered` |
-| `D2.6` Bounded Model Checking, Relational SAT & SMT Solvers | 13 | 9/13 (`69%`) | `fm-tools` (partial), `sv-comp` (partial) | `partial` |
+| `D2.6` Bounded Model Checking, Relational SAT & SMT Solvers | 14 | 9/14 (`64%`) | `fm-tools` (partial), `sv-comp` (partial) | `partial` |
 | `D2.7` Interactive Theorem Proving & Verification-Aware Languages | 8 | 0/8 (`0%`) | `casc` (minimal) | `minimal` |
 | `D2.8` Runtime Contracts, Property-Based, Fuzz & Model-Based Testing | 5 | 2/5 (`40%`) | `fm-tools` (partial), `test-comp` (partial) | `partial` |
 
@@ -75,7 +75,7 @@
 | `p:schema-to-owl` Data-Schema-to-OWL Bridge | D2.1, D2.2 | 1 | 0 | *(none)* | `uncovered` |
 | `p:smt-sat-solvers` SMT & SAT Solvers | D2.6 | 5 | 4 | `sat-comp` (partial), `smt-comp` (high) | `covered` |
 | `p:software-mc` Automated Software Model Checking | D2.6, D2.8 | 3 | 3 | `fm-tools` (high), `sv-comp` (high), `termcomp` (minimal) | `covered` |
-| `p:specialized-mc` Specialized Concurrent / Timed Checkers | D2.6 | 1 | 1 | `qcomp` (partial) | `partial` |
+| `p:specialized-mc` Specialized Concurrent / Timed Checkers | D2.6 | 2 | 1 | `qcomp` (partial) | `partial` |
 | `p:state-machine-mc` Executable State-Machine Specs | D2.6 | 3 | 1 | *(none)* | `uncovered` |
 | `p:ts-runtime-schema` TS Runtime Schema Contract | D2.2, D2.8 | 4 | 1 | `npm` (partial) | `partial` |
 | `p:unified-config` Unified Types + Values + Constraints | D2.2 | 6 | 0 | *(none)* | `uncovered` |

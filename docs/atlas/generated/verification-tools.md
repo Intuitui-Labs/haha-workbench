@@ -2,8 +2,8 @@
 
 # Ontology, Schema, Formal Reasoning & Meta-Verification *(Generated Registry View)*
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `79` entries (`71` core · `4` newcomers · `4` archived)
-> **Evidence honesty (G4):** `9` verified (`9` primary/API) · `3` secondary_only · `67` unverified_seed
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `80` entries (`72` core · `4` newcomers · `4` archived)
+> **Evidence honesty (G4):** `13` verified (`13` primary/API) · `3` secondary_only · `64` unverified_seed
 
 ## Newcomers / Innovations Pool *(Quarantined — Existence ≠ Mature Usability)*
 
@@ -89,18 +89,19 @@
 | `tool:qca-sets` | **HAHA csQCA (Quine-McCluskey)** | `D5` | `V2` | `active` | `MIT` | `primary_source_read` | `built` | Built-in pure TS crisp-set Qualitative Comparative Analysis evaluator. |
 | `tool:souffle` | **Soufflé** | `D4` | `V3` | `mature` | `UPL-1.0` | `unverified_seed` | `defer` | High-performance C++-compiled Datalog engine for static analysis and reachability. |
 
-## D2.6 — Bounded Model Checking, Relational SAT & SMT Solvers *(Core Pool · 11)*
+## D2.6 — Bounded Model Checking, Relational SAT & SMT Solvers *(Core Pool · 12)*
 
 | ID | Name | Depth | Tier | Maturity | SPDX | Evidence | Adoption | Summary |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
 | `tool:alloy6` | **Alloy 6** | `D4` | `V4` | `mature` | `MIT` | `unverified_seed` | `defer` | Relational/set logic + SAT counterexample finder with temporal operators. |
 | `tool:bitwuzla` | **Bitwuzla** | `D4` | `V4` | `active` | `MIT` | `unverified_seed` | `reference` | Bit-precise SMT solver succeeding Boolector (SMT-LIB, BTOR2). |
-| `tool:cbmc` | **CBMC** | `D4` | `V4` | `mature` | `BSD-4-Clause` | `unverified_seed` | `reference` | Bounded model checker for C/C++ programs (CProver framework). |
-| `tool:cpachecker` | **CPAchecker** | `D4` | `V4` | `mature` | `Apache-2.0` | `unverified_seed` | `reference` | Configurable software-verification framework for C/SV-LIB (SV-COMP anchor). |
+| `tool:cbmc` | **CBMC** | `D4` | `V4` | `mature` | `BSD-4-Clause` | `api_checked` | `reference` | Bounded model checker for C/C++ programs (CProver framework). |
+| `tool:cpachecker` | **CPAchecker** | `D4` | `V4` | `mature` | `Apache-2.0` | `api_checked` | `reference` | Configurable software-verification framework for C/SV-LIB (SV-COMP anchor). |
 | `tool:cvc5` | **cvc5** | `D4` | `V4` | `active` | `BSD-3-Clause` | `unverified_seed` | `reference` | Proof-producing SMT solver supporting SMT-LIB and SyGuS-IF. |
-| `tool:esbmc` | **ESBMC** | `D4` | `V4` | `active` | `Apache-2.0` | `unverified_seed` | `reference` | Context-bounded SMT model checker for C/C++/Python/Solidity. |
+| `tool:esbmc` | **ESBMC** | `D4` | `V4` | `active` | `Apache-2.0` | `api_checked` | `reference` | Context-bounded SMT model checker for C/C++/Python/Solidity. |
+| `tool:prism` | **PRISM** | `D4` | `V4` | `mature` | `GPL-2.0-only` | `api_checked` | `reference` | Probabilistic model checker for Markov chains, MDPs, and timed stochastic systems (split out from tool:specialized-mc for 1:1 FM-Tools mapping). |
 | `tool:quint` | **Quint** | `D4` | `V4` | `active` | `Apache-2.0` | `unverified_seed` | `defer` | Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT. |
-| `tool:specialized-mc` | **SPIN / UPPAAL / P / Stateright / PRISM** | `D4` | `V4` | `mature` | `spec-only` | `unverified_seed` | `reference` | Domain-specialized checkers for protocols, timed automata, Rust actors, and probabilistic models. |
+| `tool:specialized-mc` | **SPIN / UPPAAL / P / Stateright** | `D4` | `V4` | `mature` | `spec-only` | `unverified_seed` | `reference` | Domain-specialized checkers for protocols, timed automata, and Rust actors. |
 | `tool:tla-plus` | **TLA+ (TLC / Apalache)** | `D4` | `V4` | `mature` | `MIT` | `unverified_seed` | `reference` | Classic temporal specification language with explicit-state TLC and symbolic Apalache checkers. |
 | `tool:yices2` | **Yices 2** | `D4` | `V4` | `mature` | `GPL-3.0-or-later` | `unverified_seed` | `reference` | Fast C SMT solver used for BMC and invariant generation. |
 | `tool:z3` | **Z3** | `D4` | `V4` | `mature` | `MIT` | `unverified_seed` | `reference` | High-performance SMT solver from Microsoft Research. |
@@ -158,6 +159,7 @@
 | `tool:z3` | `backend_of` | `tool:esbmc` |  |
 | `tool:cvc5` | `complemented_by` | `tool:z3` | Independent SMT solver for cross-checking (PLDI 2026 CAST lesson). |
 | `tool:tla-ts` | `competes_with` | `tool:quint` |  |
+| `tool:prism` | `complemented_by` | `tool:specialized-mc` | PRISM split from grouped family for 1:1 FM-Tools mapping. |
 | `tool:quint` | `distinguished_from` | `tool:alloy6` | Temporal state machines vs relational SAT counterexamples. |
 | `tool:boolector` | `superseded_by` | `tool:bitwuzla` |  |
 | `tool:ts-prune` | `superseded_by` | `tool:knip` |  |

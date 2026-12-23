@@ -662,41 +662,70 @@ arena: {
 		"tool:cpachecker": {
 			id: "tool:cpachecker", name: "CPAchecker", summary: "Configurable software-verification framework for C/SV-LIB (SV-COMP anchor)."
 			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:software-mc"], depth: "D4"
-			projectUrl: "https://cpachecker.sosy-lab.org/"
+			projectUrl: "https://cpachecker.sosy-lab.org/", repositoryUrl: "https://gitlab.com/sosy-lab/software/cpachecker"
 			pool: "core", maturity: "mature", verificationTier: "V4", repoAdoption: "reference"
-			spdxLicense: "Apache-2.0", surfaces: ["cli", "library"], runtimes: ["jvm"]
+			spdxLicense: "Apache-2.0", latestVersion: "4.3", doi: "10.5281/zenodo.24339049"
+			surfaces: ["cli", "library"], runtimes: ["jvm"]
 			inputLanguages: ["C", "SV-LIB"]
 			techniques: ["Abstract Interpretation", "CEGAR", "Bounded Model Checking", "Predicate Abstraction"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			externalRefs: [{ catalog: "fm-tools", externalId: "cpachecker", status: "mapped" }]
+			recordedAt: "2026-12-22", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/cpachecker.yml", "https://cpachecker.sosy-lab.org/"]
+			rationale: "Metadata enriched from pinned FM-Tools snapshot 515b06d46c49b0582915c49c7981111ee1163531 (SV-COMP 2023-2027)."
+			inclusionBasis: "reference_benchmark"
+			nonClaims: "Metadata verified against FM-Tools YAML only; does not audit CPAchecker verifier soundness or all upstream releases."
+			externalRefs: [{ catalog: "fm-tools", externalId: "cpachecker", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:cbmc": {
 			id: "tool:cbmc", name: "CBMC", summary: "Bounded model checker for C/C++ programs (CProver framework)."
 			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:software-mc"], depth: "D4"
+			projectUrl: "https://www.cprover.org/cbmc/", repositoryUrl: "https://github.com/diffblue/cbmc"
 			pool: "core", maturity: "mature", verificationTier: "V4", repoAdoption: "reference"
-			spdxLicense: "BSD-4-Clause", surfaces: ["cli"], runtimes: ["language-agnostic"]
+			spdxLicense: "BSD-4-Clause", latestVersion: "svcomp23", doi: "10.5281/zenodo.10396159"
+			surfaces: ["cli"], runtimes: ["language-agnostic"]
 			inputLanguages: ["C", "C++"]
 			techniques: ["Bounded Model Checking", "Bit-Precise Analysis"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			externalRefs: [{ catalog: "fm-tools", externalId: "cbmc", status: "mapped" }]
+			recordedAt: "2026-12-22", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/cbmc.yml", "https://www.cprover.org/cbmc/"]
+			rationale: "Metadata enriched from pinned FM-Tools snapshot 515b06d46c49b0582915c49c7981111ee1163531 (SV-COMP 2023-2026)."
+			inclusionBasis: "reference_benchmark"
+			nonClaims: "FM-Tools records only SV-COMP version 'svcomp23' and language 'C'; local inputLanguages retains 'C++' pending direct upstream GitHub release check."
+			externalRefs: [{ catalog: "fm-tools", externalId: "cbmc", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:esbmc": {
 			id: "tool:esbmc", name: "ESBMC", summary: "Context-bounded SMT model checker for C/C++/Python/Solidity."
 			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:software-mc"], depth: "D4"
+			projectUrl: "http://esbmc.org/", repositoryUrl: "https://github.com/esbmc/esbmc"
 			pool: "core", maturity: "active", verificationTier: "V4", repoAdoption: "reference"
-			spdxLicense: "Apache-2.0", surfaces: ["cli"], runtimes: ["language-agnostic"]
+			spdxLicense: "Apache-2.0", latestVersion: "svcomp27", doi: "10.5281/zenodo.24325401"
+			surfaces: ["cli"], runtimes: ["language-agnostic"]
 			inputLanguages: ["C", "C++", "Python", "Solidity"]
 			techniques: ["Bounded Model Checking", "k-Induction", "Concurrency Support"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			externalRefs: [{ catalog: "fm-tools", externalId: "esbmc", status: "mapped" }]
+			recordedAt: "2026-12-22", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/esbmc.yml", "http://esbmc.org/"]
+			rationale: "Metadata enriched from pinned FM-Tools snapshot 515b06d46c49b0582915c49c7981111ee1163531 (SV-COMP/Test-Comp 2023-2027)."
+			inclusionBasis: "reference_benchmark"
+			nonClaims: "Metadata verified against FM-Tools YAML only; does not audit ESBMC soundness or non-competition releases."
+			externalRefs: [{ catalog: "fm-tools", externalId: "esbmc", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:specialized-mc": {
-			id: "tool:specialized-mc", name: "SPIN / UPPAAL / P / Stateright / PRISM", summary: "Domain-specialized checkers for protocols, timed automata, Rust actors, and probabilistic models."
+			id: "tool:specialized-mc", name: "SPIN / UPPAAL / P / Stateright", summary: "Domain-specialized checkers for protocols, timed automata, and Rust actors."
 			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:specialized-mc"], depth: "D4"
 			pool: "core", maturity: "mature", verificationTier: "V4", repoAdoption: "reference"
 			surfaces: ["cli", "gui", "spec-only"], runtimes: ["language-agnostic", "rust", "jvm"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			externalRefs: [{ catalog: "fm-tools", externalId: "prism", status: "mapped" }]
+		}
+		"tool:prism": {
+			id: "tool:prism", name: "PRISM", summary: "Probabilistic model checker for Markov chains, MDPs, and timed stochastic systems (split out from tool:specialized-mc for 1:1 FM-Tools mapping)."
+			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:specialized-mc"], depth: "D4"
+			projectUrl: "http://www.prismmodelchecker.org/", repositoryUrl: "https://github.com/prismmodelchecker/prism"
+			pool: "core", maturity: "mature", verificationTier: "V4", repoAdoption: "reference"
+			spdxLicense: "GPL-2.0-only", surfaces: ["cli", "gui"], runtimes: ["jvm"]
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/blob/515b06d46c49b0582915c49c7981111ee1163531/data/prism.yml", "http://www.prismmodelchecker.org/"]
+			rationale: "Split from grouped family tool:specialized-mc after FM-Tools pilot proposed overwriting the family name with 'PRISM'."
+			inclusionBasis: "reference_benchmark"
+			nonClaims: "FM-Tools YAML omits versions and input_languages; metadata verified against FM-Tools snapshot only."
+			externalRefs: [{ catalog: "fm-tools", externalId: "prism", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 
 		// ── D2.7 Interactive Theorem Proving & Verification-Aware Languages ──
@@ -878,6 +907,7 @@ arena: {
 		{ from: "tool:z3", to: "tool:esbmc", type: "backend_of" }
 		{ from: "tool:cvc5", to: "tool:z3", type: "complemented_by", rationale: "Independent SMT solver for cross-checking (PLDI 2026 CAST lesson)." }
 		{ from: "tool:tla-ts", to: "tool:quint", type: "competes_with" }
+		{ from: "tool:prism", to: "tool:specialized-mc", type: "complemented_by", rationale: "PRISM split from grouped family for 1:1 FM-Tools mapping." }
 		{ from: "tool:quint", to: "tool:alloy6", type: "distinguished_from", rationale: "Temporal state machines vs relational SAT counterexamples." }
 		// Superseded / retired history
 		{ from: "tool:boolector", to: "tool:bitwuzla", type: "superseded_by" }
