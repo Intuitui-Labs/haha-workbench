@@ -1,0 +1,15 @@
+{
+  "name": "zod",
+  "dist-tags": {
+    "latest": "4.6.7"
+  },
+  "time": {
+    "4.6.7": "2026-10-12T00:00:00.000Z"
+  },
+  "license": "MIT",
+  "homepage": "https://zod.dev",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/colinhacks/zod.git"
+  }
+}

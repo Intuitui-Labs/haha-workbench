@@ -1,0 +1,249 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "npm",
+  "arenaId": "arena:meta-verification",
+  "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+  "snapshotSha256": "044da2837c5f864fc9faf10dbda325a02b19a3eac9e8524fb18d5ac19dba5a43",
+  "sourceModifiedAt": "2026-12-21",
+  "lastPulledAt": "2026-12-23",
+  "isFixture": false,
+  "totalScanned": 14,
+  "unmappedKeyCount": 0,
+  "unmappedKeys": [],
+  "counts": {
+    "mapped": 14,
+    "candidateNew": 0,
+    "excluded": 0,
+    "needsHumanReview": 0,
+    "conflicts": 0,
+    "proposedUpdates": 18
+  },
+  "mapped": [
+    {
+      "externalId": "@informalsystems/quint",
+      "localId": "tool:quint",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Quint",
+          "upstreamValue": "@informalsystems/quint",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://quint-lang.org/",
+          "upstreamValue": "https://quint.sh",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "Apache-2.0",
+          "upstreamValue": "Apache 2.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "archunit",
+      "localId": "tool:archunit",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "archunit (ArchUnitTS)",
+          "upstreamValue": "archunit",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "arktype",
+      "localId": "tool:arktype",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "ArkType",
+          "upstreamValue": "arktype",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://arktype.io",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "dependency-cruiser",
+      "localId": "tool:dependency-cruiser",
+      "matchMethod": "external_ref_id",
+      "diffs": []
+    },
+    {
+      "externalId": "eslint-plugin-boundaries",
+      "localId": "tool:eslint-plugin-boundaries",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.jsboundaries.dev/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "fast-check",
+      "localId": "tool:fast-check",
+      "matchMethod": "external_ref_id",
+      "diffs": []
+    },
+    {
+      "externalId": "knip",
+      "localId": "tool:knip",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Knip",
+          "upstreamValue": "knip",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://knip.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "likec4",
+      "localId": "tool:likec4",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "LikeC4",
+          "upstreamValue": "likec4",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://likec4.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "shacl-engine",
+      "localId": "tool:shacl-engine",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/rdf-ext/shacl-engine",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "ts-prune",
+      "localId": "tool:ts-prune",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/nadeesha/ts-prune#readme",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "unimported",
+      "localId": "tool:unimported",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/smeijer/unimported#readme",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "valibot",
+      "localId": "tool:valibot",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Valibot",
+          "upstreamValue": "valibot",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://valibot.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "vitest",
+      "localId": "tool:vitest",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Vitest",
+          "upstreamValue": "vitest",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "zod",
+      "localId": "tool:zod",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Zod",
+          "upstreamValue": "zod",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    }
+  ],
+  "candidateNew": [],
+  "excluded": [],
+  "needsHumanReview": [],
+  "hygieneWarnings": []
+}

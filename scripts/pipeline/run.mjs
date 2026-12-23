@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fetchFmToolsSnapshot, isFmToolsYamlFile, loadFmToolsDir } from './adapters/fm-tools.mjs';
+import { fetchNpmSnapshot, isNpmJsonFile, loadNpmDir } from './adapters/npm.mjs';
 import { checkReceiptHygiene } from './check-hygiene.mjs';
 import { hashDirectorySha256, reconcileRecords } from './contract.mjs';
 
@@ -52,9 +53,11 @@ export async function runPipeline({
   sourceModifiedAt,
   validateCue = true,
 }) {
-  if (source !== 'fm-tools') {
-    throw new Error(`Unsupported pipeline source "${source}". Currently implemented: fm-tools.`);
+  if (source !== 'fm-tools' && source !== 'npm') {
+    throw new Error(`Unsupported pipeline source "${source}". Currently implemented: fm-tools, npm.`);
   }
+
+  const arenaData = JSON.parse(fs.readFileSync(path.resolve(arenaPath), 'utf8'));
 
   let dataDir;
   let resolvedSnapshotRef = snapshotRef;
@@ -63,7 +66,10 @@ export async function runPipeline({
 
   if (fetch) {
     const destDir = path.join(REPO_ROOT, '.tmp', 'source-snapshots', source);
-    const fetched = await fetchFmToolsSnapshot(destDir, ref);
+    const fetched =
+      source === 'fm-tools'
+        ? await fetchFmToolsSnapshot(destDir, ref)
+        : await fetchNpmSnapshot(destDir, arenaData);
     dataDir = fetched.dataDir;
     resolvedSnapshotRef = fetched.snapshotRef;
     resolvedSourceModifiedAt = fetched.sourceModifiedAt;
@@ -77,12 +83,12 @@ export async function runPipeline({
       throw new Error(`Snapshot directory not found: ${dataDir}`);
     }
     resolvedIsFixture = detectIsFixture(dataDir, isFixture);
-    resolvedSnapshotRef = resolvedSnapshotRef ?? (resolvedIsFixture ? `fixture:${path.basename(dataDir)}` : `local:${path.basename(dataDir)}`);
+    resolvedSnapshotRef =
+      resolvedSnapshotRef ?? (resolvedIsFixture ? `fixture:${path.basename(dataDir)}` : `local:${path.basename(dataDir)}`);
   }
 
-  const arenaData = JSON.parse(fs.readFileSync(path.resolve(arenaPath), 'utf8'));
-  const snapshotSha256 = hashDirectorySha256(dataDir, isFmToolsYamlFile);
-  const { records, totalScanned, unmappedKeys } = loadFmToolsDir(dataDir);
+  const snapshotSha256 = hashDirectorySha256(dataDir, source === 'fm-tools' ? isFmToolsYamlFile : isNpmJsonFile);
+  const { records, totalScanned, unmappedKeys } = source === 'fm-tools' ? loadFmToolsDir(dataDir) : loadNpmDir(dataDir);
   const reconciled = reconcileRecords(records, arenaData, source);
 
   const receipt = {

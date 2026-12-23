@@ -223,4 +223,22 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }
   });
+
+  it('reconciles the offline npm packument fixture through the same pipeline contract and CUE schema', async () => {
+    const npmFixtureDir = path.join(REPO_ROOT, 'tests', 'fixtures', 'npm-sample');
+    const res = await runPipeline({
+      source: 'npm',
+      dir: npmFixtureDir,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+
+    expect(res.receipt.sourceId).toBe('npm');
+    expect(res.receipt.totalScanned).toBe(1);
+    expect(res.receipt.unmappedKeyCount).toBe(0);
+    expect(res.receipt.mapped.length).toBe(1);
+    expect(res.receipt.mapped[0]?.localId).toBe('tool:zod');
+    expect(res.receipt.mapped[0]?.matchMethod).toBe('external_ref_id');
+    expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
+  });
 });

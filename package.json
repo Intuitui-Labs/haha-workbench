@@ -126,6 +126,7 @@
     "oss:generate": "node ./scripts/generate-oss-inventory.mjs",
     "atlas:generate": "node ./scripts/build-atlas-projections.mjs",
     "pipeline:fm-tools": "node ./scripts/pipeline/run.mjs --source fm-tools",
+    "pipeline:npm": "node ./scripts/pipeline/run.mjs --source npm",
     "pipeline:check": "node ./scripts/pipeline/check-hygiene.mjs",
     "predev": "node ./scripts/generate-oss-inventory.mjs",
     "dev": "vite",

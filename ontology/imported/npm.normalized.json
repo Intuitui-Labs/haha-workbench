@@ -1,0 +1,152 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "npm",
+  "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+  "snapshotSha256": "044da2837c5f864fc9faf10dbda325a02b19a3eac9e8524fb18d5ac19dba5a43",
+  "sourceModifiedAt": "2026-12-21",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 14,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "@informalsystems/quint",
+      "name": "@informalsystems/quint",
+      "spdxLicense": "Apache 2.0",
+      "inputLanguages": [],
+      "latestVersion": "0.35.0",
+      "releaseDate": "2026-11-27",
+      "repositoryUrl": "https://github.com/quint-co/quint",
+      "projectUrl": "https://quint.sh"
+    },
+    {
+      "externalId": "archunit",
+      "name": "archunit",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "2.6.0",
+      "releaseDate": "2026-12-21",
+      "repositoryUrl": "https://github.com/LukasNiessen/ArchUnitTS",
+      "projectUrl": "https://lukasniessen.github.io/ArchUnitTS/"
+    },
+    {
+      "externalId": "arktype",
+      "name": "arktype",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "3.0.11",
+      "releaseDate": "2026-12-18",
+      "repositoryUrl": "https://github.com/arktypeio/arktype",
+      "projectUrl": "https://arktype.io"
+    },
+    {
+      "externalId": "dependency-cruiser",
+      "name": "dependency-cruiser",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "18.9.1",
+      "releaseDate": "2026-12-08",
+      "repositoryUrl": "https://github.com/sverweij/dependency-cruiser",
+      "projectUrl": "https://github.com/sverweij/dependency-cruiser"
+    },
+    {
+      "externalId": "eslint-plugin-boundaries",
+      "name": "eslint-plugin-boundaries",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "7.4.5",
+      "releaseDate": "2026-11-25",
+      "repositoryUrl": "https://github.com/javierbrea/eslint-plugin-boundaries",
+      "projectUrl": "https://www.jsboundaries.dev/"
+    },
+    {
+      "externalId": "fast-check",
+      "name": "fast-check",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "5.0.1",
+      "releaseDate": "2026-12-17",
+      "repositoryUrl": "https://github.com/dubzzz/fast-check",
+      "projectUrl": "https://fast-check.dev/"
+    },
+    {
+      "externalId": "knip",
+      "name": "knip",
+      "spdxLicense": "ISC",
+      "inputLanguages": [],
+      "latestVersion": "6.57.0",
+      "releaseDate": "2026-12-19",
+      "repositoryUrl": "https://github.com/webpro-nl/knip",
+      "projectUrl": "https://knip.dev"
+    },
+    {
+      "externalId": "likec4",
+      "name": "likec4",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "1.62.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/likec4/likec4",
+      "projectUrl": "https://likec4.dev"
+    },
+    {
+      "externalId": "shacl-engine",
+      "name": "shacl-engine",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "1.1.6",
+      "releaseDate": "2026-12-06",
+      "repositoryUrl": "https://github.com/rdf-ext/shacl-engine",
+      "projectUrl": "https://github.com/rdf-ext/shacl-engine"
+    },
+    {
+      "externalId": "ts-prune",
+      "name": "ts-prune",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "0.10.3",
+      "releaseDate": "2021-12-12",
+      "repositoryUrl": "https://github.com/nadeesha/ts-prune",
+      "projectUrl": "https://github.com/nadeesha/ts-prune#readme"
+    },
+    {
+      "externalId": "unimported",
+      "name": "unimported",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "1.31.1",
+      "releaseDate": "2023-11-18",
+      "repositoryUrl": "https://github.com/smeijer/unimported",
+      "projectUrl": "https://github.com/smeijer/unimported#readme"
+    },
+    {
+      "externalId": "valibot",
+      "name": "valibot",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "1.6.0",
+      "releaseDate": "2026-12-04",
+      "repositoryUrl": "https://github.com/open-circle/valibot",
+      "projectUrl": "https://valibot.dev"
+    },
+    {
+      "externalId": "vitest",
+      "name": "vitest",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "5.1.2",
+      "releaseDate": "2026-11-25",
+      "repositoryUrl": "https://github.com/vitest-dev/vitest",
+      "projectUrl": "https://vitest.dev"
+    },
+    {
+      "externalId": "zod",
+      "name": "zod",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "4.6.7",
+      "releaseDate": "2026-10-12",
+      "repositoryUrl": "https://github.com/colinhacks/zod",
+      "projectUrl": "https://zod.dev"
+    }
+  ]
+}
