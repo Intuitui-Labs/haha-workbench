@@ -1,0 +1,1396 @@
+{
+  "@context": {
+    "@vocab": "https://intuituilabs.dev/haha/sources-vocab#",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/",
+    "spdx": "http://spdx.org/rdf/terms#",
+    "haha": "https://intuituilabs.dev/haha/sources#",
+    "name": "dcterms:title",
+    "summary": "dcterms:description",
+    "homepageUrl": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "machineEndpoint": {
+      "@id": "dcat:accessURL",
+      "@type": "@id"
+    },
+    "metadataLicense": "spdx:licenseDeclared",
+    "sourceModifiedAt": "dcterms:modified",
+    "recordedAt": "dcterms:created",
+    "cadence": "dcterms:accrualPeriodicity",
+    "sourceUrls": {
+      "@id": "schema:citation",
+      "@type": "@id",
+      "@container": "@set"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "haha:acm-ccs",
+      "@type": "dcat:Catalog",
+      "name": "ACM Computing Classification System (2012)",
+      "summary": "Poly-hierarchical computing subject ontology with synonym thesaurus and cross-cutting concepts.",
+      "sourceKind": "vocabulary_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.acm.org/publications/class-2012",
+      "formats": [
+        "rdf",
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "static",
+        "latestEdition": "ACM CCS 2012"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Standard computing research subject ontology referenced by ACM journals and conferences.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Concrete software tools, versions, licenses, or active maintenance status."
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.acm.org/publications/class-2012-intro"
+      ],
+      "nonClaims": "Subject taxonomy only — rarely updated post-2012; does not track new tools."
+    },
+    {
+      "@id": "haha:bartoc",
+      "@type": "dcat:Catalog",
+      "name": "BARTOC",
+      "summary": "Basic Register of Thesauri, Ontologies & Classifications (aggregates vocabularies in SKOS).",
+      "sourceKind": "vocabulary_registry",
+      "authorityLevel": "community_curated",
+      "governance": "community_open",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://bartoc.org/",
+      "formats": [
+        "json",
+        "rdf",
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Referenced by FAIRsharing/Bioregistry for controlled vocabulary and SKOS classification discovery.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:open-world-kg",
+          "level": "partial",
+          "scopeNote": "Indexes KOS/vocabularies/classifications, not software verification tools."
+        }
+      ],
+      "doesNotCover": [
+        "Executable verifiers, solvers, linters, and test runners"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:fairsharing",
+          "rationale": "SKOS vocabularies/classifications vs FAIR standards/policies."
+        }
+      ]
+    },
+    {
+      "@id": "haha:bioregistry",
+      "@type": "dcat:Catalog",
+      "name": "Bioregistry",
+      "summary": "Open metaregistry aligning external registries via explicit crosswalks (maps_to | import | blacklist).",
+      "sourceKind": "metaregistry",
+      "authorityLevel": "community_curated",
+      "governance": "community_open",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://bioregistry.io/",
+      "formats": [
+        "json",
+        "jsonld",
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Reference metaregistry design pattern for 3-way external registry alignment.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Non-life-science software verification tools (adopted here as a design pattern only)."
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://bioregistry.io/metaregistry/",
+        "https://biopragmatics.github.io/bioregistry/curation/"
+      ],
+      "nonClaims": "Domain focus is life-science identifiers — NOT a source of verification-tool records.",
+      "haha:aggregates": [
+        {
+          "@id": "haha:fairsharing",
+          "rationale": "Aligns FAIRsharing, re3data, BARTOC, and Identifiers.org via crosswalks."
+        }
+      ]
+    },
+    {
+      "@id": "haha:casc",
+      "@type": "dcat:Catalog",
+      "name": "CASC (CADE ATP System Competition)",
+      "summary": "Annual competition evaluating fully automated first-order and higher-order theorem provers.",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://tptp.org/CASC/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 1996,
+      "dcterms:issued": "1996",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "colocatedVenue": "CADE / IJCAR"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Flagship annual ATP competition since 1996 (TOOLympics 2019).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6",
+        "D2.7"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.7",
+          "level": "minimal",
+          "scopeNote": "Covers automated theorem provers (ATP), not interactive proof assistants like Lean/Rocq/AnTT."
+        }
+      ],
+      "doesNotCover": [
+        "Interactive theorem provers",
+        "Software model checking",
+        "Config/schema validation"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "Latest post-2019 edition details not freshly pulled.",
+      "haha:distinguished_from": [
+        {
+          "@id": "haha:verifythis",
+          "rationale": "Automated first/higher-order theorem proving (ATP) vs human-guided deductive verification."
+        }
+      ]
+    },
+    {
+      "@id": "haha:chc-comp",
+      "@type": "dcat:Catalog",
+      "name": "CHC-COMP (Constrained Horn Clause Competition)",
+      "summary": "Annual competition comparing solvers for Constrained Horn Clauses (CHC).",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://chc-comp.github.io/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 2018,
+      "dcterms:issued": "2018",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "colocatedVenue": "HCVS / ETAPS"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Recurring ETAPS/HCVS affiliated solver competition (TOOLympics 2019).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.5",
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:datalog",
+          "level": "minimal",
+          "scopeNote": "Covers Horn-clause solver backends rather than general Datalog engines like Soufflé/CozoDB."
+        }
+      ],
+      "doesNotCover": [
+        "ASP/Prolog/DMN/QCA",
+        "D2.1–D2.4",
+        "D2.7–D2.8"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "Post-2019 editions not freshly pulled here.",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:smt-comp",
+          "rationale": "Horn-clause solving vs general SMT-LIB theories."
+        }
+      ]
+    },
+    {
+      "@id": "haha:cncf",
+      "@type": "dcat:Catalog",
+      "name": "CNCF Landscape",
+      "summary": "Cloud Native Computing Foundation interactive YAML ecosystem map (includes OPA and Cedar policy engines).",
+      "sourceKind": "landscape_catalog",
+      "authorityLevel": "community_curated",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://landscape.cncf.io/",
+      "machineEndpoint": "https://github.com/cncf/landscape",
+      "formats": [
+        "yaml",
+        "json",
+        "html"
+      ],
+      "apiProtocols": [
+        "git-yaml",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Maintained by the Cloud Native Computing Foundation (Linux Foundation) with public PR curation.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.4"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.4",
+          "level": "partial",
+          "scopeNote": "Covers cloud-native policy engines (OPA, Cedar); misses MBSE/SysML v2 and Git requirements tools."
+        },
+        {
+          "target": "p:policy-as-code",
+          "level": "partial",
+          "scopeNote": "Strong for K8s/cloud policy tools; omits non-cloud formal policy engines."
+        }
+      ],
+      "doesNotCover": [
+        "D2.1 Semantic Web",
+        "D2.3 TS arch linters",
+        "D2.5 Logic programming",
+        "D2.6/D2.7 Formal verification & ITPs"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    {
+      "@id": "haha:crates-io",
+      "@type": "dcat:DataService",
+      "name": "crates.io",
+      "summary": "Rust package registry supplying crate versions, dependencies, and license metadata.",
+      "sourceKind": "package_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://crates.io/",
+      "machineEndpoint": "https://crates.io/api/v1/",
+      "formats": [
+        "json"
+      ],
+      "apiProtocols": [
+        "rest-json"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Official Rust ecosystem crate registry.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.3",
+        "D2.4",
+        "D2.7"
+      ],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Formal verification semantics, benchmarks, non-Rust tools"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    {
+      "@id": "haha:fairsharing",
+      "@type": "dcat:Catalog",
+      "name": "FAIRsharing",
+      "summary": "Curated registry of community standards, databases/repositories, and data policies (University of Oxford).",
+      "sourceKind": "metaregistry",
+      "authorityLevel": "community_curated",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_with_registration",
+      "homepageUrl": "https://fairsharing.org/",
+      "formats": [
+        "json",
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Widely cited FAIR standards/database/policy registry cross-referenced by Bioregistry and EOSC.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1"
+      ],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Software verification benchmarks, TS linters, ITPs"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:re3data",
+          "rationale": "Standards/databases/policies vs research data repositories."
+        }
+      ]
+    },
+    {
+      "@id": "haha:fm-tools",
+      "@type": "dcat:Catalog",
+      "name": "FM-Tools (Formal-Methods Tools)",
+      "summary": "Community-maintained schema-validated YAML metadata repository adopted by SV-COMP, Test-Comp, and SAT Competition.",
+      "sourceKind": "tool_registry",
+      "authorityLevel": "community_curated",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://fm-tools.sosy-lab.org/",
+      "machineEndpoint": "https://gitlab.com/sosy-lab/benchmarking/fm-tools/-/tree/main/data",
+      "formats": [
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "git-yaml",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous",
+        "latestEdition": "SV-COMP 2027 data",
+        "nextExpectedEdition": "SV-COMP 2028"
+      },
+      "snapshotRef": "doi:10.5281/zenodo.18650756",
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Official tool-metadata backbone adopted by SV-COMP, Test-Comp (since 2024), and SAT Competition.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6",
+        "D2.8"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.6",
+          "level": "partial",
+          "scopeNote": "Strong coverage of automated C/Java/SAT verifiers; omits SMT-COMP solvers, Quint/Alloy, and TLA-ts."
+        },
+        {
+          "target": "D2.8",
+          "level": "partial",
+          "scopeNote": "Covers Test-Comp automated test generators/fuzzers; omits JS/TS unit/PBT tools (Vitest, fast-check)."
+        },
+        {
+          "target": "p:software-mc",
+          "level": "high",
+          "scopeNote": "Primary canonical metadata registry for SV-COMP software model checkers."
+        }
+      ],
+      "doesNotCover": [
+        "D2.1 RDF/OWL/SHACL",
+        "D2.2 CUE/Pkl/Zod/TypeSpec",
+        "D2.3 TS arch linters",
+        "D2.4 MBSE/policy",
+        "D2.5 Datalog/ASP/QCA",
+        "D2.7 ITPs (Lean/Rocq/AnTT)"
+      ],
+      "reconcilerScript": "scripts/reconcile-fm-tools.mjs",
+      "differsOn": {
+        "granularity": "Per-tool reproducible execution metadata (options, Ubuntu pkgs, Zenodo DOI, competition history).",
+        "scope": "Automated C/Java/SAT/SV-LIB/MoXI tools rather than web/TS/ontology stacks."
+      },
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://fm-tools.sosy-lab.org/schema.html",
+        "https://zenodo.org/records/21829426"
+      ],
+      "nonClaims": "No automated full snapshot pulled into this repo yet (lastPulledAt omitted); offline 3-file sample used for reconciler tests.",
+      "haha:feeds_metadata_into": [
+        {
+          "@id": "haha:sv-comp",
+          "rationale": "FM-Tools stores canonical YAML tool metadata for SV-COMP participants."
+        },
+        {
+          "@id": "haha:test-comp",
+          "rationale": "FM-Tools stores canonical YAML metadata for Test-Comp participants."
+        },
+        {
+          "@id": "haha:sat-comp",
+          "rationale": "FM-Tools indexes SAT Competition solver entries."
+        }
+      ]
+    },
+    {
+      "@id": "haha:github",
+      "@type": "dcat:DataService",
+      "name": "GitHub",
+      "summary": "Primary source-code host carrying canonical READMEs, LICENSE files, release tags, and commit SHAs.",
+      "sourceKind": "source_host",
+      "authorityLevel": "primary_authority",
+      "governance": "corporate_vendor",
+      "status": "active",
+      "accessModel": "freemium",
+      "homepageUrl": "https://github.com/",
+      "machineEndpoint": "https://api.github.com/",
+      "formats": [
+        "json",
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "graphql"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Primary host for most OSS verification, config, and ontology repositories (incl. haha-workbench, CUE, Lean 4, Rattle).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Cross-tool taxonomy or independent benchmark evaluation"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:hosts_source_for": [
+        {
+          "@id": "haha:cncf"
+        }
+      ]
+    },
+    {
+      "@id": "haha:gitlab",
+      "@type": "dcat:DataService",
+      "name": "GitLab",
+      "summary": "Primary host for SoSy-Lab formal-methods repositories including FM-Tools and SV-Benchmarks.",
+      "sourceKind": "source_host",
+      "authorityLevel": "primary_authority",
+      "governance": "corporate_vendor",
+      "status": "active",
+      "accessModel": "freemium",
+      "homepageUrl": "https://gitlab.com/",
+      "machineEndpoint": "https://gitlab.com/api/v4/",
+      "formats": [
+        "json",
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Hosts FM-Tools canonical YAML repository (sosy-lab/benchmarking/fm-tools).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6",
+        "D2.8"
+      ],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Cross-tool taxonomy or independent benchmark evaluation"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:hosts_source_for": [
+        {
+          "@id": "haha:fm-tools",
+          "rationale": "Canonical FM-Tools YAML repository is hosted on GitLab."
+        }
+      ]
+    },
+    {
+      "@id": "haha:iso",
+      "@type": "dcat:Catalog",
+      "name": "ISO / IEC",
+      "summary": "International standards body (e.g., ISO/IEC 21838-2 BFO, ISO/IEC 5962 SPDX, ISO 14040 LCA).",
+      "sourceKind": "standards_body",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "paywalled_spec",
+      "homepageUrl": "https://www.iso.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 1947,
+      "dcterms:issued": "1947",
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "Treaty/national-body international standards organization.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:upper-ontology",
+          "level": "partial",
+          "scopeNote": "Publishes ISO/IEC 21838 (BFO/DOLCE alignment) as normative specs."
+        }
+      ],
+      "doesNotCover": [
+        "Open machine-readable tool catalogs",
+        "Most OSS verification tools"
+      ],
+      "differsOn": {
+        "access": "Mostly paywalled normative PDFs (unlike free W3C TRs)."
+      },
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:omg"
+        }
+      ]
+    },
+    {
+      "@id": "haha:npm",
+      "@type": "dcat:DataService",
+      "name": "npm Registry",
+      "summary": "JavaScript / TypeScript package registry supplying live version, release date, and license metadata.",
+      "sourceKind": "package_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "corporate_vendor",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.npmjs.com/",
+      "machineEndpoint": "https://registry.npmjs.org/",
+      "formats": [
+        "json"
+      ],
+      "apiProtocols": [
+        "rest-json"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Canonical package distribution registry for Node.js/TypeScript ecosystem.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.2",
+        "D2.3",
+        "D2.8"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:ts-runtime-schema",
+          "level": "partial",
+          "scopeNote": "Authoritative for package versions/deps, NOT formal semantics or benchmarks."
+        },
+        {
+          "target": "p:arch-boundaries",
+          "level": "minimal",
+          "scopeNote": "Distribution only — no capability or comparison taxonomy."
+        }
+      ],
+      "doesNotCover": [
+        "Formal verification semantics, soundness caveats, non-JS tools"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:distinguished_from": [
+        {
+          "@id": "haha:fm-tools",
+          "rationale": "Package distribution metadata (versions/deps) vs formal verification capability metadata."
+        }
+      ]
+    },
+    {
+      "@id": "haha:omg",
+      "@type": "dcat:Catalog",
+      "name": "OMG (Object Management Group)",
+      "summary": "Consortium publishing MBSE and business-process modeling specs (SysML v2, KerML, DMN, BPMN, UML).",
+      "sourceKind": "standards_body",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.omg.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "Primary industry standards body for SysML v2/KerML, BPMN 2.0, and DMN.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.4",
+        "D2.5"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:mbse-metamodels",
+          "level": "high",
+          "scopeNote": "Owns SysML v2 / KerML 1.0 specifications."
+        },
+        {
+          "target": "p:decision-tables",
+          "level": "high",
+          "scopeNote": "Owns DMN / FEEL specifications."
+        }
+      ],
+      "doesNotCover": [
+        "Semantic Web (W3C)",
+        "Automated software verifiers (FM-Tools)",
+        "ITPs"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    {
+      "@id": "haha:pypi",
+      "@type": "dcat:DataService",
+      "name": "PyPI",
+      "summary": "Python Package Index supplying package versions, metadata, and SPDX license expressions.",
+      "sourceKind": "package_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://pypi.org/",
+      "machineEndpoint": "https://pypi.org/pypi/",
+      "formats": [
+        "json"
+      ],
+      "apiProtocols": [
+        "rest-json"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Canonical package registry maintained by the Python Software Foundation.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1",
+        "D2.4",
+        "D2.8"
+      ],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Formal verification semantics, benchmarks, non-Python tools"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    {
+      "@id": "haha:qcomp",
+      "@type": "dcat:Catalog",
+      "name": "QComp (Quantitative Verification Competition)",
+      "summary": "Competition evaluating probabilistic, timed, and stochastic model checkers.",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://qcomp.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 2019,
+      "dcterms:issued": "2019",
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Cataloged in TOOLympics 2019 for quantitative/probabilistic verification tools.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:specialized-mc",
+          "level": "partial",
+          "scopeNote": "Covers probabilistic/quantitative checkers (e.g., PRISM); omits protocol/actor checkers."
+        }
+      ],
+      "doesNotCover": [
+        "General software MC",
+        "ITPs",
+        "D2.1–D2.5",
+        "D2.8"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "Recent edition cadence not freshly pulled here.",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:sv-comp",
+          "rationale": "Probabilistic/quantitative models vs reachability/safety/termination on C/Java."
+        }
+      ]
+    },
+    {
+      "@id": "haha:re3data",
+      "@type": "dcat:Catalog",
+      "name": "re3data",
+      "summary": "Global registry of research data repositories (Schema v4.0, Aug 2023; editorial-board curated).",
+      "sourceKind": "metaregistry",
+      "authorityLevel": "community_curated",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.re3data.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "continuous",
+        "latestEdition": "Metadata Schema v4.0 (2023-06-08)"
+      },
+      "sourceModifiedAt": "2023-06-08",
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Global research-data repository registry with second-editor review workflow.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Software tool capabilities, formal verification competitions"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://gfzpublic.gfz.de/pubman/item/item_5022309_8/component/file_5022681/re3data-schema-documentation-V4-0.pdf"
+      ],
+      "nonClaims": "Indexes research data repositories, not code-verification tools."
+    },
+    {
+      "@id": "haha:sat-comp",
+      "@type": "dcat:Catalog",
+      "name": "SAT Competition",
+      "summary": "Annual benchmark evaluation of Boolean SAT solvers and proof checkers on DIMACS CNF.",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://satcompetition.github.io/",
+      "formats": [
+        "html",
+        "yaml"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 1992,
+      "dcterms:issued": "1992",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "colocatedVenue": "SAT Conference",
+        "latestEdition": "SAT Competition 2025"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Long-running (since 1992) flagship empirical evaluation of SAT solvers; indexed by FM-Tools.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:smt-sat-solvers",
+          "level": "partial",
+          "scopeNote": "Authoritative for Boolean SAT (DIMACS CNF), not SMT theories."
+        }
+      ],
+      "doesNotCover": [
+        "SMT-LIB solvers",
+        "Higher-order/dependent ITPs",
+        "D2.1–D2.5",
+        "D2.8"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf",
+        "https://fm-tools.sosy-lab.org/competitions.html"
+      ],
+      "nonClaims": "SAT Competition 2026 edition results not fetched here."
+    },
+    {
+      "@id": "haha:smt-comp",
+      "@type": "dcat:Catalog",
+      "name": "SMT-COMP",
+      "summary": "Annual comparative evaluation of Satisfiability Modulo Theories (SMT) solvers over SMT-LIB benchmarks.",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://smt-comp.github.io/",
+      "formats": [
+        "json",
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 2005,
+      "dcterms:issued": "2005",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "colocatedVenue": "CAV / SMT Workshop"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Primary annual SMT solver benchmark since 2005; 20-year database (495,180 benchmarks) highlighted at TACAS 2026.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:smt-sat-solvers",
+          "level": "high",
+          "scopeNote": "Authoritative annual benchmark for SMT-LIB solvers (Z3, cvc5, Yices 2, Bitwuzla)."
+        }
+      ],
+      "doesNotCover": [
+        "Pure SAT (covered by SAT Competition)",
+        "Full C/Java verifiers (FM-Tools/SV-COMP)",
+        "ITPs",
+        "D2.1–D2.5"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "2026 solver standings and exact JSON endpoint schema not pulled here.",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:fm-tools",
+          "rationale": "SMT-COMP evaluates SMT-LIB solvers; FM-Tools covers C/Java/SAT/SV-LIB/MoXI tools."
+        }
+      ]
+    },
+    {
+      "@id": "haha:spdx",
+      "@type": "dcat:Catalog",
+      "name": "SPDX License List",
+      "summary": "Standard machine-readable software license identifiers and expressions (used by FM-Tools, npm, PyPI, crates.io).",
+      "sourceKind": "vocabulary_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "foundation_board",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://spdx.org/licenses/",
+      "machineEndpoint": "https://github.com/spdx/license-list-data",
+      "formats": [
+        "json",
+        "jsonld",
+        "rdf",
+        "html"
+      ],
+      "apiProtocols": [
+        "git-yaml",
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "ISO/IEC 5962 standard license expression vocabulary required across package and verification ecosystems.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Tool capabilities, benchmarks, or taxonomy placement (licenses only)."
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:fm-tools",
+          "rationale": "SPDX defines license expressions required by FM-Tools YAML."
+        }
+      ]
+    },
+    {
+      "@id": "haha:sv-comp",
+      "@type": "dcat:Catalog",
+      "name": "SV-COMP (Competition on Software Verification)",
+      "summary": "Flagship annual automated software verification and witness-validation competition (executed 2011, published TACAS 2012).",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://sv-comp.sosy-lab.org/",
+      "formats": [
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "git-yaml",
+        "static-html"
+      ],
+      "foundedYear": 2012,
+      "dcterms:issued": "2012",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "recurringSeason": "Spring (Apr, TACAS/ETAPS)",
+        "colocatedVenue": "TACAS / ETAPS",
+        "latestEdition": "SV-COMP 2026 / 2027 cycle"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Largest automated software verification competition (76 tools in 2024; jury of participating teams; TACAS/ETAPS).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.6",
+          "level": "partial",
+          "scopeNote": "Definitive benchmark for C/Java/SV-LIB automated verifiers; excludes interactive provers and TS/web tools."
+        },
+        {
+          "target": "p:software-mc",
+          "level": "high",
+          "scopeNote": "Primary annual evaluation with Witness 2.0 validation track."
+        }
+      ],
+      "doesNotCover": [
+        "Interactive theorem provers",
+        "TS/JS architecture checks",
+        "Closed-world config schemas",
+        "Semantic Web ontologies"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf",
+        "https://fm-tools.sosy-lab.org/competitions.html"
+      ],
+      "nonClaims": "Does not claim to cover non-C/Java ecosystems (e.g., Rust, TS, Python-heavy web stacks)."
+    },
+    {
+      "@id": "haha:termcomp",
+      "@type": "dcat:Catalog",
+      "name": "termCOMP (Termination & Complexity Competition)",
+      "summary": "Annual evaluation of automated termination and complexity analyzers (demo 2003, annual since 2004).",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://termination-portal.org/wiki/Termination_Competition",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 2004,
+      "dcterms:issued": "2004",
+      "publicationSchedule": {
+        "cadence": "annual"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Continuous annual formal-methods termination benchmark since 2004 (TOOLympics 2019).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.6"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:software-mc",
+          "level": "minimal",
+          "scopeNote": "Specialized termination/complexity slice only (e.g., AProVE)."
+        }
+      ],
+      "doesNotCover": [
+        "General safety/functional verification",
+        "D2.1–D2.5",
+        "D2.7–D2.8"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "Current-year participant roster not pulled here."
+    },
+    {
+      "@id": "haha:test-comp",
+      "@type": "dcat:Catalog",
+      "name": "Test-Comp",
+      "summary": "Annual comparative evaluation of automated software test-generation tools (C/Java fuzzing & hybrid symbolic execution).",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://test-comp.sosy-lab.org/",
+      "formats": [
+        "yaml",
+        "html"
+      ],
+      "apiProtocols": [
+        "git-yaml",
+        "static-html"
+      ],
+      "foundedYear": 2019,
+      "dcterms:issued": "2019",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "recurringSeason": "Spring (ETAPS)",
+        "colocatedVenue": "FASE / ETAPS",
+        "latestEdition": "Test-Comp 2026 / 2027 cycle"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Sister competition to SV-COMP sharing FM-Tools metadata and BenchExec infrastructure.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.8"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.8",
+          "level": "partial",
+          "scopeNote": "Covers automated C test generators/fuzzers; excludes JS/TS unit tests, PBT, and API contract testing."
+        }
+      ],
+      "doesNotCover": [
+        "TS/Python/Rust PBT (fast-check, Hypothesis, proptest)",
+        "Unit test runners (Vitest)",
+        "D2.1–D2.7"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf",
+        "https://fm-tools.sosy-lab.org/competitions.html"
+      ],
+      "nonClaims": "Does not cover web/API fuzzing (Schemathesis) or PBT."
+    },
+    {
+      "@id": "haha:verifythis",
+      "@type": "dcat:Catalog",
+      "name": "VerifyThis",
+      "summary": "Annual hands-on program-verification competition evaluating usability of logic-based/deductive tools.",
+      "sourceKind": "competition_benchmark",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.pm.inf.ethz.ch/research/verifythis.html",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "foundedYear": 2011,
+      "dcterms:issued": "2011",
+      "publicationSchedule": {
+        "cadence": "annual",
+        "recurringSeason": "Spring (ETAPS since 2015)",
+        "colocatedVenue": "ETAPS"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Held annually at FoVeOos 2011, FM 2012, and ETAPS since 2015 (TOOLympics 2019).",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.7"
+      ],
+      "coverageClaims": [
+        {
+          "target": "p:verified-lang",
+          "level": "partial",
+          "scopeNote": "Tests deductive/interactive usability on shared challenges; not a complete registry of all ITPs."
+        }
+      ],
+      "doesNotCover": [
+        "Automated C/Java model checkers (SV-COMP)",
+        "Config/schema/arch lint tools"
+      ],
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf"
+      ],
+      "nonClaims": "Does not maintain a machine-readable tool-metadata YAML catalog like FM-Tools.",
+      "haha:complemented_by": [
+        {
+          "@id": "haha:sv-comp",
+          "rationale": "VerifyThis evaluates interactive/deductive usability; SV-COMP evaluates fully automated verifiers."
+        }
+      ]
+    },
+    {
+      "@id": "haha:w3c",
+      "@type": "dcat:Catalog",
+      "name": "W3C (World Wide Web Consortium)",
+      "summary": "Open standards body publishing royalty-free Technical Reports (RDF, OWL, SHACL, SKOS, JSON-LD, YAML-LD, DCAT 3).",
+      "sourceKind": "standards_body",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.w3.org/TR/",
+      "formats": [
+        "html",
+        "jsonld",
+        "rdf"
+      ],
+      "apiProtocols": [
+        "rest-json",
+        "static-html"
+      ],
+      "foundedYear": 1994,
+      "dcterms:issued": "1994",
+      "publicationSchedule": {
+        "cadence": "continuous",
+        "latestEdition": "DCAT 3 (2024-01-18) / YAML-LD 1.0 WD (2026-11-29)"
+      },
+      "sourceModifiedAt": "2026-11-29",
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "Global Web consensus consortium with royalty-free patent policy and Recommendation track.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1"
+      ],
+      "coverageClaims": [
+        {
+          "target": "D2.1",
+          "level": "high",
+          "scopeNote": "Canonical authority for RDF, RDFS, OWL 2, SPARQL, SKOS, SHACL, JSON-LD, YAML-LD, and DCAT."
+        },
+        {
+          "target": "p:open-world-kg",
+          "level": "high",
+          "scopeNote": "Owns core Semantic Web Recommendation stack."
+        }
+      ],
+      "doesNotCover": [
+        "Closed-world config tools (CUE/Pkl)",
+        "Software model checking & ITPs",
+        "Concrete tool implementations/benchmarks"
+      ],
+      "differsOn": {
+        "access": "Open, free-to-read TRs with royalty-free patent commitments (vs. paywalled ISO PDFs).",
+        "scope": "Web & Linked Data specs (vs. enterprise MBSE/BPMN at OMG)."
+      },
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.w3.org/TR/vocab-dcat-3/",
+        "https://www.w3.org/TR/yaml-ld-10/"
+      ],
+      "nonClaims": "Specifies standards, not a catalog of software implementations.",
+      "haha:distinguished_from": [
+        {
+          "@id": "haha:iso",
+          "rationale": "Open free royalty-free Web TRs vs national-body (often paywalled) ISO specs."
+        },
+        {
+          "@id": "haha:omg",
+          "rationale": "Semantic Web/Linked Data vs MBSE/BPMN/DMN enterprise modeling specs."
+        }
+      ]
+    },
+    {
+      "@id": "haha:wikidata",
+      "@type": "dcat:Catalog",
+      "name": "Wikidata",
+      "summary": "Open collaborative Linked Data knowledge base cross-linking identifiers across registries.",
+      "sourceKind": "metaregistry",
+      "authorityLevel": "aggregator",
+      "governance": "community_open",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.wikidata.org/",
+      "formats": [
+        "json",
+        "jsonld",
+        "rdf"
+      ],
+      "apiProtocols": [
+        "sparql",
+        "rest-json"
+      ],
+      "metadataLicense": "CC0-1.0",
+      "publicationSchedule": {
+        "cadence": "continuous"
+      },
+      "recordedAt": "2026-12-22",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Global CC0 Linked Data hub connecting DOIs, software, standards, and external registry IDs.",
+      "coversArenas": [
+        "arena:meta-verification"
+      ],
+      "coversD2Families": [
+        "D2.1"
+      ],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Authoritative benchmark soundness or guaranteed version freshness (community-edited)."
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    }
+  ]
+}

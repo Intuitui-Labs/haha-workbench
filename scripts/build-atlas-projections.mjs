@@ -1,0 +1,466 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { stringify as stringifyYaml } from 'yaml';
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
+const ONTOLOGY_DIR = path.join(REPO_ROOT, 'ontology');
+const ARENA_FILE = './arenas/verification-tools.cue';
+
+function findCueBinary() {
+  const candidates = [
+    'cue',
+    path.join(os.homedir(), '.local', 'bin', 'cue'),
+    path.join(os.homedir(), '.local', 'bin', 'cue.exe'),
+  ];
+  for (const bin of candidates) {
+    try {
+      execFileSync(bin, ['version'], { stdio: 'ignore' });
+      return bin;
+    } catch {
+      // try next
+    }
+  }
+  throw new Error(
+    'CUE binary not found on PATH or ~/.local/bin/cue. Install CUE v0.18.1 to compile atlas projections.'
+  );
+}
+
+function buildJsonLd(arena) {
+  const context = {
+    '@vocab': 'https://intuituilabs.dev/haha/vocab#',
+    schema: 'https://schema.org/',
+    codemeta: 'https://codemeta.github.io/terms/',
+    skos: 'http://www.w3.org/2004/02/skos/core#',
+    spdx: 'http://spdx.org/rdf/terms#',
+    haha: 'https://intuituilabs.dev/haha/arena/verification-tools#',
+    id: '@id',
+    type: '@type',
+    name: 'schema:name',
+    summary: 'schema:description',
+    aliases: 'skos:altLabel',
+    projectUrl: { '@id': 'schema:url', '@type': '@id' },
+    repositoryUrl: { '@id': 'codemeta:codeRepository', '@type': '@id' },
+    spdxLicense: 'spdx:licenseDeclared',
+    latestVersion: 'schema:softwareVersion',
+    releaseDate: 'schema:dateModified',
+    recordedAt: 'schema:dateCreated',
+    d2Family: { '@id': 'haha:d2Family', '@type': '@id' },
+    d3Paradigms: { '@id': 'skos:broader', '@type': '@id', '@container': '@set' },
+    sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
+    doi: 'schema:identifier',
+  };
+
+  const graph = [];
+
+  for (const fam of Object.values(arena.d2Families)) {
+    graph.push({
+      '@id': `haha:${fam.id}`,
+      '@type': 'skos:Concept',
+      name: fam.name,
+      summary: fam.summary,
+      'skos:topConceptOf': 'haha:meta-verification',
+    });
+  }
+
+  for (const p of Object.values(arena.d3Paradigms)) {
+    graph.push({
+      '@id': `haha:${p.id}`,
+      '@type': 'skos:Concept',
+      name: p.name,
+      summary: p.summary,
+      'skos:broader': p.d2Families.map((d) => `haha:${d}`),
+    });
+  }
+
+  const edgesByFrom = new Map();
+  for (const e of arena.edges) {
+    const list = edgesByFrom.get(e.from) ?? [];
+    list.push(e);
+    edgesByFrom.set(e.from, list);
+  }
+
+  for (const key of Object.keys(arena.tools).sort()) {
+    const t = arena.tools[key];
+    const node = {
+      '@id': `haha:${t.id}`,
+      '@type': 'schema:SoftwareApplication',
+      name: t.name,
+      summary: t.summary,
+      ...(t.aliases?.length ? { aliases: t.aliases } : {}),
+      ...(t.renamedFrom?.length ? { renamedFrom: t.renamedFrom } : {}),
+      ...(t.projectUrl ? { projectUrl: t.projectUrl } : {}),
+      ...(t.repositoryUrl ? { repositoryUrl: t.repositoryUrl } : {}),
+      ...(t.doi ? { doi: t.doi } : {}),
+      ...(t.spdxLicense ? { spdxLicense: t.spdxLicense } : {}),
+      ...(t.latestVersion ? { latestVersion: t.latestVersion } : {}),
+      ...(t.releaseDate ? { releaseDate: t.releaseDate } : {}),
+      recordedAt: t.recordedAt,
+      depth: t.depth,
+      d2Family: `haha:${t.d2Family}`,
+      d3Paradigms: t.d3Paradigms.map((p) => `haha:${p}`),
+      pool: t.pool,
+      maturity: t.maturity,
+      verificationTier: t.verificationTier,
+      repoAdoption: t.repoAdoption,
+      evidenceKind: t.evidenceKind,
+      rationaleStatus: t.rationaleStatus,
+      surfaces: t.surfaces,
+      runtimes: t.runtimes,
+      ...(t.inputLanguages?.length ? { inputLanguages: t.inputLanguages } : {}),
+      ...(t.techniques?.length ? { techniques: t.techniques } : {}),
+      ...(t.sourceUrls?.length ? { sourceUrls: t.sourceUrls } : {}),
+      ...(t.nonClaims ? { nonClaims: t.nonClaims } : {}),
+      ...(t.differsOn ? { differsOn: t.differsOn } : {}),
+      ...(t.externalRefs?.length ? { externalRefs: t.externalRefs } : {}),
+      ...(t.graduation ? { graduation: t.graduation } : {}),
+    };
+
+    for (const edge of edgesByFrom.get(t.id) ?? []) {
+      const pred = `haha:${edge.type}`;
+      node[pred] = node[pred] ?? [];
+      node[pred].push({ '@id': `haha:${edge.to}`, ...(edge.rationale ? { rationale: edge.rationale } : {}) });
+    }
+
+    graph.push(node);
+  }
+
+  return {
+    '@context': context,
+    '@graph': graph,
+  };
+}
+
+function escapeMd(text) {
+  return String(text ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+}
+
+function renderMarkdown(arena) {
+  const tools = Object.values(arena.tools).sort((a, b) => a.id.localeCompare(b.id));
+  const counts = {
+    total: tools.length,
+    core: tools.filter((t) => t.pool === 'core').length,
+    newcomers: tools.filter((t) => t.pool === 'newcomers').length,
+    archived: tools.filter((t) => t.pool === 'archived').length,
+    verified: tools.filter((t) => t.rationaleStatus === 'verified').length,
+    primary: tools.filter((t) => t.evidenceKind === 'primary_source_read' || t.evidenceKind === 'api_checked').length,
+    secondary: tools.filter((t) => t.evidenceKind === 'secondary_only').length,
+    seed: tools.filter((t) => t.evidenceKind === 'unverified_seed').length,
+  };
+
+  const lines = [
+    '<!-- AUTO-GENERATED by scripts/build-atlas-projections.mjs from ontology/arenas/verification-tools.cue — DO NOT HAND-EDIT -->',
+    '',
+    `# ${arena.d1Name} *(Generated Registry View)*`,
+    '',
+    `> **Snapshot:** \`${arena.recordedAt}\` · **Schema:** \`v${arena.schemaVersion}\` · **Total:** \`${counts.total}\` entries (\`${counts.core}\` core · \`${counts.newcomers}\` newcomers · \`${counts.archived}\` archived)`,
+    `> **Evidence honesty (G4):** \`${counts.verified}\` verified (\`${counts.primary}\` primary/API) · \`${counts.secondary}\` secondary_only · \`${counts.seed}\` unverified_seed`,
+    '',
+    '## Newcomers / Innovations Pool *(Quarantined — Existence ≠ Mature Usability)*',
+    '',
+    '| ID | Name | D2 | Tier | Maturity | SPDX | Evidence | Adoption | Key Non-Claim / Caveat |',
+    '| :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |',
+  ];
+
+  for (const t of tools.filter((x) => x.pool === 'newcomers')) {
+    lines.push(
+      `| \`${t.id}\` | **${escapeMd(t.name)}** | \`${t.d2Family}\` | \`${t.verificationTier}\` | \`${t.maturity}\` | \`${t.spdxLicense ?? '—'}\` | \`${t.evidenceKind}\` | \`${t.repoAdoption}\` | ${escapeMd(t.nonClaims ?? t.summary)} |`
+    );
+  }
+
+  for (const famId of Object.keys(arena.d2Families).sort()) {
+    const fam = arena.d2Families[famId];
+    const famTools = tools.filter((t) => t.d2Family === famId && t.pool === 'core');
+    lines.push('', `## ${fam.id} — ${fam.name} *(Core Pool · ${famTools.length})*`, '');
+    lines.push('| ID | Name | Depth | Tier | Maturity | SPDX | Evidence | Adoption | Summary |');
+    lines.push('| :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |');
+    for (const t of famTools) {
+      lines.push(
+        `| \`${t.id}\` | **${escapeMd(t.name)}** | \`${t.depth}\` | \`${t.verificationTier}\` | \`${t.maturity}\` | \`${t.spdxLicense ?? 'spec-only'}\` | \`${t.evidenceKind}\` | \`${t.repoAdoption}\` | ${escapeMd(t.summary)} |`
+      );
+    }
+  }
+
+  lines.push('', '## Archived / Superseded / Avoid Pool', '');
+  lines.push('| ID | Name | D2 | Maturity | SPDX | Adoption | Summary |');
+  lines.push('| :--- | :--- | :---: | :--- | :--- | :--- | :--- |');
+  for (const t of tools.filter((x) => x.pool === 'archived')) {
+    lines.push(
+      `| \`${t.id}\` | **${escapeMd(t.name)}** | \`${t.d2Family}\` | \`${t.maturity}\` | \`${t.spdxLicense ?? '—'}\` | \`${t.repoAdoption}\` | ${escapeMd(t.summary)} |`
+    );
+  }
+
+  lines.push('', '## Typed Relatedness & Difference Edges', '');
+  lines.push('| From | Relation | To | Rationale |');
+  lines.push('| :--- | :---: | :--- | :--- |');
+  for (const e of arena.edges) {
+    lines.push(`| \`${e.from}\` | \`${e.type}\` | \`${e.to}\` | ${escapeMd(e.rationale ?? '')} |`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function writeFileEnsureDir(filePath, content) {
+  fs.mkdirSync(path.dirname(filePath), { recursive: true });
+  fs.writeFileSync(filePath, content, 'utf8');
+  console.log(`Generated ${path.relative(REPO_ROOT, filePath)} (${Buffer.byteLength(content, 'utf8')} bytes)`);
+}
+
+function buildSourcesJsonLd(metaReg) {
+  const context = {
+    '@vocab': 'https://intuituilabs.dev/haha/sources-vocab#',
+    dcat: 'http://www.w3.org/ns/dcat#',
+    dcterms: 'http://purl.org/dc/terms/',
+    schema: 'https://schema.org/',
+    spdx: 'http://spdx.org/rdf/terms#',
+    haha: 'https://intuituilabs.dev/haha/sources#',
+    name: 'dcterms:title',
+    summary: 'dcterms:description',
+    homepageUrl: { '@id': 'schema:url', '@type': '@id' },
+    machineEndpoint: { '@id': 'dcat:accessURL', '@type': '@id' },
+    metadataLicense: 'spdx:licenseDeclared',
+    sourceModifiedAt: 'dcterms:modified',
+    recordedAt: 'dcterms:created',
+    cadence: 'dcterms:accrualPeriodicity',
+    sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
+  };
+
+  const edgesByFrom = new Map();
+  for (const e of metaReg.sourceEdges) {
+    const list = edgesByFrom.get(e.from) ?? [];
+    list.push(e);
+    edgesByFrom.set(e.from, list);
+  }
+
+  const graph = [];
+  for (const key of Object.keys(metaReg.sources).sort()) {
+    const s = metaReg.sources[key];
+    const node = {
+      '@id': `haha:${s.id}`,
+      '@type': s.sourceKind === 'package_registry' || s.sourceKind === 'source_host' ? 'dcat:DataService' : 'dcat:Catalog',
+      name: s.name,
+      summary: s.summary,
+      sourceKind: s.sourceKind,
+      authorityLevel: s.authorityLevel,
+      governance: s.governance,
+      status: s.status,
+      accessModel: s.accessModel,
+      homepageUrl: s.homepageUrl,
+      ...(s.machineEndpoint ? { machineEndpoint: s.machineEndpoint } : {}),
+      formats: s.formats,
+      apiProtocols: s.apiProtocols,
+      ...(s.metadataLicense ? { metadataLicense: s.metadataLicense } : {}),
+      ...(s.foundedYear ? { foundedYear: s.foundedYear, 'dcterms:issued': `${s.foundedYear}` } : {}),
+      publicationSchedule: s.publicationSchedule,
+      ...(s.sourceModifiedAt ? { sourceModifiedAt: s.sourceModifiedAt } : {}),
+      ...(s.lastPulledAt ? { lastPulledAt: s.lastPulledAt } : {}),
+      ...(s.snapshotRef ? { snapshotRef: s.snapshotRef } : {}),
+      recordedAt: s.recordedAt,
+      communityAcceptance: s.communityAcceptance,
+      ...(s.acceptanceBasis ? { acceptanceBasis: s.acceptanceBasis } : {}),
+      coversArenas: s.coversArenas,
+      coversD2Families: s.coversD2Families,
+      coverageClaims: s.coverageClaims,
+      doesNotCover: s.doesNotCover,
+      ...(s.reconcilerScript ? { reconcilerScript: s.reconcilerScript } : {}),
+      ...(s.differsOn ? { differsOn: s.differsOn } : {}),
+      evidenceKind: s.evidenceKind,
+      rationaleStatus: s.rationaleStatus,
+      ...(s.sourceUrls?.length ? { sourceUrls: s.sourceUrls } : {}),
+      ...(s.nonClaims ? { nonClaims: s.nonClaims } : {}),
+    };
+    for (const edge of edgesByFrom.get(s.id) ?? []) {
+      const pred = `haha:${edge.type}`;
+      node[pred] = node[pred] ?? [];
+      node[pred].push({ '@id': `haha:${edge.to}`, ...(edge.rationale ? { rationale: edge.rationale } : {}) });
+    }
+    graph.push(node);
+  }
+
+  return { '@context': context, '@graph': graph };
+}
+
+const LEVEL_RANK = { none: 0, minimal: 1, partial: 2, high: 3 };
+
+function computeCoverageReport(metaReg, arena) {
+  const sources = Object.values(metaReg.sources).sort((a, b) => a.id.localeCompare(b.id));
+  const tools = Object.values(arena.tools);
+
+  const byD2 = Object.keys(arena.d2Families)
+    .sort()
+    .map((d2Id) => {
+      const fam = arena.d2Families[d2Id];
+      const d2Tools = tools.filter((t) => t.d2Family === d2Id);
+      const mappedTools = d2Tools.filter((t) => (t.externalRefs ?? []).length > 0);
+      const directClaims = [];
+      for (const s of sources) {
+        for (const c of s.coverageClaims ?? []) {
+          if (c.target === d2Id) directClaims.push({ sourceId: s.id, level: c.level, scopeNote: c.scopeNote });
+        }
+      }
+      const bestRank = directClaims.reduce((max, c) => Math.max(max, LEVEL_RANK[c.level] ?? 0), 0);
+      const gapStatus = bestRank >= 3 ? 'covered' : bestRank >= 2 ? 'partial' : bestRank >= 1 ? 'minimal' : 'uncovered';
+      return {
+        d2Id,
+        name: fam.name,
+        toolCount: d2Tools.length,
+        mappedToolCount: mappedTools.length,
+        mappedRatio: d2Tools.length === 0 ? 0 : Number((mappedTools.length / d2Tools.length).toFixed(4)),
+        sourceClaimCount: directClaims.length,
+        gapStatus,
+        claims: directClaims,
+      };
+    });
+
+  const byD3 = Object.keys(arena.d3Paradigms)
+    .sort()
+    .map((pId) => {
+      const p = arena.d3Paradigms[pId];
+      const pTools = tools.filter((t) => t.d3Paradigms.includes(pId));
+      const mappedTools = pTools.filter((t) => (t.externalRefs ?? []).length > 0);
+      const claims = [];
+      for (const s of sources) {
+        for (const c of s.coverageClaims ?? []) {
+          if (c.target === pId) claims.push({ sourceId: s.id, level: c.level, scopeNote: c.scopeNote });
+        }
+      }
+      const bestRank = claims.reduce((max, c) => Math.max(max, LEVEL_RANK[c.level] ?? 0), 0);
+      const gapStatus = bestRank >= 3 ? 'covered' : bestRank >= 2 ? 'partial' : bestRank >= 1 ? 'minimal' : 'uncovered';
+      return {
+        paradigmId: pId,
+        name: p.name,
+        d2Families: p.d2Families,
+        toolCount: pTools.length,
+        mappedToolCount: mappedTools.length,
+        claims,
+        gapStatus,
+      };
+    });
+
+  const totalMappedTools = tools.filter((t) => (t.externalRefs ?? []).length > 0).length;
+  const uncoveredParadigms = byD3.filter((p) => p.gapStatus === 'uncovered' || p.gapStatus === 'minimal');
+
+  return {
+    arenaId: arena.d1Id,
+    recordedAt: metaReg.recordedAt,
+    sourceCount: sources.length,
+    toolCount: tools.length,
+    totalMappedTools,
+    overallMappedRatio: tools.length === 0 ? 0 : Number((totalMappedTools / tools.length).toFixed(4)),
+    byD2,
+    byD3,
+    uncoveredParadigmIds: uncoveredParadigms.map((p) => p.paradigmId),
+    knownUncoveredGaps: metaReg.knownUncoveredGaps,
+  };
+}
+
+function renderSourcesMarkdown(metaReg, coverage) {
+  const sources = Object.values(metaReg.sources).sort((a, b) => a.id.localeCompare(b.id));
+  const verifiedCount = sources.filter((s) => s.rationaleStatus === 'verified').length;
+  const seedCount = sources.length - verifiedCount;
+
+  const lines = [
+    '<!-- AUTO-GENERATED by scripts/build-atlas-projections.mjs from ontology/sources/sources.cue — DO NOT HAND-EDIT -->',
+    '',
+    '# Source Metaregistry & Computed Coverage-Gap Matrix',
+    '',
+    `> **Snapshot:** \`${metaReg.recordedAt}\` · **Schema:** \`v${metaReg.schemaVersion}\` · **Sources:** \`${sources.length}\` (\`${verifiedCount}\` verified primary · \`${seedCount}\` unverified_seed)`,
+    `> **Arena #1 External Linkage:** \`${coverage.totalMappedTools}/${coverage.toolCount}\` tools (\`${(coverage.overallMappedRatio * 100).toFixed(1)}%\`) carry an \`externalRefs\` link to a registered source.`,
+    '',
+    '## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*',
+    '',
+    '| ID | Kind | Authority | Governance | Acceptance | Access | Founded | Cadence / Latest Edition | Upstream Mod | Last Pulled | Evidence |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- | :---: | :--- | :---: | :---: | :--- |',
+  ];
+
+  for (const s of sources) {
+    const sched = [s.publicationSchedule.cadence, s.publicationSchedule.latestEdition].filter(Boolean).join(' · ');
+    lines.push(
+      `| \`${s.id}\` | \`${s.sourceKind}\` | \`${s.authorityLevel}\` | \`${s.governance}\` | \`${s.communityAcceptance}\` | \`${s.accessModel}\` | ${s.foundedYear ?? '—'} | ${escapeMd(sched)} | ${s.sourceModifiedAt ?? '—'} | ${s.lastPulledAt ?? '*(not pulled)*'} | \`${s.evidenceKind}\` |`
+    );
+  }
+
+  lines.push('', '## 2. Computed `D2` Coverage Matrix *(Verification Tools Arena #1)*', '');
+  lines.push('| D2 Family | Tools | Mapped to External Ref | Direct Source Claims | Status |');
+  lines.push('| :--- | :---: | :---: | :--- | :---: |');
+  for (const row of coverage.byD2) {
+    const claimTxt = row.claims.length
+      ? row.claims.map((c) => `\`${c.sourceId}\` (${c.level})`).join(', ')
+      : '*(none)*';
+    lines.push(
+      `| \`${row.d2Id}\` ${escapeMd(row.name)} | ${row.toolCount} | ${row.mappedToolCount}/${row.toolCount} (\`${(row.mappedRatio * 100).toFixed(0)}%\`) | ${claimTxt} | \`${row.gapStatus}\` |`
+    );
+  }
+
+  lines.push('', '## 3. Computed `D3` Paradigm Coverage & Uncovered Gaps', '');
+  lines.push('| Paradigm | D2 | Tools | Mapped | Registry Coverage | Gap Status |');
+  lines.push('| :--- | :--- | :---: | :---: | :--- | :---: |');
+  for (const p of coverage.byD3) {
+    const claimTxt = p.claims.length
+      ? p.claims.map((c) => `\`${c.sourceId}\` (${c.level})`).join(', ')
+      : '*(none)*';
+    lines.push(
+      `| \`${p.paradigmId}\` ${escapeMd(p.name)} | ${p.d2Families.join(', ')} | ${p.toolCount} | ${p.mappedToolCount} | ${claimTxt} | \`${p.gapStatus}\` |`
+    );
+  }
+
+  lines.push('', '## 4. Explicitly Declared Blind Spots (`knownUncoveredGaps`)', '');
+  lines.push('| Target | Severity | Explanation |');
+  lines.push('| :--- | :---: | :--- |');
+  for (const g of metaReg.knownUncoveredGaps) {
+    lines.push(`| \`${g.target}\` | \`${g.severity}\` | ${escapeMd(g.note)} |`);
+  }
+
+  lines.push('', '## 5. Pairwise Relationships & Differences Between Overlapping Sources', '');
+  lines.push('| From | Relation | To | Rationale |');
+  lines.push('| :--- | :---: | :--- | :--- |');
+  for (const e of metaReg.sourceEdges) {
+    lines.push(`| \`${e.from}\` | \`${e.type}\` | \`${e.to}\` | ${escapeMd(e.rationale ?? '')} |`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function main() {
+  const cueBin = findCueBinary();
+  execFileSync(cueBin, ['vet', '-c', './...'], { cwd: ONTOLOGY_DIR, stdio: 'pipe' });
+
+  const arena = JSON.parse(
+    execFileSync(cueBin, ['export', ARENA_FILE, '-e', 'arena'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const metaReg = JSON.parse(
+    execFileSync(cueBin, ['export', './sources/sources.cue', '-e', 'metaregistry'], {
+      cwd: ONTOLOGY_DIR,
+      encoding: 'utf8',
+    })
+  );
+
+  // Arena #1 projections
+  const jsonOut = `${JSON.stringify(arena, null, 2)}\n`;
+  const jsonLd = buildJsonLd(arena);
+  const jsonLdOut = `${JSON.stringify(jsonLd, null, 2)}\n`;
+  const yamlLdOut = `# AUTO-GENERATED YAML-LD 1.0 projection from ontology/arenas/verification-tools.cue — DO NOT HAND-EDIT\n${stringifyYaml(jsonLd, { lineWidth: 120 })}`;
+  const mdOut = renderMarkdown(arena);
+
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'), jsonOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/verification-tools.jsonld'), jsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/verification-tools.yamlld'), yamlLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/verification-tools.md'), mdOut);
+
+  // Source Metaregistry + Coverage-Gap Matrix projections
+  const coverage = computeCoverageReport(metaReg, arena);
+  const sourcesPayload = { ...metaReg, coverage };
+  const sourcesJsonOut = `${JSON.stringify(sourcesPayload, null, 2)}\n`;
+  const sourcesJsonLd = buildSourcesJsonLd(metaReg);
+  const sourcesJsonLdOut = `${JSON.stringify(sourcesJsonLd, null, 2)}\n`;
+  const sourcesYamlLdOut = `# AUTO-GENERATED DCAT 3 YAML-LD 1.0 projection from ontology/sources/sources.cue — DO NOT HAND-EDIT\n${stringifyYaml(sourcesJsonLd, { lineWidth: 120 })}`;
+  const sourcesMdOut = renderSourcesMarkdown(metaReg, coverage);
+
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/sources.json'), sourcesJsonOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sources.jsonld'), sourcesJsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sources.yamlld'), sourcesYamlLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/sources-and-coverage.md'), sourcesMdOut);
+}
+
+main();

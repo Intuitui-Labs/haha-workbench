@@ -1,0 +1,2328 @@
+# AUTO-GENERATED YAML-LD 1.0 projection from ontology/arenas/verification-tools.cue — DO NOT HAND-EDIT
+"@context":
+  "@vocab": https://intuituilabs.dev/haha/vocab#
+  schema: https://schema.org/
+  codemeta: https://codemeta.github.io/terms/
+  skos: http://www.w3.org/2004/02/skos/core#
+  spdx: http://spdx.org/rdf/terms#
+  haha: https://intuituilabs.dev/haha/arena/verification-tools#
+  id: "@id"
+  type: "@type"
+  name: schema:name
+  summary: schema:description
+  aliases: skos:altLabel
+  projectUrl:
+    "@id": schema:url
+    "@type": "@id"
+  repositoryUrl:
+    "@id": codemeta:codeRepository
+    "@type": "@id"
+  spdxLicense: spdx:licenseDeclared
+  latestVersion: schema:softwareVersion
+  releaseDate: schema:dateModified
+  recordedAt: schema:dateCreated
+  d2Family:
+    "@id": haha:d2Family
+    "@type": "@id"
+  d3Paradigms:
+    "@id": skos:broader
+    "@type": "@id"
+    "@container": "@set"
+  sourceUrls:
+    "@id": schema:citation
+    "@type": "@id"
+    "@container": "@set"
+  doi: schema:identifier
+"@graph":
+  - "@id": haha:D2.1
+    "@type": skos:Concept
+    name: Semantic Web & Upper/Domain Ontologies
+    summary: Open-world reasoning, RDF/OWL/SHACL, upper ontologies, Linked Data, triple stores.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.2
+    "@type": skos:Concept
+    name: Closed-World Typed Config, Contracts & Data Schemas
+    summary: Unified types+constraints, JSON/wire schemas, TS runtime validators, API/event IDLs.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.3
+    "@type": skos:Concept
+    name: Static Architecture, Boundary, Coupling & Structural Lint
+    summary: Import/layer boundaries, dead-code hygiene, AST pattern rules, architecture-as-code.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.4
+    "@type": skos:Concept
+    name: Requirements, MBSE Metamodels, Traceability & Policy-as-Code
+    summary: SysML v2/KerML, Git traceability, ADRs, Rego/Cedar policy engines.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.5
+    "@type": skos:Concept
+    name: Logic Programming, Knowledge Graphs & Rule Engines
+    summary: Datalog, Answer Set Programming, Prolog, DMN decision tables, crisp-set QCA.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.6
+    "@type": skos:Concept
+    name: Bounded Model Checking, Relational SAT & SMT Solvers
+    summary: TLA+/Quint state machines, Alloy relational SAT, SMT/SAT solvers, C/Java model checkers.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.7
+    "@type": skos:Concept
+    name: Interactive Theorem Proving & Verification-Aware Languages
+    summary: Proof assistants (Lean 4, Rocq, AnTT, Agda, Isabelle) and contract-verified languages (Rattle, Dafny, Verus).
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:D2.8
+    "@type": skos:Concept
+    name: Runtime Contracts, Property-Based, Fuzz & Model-Based Testing
+    summary: Unit/integration/contract gates, property-based testing, API fuzzing, model-based testing.
+    skos:topConceptOf: haha:meta-verification
+  - "@id": haha:p:upper-ontology
+    "@type": skos:Concept
+    name: Upper / Foundational Ontologies
+    summary: Domain-independent ontological distinctions (e.g., BFO, DOLCE).
+    skos:broader:
+      - haha:D2.1
+  - "@id": haha:p:open-world-kg
+    "@type": skos:Concept
+    name: Open-World Graph & Vocabularies
+    summary: RDF, RDFS, OWL 2, SPARQL, SKOS, JSON-LD, YAML-LD.
+    skos:broader:
+      - haha:D2.1
+  - "@id": haha:p:graph-constraints
+    "@type": skos:Concept
+    name: Graph Constraint Validation
+    summary: SHACL shapes validating RDF graphs.
+    skos:broader:
+      - haha:D2.1
+      - haha:D2.2
+  - "@id": haha:p:schema-to-owl
+    "@type": skos:Concept
+    name: Data-Schema-to-OWL Bridge
+    summary: Schema compilers emitting JSON Schema, Python dataclasses, and OWL.
+    skos:broader:
+      - haha:D2.1
+      - haha:D2.2
+  - "@id": haha:p:ontology-stores
+    "@type": skos:Concept
+    name: Ontology Authoring, Stores & LSP
+    summary: Triple stores, ontology IDEs, CLI pipelines, and language servers.
+    skos:broader:
+      - haha:D2.1
+  - "@id": haha:p:unified-config
+    "@type": skos:Concept
+    name: Unified Types + Values + Constraints
+    summary: Closed-world constraint/config languages (CUE, Pkl, Nickel, Dhall, Jsonnet).
+    skos:broader:
+      - haha:D2.2
+  - "@id": haha:p:wire-schema
+    "@type": skos:Concept
+    name: JSON, Binary & API/Event Contract IDLs
+    summary: JSON Schema, TypeSpec, OpenAPI, AsyncAPI, GraphQL, Protobuf, Avro.
+    skos:broader:
+      - haha:D2.2
+  - "@id": haha:p:ts-runtime-schema
+    "@type": skos:Concept
+    name: TS Runtime Schema Contract
+    summary: Standard Schema v1 interface and runtime validator adapters.
+    skos:broader:
+      - haha:D2.2
+      - haha:D2.8
+  - "@id": haha:p:arch-boundaries
+    "@type": skos:Concept
+    name: TS Import & Layer Boundaries
+    summary: Static module/cycle/hexagonal-layer checks.
+    skos:broader:
+      - haha:D2.3
+  - "@id": haha:p:repo-hygiene
+    "@type": skos:Concept
+    name: Dead Code, Lint & Repo Hygiene
+    summary: Unused exports/files, fast formatters, and linters.
+    skos:broader:
+      - haha:D2.3
+  - "@id": haha:p:ast-security-lint
+    "@type": skos:Concept
+    name: Structural AST Search & Security Lint
+    summary: Pattern/AST/Datalog-backed static rules.
+    skos:broader:
+      - haha:D2.3
+      - haha:D2.5
+  - "@id": haha:p:arch-as-code
+    "@type": skos:Concept
+    name: Architecture-as-Code Diagrams
+    summary: DSL-driven C4/component architecture models.
+    skos:broader:
+      - haha:D2.3
+  - "@id": haha:p:mbse-metamodels
+    "@type": skos:Concept
+    name: Formal Systems Modeling (MBSE)
+    summary: SysML v2 / KerML textual and graphical systems models.
+    skos:broader:
+      - haha:D2.4
+  - "@id": haha:p:req-traceability
+    "@type": skos:Concept
+    name: Requirements Traceability & ADRs
+    summary: Git-native and regulated requirement/decision tracing.
+    skos:broader:
+      - haha:D2.4
+  - "@id": haha:p:policy-as-code
+    "@type": skos:Concept
+    name: Policy-as-Code
+    summary: Declarative guardrail and authorization engines.
+    skos:broader:
+      - haha:D2.4
+      - haha:D2.5
+  - "@id": haha:p:datalog
+    "@type": skos:Concept
+    name: Fact-Driven Datalog
+    summary: Bottom-up recursive relational query engines.
+    skos:broader:
+      - haha:D2.5
+  - "@id": haha:p:asp
+    "@type": skos:Concept
+    name: Answer Set Programming (ASP)
+    summary: Ground-and-solve declarative combinatorial problem solving.
+    skos:broader:
+      - haha:D2.5
+  - "@id": haha:p:prolog
+    "@type": skos:Concept
+    name: Query-Driven Logic (Prolog)
+    summary: Tabled and ISO Prolog inference.
+    skos:broader:
+      - haha:D2.5
+  - "@id": haha:p:decision-tables
+    "@type": skos:Concept
+    name: Business Decision Tables & Rules
+    summary: OMG DMN / FEEL structured decision logic.
+    skos:broader:
+      - haha:D2.5
+  - "@id": haha:p:boolean-qca
+    "@type": skos:Concept
+    name: Set-Theoretic / Boolean Config Analysis
+    summary: Crisp-set QCA and Quine-McCluskey minimization.
+    skos:broader:
+      - haha:D2.5
+  - "@id": haha:p:state-machine-mc
+    "@type": skos:Concept
+    name: Executable State-Machine Specs
+    summary: TLA+/Quint/TLA-ts temporal transition specifications.
+    skos:broader:
+      - haha:D2.6
+  - "@id": haha:p:relational-sat
+    "@type": skos:Concept
+    name: Relational / Structural SAT
+    summary: Alloy-style relational counterexample finding.
+    skos:broader:
+      - haha:D2.6
+  - "@id": haha:p:smt-sat-solvers
+    "@type": skos:Concept
+    name: SMT & SAT Solvers
+    summary: Automated decision procedures over SMT-LIB / DIMACS CNF.
+    skos:broader:
+      - haha:D2.6
+  - "@id": haha:p:software-mc
+    "@type": skos:Concept
+    name: Automated Software Model Checking
+    summary: CEGAR/BMC/abstract-interpretation verifiers tracked by FM-Tools / SV-COMP.
+    skos:broader:
+      - haha:D2.6
+      - haha:D2.8
+  - "@id": haha:p:specialized-mc
+    "@type": skos:Concept
+    name: Specialized Concurrent / Timed Checkers
+    summary: Protocol, timed automata, actor, and probabilistic checkers.
+    skos:broader:
+      - haha:D2.6
+  - "@id": haha:p:itp
+    "@type": skos:Concept
+    name: Interactive Proof Assistants (ITP)
+    summary: Dependent-type and higher-order logic proof checkers.
+    skos:broader:
+      - haha:D2.7
+  - "@id": haha:p:verified-lang
+    "@type": skos:Concept
+    name: Verification-Aware Systems Languages
+    summary: Languages binding proofs/contracts to compilation.
+    skos:broader:
+      - haha:D2.7
+  - "@id": haha:p:unit-contract-gates
+    "@type": skos:Concept
+    name: Unit, Integration & Contract Gates
+    summary: Fast deterministic test runners and M<->I completeness gates.
+    skos:broader:
+      - haha:D2.8
+  - "@id": haha:p:pbt
+    "@type": skos:Concept
+    name: Property-Based Testing (PBT)
+    summary: Generator + shrinking round-trip/invariant testing.
+    skos:broader:
+      - haha:D2.8
+  - "@id": haha:p:mbt-api-fuzz
+    "@type": skos:Concept
+    name: Model-Based & API Fuzzing
+    summary: Spec-to-code MBT, OpenAPI fuzzing, and consumer contracts.
+    skos:broader:
+      - haha:D2.8
+      - haha:D2.6
+  - "@id": haha:tool:alloy6
+    "@type": schema:SoftwareApplication
+    name: Alloy 6
+    summary: Relational/set logic + SAT counterexample finder with temporal operators.
+    spdxLicense: MIT
+    latestVersion: 6.2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:relational-sat
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - gui
+      - spec-only
+    runtimes:
+      - jvm
+  - "@id": haha:tool:antt
+    "@type": schema:SoftwareApplication
+    name: AnTT
+    summary: Anthropic's Cartesian cubical type-theory proof assistant inside anthropics/rattle, designed for large
+      agent-authored proof bases.
+    repositoryUrl: https://github.com/anthropics/rattle
+    spdxLicense: Apache-2.0
+    releaseDate: 2026-12-17
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:itp
+    pool: newcomers
+    maturity: preview
+    verificationTier: V4+
+    repoAdoption: watch
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - spec-only
+    runtimes:
+      - rust
+    techniques:
+      - Dependent Type Checking
+      - Cubical Type Theory
+      - Proof Caching
+    sourceUrls:
+      - https://github.com/anthropics/rattle
+      - https://dev.to/naditu/anthropic-rattle-and-antt-formal-verification-for-ai-agents-4bo
+    nonClaims: Unmaintained/unaudited research preview (~3 months old); no human line-by-line kernel audit; secondary
+      summaries drop qualifiers (commit 3237c14 not directly audited here).
+    differsOn:
+      logic: Predicative Cartesian cubical type theory + HITs
+      incrementalCache: Opaque-by-default declarations for parallel caching
+      tcbBoundary: No human kernel audit yet; Rattle proofs stop at MIR
+      agentDx: Bidirectional rules, no Lean-style mutable goal state
+    graduation:
+      spdxLicenseVerified: false
+      maintainedOrTagged: false
+      primarySourceAudit: false
+      empiricalCheck: false
+    haha:kernel_of:
+      - "@id": haha:tool:rattle
+        rationale: AnTT checks Rattle's MIR contracts and backend proofs.
+    haha:competes_with:
+      - "@id": haha:tool:lean4
+        rationale: Cubical agent-oriented checker vs mature Mathlib ecosystem.
+      - "@id": haha:tool:rocq
+  - "@id": haha:tool:archunit
+    "@type": schema:SoftwareApplication
+    name: archunit (ArchUnitTS)
+    summary: TS compiler-API architecture test library inside Vitest; fails loudly on empty selectors.
+    repositoryUrl: https://github.com/LukasNiessen/ArchUnitTS
+    spdxLicense: MIT
+    latestVersion: 2.6.0
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-boundaries
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: dual_port
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - library
+      - ci-gate
+    runtimes:
+      - ts-node
+    inputLanguages:
+      - TS/JS
+    techniques:
+      - Import Boundary Check
+      - Cycle Detection
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/package.json
+    nonClaims: Static import boundaries only — does not verify runtime behavior or dynamic imports.
+    externalRefs:
+      - catalog: npm
+        externalId: archunit
+        status: mapped
+    haha:complemented_by:
+      - "@id": haha:tool:dependency-cruiser
+        rationale: Different checkers catch each other's blind spots (empty selectors vs speed/DOT).
+  - "@id": haha:tool:arktype
+    "@type": schema:SoftwareApplication
+    name: ArkType
+    summary: Type-syntax Standard Schema v1 runtime validator alternative.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:ts-runtime-schema
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - ts-browser
+      - ts-node
+  - "@id": haha:tool:ascent
+    "@type": schema:SoftwareApplication
+    name: Ascent
+    summary: Embedded Rust Datalog macro DSL.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:datalog
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - rust
+  - "@id": haha:tool:ast-grep
+    "@type": schema:SoftwareApplication
+    name: ast-grep
+    summary: Rust-based structural AST search, lint, and rewrite CLI.
+    spdxLicense: MIT
+    latestVersion: 0.51.3
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:ast-security-lint
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - ci-gate
+    runtimes:
+      - rust
+  - "@id": haha:tool:bfo
+    "@type": schema:SoftwareApplication
+    name: BFO (Basic Formal Ontology)
+    summary: ISO/IEC 21838-2 upper ontology used as reference discipline for disjoint kinds.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:upper-ontology
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: iso
+        externalId: ISO/IEC-21838-2
+        status: mapped
+  - "@id": haha:tool:biome
+    "@type": schema:SoftwareApplication
+    name: Biome
+    summary: Fast Rust-based JS/TS formatter and linter.
+    spdxLicense: MIT OR Apache-2.0
+    latestVersion: 2.5.x
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:repo-hygiene
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - ci-gate
+    runtimes:
+      - rust
+  - "@id": haha:tool:bitwuzla
+    "@type": schema:SoftwareApplication
+    name: Bitwuzla
+    summary: Bit-precise SMT solver succeeding Boolector (SMT-LIB, BTOR2).
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:smt-sat-solvers
+    pool: core
+    maturity: active
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - SMT-LIB
+      - Btor2
+    externalRefs:
+      - catalog: smt-comp
+        externalId: bitwuzla
+        status: mapped
+  - "@id": haha:tool:boolector
+    "@type": schema:SoftwareApplication
+    name: Boolector
+    summary: Archived bit-vector/array SMT solver succeeded by Bitwuzla.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:smt-sat-solvers
+    pool: archived
+    maturity: archived
+    verificationTier: V4
+    repoAdoption: avoid
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    haha:superseded_by:
+      - "@id": haha:tool:bitwuzla
+  - "@id": haha:tool:cargo-antt
+    "@type": schema:SoftwareApplication
+    name: cargo-antt
+    summary: Third-party Cargo subcommand prototype translating safe Rust via Charon + Aeneas to AnTT.
+    spdxLicense: NOASSERTION
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:verified-lang
+    pool: newcomers
+    maturity: preview
+    verificationTier: V4+
+    repoAdoption: watch
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - rust
+    inputLanguages:
+      - Rust
+    sourceUrls:
+      - https://www.everydev.ai/tools/cargo-antt
+    nonClaims: AI-assisted prototype; integration code reported unlicensed (NOASSERTION); not safe for production dependency.
+    graduation:
+      spdxLicenseVerified: false
+      maintainedOrTagged: false
+      primarySourceAudit: false
+      empiricalCheck: false
+    haha:bridges_to:
+      - "@id": haha:tool:antt
+        rationale: Translates safe Rust via Charon+Aeneas into AnTT.
+  - "@id": haha:tool:cbmc
+    "@type": schema:SoftwareApplication
+    name: CBMC
+    summary: Bounded model checker for C/C++ programs (CProver framework).
+    spdxLicense: BSD-4-Clause
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:software-mc
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - C
+      - C++
+    techniques:
+      - Bounded Model Checking
+      - Bit-Precise Analysis
+    externalRefs:
+      - catalog: fm-tools
+        externalId: cbmc
+        status: mapped
+  - "@id": haha:tool:cedar
+    "@type": schema:SoftwareApplication
+    name: Cedar
+    summary: Rust authorization policy language (permit/forbid), CNCF Sandbox.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:policy-as-code
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - rust
+    externalRefs:
+      - catalog: cncf
+        externalId: cedar
+        status: mapped
+  - "@id": haha:tool:clingo
+    "@type": schema:SoftwareApplication
+    name: Clingo
+    summary: Ground-and-solve Answer Set Programming (ASP) solver.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:asp
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - python
+      - language-agnostic
+  - "@id": haha:tool:codeql
+    "@type": schema:SoftwareApplication
+    name: CodeQL
+    summary: Datalog-backed semantic code query and taint-analysis engine.
+    spdxLicense: LicenseRef-GitHub-CodeQL
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:ast-security-lint
+      - haha:p:datalog
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - ci-gate
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:cozodb
+    "@type": schema:SoftwareApplication
+    name: CozoDB
+    summary: Embedded Rust graph/Datalog database.
+    spdxLicense: MPL-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:datalog
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+      - cli
+    runtimes:
+      - rust
+      - wasm
+  - "@id": haha:tool:cpachecker
+    "@type": schema:SoftwareApplication
+    name: CPAchecker
+    summary: Configurable software-verification framework for C/SV-LIB (SV-COMP anchor).
+    projectUrl: https://cpachecker.sosy-lab.org/
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:software-mc
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - jvm
+    inputLanguages:
+      - C
+      - SV-LIB
+    techniques:
+      - Abstract Interpretation
+      - CEGAR
+      - Bounded Model Checking
+      - Predicate Abstraction
+    externalRefs:
+      - catalog: fm-tools
+        externalId: cpachecker
+        status: mapped
+  - "@id": haha:tool:cue
+    "@type": schema:SoftwareApplication
+    name: CUE
+    summary: Closed-world unified types, values, and constraints language powering ontology/.
+    projectUrl: https://cuelang.org/
+    repositoryUrl: https://github.com/cue-lang/cue
+    spdxLicense: Apache-2.0
+    latestVersion: v0.18.1
+    releaseDate: 2026-12-16
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:unified-config
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: adopted
+    evidenceKind: api_checked
+    rationaleStatus: verified
+    surfaces:
+      - cli
+      - ci-gate
+      - file-format
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - CUE
+      - JSON
+      - YAML
+    techniques:
+      - Constraint Validation
+      - Schema Export
+    sourceUrls:
+      - https://github.com/cue-lang/cue/releases/tag/v0.18.1
+    nonClaims: Closed-world validator only — does NOT perform open-world OWL inference or temporal model checking.
+    haha:distinguished_from:
+      - "@id": haha:tool:shacl
+        rationale: Closed-world constraint validation vs open-world RDF graph shapes.
+      - "@id": haha:tool:owl2
+        rationale: Closed-world schema/constraints vs open-world description-logic inference.
+    haha:competes_with:
+      - "@id": haha:tool:pkl
+      - "@id": haha:tool:nickel
+    haha:complemented_by:
+      - "@id": haha:tool:yaml-ld
+        rationale: CUE validates closed-world; YAML-LD serializes Linked Data graphs.
+    haha:backend_of:
+      - "@id": haha:tool:haha-ontology-gate
+  - "@id": haha:tool:cvc5
+    "@type": schema:SoftwareApplication
+    name: cvc5
+    summary: Proof-producing SMT solver supporting SMT-LIB and SyGuS-IF.
+    repositoryUrl: https://github.com/cvc5/cvc5
+    spdxLicense: BSD-3-Clause
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:smt-sat-solvers
+    pool: core
+    maturity: active
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - SMT-LIB
+    techniques:
+      - SMT Solving
+      - Proof Production
+    externalRefs:
+      - catalog: smt-comp
+        externalId: cvc5
+        status: mapped
+    haha:complemented_by:
+      - "@id": haha:tool:z3
+        rationale: Independent SMT solver for cross-checking (PLDI 2026 CAST lesson).
+  - "@id": haha:tool:dafny
+    "@type": schema:SoftwareApplication
+    name: Dafny
+    summary: Verification-aware language compiling contract-checked programs (Z3/Boogie backend).
+    spdxLicense: MIT
+    latestVersion: 4.11.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:verified-lang
+    pool: core
+    maturity: active
+    verificationTier: V4+
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:dependency-cruiser
+    "@type": schema:SoftwareApplication
+    name: dependency-cruiser
+    summary: Fast JS/TS dependency graph validator and DOT/JSON reporter.
+    repositoryUrl: https://github.com/sverweij/dependency-cruiser
+    spdxLicense: MIT
+    latestVersion: 18.9.1
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-boundaries
+    pool: core
+    maturity: mature
+    verificationTier: V1
+    repoAdoption: dual_port
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - cli
+      - library
+      - ci-gate
+    runtimes:
+      - ts-node
+    inputLanguages:
+      - TS/JS
+    techniques:
+      - Import Boundary Check
+      - Cycle Detection
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/package.json
+    nonClaims: Silently passes empty globs unless paired with non-empty selector checks (archunit catches this).
+    externalRefs:
+      - catalog: npm
+        externalId: dependency-cruiser
+        status: mapped
+  - "@id": haha:tool:dhall
+    "@type": schema:SoftwareApplication
+    name: Dhall
+    summary: Programmable, totality-guaranteed typed configuration language.
+    spdxLicense: BSD-3-Clause
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:unified-config
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - file-format
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:dmn-feel
+    "@type": schema:SoftwareApplication
+    name: OMG DMN / FEEL
+    summary: Standard XML business decision tables and expression language.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:decision-tables
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: omg
+        externalId: dmn
+        status: mapped
+  - "@id": haha:tool:dolce
+    "@type": schema:SoftwareApplication
+    name: DOLCE
+    summary: Description-logics foundational upper ontology (reference only).
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:upper-ontology
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:esbmc
+    "@type": schema:SoftwareApplication
+    name: ESBMC
+    summary: Context-bounded SMT model checker for C/C++/Python/Solidity.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:software-mc
+    pool: core
+    maturity: active
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - C
+      - C++
+      - Python
+      - Solidity
+    techniques:
+      - Bounded Model Checking
+      - k-Induction
+      - Concurrency Support
+    externalRefs:
+      - catalog: fm-tools
+        externalId: esbmc
+        status: mapped
+  - "@id": haha:tool:eslint-plugin-boundaries
+    "@type": schema:SoftwareApplication
+    name: eslint-plugin-boundaries
+    summary: ESLint plugin enforcing module-element dependency policies.
+    spdxLicense: MIT
+    latestVersion: 7.4.5
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-boundaries
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+      - ci-gate
+    runtimes:
+      - ts-node
+  - "@id": haha:tool:fast-check
+    "@type": schema:SoftwareApplication
+    name: fast-check
+    summary: TypeScript/JS property-based testing library with arbitrary generation and shrinking.
+    repositoryUrl: https://github.com/dubzzz/fast-check
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.8
+    d3Paradigms:
+      - haha:p:pbt
+    pool: core
+    maturity: mature
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - ts-node
+      - ts-browser
+    inputLanguages:
+      - TS/JS
+    techniques:
+      - Property-Based Testing
+      - Shrinking
+    nonClaims: High-leverage next add-on for patch/inverseOps and codec round-trips; not yet installed on this main branch.
+    externalRefs:
+      - catalog: npm
+        externalId: fast-check
+        status: mapped
+    haha:complemented_by:
+      - "@id": haha:tool:vitest
+  - "@id": haha:tool:fstar-verus-kani
+    "@type": schema:SoftwareApplication
+    name: F* / Verus / Kani
+    summary: Verified systems/Rust verification toolchains.
+    spdxLicense: NOASSERTION
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:verified-lang
+    pool: core
+    maturity: active
+    verificationTier: V4+
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - rust
+      - language-agnostic
+    inputLanguages:
+      - Rust
+  - "@id": haha:tool:haha-ontology-gate
+    "@type": schema:SoftwareApplication
+    name: HAHA M<->I Completeness Gate
+    summary: In-repo Vitest + CUE gate enforcing R1–R10, D1–D5 cap, G4 evidence rules, and negative proofs.
+    repositoryUrl: https://github.com/Intuitui-Labs/haha-workbench
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.8
+    d3Paradigms:
+      - haha:p:unit-contract-gates
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: built
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - ci-gate
+    runtimes:
+      - ts-node
+    inputLanguages:
+      - CUE
+      - TS/JS
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/tests/ontology.completeness.test.ts
+    nonClaims: Verifies repo structural parity and schema rules — not runtime UI aesthetics or external world truth.
+  - "@id": haha:tool:hypothesis-proptest
+    "@type": schema:SoftwareApplication
+    name: Hypothesis / proptest
+    summary: Python and Rust property-based testing libraries.
+    spdxLicense: NOASSERTION
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.8
+    d3Paradigms:
+      - haha:p:pbt
+    pool: core
+    maturity: mature
+    verificationTier: V1
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - python
+      - rust
+  - "@id": haha:tool:isabelle-agda-idris
+    "@type": schema:SoftwareApplication
+    name: Isabelle/HOL / Agda / Idris 2
+    summary: Higher-order logic and dependent-type proof assistants.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:itp
+    pool: core
+    maturity: mature
+    verificationTier: V4+
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - spec-only
+    runtimes:
+      - jvm
+      - language-agnostic
+  - "@id": haha:tool:json-schema
+    "@type": schema:SoftwareApplication
+    name: JSON Schema (2020-12)
+    summary: Standard JSON wire validation specification emitted by CUE, Zod, and TypeSpec.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:wire-schema
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - JSON
+  - "@id": haha:tool:jsonnet
+    "@type": schema:SoftwareApplication
+    name: Jsonnet
+    summary: Data templating configuration language producing JSON.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:unified-config
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:kcl
+    "@type": schema:SoftwareApplication
+    name: KCL
+    summary: Configuration and constraint policy language for cloud/K8s.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:policy-as-code
+      - haha:p:unified-config
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - rust
+  - "@id": haha:tool:knip
+    "@type": schema:SoftwareApplication
+    name: Knip
+    summary: JS/TS dead-code, unused files/exports/dependencies detector.
+    spdxLicense: ISC
+    latestVersion: 6.43.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:repo-hygiene
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - ci-gate
+    runtimes:
+      - ts-node
+  - "@id": haha:tool:lean4
+    "@type": schema:SoftwareApplication
+    name: Lean 4
+    summary: Dependent-type interactive theorem prover and programming language (Mathlib ecosystem).
+    projectUrl: https://lean-lang.org/
+    repositoryUrl: https://github.com/leanprover/lean4
+    spdxLicense: Apache-2.0
+    latestVersion: 4.36.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:itp
+    pool: core
+    maturity: active
+    verificationTier: V4+
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    haha:competes_with:
+      - "@id": haha:tool:rocq
+  - "@id": haha:tool:likec4
+    "@type": schema:SoftwareApplication
+    name: LikeC4
+    summary: Architecture-as-code DSL rendering interactive C4 diagrams (with MCP server).
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-as-code
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - mcp
+    runtimes:
+      - ts-node
+      - ts-browser
+  - "@id": haha:tool:linkml
+    "@type": schema:SoftwareApplication
+    name: LinkML
+    summary: Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:schema-to-owl
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: misfit
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+      - file-format
+    runtimes:
+      - python
+    inputLanguages:
+      - YAML
+    nonClaims: Misfit for ontology/constraint checking per LinkML FAQ; fine as codec fixture format.
+  - "@id": haha:tool:madr
+    "@type": schema:SoftwareApplication
+    name: MADR / ADR
+    summary: Markdown Architectural Decision Records in Git.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:req-traceability
+    pool: core
+    maturity: mature
+    verificationTier: V0
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:mbt-api-fuzz-family
+    "@type": schema:SoftwareApplication
+    name: Quint Connect / Schemathesis / Pact
+    summary: Spec-to-code MBT, OpenAPI fuzzing, and consumer-driven contract testing.
+    spdxLicense: NOASSERTION
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.8
+    d3Paradigms:
+      - haha:p:mbt-api-fuzz
+    pool: core
+    maturity: active
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - ts-node
+      - python
+    inputLanguages:
+      - OpenAPI
+      - TLA+
+  - "@id": haha:tool:nickel
+    "@type": schema:SoftwareApplication
+    name: Nickel
+    summary: Gradually typed functional configuration language written in Rust.
+    spdxLicense: MIT
+    latestVersion: 1.17.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:unified-config
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - file-format
+    runtimes:
+      - rust
+  - "@id": haha:tool:opa
+    "@type": schema:SoftwareApplication
+    name: OPA (Rego)
+    summary: General Datalog-like CNCF policy-as-code engine.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:policy-as-code
+      - haha:p:datalog
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - api
+      - library
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: cncf
+        externalId: opa
+        status: mapped
+  - "@id": haha:tool:openapi-asyncapi-graphql
+    "@type": schema:SoftwareApplication
+    name: OpenAPI / AsyncAPI / GraphQL SDL
+    summary: Industry REST, event, and query contract IDL specifications.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:wire-schema
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:owl2
+    "@type": schema:SoftwareApplication
+    name: OWL 2 (DL / EL / RL)
+    summary: Open-world description-logic ontology language (Functional, OWL/XML, RDF/XML).
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:open-world-kg
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    nonClaims: Closed-world CUE does NOT perform OWL subsumption inference.
+    externalRefs:
+      - catalog: w3c
+        externalId: owl2
+        status: mapped
+  - "@id": haha:tool:oxigraph
+    "@type": schema:SoftwareApplication
+    name: Oxigraph
+    summary: Rust/Python SPARQL 1.1/1.2 RDF triple store.
+    spdxLicense: MIT OR Apache-2.0
+    latestVersion: v0.5.14
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:ontology-stores
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+      - api
+    runtimes:
+      - rust
+      - python
+    inputLanguages:
+      - RDF/Turtle
+      - JSON-LD
+  - "@id": haha:tool:pkl
+    "@type": schema:SoftwareApplication
+    name: Apple Pkl
+    summary: Object-oriented configuration-as-code language with evaluator CLI and LSP.
+    spdxLicense: Apache-2.0
+    latestVersion: 0.33.x
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:unified-config
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - file-format
+    runtimes:
+      - jvm
+      - language-agnostic
+  - "@id": haha:tool:prolog-family
+    "@type": schema:SoftwareApplication
+    name: XSB / SWI-Prolog / Scryer
+    summary: Tabled and ISO Prolog query-driven logic engines.
+    spdxLicense: BSD-2-Clause
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:prolog
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+      - rust
+  - "@id": haha:tool:protege-robot
+    "@type": schema:SoftwareApplication
+    name: Protégé / ROBOT
+    summary: JVM desktop ontology authoring IDE and OBO CLI pipeline.
+    spdxLicense: BSD-2-Clause
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:ontology-stores
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - gui
+      - cli
+    runtimes:
+      - jvm
+    inputLanguages:
+      - OWL
+      - RDF/Turtle
+  - "@id": haha:tool:protobuf-avro-capnp
+    "@type": schema:SoftwareApplication
+    name: Protobuf / Avro / Cap'n Proto
+    summary: Binary serialization and schema-evolution wire IDLs.
+    spdxLicense: NOASSERTION
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:wire-schema
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - file-format
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:pyshacl
+    "@type": schema:SoftwareApplication
+    name: pySHACL
+    summary: Python SHACL validation CLI and library.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:graph-constraints
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - python
+    inputLanguages:
+      - RDF/Turtle
+      - JSON-LD
+      - SHACL
+  - "@id": haha:tool:qca-sets
+    "@type": schema:SoftwareApplication
+    name: HAHA csQCA (Quine-McCluskey)
+    summary: Built-in pure TS crisp-set Qualitative Comparative Analysis evaluator.
+    repositoryUrl: https://github.com/Intuitui-Labs/haha-workbench
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:boolean-qca
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: built
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - library
+      - gui
+      - mcp
+    runtimes:
+      - ts-browser
+      - ts-node
+    inputLanguages:
+      - TS/JS
+      - JSON
+    techniques:
+      - Boolean Minimization
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/src/cartridges/qca-sets/qca.ts
+    nonClaims: Crisp-set Boolean minimization only — not fuzzy-set QCA or general SAT solving.
+  - "@id": haha:tool:quint
+    "@type": schema:SoftwareApplication
+    name: Quint
+    summary: Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.
+    projectUrl: https://quint-lang.org/
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:state-machine-mc
+      - haha:p:mbt-api-fuzz
+    pool: core
+    maturity: active
+    verificationTier: V4
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - spec-only
+    runtimes:
+      - ts-node
+      - jvm
+    inputLanguages:
+      - TLA+
+    techniques:
+      - Bounded Model Checking
+      - Model-Based Testing
+    nonClaims: First V4 pick when temporal invariants matter; spec is separate from TS code (bridged via MBT).
+    haha:distinguished_from:
+      - "@id": haha:tool:alloy6
+        rationale: Temporal state machines vs relational SAT counterexamples.
+  - "@id": haha:tool:rattle
+    "@type": schema:SoftwareApplication
+    name: Rattle
+    summary: Anthropic's Rust-like dependently typed systems language compiling via verified O3 backend against x86-64/Linux
+      model.
+    repositoryUrl: https://github.com/anthropics/rattle
+    spdxLicense: Apache-2.0
+    releaseDate: 2026-12-17
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:verified-lang
+    pool: newcomers
+    maturity: preview
+    verificationTier: V4+
+    repoAdoption: watch
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - rust
+    techniques:
+      - Contract Verification
+      - Verified Compilation
+    sourceUrls:
+      - https://github.com/anthropics/rattle
+    nonClaims: Research preview, x86-64 Linux only, not maintained; surface syntax lacks formal semantics (proofs start at
+      MIR); shipped binary unverified.
+    graduation:
+      spdxLicenseVerified: false
+      maintainedOrTagged: false
+      primarySourceAudit: false
+      empiricalCheck: false
+  - "@id": haha:tool:rdf-sparql
+    "@type": schema:SoftwareApplication
+    name: RDF 1.2 / RDFS / SPARQL 1.2
+    summary: W3C open-world triple graph, schema vocabularies, and query standard (Turtle, TriG, JSON-LD, Jelly).
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:open-world-kg
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: w3c
+        externalId: rdf12
+        status: mapped
+  - "@id": haha:tool:reqif-oslc-doorstop
+    "@type": schema:SoftwareApplication
+    name: ReqIF / OSLC / Doorstop / Sphinx-Needs
+    summary: Regulated and docs-as-code requirements interchange and traceability formats.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:req-traceability
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - cli
+      - file-format
+    runtimes:
+      - language-agnostic
+      - python
+  - "@id": haha:tool:rocq
+    "@type": schema:SoftwareApplication
+    name: The Rocq Prover
+    summary: Industrial dependent-type proof assistant (renamed from Coq in Mar 2025).
+    aliases:
+      - Coq
+    renamedFrom:
+      - Coq
+    projectUrl: https://rocq-prover.org/
+    spdxLicense: LGPL-2.1-only
+    latestVersion: 9.3.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.7
+    d3Paradigms:
+      - haha:p:itp
+    pool: core
+    maturity: mature
+    verificationTier: V4+
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - library
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:semgrep
+    "@type": schema:SoftwareApplication
+    name: Semgrep
+    summary: Pattern-based static analysis and security lint engine.
+    spdxLicense: LGPL-2.1-only
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:ast-security-lint
+    pool: core
+    maturity: mature
+    verificationTier: V1
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - ci-gate
+    runtimes:
+      - python
+      - rust
+  - "@id": haha:tool:shacl
+    "@type": schema:SoftwareApplication
+    name: SHACL 1.2
+    summary: RDF graph shape constraint language — closest open-world-ecosystem cousin to closed-world CUE.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:graph-constraints
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: w3c
+        externalId: shacl12
+        status: mapped
+  - "@id": haha:tool:shacl-engine
+    "@type": schema:SoftwareApplication
+    name: shacl-engine
+    summary: JS/TS SHACL validator (rdf-ext-cli).
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:graph-constraints
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - ts-node
+      - ts-browser
+    inputLanguages:
+      - RDF/Turtle
+      - JSON-LD
+      - SHACL
+  - "@id": haha:tool:skos
+    "@type": schema:SoftwareApplication
+    name: SKOS
+    summary: W3C thesaurus vocabulary (broader/narrower/altLabel) — conceptual neighbor to D1–D5 and alias tables.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:open-world-kg
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    externalRefs:
+      - catalog: w3c
+        externalId: skos
+        status: mapped
+  - "@id": haha:tool:souffle
+    "@type": schema:SoftwareApplication
+    name: Soufflé
+    summary: High-performance C++-compiled Datalog engine for static analysis and reachability.
+    spdxLicense: UPL-1.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.5
+    d3Paradigms:
+      - haha:p:datalog
+    pool: core
+    maturity: mature
+    verificationTier: V3
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - language-agnostic
+  - "@id": haha:tool:specialized-mc
+    "@type": schema:SoftwareApplication
+    name: SPIN / UPPAAL / P / Stateright / PRISM
+    summary: Domain-specialized checkers for protocols, timed automata, Rust actors, and probabilistic models.
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:specialized-mc
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - spec-only
+    runtimes:
+      - language-agnostic
+      - rust
+      - jvm
+    externalRefs:
+      - catalog: fm-tools
+        externalId: prism
+        status: mapped
+  - "@id": haha:tool:standard-schema
+    "@type": schema:SoftwareApplication
+    name: Standard Schema v1
+    summary: Zero-dep TypeScript schema validator interface behind src/ports/ISchemaValidator.ts.
+    repositoryUrl: https://github.com/standard-schema/standard-schema
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:ts-runtime-schema
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: built
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - library
+      - spec-only
+    runtimes:
+      - ts-browser
+      - ts-node
+    inputLanguages:
+      - TS/JS
+      - JSON
+    sourceUrls:
+      - https://standardschema.dev/
+    nonClaims: Interface contract only — performs zero runtime checks by itself.
+    haha:implemented_by:
+      - "@id": haha:tool:zod
+      - "@id": haha:tool:valibot
+      - "@id": haha:tool:arktype
+  - "@id": haha:tool:strictdoc
+    "@type": schema:SoftwareApplication
+    name: StrictDoc
+    summary: Python Git-native requirements traceability tool (.sdoc).
+    spdxLicense: Apache-2.0
+    latestVersion: 0.28.1
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:req-traceability
+    pool: core
+    maturity: maintenance_only
+    verificationTier: V2
+    repoAdoption: defer
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - file-format
+    runtimes:
+      - python
+  - "@id": haha:tool:structurizr
+    "@type": schema:SoftwareApplication
+    name: Structurizr
+    summary: C4 architecture-as-code workspace DSL and viewer.
+    spdxLicense: Apache-2.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-as-code
+    pool: core
+    maturity: mature
+    verificationTier: V1
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+    runtimes:
+      - jvm
+  - "@id": haha:tool:sysml-v2
+    "@type": schema:SoftwareApplication
+    name: SysML v2 / KerML 1.0
+    summary: OMG formal systems modeling language (textual + graphical).
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:mbse-metamodels
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - SysML v2
+    nonClaims: A verification definition in SysML v2 is NOT verification evidence.
+    externalRefs:
+      - catalog: omg
+        externalId: sysml-v2
+        status: mapped
+  - "@id": haha:tool:tla-plus
+    "@type": schema:SoftwareApplication
+    name: TLA+ (TLC / Apalache)
+    summary: Classic temporal specification language with explicit-state TLC and symbolic Apalache checkers.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:state-machine-mc
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - gui
+      - spec-only
+    runtimes:
+      - jvm
+    inputLanguages:
+      - TLA+
+    externalRefs:
+      - catalog: fm-tools
+        externalId: tla+
+        status: mapped
+    haha:backend_of:
+      - "@id": haha:tool:quint
+        rationale: Quint runs TLC/Apalache backends behind a modern CLI.
+  - "@id": haha:tool:tla-ts
+    "@type": schema:SoftwareApplication
+    name: TLA-ts
+    summary: Dec 2026 preview transpiling TypeScript directly into TLA+ for formal checking.
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:state-machine-mc
+    pool: newcomers
+    maturity: preview
+    verificationTier: V4
+    repoAdoption: watch
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - ts-node
+      - jvm
+    inputLanguages:
+      - TS/JS
+      - TLA+
+    nonClaims: Early Dec 2026 preview; license and claimed bug counts await primary-source verification.
+    graduation:
+      spdxLicenseVerified: false
+      maintainedOrTagged: false
+      primarySourceAudit: false
+      empiricalCheck: false
+    haha:competes_with:
+      - "@id": haha:tool:quint
+  - "@id": haha:tool:ts-arch
+    "@type": schema:SoftwareApplication
+    name: ts-arch (tsarch)
+    summary: Older TS architecture test library (stale TS 3.9 base, silent empty tests).
+    spdxLicense: MIT
+    latestVersion: 5.4.1
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:arch-boundaries
+    pool: archived
+    maturity: unmaintained
+    verificationTier: V1
+    repoAdoption: avoid
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - ts-node
+    haha:superseded_by:
+      - "@id": haha:tool:archunit
+  - "@id": haha:tool:ts-prune
+    "@type": schema:SoftwareApplication
+    name: ts-prune
+    summary: Stale unused-export finder superseded by Knip.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:repo-hygiene
+    pool: archived
+    maturity: archived
+    verificationTier: V1
+    repoAdoption: avoid
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - ts-node
+    haha:superseded_by:
+      - "@id": haha:tool:knip
+  - "@id": haha:tool:turtle-ls
+    "@type": schema:SoftwareApplication
+    name: turtle-language-server
+    summary: LSP for Turtle, SPARQL, JSON-LD, OWL, and SHACL.
+    spdxLicense: MIT
+    latestVersion: v0.21.3
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:ontology-stores
+    pool: core
+    maturity: active
+    verificationTier: V3
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - ts-node
+    inputLanguages:
+      - RDF/Turtle
+      - JSON-LD
+      - OWL
+      - SHACL
+  - "@id": haha:tool:typespec
+    "@type": schema:SoftwareApplication
+    name: TypeSpec
+    summary: API description language emitting OpenAPI, JSON Schema, and client stubs.
+    spdxLicense: MIT
+    latestVersion: 1.19.0
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:wire-schema
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - file-format
+    runtimes:
+      - ts-node
+  - "@id": haha:tool:unimported
+    "@type": schema:SoftwareApplication
+    name: unimported
+    summary: Archived unused-file finder for JS/TS.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.3
+    d3Paradigms:
+      - haha:p:repo-hygiene
+    pool: archived
+    maturity: archived
+    verificationTier: V1
+    repoAdoption: avoid
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+    runtimes:
+      - ts-node
+    haha:superseded_by:
+      - "@id": haha:tool:knip
+  - "@id": haha:tool:valibot
+    "@type": schema:SoftwareApplication
+    name: Valibot
+    summary: Tree-shakable Standard Schema v1 runtime validator alternative.
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:ts-runtime-schema
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - library
+    runtimes:
+      - ts-browser
+      - ts-node
+  - "@id": haha:tool:vitest
+    "@type": schema:SoftwareApplication
+    name: Vitest
+    summary: Fast Vite-native TS unit, integration, and contract test runner.
+    repositoryUrl: https://github.com/vitest-dev/vitest
+    spdxLicense: MIT
+    latestVersion: 5.1.2
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.8
+    d3Paradigms:
+      - haha:p:unit-contract-gates
+    pool: core
+    maturity: active
+    verificationTier: V0
+    repoAdoption: built
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - cli
+      - ci-gate
+      - library
+    runtimes:
+      - ts-node
+    inputLanguages:
+      - TS/JS
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/package.json
+    nonClaims: Example-based tests do not prove absence of bugs over all inputs.
+    externalRefs:
+      - catalog: npm
+        externalId: vitest
+        status: mapped
+    haha:backend_of:
+      - "@id": haha:tool:haha-ontology-gate
+  - "@id": haha:tool:yaml-ld
+    "@type": schema:SoftwareApplication
+    name: YAML-LD 1.0
+    summary: W3C Working Draft serializing Linked Data in concise YAML compatible with JSON-LD and RDF 1.2.
+    projectUrl: https://www.w3.org/TR/yaml-ld-10/
+    latestVersion: WD-2026-11-29
+    releaseDate: 2026-11-29
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.1
+    d3Paradigms:
+      - haha:p:open-world-kg
+    pool: core
+    maturity: active
+    verificationTier: V2
+    repoAdoption: adopted
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - spec-only
+      - file-format
+    runtimes:
+      - language-agnostic
+    sourceUrls:
+      - https://www.w3.org/TR/yaml-ld-10/
+    nonClaims: Serialization format only — does NOT perform closed-world constraint validation like CUE.
+    externalRefs:
+      - catalog: w3c
+        externalId: yaml-ld-10
+        status: mapped
+        url: https://www.w3.org/TR/yaml-ld-10/
+  - "@id": haha:tool:yices2
+    "@type": schema:SoftwareApplication
+    name: Yices 2
+    summary: Fast C SMT solver used for BMC and invariant generation.
+    spdxLicense: GPL-3.0-or-later
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:smt-sat-solvers
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - SMT-LIB
+    externalRefs:
+      - catalog: smt-comp
+        externalId: yices2
+        status: mapped
+  - "@id": haha:tool:z3
+    "@type": schema:SoftwareApplication
+    name: Z3
+    summary: High-performance SMT solver from Microsoft Research.
+    repositoryUrl: https://github.com/Z3Prover/z3
+    spdxLicense: MIT
+    recordedAt: 2026-12-22
+    depth: D4
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:smt-sat-solvers
+    pool: core
+    maturity: mature
+    verificationTier: V4
+    repoAdoption: reference
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    surfaces:
+      - cli
+      - library
+    runtimes:
+      - language-agnostic
+    inputLanguages:
+      - SMT-LIB
+    techniques:
+      - SMT Solving
+    nonClaims: Even top SMT solvers carry occasional soundness bugs (e.g., PLDI 2026 CAST findings).
+    externalRefs:
+      - catalog: smt-comp
+        externalId: z3
+        status: mapped
+    haha:backend_of:
+      - "@id": haha:tool:dafny
+      - "@id": haha:tool:cpachecker
+      - "@id": haha:tool:esbmc
+  - "@id": haha:tool:zod
+    "@type": schema:SoftwareApplication
+    name: Zod
+    summary: TypeScript-first runtime validation adapter behind ISchemaValidator.
+    repositoryUrl: https://github.com/colinhacks/zod
+    spdxLicense: MIT
+    latestVersion: 4.6.7
+    recordedAt: 2026-12-22
+    depth: D5
+    d2Family: haha:D2.2
+    d3Paradigms:
+      - haha:p:ts-runtime-schema
+    pool: core
+    maturity: mature
+    verificationTier: V2
+    repoAdoption: built
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
+    surfaces:
+      - library
+    runtimes:
+      - ts-browser
+      - ts-node
+    inputLanguages:
+      - TS/JS
+      - JSON
+    sourceUrls:
+      - https://github.com/Intuitui-Labs/haha-workbench/blob/main/package.json
+    nonClaims: Runtime payload validation only — not a static import checker or formal prover.
+    externalRefs:
+      - catalog: npm
+        externalId: zod
+        status: mapped

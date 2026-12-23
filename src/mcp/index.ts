@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { McpServer } from '@modelcontextprotocol/server';
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
@@ -14,8 +15,15 @@ import {
   getAtlasDomainById,
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
+  queryAuthoritySources,
+  queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
+  type AtlasVerificationTier,
+  type MetaregistryData,
+  type RegistryEvidenceKind,
+  type RegistryPool,
+  type VerificationToolArena,
 } from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
 import { resolveNudge } from '../core/nudges.js';
@@ -175,15 +183,105 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
   server.registerTool(
     'haha_atlas_lookup',
     {
-      description: 'Look up HAHA Reference Atlas domains, disjoint ontology kinds, strength ladders (e.g. analogy -> functor -> isomorphism), formats, precautions, unverified_seed flags, and terminology guardrails (D1-D5 vs V0-V4+ vs L0-L3 vs M/I, IDP = Platform).',
+      description: 'Look up HAHA Reference Atlas domains, Arena #1 verification-tools registry (pool: core|newcomers|archived, evidenceKind G4 gate), Source Metaregistry (DCAT 3 / re3data / FAIRsharing), computed D2/D3 coverage-gap matrix, and terminology guardrails (D1-D5, V0-V4+, L0-L3, E0-E3, M/I, IDP).',
       inputSchema: z.object({
+        mode: z.enum(['domains', 'arena', 'sources', 'coverage']).optional(),
+        arena: z.enum(['verification-tools']).optional(),
         domainId: z.string().optional(),
         workbenchId: z.string().optional(),
         query: z.string().optional(),
-        format: z.enum(['json', 'markdown']).default('json'),
+        pool: z.enum(['core', 'newcomers', 'archived']).optional(),
+        verificationTier: z.enum(['V0', 'V1', 'V2', 'V3', 'V4', 'V4+']).optional(),
+        d2Family: z.string().optional(),
+        d3Paradigm: z.string().optional(),
+        spdxLicense: z.string().optional(),
+        maturity: z.string().optional(),
+        evidenceKind: z.enum(['api_checked', 'primary_source_read', 'secondary_only', 'unverified_seed']).optional(),
+        repoAdoption: z.string().optional(),
+        sourceKind: z.string().optional(),
+        cadence: z.string().optional(),
+        communityAcceptance: z.string().optional(),
+        coversD2: z.string().optional(),
+        relatedTo: z.string().optional(),
+        format: z.enum(['json', 'markdown', 'jsonld', 'yamlld']).default('json'),
       }),
     },
-    async ({ domainId, workbenchId, query, format }) => {
+    async ({ mode, arena: arenaId, domainId, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, spdxLicense, maturity, evidenceKind, repoAdoption, sourceKind, cadence, communityAcceptance, coversD2, relatedTo, format }) => {
+      if (mode === 'sources' || mode === 'coverage') {
+        const repoRoot = path.resolve(import.meta.dirname, '../..');
+        if (format === 'jsonld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/sources.jsonld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'yamlld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/sources.yamlld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'markdown') {
+          const text = await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/sources-and-coverage.md'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/sources.json'), 'utf8');
+        const metaReg = JSON.parse(raw) as MetaregistryData;
+        if (mode === 'coverage') {
+          return textResult({ coverage: metaReg.coverage, knownUncoveredGaps: metaReg.knownUncoveredGaps, guardrails: ATLAS_TERMINOLOGY_GUARDRAILS });
+        }
+        const result = queryAuthoritySources(metaReg, {
+          sourceKind,
+          cadence,
+          communityAcceptance,
+          coversD2,
+          relatedTo,
+          query,
+        });
+        return textResult({
+          schemaVersion: metaReg.schemaVersion,
+          recordedAt: metaReg.recordedAt,
+          count: result.sources.length,
+          sources: result.sources,
+          edges: result.edges,
+          knownUncoveredGaps: metaReg.knownUncoveredGaps,
+          guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        });
+      }
+      if (arenaId === 'verification-tools' || mode === 'arena') {
+        const repoRoot = path.resolve(import.meta.dirname, '../..');
+        if (format === 'jsonld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/verification-tools.jsonld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'yamlld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/verification-tools.yamlld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'markdown') {
+          const text = await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/verification-tools.md'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/verificationTools.json'), 'utf8');
+        const arenaData = JSON.parse(raw) as VerificationToolArena;
+        const result = queryVerificationTools(arenaData, {
+          pool: pool as RegistryPool | undefined,
+          verificationTier: verificationTier as AtlasVerificationTier | undefined,
+          d2Family,
+          d3Paradigm,
+          spdxLicense,
+          maturity,
+          evidenceKind: evidenceKind as RegistryEvidenceKind | undefined,
+          repoAdoption,
+          relatedTo,
+          query,
+        });
+        return textResult({
+          arena: arenaData.d1Id,
+          schemaVersion: arenaData.schemaVersion,
+          recordedAt: arenaData.recordedAt,
+          count: result.tools.length,
+          tools: result.tools,
+          edges: result.edges,
+          guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        });
+      }
       if (query) {
         const q = query.trim().toLowerCase();
         const hits = searchAtlasIndex().filter((h) => {

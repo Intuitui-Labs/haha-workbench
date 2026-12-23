@@ -4,14 +4,14 @@
  * Disjoint Axes (do NOT conflate "level" or "layer"):
  *   1. Ontology Kind (`default` | `dimension` | `lens` | `domain` | `research_context`)
  *   2. Workbench projection (`canvas` | `math` | `ontology` | `idp` | `placid`)
- *   3. Abstraction / ArchitectureLayer (`L0` Intuition -> `L3` Formal)
+ *   3. EpistemicLevel (`E0` Intuition -> `E3` Formal — disjoint from `L0–L3` ArchitectureLayer)
  *   4. Universal Domain IndexingDepth (`D1`–`D5`, max 5) & VerificationTier (`V0`–`V4+`) live on separate axes.
  *
  * Purpose: Keep epistemic clarity (standards, DSLs, strength ladders, corporate/OSS export
  * formats, license & scale precautions) WITHOUT bloating the core runtime.
  */
 
-export type AtlasLevel = 'L0' | 'L1' | 'L2' | 'L3';
+export type AtlasLevel = 'E0' | 'E1' | 'E2' | 'E3';
 
 export type AtlasIndexingDepth = 'D1' | 'D2' | 'D3' | 'D4' | 'D5';
 
@@ -92,7 +92,8 @@ export const ATLAS_ONTOLOGY_KIND_META: Record<
 export const ATLAS_TERMINOLOGY_GUARDRAILS = [
   { token: 'D1–D5', name: 'IndexingDepth', meaning: 'Max 5 taxonomy depths for organizing any domain exhaustively.' },
   { token: 'V0–V4+', name: 'VerificationTier', meaning: 'What a verification tool proves (code · arch · CUE · OWL · MC · proof).' },
-  { token: 'L0–L3', name: 'ArchitectureLayer', meaning: 'Abstraction / HAHA stack level (never D1–D5 or V0–V4+).' },
+  { token: 'L0–L3', name: 'ArchitectureLayer', meaning: 'HAHA software stack layers (Core · Workbenches · Modules · Capabilities).' },
+  { token: 'E0–E3', name: 'EpistemicLevel', meaning: 'Progressive epistemic rigor (Intuition · Descriptive · Structural · Formal).' },
   { token: 'M / I', name: 'WorkLayer', meaning: 'Lock Meta/Ontology (M) before refactoring Implementation (I).' },
   { token: 'IDP', name: 'Internal Developer Platform', meaning: 'A read-only Portal is one UI surface inside an IDP.' },
 ] as const;
@@ -106,27 +107,27 @@ export interface AtlasLevelMeta {
 
 export const ATLAS_LEVELS: AtlasLevelMeta[] = [
   {
-    id: 'L0',
-    label: 'L0 · Intuition & Sketch',
-    shortLabel: 'L0 Intuition',
+    id: 'E0',
+    label: 'E0 · Intuition & Sketch',
+    shortLabel: 'E0 Intuition',
     description: 'Metaphors, freehand sketches, sticky notes, early analogies. Great for exploration — never treat as proof.',
   },
   {
-    id: 'L1',
-    label: 'L1 · Descriptive & Map',
-    shortLabel: 'L1 Descriptive',
+    id: 'E1',
+    label: 'E1 · Descriptive & Map',
+    shortLabel: 'E1 Descriptive',
     description: 'Shared vocabulary, glossaries, concept maps, swimlanes, and context boundaries.',
   },
   {
-    id: 'L2',
-    label: 'L2 · Structural & Typed',
-    shortLabel: 'L2 Structural',
+    id: 'E2',
+    label: 'E2 · Structural & Typed',
+    shortLabel: 'E2 Structural',
     description: 'Typed schemas, graphs, matrices, UML/ERD/LinkML, causal loops, GeoJSON, and interchange DI.',
   },
   {
-    id: 'L3',
-    label: 'L3 · Formal & Executable',
-    shortLabel: 'L3 Formal',
+    id: 'E3',
+    label: 'E3 · Formal & Executable',
+    shortLabel: 'E3 Formal',
     description: 'Solvers, ODEs, causality rules, Boolean minimization, SHACL/OWL reasoning, mass-balance reconciliation.',
   },
 ];
@@ -200,7 +201,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'gen-freehand',
-        level: 'L0',
+        level: 'E0',
         name: 'Freehand Whiteboards (Excalidraw / Pen-and-Paper)',
         kind: 'tool',
         summary: 'Fast divergent sketching with zero schema friction.',
@@ -212,7 +213,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-json-canvas',
-        level: 'L1',
+        level: 'E1',
         name: 'JSON Canvas (.canvas)',
         kind: 'standard',
         summary: 'Simple MIT spatial card-and-edge JSON format popularized by Obsidian and interoperable canvas tools.',
@@ -224,7 +225,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-mermaid',
-        level: 'L1',
+        level: 'E1',
         name: 'Mermaid DSL',
         kind: 'dsl',
         summary: 'Lightweight text-to-diagram language rendered natively in Markdown, GitHub, and docs.',
@@ -236,7 +237,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-tabular',
-        level: 'L1',
+        level: 'E1',
         name: 'Spreadsheets & Relational Tables (Excel / CSV / Table IR)',
         kind: 'format',
         summary: 'Universal corporate & research lingua franca for rows, matrices, evals, and bulk review.',
@@ -248,7 +249,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-graph-ir',
-        level: 'L2',
+        level: 'E2',
         name: 'Recursive Port-Graph + Envelope (HAHA Core IR)',
         kind: 'standard',
         summary: 'Domain-free nodes, ports, parentId nesting, edges, observer frame, time range, confidence, and evidence.',
@@ -260,7 +261,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-d2-dot',
-        level: 'L2',
+        level: 'E2',
         name: 'D2 / Graphviz DOT',
         kind: 'dsl',
         summary: 'Declarative text-to-diagram engines with automatic layered/hierarchical layout.',
@@ -272,7 +273,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-matrix-dsm',
-        level: 'L2',
+        level: 'E2',
         name: 'Adjacency / Design Structure Matrix (N×N DSM)',
         kind: 'method',
         summary: 'Scale-safe matrix projection showing dependencies, cycles, and clusters without spaghetti arrows.',
@@ -283,7 +284,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-std-schema',
-        level: 'L2',
+        level: 'E2',
         name: 'JSON Schema / Standard Schema v1 (Zod, Valibot, ArkType)',
         kind: 'standard',
         summary: 'Machine-checkable structural contracts shared across UI, CLI, MCP agents, and exports.',
@@ -294,7 +295,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-patch-diff',
-        level: 'L3',
+        level: 'E3',
         name: 'Atomic Patch / Semantic Diff / Receipts',
         kind: 'method',
         summary: 'Reversible ops with inverseOps, field-level semantic diffs, and deterministic content hashes.',
@@ -306,7 +307,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-oss-sketches',
-        level: 'L0',
+        level: 'E0',
         name: 'OSS Canvas & Sketch SDKs (Quickdraw · Drawnix · Inkboard · draw.io)',
         kind: 'tool',
         summary: 'Quickdraw (MIT, ~25 kB, React/RN/JS), Drawnix (MIT mind-map/flowchart), Inkboard (MIT/Apache-2.0 Rust egui + MCP), draw.io (Apache-2.0).',
@@ -318,7 +319,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-graph-sdks',
-        level: 'L2',
+        level: 'E2',
         name: 'Embeddable Graph SDKs (React Flow · AntV X6 · JointJS · Cytoscape.js · ELK)',
         kind: 'tool',
         summary: 'React Flow (MIT), AntV X6 (MIT), JointJS (MPL-2.0), Cytoscape.js (MIT, 10k+ nodes), ELK / elkjs (EPL-2.0 compound layout).',
@@ -329,7 +330,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-sync-portability',
-        level: 'L2',
+        level: 'E2',
         name: 'Sync & Portability Stack (Yjs · Hocuspocus v4 · Automerge · PWA · Capacitor · Tailscale/Headscale)',
         kind: 'tool',
         summary: 'Offline CRDTs (MIT) plus static PWA / Android APK (Capacitor MIT) and $0 private WireGuard mesh (Tailscale Personal / OSS Headscale).',
@@ -340,7 +341,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-figma-mcp',
-        level: 'L2',
+        level: 'E2',
         name: 'Figma MCP (use_figma + Code Connect)',
         kind: 'tool',
         summary: 'Commercial proof (Mar 2026) of bidirectional agent ⇄ live canvas editing over real design-system tokens.',
@@ -351,7 +352,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'gen-python-sidecar',
-        level: 'L3',
+        level: 'E3',
         name: 'Optional Python Analytics Sidecar (scipy · numpy · pandas · geopandas · pm4py)',
         kind: 'tool',
         summary: 'Offloads heavy MFA reconciliation, optimization, Excel/GIS ETL, and OCEL 2.0 mining via plain JSON contracts.',
@@ -418,7 +419,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'bp-flowchart',
-        level: 'L0',
+        level: 'E0',
         name: 'Swimlane Flowchart / SIPOC',
         kind: 'method',
         summary: 'Fast corporate overview of Suppliers, Inputs, Process, Outputs, Customers, and handoffs.',
@@ -430,7 +431,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-vsm',
-        level: 'L1',
+        level: 'E1',
         name: 'Lean Value Stream Mapping (VSM)',
         kind: 'method',
         summary: 'Pairs physical flow (bottom) with information/signal flow (top) plus explicit inventory queues and wait times.',
@@ -442,7 +443,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-bpmn',
-        level: 'L2',
+        level: 'E2',
         name: 'OMG BPMN 2.0 / ISO 19510',
         kind: 'standard',
         summary: 'Corporate standard separating semantic process XML from Diagram Interchange (DI) coordinates.',
@@ -454,7 +455,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-archimate',
-        level: 'L2',
+        level: 'E2',
         name: 'ArchiMate / Enterprise Architecture',
         kind: 'standard',
         summary: 'Layered alignment across Strategy, Business, Application, Technology, and Physical tiers.',
@@ -466,7 +467,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-dmn',
-        level: 'L2',
+        level: 'E2',
         name: 'OMG DMN (Decision Tables)',
         kind: 'standard',
         summary: 'Executable corporate business-rule tables (conditions → outcomes) cleanly expressible in Table IR.',
@@ -477,7 +478,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-ocel',
-        level: 'L3',
+        level: 'E3',
         name: 'OCEL 2.0 / 2.1 (Object-Centric Event Logs)',
         kind: 'standard',
         summary: 'Captures real many-to-many operational events (one truck, many bins, split lots) without flattening to one case ID.',
@@ -489,7 +490,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-commercial-boards',
-        level: 'L0',
+        level: 'E0',
         name: 'Corporate Whiteboards & Diagrammers (Miro · Lucid · Visio · FigJam · Mural · Creately · Whimsical · Canva)',
         kind: 'tool',
         summary: 'Picture-first collaboration & diagram tools. Creately (Cinergix) carries strong Colombo, Sri Lanka R&D heritage.',
@@ -501,7 +502,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-enterprise-bpm',
-        level: 'L3',
+        level: 'E3',
         name: 'Enterprise BPM & Mining Suites (SAP Signavio · Celonis · Camunda 8 · Bizagi · ARIS)',
         kind: 'tool',
         summary: 'Governance, ERP process mining, and BPMN execution suites (Bizagi Modeler has a free entry tier).',
@@ -513,7 +514,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-ea-repos',
-        level: 'L2',
+        level: 'E2',
         name: 'Enterprise Architecture Repositories (SAP LeanIX · Ardoq · Bizzdesign · Sparx EA)',
         kind: 'tool',
         summary: 'Object-repository tools ("stores the objects behind the pictures"); Sparx EA offers perpetual licensing for UML/BPMN/SysML/ArchiMate.',
@@ -524,7 +525,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'bp-automation-canvases',
-        level: 'L2',
+        level: 'E2',
         name: 'Workflow / Agent Automation Canvases (n8n · Node-RED · Langflow · Activepieces)',
         kind: 'tool',
         summary: 'Node-RED (Apache-2.0), Langflow (MIT), Activepieces (MIT core), n8n (SUL — OK for personal/internal use).',
@@ -571,7 +572,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'sw-c4',
-        level: 'L1',
+        level: 'E1',
         name: 'C4 Model / Structurizr / LikeC4',
         kind: 'standard',
         summary: 'Progressive zoom (Context → Container → Component → Code) from a single model.',
@@ -583,7 +584,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-erd-uml',
-        level: 'L2',
+        level: 'E2',
         name: 'ERD / UML Class & Sequence',
         kind: 'standard',
         summary: 'Relational tables, cardinalities (1..*), class inheritance, and interaction sequences.',
@@ -594,7 +595,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-openapi-async',
-        level: 'L2',
+        level: 'E2',
         name: 'OpenAPI 3.1 / AsyncAPI / GraphQL SDL',
         kind: 'standard',
         summary: 'Machine-readable service interface contracts across HTTP, events, and graphs.',
@@ -605,7 +606,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-dep-dsm',
-        level: 'L2',
+        level: 'E2',
         name: 'Dependency Topology, Blast Radius & DSM',
         kind: 'method',
         summary: 'Directory-depth rollup, 1–3 hop upstream/downstream impact queries, and N×N cycle detection.',
@@ -617,7 +618,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-idp',
-        level: 'L2',
+        level: 'E2',
         name: 'Internal Developer Platform (Backstage / Sovereign Portal UI)',
         kind: 'tool',
         summary: 'Repo catalog, walkthrough, dependency health, docs freshness, and drift checks; a read-only Portal is one UI surface inside an IDP.',
@@ -628,7 +629,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-mcp-acp',
-        level: 'L2',
+        level: 'E2',
         name: 'MCP / ACP / A2A Agent Protocols',
         kind: 'standard',
         summary: 'MCP = Agent ⇄ Tools/Data (core); ACP = Editor ⇄ Agent (optional); A2A = Agent ⇄ Agent (deferred).',
@@ -640,7 +641,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-formal',
-        level: 'L3',
+        level: 'E3',
         name: 'TLA+ / Alloy 6 / Statecharts (SCXML / XState)',
         kind: 'dsl',
         summary: 'Executable state machines and bounded model checking for invariants and concurrency bugs.',
@@ -652,7 +653,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-sysml-v2',
-        level: 'L2',
+        level: 'E2',
         name: 'OMG SysML v2 / KerML',
         kind: 'standard',
         summary: 'Single underlying systems-engineering model projected to textual syntax, graphical views, and a standard CRUD API.',
@@ -664,7 +665,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sw-intuitui-repos',
-        level: 'L2',
+        level: 'E2',
         name: 'placid & rn-terrain (Intuitui-Labs)',
         kind: 'tool',
         summary: 'placid: deterministic multi-perspective SDLC assembly line; rn-terrain: React Native ecosystem intelligence & vitality layer.',
@@ -710,7 +711,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'mfa-eupicto',
-        level: 'L0',
+        level: 'E0',
         name: 'Nordic Eupicto / ISOTYPE / Beck Transit Grammar',
         kind: 'method',
         summary: 'Modular waste fraction icons, equal-unit count pips, and clean transit-style lane topology.',
@@ -722,7 +723,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-sfd-wfd',
-        level: 'L1',
+        level: 'E1',
         name: 'GIZ/Eawag WFD & SFD (Waste/Shit Flow Diagrams)',
         kind: 'standard',
         summary: 'Empirical field-flow mapping explicitly showing uncollected waste, informal picking, and aquatic/land leakage.',
@@ -733,7 +734,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-low-iso',
-        level: 'L2',
+        level: 'E2',
         name: 'LoW/EWC, Basel, R/D Codes & ISO 59000 (59014)',
         kind: 'standard',
         summary: 'Standard material taxonomies, recovery/disposal operation codes, and secondary-material traceability incl. informal labor.',
@@ -744,7 +745,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-onorm-stan',
-        level: 'L3',
+        level: 'E3',
         name: 'ÖNORM S 2096-1 / STAN Mass-Balance MFA',
         kind: 'standard',
         summary: 'Enforces Σin = Σout + Δstock with explicit holding stocks, transfer coefficients, and uncertainty reconciliation.',
@@ -756,7 +757,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-openlca',
-        level: 'L3',
+        level: 'E3',
         name: 'openLCA Schema (olca-schema JSON-LD)',
         kind: 'standard',
         summary: 'Typed JSON-LD graph unifying ILCD and EcoSpold2 processes, flows, exchanges, and units. Free software (optional paid DBs like ecoinvent).',
@@ -767,7 +768,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-sortyard',
-        level: 'L0',
+        level: 'E0',
         name: 'SORTYARD Design Language (Archived Seed Skin)',
         kind: 'concept',
         summary: 'Dry civic sorting-yard + stamp-card visual system with dual encoding, Honest Stamp, Bale Pips, and strict Waterway Quarantine Rule.',
@@ -779,7 +780,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-wact-wabi',
-        level: 'L1',
+        level: 'E1',
         name: 'UN-Habitat WaCT (SDG 11.6.1) & Wasteaware (WABI)',
         kind: 'standard',
         summary: '7-step empirical municipal field data protocol (WaCT) paired with governance & informal-sector inclusivity benchmarking (WABI).',
@@ -790,7 +791,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-bonsai',
-        level: 'L2',
+        level: 'E2',
         name: 'BONSAI Make & Use Tables (MUT)',
         kind: 'method',
         summary: 'Enforces Step 1 empirical accounting (minimal assumptions) separated from Step 2 scenario/IO modeling.',
@@ -801,7 +802,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'mfa-commercial-lca',
-        level: 'L3',
+        level: 'E3',
         name: 'Commercial LCA / MFA Suites (SimaPro · Sphera/GaBi · Umberto · matflow · eSankey)',
         kind: 'tool',
         summary: 'SimaPro/Sphera (ISO 14044 industrial LCA), Umberto (MFCA + cost), matflow (web MFA w/ free viewers), eSankey (Sankey visuals).',
@@ -849,7 +850,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'sys-cld',
-        level: 'L1',
+        level: 'E1',
         name: 'Causal Loop Diagrams (CLD)',
         kind: 'method',
         summary: 'Reinforcing (R) and balancing (B) feedback loops with polarity (+/−) and delay markers.',
@@ -861,7 +862,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sys-observer',
-        level: 'L2',
+        level: 'E2',
         name: '2nd-Order Observer Frame (von Foerster)',
         kind: 'concept',
         summary: 'Explicitly records WHO drew the boundary, under WHICH lens/cut, confidence, and v1 → v2 stance shift.',
@@ -872,7 +873,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sys-vsm',
-        level: 'L2',
+        level: 'E2',
         name: 'Stafford Beer’s Viable System Model (VSM)',
         kind: 'method',
         summary: 'Recursive S1–S5 governance architecture with S2 dampers, S3* audit, and algedonic alert channels.',
@@ -884,7 +885,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sys-sd',
-        level: 'L3',
+        level: 'E3',
         name: 'Stock-and-Flow / System Dynamics (XMILE / PySD)',
         kind: 'standard',
         summary: 'Differential-equation simulation of accumulations, rates, and feedback delays.',
@@ -896,7 +897,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'sys-anavaratha',
-        level: 'L2',
+        level: 'E2',
         name: 'Anavaratha (Intuitui-Labs)',
         kind: 'concept',
         summary: 'Syntropy-primary systems research spanning capability, materials, institutions, people, and ecosystems under Sri Lankan ground.',
@@ -939,7 +940,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'phy-geom',
-        level: 'L1',
+        level: 'E1',
         name: 'Geometric Derivations & Interactive Math (Mafs / KaTeX)',
         kind: 'tool',
         summary: 'Draggable 2D manifolds, vectors, diagrams, and crisp typeset equations.',
@@ -950,7 +951,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'phy-bond',
-        level: 'L2',
+        level: 'E2',
         name: 'Bond Graphs (Paynter / Karnopp)',
         kind: 'standard',
         summary: 'Unified multi-domain power flow (effort × flow) using 0/1-junctions, TF/GY, R/C/I, half-arrows, and causality strokes.',
@@ -962,7 +963,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'phy-kuramoto',
-        level: 'L3',
+        level: 'E3',
         name: 'Kuramoto Oscillators & Swarmalators (RK4)',
         kind: 'method',
         summary: 'Live coupled-phase synchronization ODEs with order parameter r·e^(iψ).',
@@ -973,7 +974,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'phy-em',
-        level: 'L3',
+        level: 'E3',
         name: 'Electromagnetic Fields (E, B, flux, curl, div)',
         kind: 'method',
         summary: 'Continuous 2D/3D vector fields, equipotential contours, and field-line integration.',
@@ -1017,7 +1018,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'ont-linkml',
-        level: 'L2',
+        level: 'E2',
         name: 'LinkML (Linked Data Modeling Language)',
         kind: 'dsl',
         summary: 'Human-friendly YAML schema language generating JSON Schema, RDF/SHACL, Python/TS dataclasses, and docs.',
@@ -1029,7 +1030,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ont-hier-dag',
-        level: 'L2',
+        level: 'E2',
         name: 'Encapsulated Hierarchical DAG (Variable Levels + Typed Edges)',
         kind: 'method',
         summary: 'Macro/meso/micro containers with collapse rollup and distinct arrowheads (inherits, part_of, governs, derives).',
@@ -1040,7 +1041,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ont-qca',
-        level: 'L3',
+        level: 'E3',
         name: 'Crisp-Set QCA (Truth Tables & Quine-McCluskey)',
         kind: 'method',
         summary: 'Set-theoretic necessary/sufficient condition analysis, consistency, coverage, and Boolean minimization.',
@@ -1052,7 +1053,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ont-rdf-owl',
-        level: 'L3',
+        level: 'E3',
         name: 'RDF / OWL 2 / SHACL / SPARQL',
         kind: 'standard',
         summary: 'W3C Semantic Web stack: triples (RDF), open-world inference (OWL), closed-world validation (SHACL).',
@@ -1064,7 +1065,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ont-bfo-dolce',
-        level: 'L3',
+        level: 'E3',
         name: 'Upper Ontologies (BFO / DOLCE / UFO)',
         kind: 'standard',
         summary: 'Foundational distinctions: continuant vs. occurrent, entity vs. relator, role vs. phase.',
@@ -1111,7 +1112,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'geo-geojson',
-        level: 'L2',
+        level: 'E2',
         name: 'GeoJSON / KML / PMTiles',
         kind: 'standard',
         summary: 'Standard vector geometry interchange for points, lines (canals/routes), and polygons (wards/zones).',
@@ -1122,7 +1123,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'geo-stack',
-        level: 'L2',
+        level: 'E2',
         name: 'MapLibre GL JS + deck.gl + DuckDB-Wasm',
         kind: 'tool',
         summary: '100% static browser-side mapping and SQL spatial queries with zero server required.',
@@ -1134,7 +1135,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'geo-bitemporal',
-        level: 'L3',
+        level: 'E3',
         name: 'Bitemporal SQL (valid_time × recorded_time)',
         kind: 'method',
         summary: 'Tracks both when something was true in reality and when we learned/recorded it (v1 → v2).',
@@ -1146,7 +1147,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'geo-lk-edu',
-        level: 'L2',
+        level: 'E2',
         name: 'lk-edu-geo (Intuitui-Labs)',
         kind: 'tool',
         summary: 'Sri Lanka educational zones, schools, and administrative geo open dataset.',
@@ -1189,7 +1190,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'edu-concept-map',
-        level: 'L1',
+        level: 'E1',
         name: 'Concept Maps / Mind Maps',
         kind: 'method',
         summary: 'Labeled concept-relation graphs (Novak) vs. radial brainstorming trees (Buzan).',
@@ -1201,7 +1202,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'edu-bloom-solo',
-        level: 'L1',
+        level: 'E1',
         name: 'Bloom’s Revised / SOLO Taxonomy',
         kind: 'method',
         summary: 'Levels of cognitive depth (remember → apply → evaluate → create; unistructural → extended abstract).',
@@ -1212,7 +1213,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'edu-prereq-dag',
-        level: 'L2',
+        level: 'E2',
         name: 'Curriculum Prerequisite DAG',
         kind: 'method',
         summary: 'Directed asymmetric graph showing what must be understood before what, with encapsulated topic tiers.',
@@ -1223,7 +1224,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'edu-structure-mapping',
-        level: 'L2',
+        level: 'E2',
         name: 'Structure-Mapping Theory (Gentner) / Category-Theoretic Transfer',
         kind: 'concept',
         summary: 'Formalizes when relational patterns (not surface features) transfer safely from a source domain (e.g., EM) to a target domain (e.g., education).',
@@ -1270,7 +1271,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'ev-pugh',
-        level: 'L1',
+        level: 'E1',
         name: 'Weighted Scoring / Pugh Matrix / Decision Rubric',
         kind: 'method',
         summary: 'Side-by-side criteria, weights, and option scores directly expressible in Table IR or spreadsheets.',
@@ -1282,7 +1283,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ev-openeval',
-        level: 'L2',
+        level: 'E2',
         name: 'openeval (Intuitui-Labs)',
         kind: 'tool',
         summary: 'Transparent, participatory evaluation, trade-off analysis, and recommendation framework.',
@@ -1293,7 +1294,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ev-mcda',
-        level: 'L2',
+        level: 'E2',
         name: 'Multi-Criteria Decision Analysis (AHP / TOPSIS / PROMETHEE / ELECTRE)',
         kind: 'method',
         summary: 'Structured pairwise weighting, ideal-point ranking, and outranking methods allowing non-compensatory vetoes.',
@@ -1304,7 +1305,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ev-pareto-sens',
-        level: 'L3',
+        level: 'E3',
         name: 'Pareto Frontier & Sensitivity / Robustness Analysis',
         kind: 'method',
         summary: 'Surfaces non-dominated trade-off choices and tests how much weights must shift before a recommendation flips.',
@@ -1349,7 +1350,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
     entries: [
       {
         id: 'ds-penpot',
-        level: 'L1',
+        level: 'E1',
         name: 'Penpot (OSS Design & Token Studio)',
         kind: 'tool',
         summary: 'Self-hostable open-source Figma alternative for designing icon kits, posters, and visual tokens (e.g., SORTYARD).',
@@ -1361,7 +1362,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ds-tokens-wcag',
-        level: 'L2',
+        level: 'E2',
         name: 'Design Tokens (W3C DTCG / CSS) & Dual Encoding',
         kind: 'standard',
         summary: 'Portable color/spacing/type tokens paired with shape+pattern+glyph dual encoding (never color alone).',
@@ -1372,7 +1373,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ds-form-builder',
-        level: 'L2',
+        level: 'E2',
         name: 'form-builder (Intuitui-Labs)',
         kind: 'tool',
         summary: 'Headless schema-driven form validation, hydration, and analytics engine.',
@@ -1383,7 +1384,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ds-editorial',
-        level: 'L2',
+        level: 'E2',
         name: 'editorial & intuitui-web (Intuitui-Labs)',
         kind: 'tool',
         summary: 'Provider-neutral headless editorial publishing contracts (.md, .txt, .json), Git provenance, distribution ledger, and Astro portal.',
@@ -1394,7 +1395,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ds-trube-art',
-        level: 'L2',
+        level: 'E2',
         name: 'trube-art (Intuitui-Labs)',
         kind: 'tool',
         summary: 'Living light surfaces and generative shaders for React Native and Skia.',
@@ -1405,7 +1406,7 @@ export const ATLAS_DOMAINS: AtlasDomain[] = [
       },
       {
         id: 'ds-a11y-gate',
-        level: 'L3',
+        level: 'E3',
         name: 'a11y-gate (Intuitui-Labs) · APCA / CVD / WCAG 2.2',
         kind: 'tool',
         summary: 'Mathematical accessibility CI gate verifying APCA contrast, color-vision-deficiency (CVD) simulation, and spatial harmony.',
@@ -1624,3 +1625,293 @@ export function renderAtlasDomainMarkdown(domain: AtlasDomain, workbenchId?: str
 
   return lines.join('\n');
 }
+
+// ── Arena #1: Pure Zero-Dep Query Helper for Compiled Verification-Tools Registry ──
+
+export type RegistryPool = 'core' | 'newcomers' | 'archived';
+export type RegistryEvidenceKind = 'api_checked' | 'primary_source_read' | 'secondary_only' | 'unverified_seed';
+
+export interface VerificationToolEdge {
+  from: string;
+  to: string;
+  type: string;
+  rationale?: string;
+}
+
+export interface VerificationToolEntry {
+  id: string;
+  name: string;
+  summary: string;
+  aliases?: string[];
+  renamedFrom?: string[];
+  projectUrl?: string;
+  repositoryUrl?: string;
+  doi?: string;
+  d1Arena: string;
+  d2Family: string;
+  d3Paradigms: string[];
+  depth: AtlasIndexingDepth;
+  pool: RegistryPool;
+  maturity: string;
+  verificationTier: AtlasVerificationTier;
+  spdxLicense?: string;
+  inputLanguages?: string[];
+  techniques?: string[];
+  surfaces: string[];
+  runtimes: string[];
+  repoAdoption: string;
+  latestVersion?: string;
+  releaseDate?: string;
+  recordedAt: string;
+  evidenceKind: RegistryEvidenceKind;
+  sourceUrls?: string[];
+  rationaleStatus: AtlasRationaleStatus;
+  rationale?: string;
+  inclusionBasis?: string;
+  nonClaims?: string;
+  differsOn?: Record<string, string>;
+  externalRefs?: Array<{
+    catalog: string;
+    externalId: string;
+    status: 'mapped' | 'imported' | 'excluded';
+    url?: string;
+    reason?: string;
+  }>;
+  graduation?: {
+    spdxLicenseVerified: boolean;
+    maintainedOrTagged: boolean;
+    primarySourceAudit: boolean;
+    empiricalCheck: boolean;
+  };
+}
+
+export interface VerificationToolArena {
+  schemaVersion: string;
+  d1Id: string;
+  d1Name: string;
+  recordedAt: string;
+  d2Families: Record<string, { id: string; name: string; summary: string }>;
+  d3Paradigms: Record<string, { id: string; name: string; d2Families: string[]; summary: string }>;
+  tools: Record<string, VerificationToolEntry>;
+  edges: VerificationToolEdge[];
+}
+
+export interface VerificationToolQuery {
+  pool?: RegistryPool;
+  d2Family?: string;
+  d3Paradigm?: string;
+  verificationTier?: AtlasVerificationTier;
+  maturity?: string;
+  evidenceKind?: RegistryEvidenceKind;
+  spdxLicense?: string;
+  inputLanguage?: string;
+  repoAdoption?: string;
+  relatedTo?: string;
+  query?: string;
+}
+
+export function queryVerificationTools(
+  arena: VerificationToolArena,
+  filters: VerificationToolQuery = {}
+): { tools: VerificationToolEntry[]; edges: VerificationToolEdge[] } {
+  let relatedIds: Set<string> | undefined;
+  let matchedEdges = arena.edges;
+
+  if (filters.relatedTo) {
+    const target = filters.relatedTo.trim();
+    matchedEdges = arena.edges.filter((e) => e.from === target || e.to === target);
+    relatedIds = new Set<string>([target]);
+    for (const e of matchedEdges) {
+      relatedIds.add(e.from);
+      relatedIds.add(e.to);
+    }
+  }
+
+  const q = filters.query?.trim().toLowerCase();
+  const lic = filters.spdxLicense?.trim().toLowerCase();
+  const lang = filters.inputLanguage?.trim().toLowerCase();
+
+  const tools = Object.values(arena.tools)
+    .filter((t) => {
+      if (relatedIds && !relatedIds.has(t.id)) return false;
+      if (filters.pool && t.pool !== filters.pool) return false;
+      if (filters.d2Family && t.d2Family !== filters.d2Family) return false;
+      if (filters.d3Paradigm && !t.d3Paradigms.includes(filters.d3Paradigm)) return false;
+      if (filters.verificationTier && t.verificationTier !== filters.verificationTier) return false;
+      if (filters.maturity && t.maturity !== filters.maturity) return false;
+      if (filters.evidenceKind && t.evidenceKind !== filters.evidenceKind) return false;
+      if (filters.repoAdoption && t.repoAdoption !== filters.repoAdoption) return false;
+      if (lic && !(t.spdxLicense ?? '').toLowerCase().includes(lic)) return false;
+      if (lang && !(t.inputLanguages ?? []).some((x) => x.toLowerCase() === lang)) return false;
+      if (q) {
+        const hay = [
+          t.id,
+          t.name,
+          t.summary,
+          ...(t.aliases ?? []),
+          ...(t.renamedFrom ?? []),
+          ...(t.techniques ?? []),
+          ...(t.inputLanguages ?? []),
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const visibleIds = new Set(tools.map((t) => t.id));
+  const edges = filters.relatedTo
+    ? matchedEdges
+    : arena.edges.filter((e) => visibleIds.has(e.from) && visibleIds.has(e.to));
+
+  return { tools, edges };
+}
+
+// ── Source Metaregistry ("Registry of Registries") — Pure Zero-Dep Query Helper ──
+
+export interface AuthoritySourceEdge {
+  from: string;
+  to: string;
+  type: string;
+  rationale?: string;
+}
+
+export interface AuthoritySourceEntry {
+  id: string;
+  name: string;
+  summary: string;
+  sourceKind: string;
+  authorityLevel: string;
+  governance: string;
+  status: string;
+  accessModel: string;
+  homepageUrl: string;
+  machineEndpoint?: string;
+  formats: string[];
+  apiProtocols: string[];
+  metadataLicense?: string;
+  foundedYear?: number;
+  publicationSchedule: {
+    cadence: string;
+    recurringSeason?: string;
+    colocatedVenue?: string;
+    latestEdition?: string;
+    nextExpectedEdition?: string;
+  };
+  sourceModifiedAt?: string;
+  lastPulledAt?: string;
+  snapshotRef?: string;
+  recordedAt: string;
+  communityAcceptance: string;
+  acceptanceBasis?: string;
+  coversArenas: string[];
+  coversD2Families: string[];
+  coverageClaims: Array<{ target: string; level: string; scopeNote: string }>;
+  doesNotCover: string[];
+  reconcilerScript?: string;
+  differsOn?: Record<string, string>;
+  evidenceKind: RegistryEvidenceKind;
+  rationaleStatus: AtlasRationaleStatus;
+  sourceUrls?: string[];
+  rationale?: string;
+  nonClaims?: string;
+}
+
+export interface MetaregistryData {
+  schemaVersion: string;
+  recordedAt: string;
+  sources: Record<string, AuthoritySourceEntry>;
+  sourceEdges: AuthoritySourceEdge[];
+  knownUncoveredGaps: Array<{ target: string; severity: string; note: string }>;
+  coverage?: {
+    arenaId: string;
+    recordedAt: string;
+    sourceCount: number;
+    toolCount: number;
+    totalMappedTools: number;
+    overallMappedRatio: number;
+    byD2: Array<{
+      d2Id: string;
+      name: string;
+      toolCount: number;
+      mappedToolCount: number;
+      mappedRatio: number;
+      sourceClaimCount: number;
+      gapStatus: string;
+      claims: Array<{ sourceId: string; level: string; scopeNote: string }>;
+    }>;
+    byD3: Array<{
+      paradigmId: string;
+      name: string;
+      d2Families: string[];
+      toolCount: number;
+      mappedToolCount: number;
+      claims: Array<{ sourceId: string; level: string; scopeNote: string }>;
+      gapStatus: string;
+    }>;
+    uncoveredParadigmIds: string[];
+    knownUncoveredGaps: Array<{ target: string; severity: string; note: string }>;
+  };
+}
+
+export interface AuthoritySourceQuery {
+  sourceKind?: string;
+  authorityLevel?: string;
+  governance?: string;
+  communityAcceptance?: string;
+  accessModel?: string;
+  cadence?: string;
+  coversD2?: string;
+  status?: string;
+  relatedTo?: string;
+  query?: string;
+}
+
+export function queryAuthoritySources(
+  metaReg: MetaregistryData,
+  filters: AuthoritySourceQuery = {}
+): { sources: AuthoritySourceEntry[]; edges: AuthoritySourceEdge[] } {
+  let relatedIds: Set<string> | undefined;
+  let matchedEdges = metaReg.sourceEdges;
+
+  if (filters.relatedTo) {
+    const target = filters.relatedTo.trim();
+    matchedEdges = metaReg.sourceEdges.filter((e) => e.from === target || e.to === target);
+    relatedIds = new Set<string>([target]);
+    for (const e of matchedEdges) {
+      relatedIds.add(e.from);
+      relatedIds.add(e.to);
+    }
+  }
+
+  const q = filters.query?.trim().toLowerCase();
+  const sources = Object.values(metaReg.sources)
+    .filter((s) => {
+      if (relatedIds && !relatedIds.has(s.id)) return false;
+      if (filters.sourceKind && s.sourceKind !== filters.sourceKind) return false;
+      if (filters.authorityLevel && s.authorityLevel !== filters.authorityLevel) return false;
+      if (filters.governance && s.governance !== filters.governance) return false;
+      if (filters.communityAcceptance && s.communityAcceptance !== filters.communityAcceptance) return false;
+      if (filters.accessModel && s.accessModel !== filters.accessModel) return false;
+      if (filters.cadence && s.publicationSchedule.cadence !== filters.cadence) return false;
+      if (filters.coversD2 && !s.coversD2Families.includes(filters.coversD2)) return false;
+      if (filters.status && s.status !== filters.status) return false;
+      if (q) {
+        const hay = [s.id, s.name, s.summary, s.acceptanceBasis ?? '', ...s.doesNotCover].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const visibleIds = new Set(sources.map((s) => s.id));
+  const edges = filters.relatedTo
+    ? matchedEdges
+    : metaReg.sourceEdges.filter((e) => visibleIds.has(e.from) && visibleIds.has(e.to));
+
+  return { sources, edges };
+}
+
+

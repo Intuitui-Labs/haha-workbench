@@ -138,16 +138,16 @@ export function AtlasBrowser({
             placeholder="Filter terms, DSLs, formats (.xlsx, bpmn, functor)…"
             aria-label="Filter atlas entries"
           />
-          <div className="atlas-level-row" role="group" aria-label="Abstraction level filter (L0-L3)">
-            {(['all', 'L0', 'L1', 'L2', 'L3'] as const).map((lvl) => (
+          <div className="atlas-level-row" role="group" aria-label="Epistemic level filter (E0-E3)">
+            {(['all', 'E0', 'E1', 'E2', 'E3'] as const).map((lvl) => (
               <button
                 key={lvl}
                 type="button"
                 className={`atlas-mini-btn${levelFilter === lvl ? ' is-active' : ''}`}
                 onClick={() => setLevelFilter(lvl)}
-                title="L0–L3 = Abstraction / ArchitectureLayer (not D1–D5 domain indexing depth or V0–V4+ verification tier)"
+                title="E0–E3 = EpistemicLevel (Intuition..Formal — disjoint from L0–L3 ArchitectureLayer, D1–D5 IndexingDepth, and V0–V4+ VerificationTier)"
               >
-                {lvl === 'all' ? 'All L0–L3' : lvl}
+                {lvl === 'all' ? 'All E0–E3' : lvl}
               </button>
             ))}
             {workbenchId && (

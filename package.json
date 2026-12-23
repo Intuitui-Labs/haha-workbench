@@ -124,6 +124,7 @@
   },
   "scripts": {
     "oss:generate": "node ./scripts/generate-oss-inventory.mjs",
+    "atlas:generate": "node ./scripts/build-atlas-projections.mjs",
     "predev": "node ./scripts/generate-oss-inventory.mjs",
     "dev": "vite",
     "prebuild": "node ./scripts/generate-oss-inventory.mjs",

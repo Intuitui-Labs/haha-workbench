@@ -1,0 +1,6 @@
+id: cbmc
+name: CBMC
+spdx_license_identifier: BSD-4-Clause
+input_languages:
+  - C
+  - C++

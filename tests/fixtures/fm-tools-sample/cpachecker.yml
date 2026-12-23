@@ -1,0 +1,6 @@
+id: cpachecker
+name: CPAchecker
+spdx_license_identifier: Apache-2.0
+input_languages:
+  - C
+  - SV-LIB

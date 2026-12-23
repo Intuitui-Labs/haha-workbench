@@ -13,8 +13,15 @@ import {
   getAtlasDomainById,
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
+  queryAuthoritySources,
+  queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
+  type AtlasVerificationTier,
+  type MetaregistryData,
+  type RegistryEvidenceKind,
+  type RegistryPool,
+  type VerificationToolArena,
 } from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout } from '../core/envelope.js';
@@ -231,15 +238,132 @@ Commands:
   if (cmd === 'atlas') {
     const showGuardrails = rest.includes('--guardrails');
     const asMd = rest.includes('--md');
+    const arenaId = getFlag(rest, '--arena');
+    const format = getFlag(rest, '--format') ?? (asMd ? 'md' : 'json');
     const workbenchId = getFlag(rest, '--workbench');
     const query = getFlag(rest, '--query');
-    const flagValues = new Set([workbenchId, query].filter(Boolean));
-    const domainId = rest.find((a) => !a.startsWith('--') && !flagValues.has(a));
+    const pool = getFlag(rest, '--pool') as RegistryPool | undefined;
+    const verificationTier = getFlag(rest, '--tier') as AtlasVerificationTier | undefined;
+    const d2Family = getFlag(rest, '--d2');
+    const d3Paradigm = getFlag(rest, '--d3');
+    const spdxLicense = getFlag(rest, '--license');
+    const maturity = getFlag(rest, '--maturity');
+    const evidenceKind = getFlag(rest, '--evidence') as RegistryEvidenceKind | undefined;
+    const repoAdoption = getFlag(rest, '--adoption');
+    const relatedTo = getFlag(rest, '--related-to');
 
     if (showGuardrails) {
       console.log(JSON.stringify({ guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
       return 0;
     }
+
+    const showSources = rest.includes('--sources');
+    const showCoverage = rest.includes('--coverage');
+    if (showSources || showCoverage) {
+      const repoRoot = path.resolve(import.meta.dirname, '../..');
+      if (format === 'jsonld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/sources.jsonld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'yamlld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/sources.yamlld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'md' || format === 'markdown') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/sources-and-coverage.md'), 'utf8'));
+        return 0;
+      }
+      const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/sources.json'), 'utf8');
+      const metaReg = JSON.parse(raw) as MetaregistryData;
+      if (showCoverage) {
+        console.log(JSON.stringify({ coverage: metaReg.coverage, knownUncoveredGaps: metaReg.knownUncoveredGaps, guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+        return 0;
+      }
+      const result = queryAuthoritySources(metaReg, {
+        sourceKind: getFlag(rest, '--kind'),
+        authorityLevel: getFlag(rest, '--authority'),
+        governance: getFlag(rest, '--governance'),
+        communityAcceptance: getFlag(rest, '--acceptance'),
+        accessModel: getFlag(rest, '--access'),
+        cadence: getFlag(rest, '--cadence'),
+        coversD2: getFlag(rest, '--covers-d2'),
+        status: getFlag(rest, '--status'),
+        relatedTo,
+        query,
+      });
+      console.log(
+        JSON.stringify(
+          {
+            schemaVersion: metaReg.schemaVersion,
+            recordedAt: metaReg.recordedAt,
+            count: result.sources.length,
+            sources: result.sources,
+            edges: result.edges,
+            knownUncoveredGaps: metaReg.knownUncoveredGaps,
+            guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+          },
+          null,
+          2
+        )
+      );
+      return 0;
+    }
+
+    if (arenaId === 'verification-tools') {
+      const repoRoot = path.resolve(import.meta.dirname, '../..');
+      if (format === 'jsonld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/verification-tools.jsonld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'yamlld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/verification-tools.yamlld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'md' || format === 'markdown') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/verification-tools.md'), 'utf8'));
+        return 0;
+      }
+      const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/verificationTools.json'), 'utf8');
+      const arena = JSON.parse(raw) as VerificationToolArena;
+      const result = queryVerificationTools(arena, {
+        pool,
+        d2Family,
+        d3Paradigm,
+        verificationTier,
+        maturity,
+        evidenceKind,
+        spdxLicense,
+        repoAdoption,
+        relatedTo,
+        query,
+      });
+      console.log(
+        JSON.stringify(
+          {
+            arena: arena.d1Id,
+            schemaVersion: arena.schemaVersion,
+            recordedAt: arena.recordedAt,
+            filters: { pool, d2Family, d3Paradigm, verificationTier, maturity, evidenceKind, spdxLicense, repoAdoption, relatedTo, query },
+            count: result.tools.length,
+            tools: result.tools,
+            edges: result.edges,
+            guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+          },
+          null,
+          2
+        )
+      );
+      return 0;
+    }
+
+    if (arenaId) {
+      throw new Error(`Unknown arena "${arenaId}". Valid arenas: verification-tools`);
+    }
+
+    const flagValues = new Set(
+      [arenaId, format, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, spdxLicense, maturity, evidenceKind, repoAdoption, relatedTo].filter(Boolean)
+    );
+    const domainId = rest.find((a) => !a.startsWith('--') && !flagValues.has(a));
 
     if (query) {
       const q = query.trim().toLowerCase();

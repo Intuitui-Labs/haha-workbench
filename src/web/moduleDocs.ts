@@ -40,7 +40,7 @@ export function buildWorkbenchDocEntry(wb: WorkbenchProfile): DocEntry {
     ...wb.dataSources.map((d) => `- **${d.label}** (\`${d.kind}\`: \`${d.ref}\`)`),
     ``,
     `## Notes`,
-    `Open the **Atlas** tab for the full domain × level (` + '`L0–L3`' + `) capability map, strength ladders, corporate/OSS formats, and precautions. Edit this README to keep personal notes in localStorage.`,
+    `Open the **Atlas** tab for the full domain × level (` + '`E0–E3`' + `) capability map, strength ladders, corporate/OSS formats, and precautions. Edit this README to keep personal notes in localStorage.`,
   ].join('\n');
 
   const defaultCode = JSON.stringify(
