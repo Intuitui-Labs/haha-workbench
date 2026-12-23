@@ -1,0 +1,10 @@
+{
+  "licenseListVersion": "4103e93",
+  "releaseDate": "2026-11-25T00:00:00Z",
+  "licenses": [
+    { "licenseId": "MIT" },
+    { "licenseId": "Apache-2.0" },
+    { "licenseId": "LGPL-2.1-only" },
+    { "licenseId": "LGPL-2.1-or-later" }
+  ]
+}

@@ -9,6 +9,7 @@ import {
   normalizeRepoUrl,
   reconcileRecords,
 } from '../scripts/pipeline/contract.mjs';
+import { loadSpdxIdSet, validateSpdxExpression } from '../scripts/pipeline/adapters/spdx.mjs';
 import {
   checkReceiptHygiene,
   checkSourcePullLag,
@@ -286,6 +287,45 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
     expect(res.receipt.mapped.length).toBe(1);
     expect(res.receipt.mapped[0]?.localId).toBe('tool:zod');
     expect(res.receipt.mapped[0]?.matchMethod).toBe('external_ref_id');
+    expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
+  });
+
+  it('validates SPDX license expressions strictly against ISO/IEC 5962 IDs', () => {
+    const validIds = loadSpdxIdSet(path.join(REPO_ROOT, 'tests', 'fixtures', 'spdx-sample', 'licenses.json'));
+    expect(validateSpdxExpression('MIT OR Apache-2.0', validIds).ok).toBe(true);
+    expect(validateSpdxExpression('LicenseRef-GitHub-CodeQL', validIds).ok).toBe(true);
+    expect(validateSpdxExpression('NOASSERTION', validIds).ok).toBe(true);
+    expect(validateSpdxExpression('Apache 2.0', validIds).ok).toBe(false);
+    expect(validateSpdxExpression('Apache License', validIds).ok).toBe(false);
+  });
+
+  it('reconciles the offline PyPI fixture with 4A autoProvenance and CUE validation', async () => {
+    const res = await runPipeline({
+      source: 'pypi',
+      dir: path.join(REPO_ROOT, 'tests', 'fixtures', 'pypi-sample'),
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+    expect(res.receipt.sourceId).toBe('pypi');
+    expect(res.receipt.totalScanned).toBe(1);
+    expect(res.receipt.unmappedKeyCount).toBe(0);
+    expect(res.receipt.mapped[0]?.localId).toBe('tool:clingo');
+    expect(res.receipt.autoProvenance.length).toBeGreaterThan(0);
+    expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
+  });
+
+  it('reconciles the offline crates.io fixture with 4A autoProvenance and CUE validation', async () => {
+    const res = await runPipeline({
+      source: 'crates-io',
+      dir: path.join(REPO_ROOT, 'tests', 'fixtures', 'crates-io-sample'),
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+    expect(res.receipt.sourceId).toBe('crates-io');
+    expect(res.receipt.totalScanned).toBe(1);
+    expect(res.receipt.unmappedKeyCount).toBe(0);
+    expect(res.receipt.mapped[0]?.localId).toBe('tool:ascent');
+    expect(res.receipt.autoProvenance.length).toBeGreaterThan(0);
     expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
   });
 });

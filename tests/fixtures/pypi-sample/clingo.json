@@ -1,0 +1,16 @@
+{
+  "info": {
+    "name": "clingo",
+    "version": "5.8.3",
+    "license_expression": "MIT",
+    "project_urls": {
+      "Repository": "https://github.com/potassco/clingo"
+    }
+  },
+  "releases": {
+    "5.8.3": [
+      { "upload_time_iso_8601": "2026-11-03T12:00:00.000Z" }
+    ]
+  },
+  "urls": []
+}

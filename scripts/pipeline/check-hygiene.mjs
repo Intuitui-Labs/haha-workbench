@@ -2,12 +2,33 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { loadSpdxIdSet, validateSpdxExpression } from './adapters/spdx.mjs';
 import { LOCAL_ONLY_FIELDS } from './contract.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const ONTOLOGY_DIR = path.join(REPO_ROOT, 'ontology');
 const DEFAULT_IMPORTED_DIR = path.join(ONTOLOGY_DIR, 'imported');
+const DEFAULT_SPDX_PATH = path.join(DEFAULT_IMPORTED_DIR, 'spdx.licenses.json');
 const LOCAL_ONLY_SET = new Set(LOCAL_ONLY_FIELDS);
+
+export function checkArenaSpdxLicenses(arenaData, validIdSet) {
+  const errors = [];
+  let checked = 0;
+  for (const tool of Object.values(arenaData?.tools ?? {})) {
+    if (!tool.spdxLicense) continue;
+    checked += 1;
+    const res = validateSpdxExpression(tool.spdxLicense, validIdSet);
+    if (!res.ok) {
+      errors.push({
+        level: 'arena',
+        toolId: tool.id,
+        kind: 'invalid_spdx_expression',
+        message: `Tool "${tool.id}" has invalid spdxLicense "${tool.spdxLicense}": ${res.error}`,
+      });
+    }
+  }
+  return { checked, errors };
+}
 
 export function findCueBinary() {
   const candidates = [
@@ -248,11 +269,23 @@ if (process.argv[1]) {
       for (const w of res.warnings) allWarnings.push({ ...w, receiptPath: path.relative(REPO_ROOT, rp) });
     }
 
+    let spdxLicensesChecked = 0;
+    const spdxPath = DEFAULT_SPDX_PATH;
+    const arenaPath = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
+    if (fs.existsSync(spdxPath) && fs.existsSync(arenaPath)) {
+      const validIds = loadSpdxIdSet(spdxPath);
+      const arenaData = JSON.parse(fs.readFileSync(arenaPath, 'utf8'));
+      const spdxRes = checkArenaSpdxLicenses(arenaData, validIds);
+      spdxLicensesChecked = spdxRes.checked;
+      allErrors.push(...spdxRes.errors);
+    }
+
     const report = {
       ok: allErrors.length === 0 && (!strict || allWarnings.length === 0),
       strict,
       sourcesChecked: Object.keys(sources).length,
       receiptsChecked: receiptPaths.length,
+      spdxLicensesChecked,
       errorCount: allErrors.length,
       warningCount: allWarnings.length,
       errors: allErrors,

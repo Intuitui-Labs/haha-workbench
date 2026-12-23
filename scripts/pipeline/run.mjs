@@ -1,12 +1,16 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fetchCratesSnapshot, isCratesJsonFile, loadCratesDir } from './adapters/crates-io.mjs';
 import { fetchFmToolsSnapshot, isFmToolsYamlFile, loadFmToolsDir } from './adapters/fm-tools.mjs';
 import { fetchNpmSnapshot, isNpmJsonFile, loadNpmDir } from './adapters/npm.mjs';
+import { fetchPyPiSnapshot, isPyPiJsonFile, loadPyPiDir } from './adapters/pypi.mjs';
 import { checkReceiptHygiene } from './check-hygiene.mjs';
 import { extractAutoReconciliation, hashDirectorySha256, reconcileRecords } from './contract.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DEFAULT_ARENA_JSON = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
+
+const SUPPORTED_SOURCES = new Set(['fm-tools', 'npm', 'pypi', 'crates-io']);
 
 function todayUtcIso() {
   return new Date().toISOString().slice(0, 10);
@@ -53,8 +57,8 @@ export async function runPipeline({
   sourceModifiedAt,
   validateCue = true,
 }) {
-  if (source !== 'fm-tools' && source !== 'npm') {
-    throw new Error(`Unsupported pipeline source "${source}". Currently implemented: fm-tools, npm.`);
+  if (!SUPPORTED_SOURCES.has(source)) {
+    throw new Error(`Unsupported pipeline source "${source}". Currently implemented: ${[...SUPPORTED_SOURCES].join(', ')}.`);
   }
 
   const arenaData = JSON.parse(fs.readFileSync(path.resolve(arenaPath), 'utf8'));
@@ -66,10 +70,11 @@ export async function runPipeline({
 
   if (fetch) {
     const destDir = path.join(REPO_ROOT, '.tmp', 'source-snapshots', source);
-    const fetched =
-      source === 'fm-tools'
-        ? await fetchFmToolsSnapshot(destDir, ref)
-        : await fetchNpmSnapshot(destDir, arenaData);
+    let fetched;
+    if (source === 'fm-tools') fetched = await fetchFmToolsSnapshot(destDir, ref);
+    else if (source === 'npm') fetched = await fetchNpmSnapshot(destDir, arenaData);
+    else if (source === 'pypi') fetched = await fetchPyPiSnapshot(destDir, arenaData);
+    else fetched = await fetchCratesSnapshot(destDir, arenaData);
     dataDir = fetched.dataDir;
     resolvedSnapshotRef = fetched.snapshotRef;
     resolvedSourceModifiedAt = fetched.sourceModifiedAt;
@@ -87,8 +92,25 @@ export async function runPipeline({
       resolvedSnapshotRef ?? (resolvedIsFixture ? `fixture:${path.basename(dataDir)}` : `local:${path.basename(dataDir)}`);
   }
 
-  const snapshotSha256 = hashDirectorySha256(dataDir, source === 'fm-tools' ? isFmToolsYamlFile : isNpmJsonFile);
-  const { records, totalScanned, unmappedKeys } = source === 'fm-tools' ? loadFmToolsDir(dataDir) : loadNpmDir(dataDir);
+  const filterFn =
+    source === 'fm-tools'
+      ? isFmToolsYamlFile
+      : source === 'npm'
+        ? isNpmJsonFile
+        : source === 'pypi'
+          ? isPyPiJsonFile
+          : isCratesJsonFile;
+  const loaderFn =
+    source === 'fm-tools'
+      ? loadFmToolsDir
+      : source === 'npm'
+        ? loadNpmDir
+        : source === 'pypi'
+          ? loadPyPiDir
+          : loadCratesDir;
+
+  const snapshotSha256 = hashDirectorySha256(dataDir, filterFn);
+  const { records, totalScanned, unmappedKeys } = loaderFn(dataDir);
   const reconciled = reconcileRecords(records, arenaData, source);
   const { autoProvenance, openConflicts } = extractAutoReconciliation(
     reconciled.mapped,

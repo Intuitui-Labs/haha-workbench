@@ -1,0 +1,19 @@
+{
+  "crate": {
+    "id": "ascent",
+    "name": "ascent",
+    "max_stable_version": "0.8.1",
+    "newest_version": "0.8.1",
+    "repository": "https://github.com/s-arash/ascent",
+    "updated_at": "2026-08-29T12:00:00.000Z"
+  },
+  "versions": [
+    {
+      "num": "0.8.1",
+      "license": "MIT",
+      "created_at": "2026-08-29T12:00:00.000Z"
+    }
+  ],
+  "keywords": [],
+  "categories": []
+}
