@@ -109,7 +109,7 @@ describe('Plan 02: composable workbenches, blast radius & Portal data port', () 
 
   it('supports IWorkbenchProfilePort persistence', async () => {
     const mem = new MemoryWorkbenchProfileAdapter();
-    expect((await mem.listProfiles()).length).toBe(5);
+    expect((await mem.listProfiles()).length).toBe(BUILTIN_WORKBENCH_PROFILES.length);
     await mem.setActiveIds(['idp', 'placid']);
     expect(await mem.getActiveIds()).toEqual(['idp', 'placid']);
   });

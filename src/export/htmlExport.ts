@@ -764,22 +764,26 @@ function renderSkinnedStandaloneHtml(
       '@graph': (nudges.items || []).map(function(item){
         var m = nudgeActionMeta[item.action] || { motivation: 'oa:commenting' };
         var tIri = artifactBase + '#' + encodeURIComponent(item.target.type) + ':' + encodeURIComponent(item.target.id) + (item.target.field ? ':' + encodeURIComponent(item.target.field) : '');
+        var targetObj = {
+          '@id': tIri,
+          '@type': 'oa:SpecificResource',
+          'oa:hasSource': artifactBase,
+          'haha:targetType': item.target.type,
+          'haha:targetId': item.target.id
+        };
+        if (item.target.field) targetObj['haha:targetField'] = item.target.field;
+        var bodyObj = {
+          '@type': 'oa:TextualBody',
+          'rdf:value': item.text,
+          'dcterms:format': 'text/plain'
+        };
+        if (item.proposedValue !== undefined) bodyObj['haha:proposedValueJson'] = JSON.stringify(item.proposedValue);
         var node = {
           '@id': baseIri + encodeURIComponent(item.id),
           '@type': 'oa:Annotation',
           'oa:motivatedBy': m.motivation,
-          'oa:hasTarget': {
-            '@id': tIri,
-            '@type': 'oa:SpecificResource',
-            'oa:hasSource': artifactBase,
-            'haha:targetType': item.target.type,
-            'haha:targetId': item.target.id
-          },
-          'oa:hasBody': {
-            '@type': 'oa:TextualBody',
-            'rdf:value': item.text,
-            'dcterms:format': 'text/plain'
-          },
+          'oa:hasTarget': targetObj,
+          'oa:hasBody': bodyObj,
           'dcterms:creator': item.author,
           'dcterms:created': item.createdAt,
           'haha:action': item.action,
@@ -790,6 +794,7 @@ function renderSkinnedStandaloneHtml(
           node['haha:receiptPatchId'] = item.receipt.patchId;
           node['haha:resolvedBy'] = item.receipt.resolvedBy;
           node['haha:resolvedAt'] = item.receipt.resolvedAt;
+          if (item.receipt.note) node['haha:receiptNote'] = item.receipt.note;
         }
         return node;
       })

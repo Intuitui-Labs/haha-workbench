@@ -52,6 +52,10 @@ interface CueCatalog {
     webViews: string[];
     webComponents: string[];
     adapters: string[];
+    exportModules: string[];
+    cliEntrypoints: string[];
+    mcpEntrypoints: string[];
+    arenas: string[];
     ontologyShapes: string[];
     scripts: string[];
     runtimeDeps: string[];
@@ -163,7 +167,7 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
     expect(missing, `Missing repo paths referenced by ontology/atlas.cue:\n${missing.join('\n')}`).toEqual([]);
   });
 
-  it('I -> M: fails loudly if any core module, port, cartridge, workbench, view, component, adapter, shape, script, or package dep falls outside ontology/atlas.cue', () => {
+  it('I -> M: fails loudly if any core module, port, cartridge, workbench, view, component, adapter, export, cli, mcp, arena, shape, script, or package dep falls outside ontology/atlas.cue', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
@@ -191,6 +195,20 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
         path.join(REPO_ROOT, 'src/adapters'),
         (f) => f.endsWith('.ts') && f !== 'index.ts' && !f.endsWith('/index.ts') && !f.endsWith('.d.ts')
       ).map((f) => f.replace(/\.ts$/, '')),
+      exportModules: listFiles(path.join(REPO_ROOT, 'src/export'), (f) => f.endsWith('.ts')).map((f) =>
+        f.replace(/\.ts$/, '')
+      ),
+      cliEntrypoints: listFiles(path.join(REPO_ROOT, 'src/cli'), (f) => f.endsWith('.ts')).map((f) =>
+        f.replace(/\.ts$/, '')
+      ),
+      mcpEntrypoints: listFiles(path.join(REPO_ROOT, 'src/mcp'), (f) => f.endsWith('.ts')).map((f) =>
+        f.replace(/\.ts$/, '')
+      ),
+      arenas: walkFiles(
+        path.join(REPO_ROOT, 'ontology/arenas'),
+        path.join(REPO_ROOT, 'ontology/arenas'),
+        (f) => f.endsWith('.cue')
+      ),
       ontologyShapes: walkFiles(
         path.join(REPO_ROOT, 'ontology/shapes'),
         path.join(REPO_ROOT, 'ontology/shapes'),

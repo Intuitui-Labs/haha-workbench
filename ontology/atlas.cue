@@ -257,6 +257,10 @@ package atlas
 	webViews:      [string & !="", ...string & !=""]
 	webComponents:  [string & !="", ...string & !=""]
 	adapters:       [string & !="", ...string & !=""]
+	exportModules:  [string & !="", ...string & !=""]
+	cliEntrypoints: [string & !="", ...string & !=""]
+	mcpEntrypoints: [string & !="", ...string & !=""]
+	arenas:         [string & !="", ...string & !=""]
 	ontologyShapes: [string & !="", ...string & !=""]
 	scripts:        [string & !="", ...string & !=""]
 	runtimeDeps:    [string & !="", ...string & !=""]
@@ -1002,12 +1006,27 @@ catalog: {
 			"storage/MemoryStorageAdapter",
 			"workbenches/ProfileAdapters",
 		]
+		exportModules: [
+			"htmlExport",
+		]
+		cliEntrypoints: [
+			"index",
+		]
+		mcpEntrypoints: [
+			"index",
+		]
+		arenas: [
+			"modeling-systems/modeling-systems.cue",
+			"verification-tools.cue",
+		]
 		ontologyShapes: [
 			"haha.shapes.ttl",
 		]
 		scripts: [
 			"build-atlas-projections.mjs",
+			"check-adoption-parity.mjs",
 			"generate-oss-inventory.mjs",
+			"inspect-source-doc.mjs",
 			"pipeline/adapters/crates-io.mjs",
 			"pipeline/adapters/fm-tools.mjs",
 			"pipeline/adapters/github.mjs",

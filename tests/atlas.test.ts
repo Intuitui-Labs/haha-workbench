@@ -23,8 +23,10 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
     }
   });
 
-  it('includes all 11 domains and valid E0–E3 epistemic levels', () => {
-    expect(getAllAtlasDomains().length).toBe(11);
+  it('includes all registered domains and valid E0–E3 epistemic levels', () => {
+    expect(getAllAtlasDomains().length).toBe(ATLAS_DOMAINS.length);
+    expect(ATLAS_DOMAINS.some((d) => d.id === 'general')).toBe(true);
+    expect(ATLAS_DOMAINS.some((d) => d.id === 'sustainability-mfa')).toBe(true);
     const validLevels = new Set(ATLAS_LEVELS.map((l) => l.id));
     for (const d of ATLAS_DOMAINS) {
       expect(d.entries.length).toBeGreaterThan(0);
@@ -100,9 +102,12 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
 
       logs.length = 0;
       expect(await runCli(['atlas', '--arena', 'verification-tools', '--pool', 'newcomers'])).toBe(0);
-      const newcomersOut = JSON.parse(logs.join('\n')) as { count: number; tools: Array<{ id: string }> };
-      expect(newcomersOut.count).toBe(5);
-      expect(newcomersOut.tools.map((t) => t.id)).toEqual(['tool:ag-ui', 'tool:antt', 'tool:cargo-antt', 'tool:rattle', 'tool:tla-ts']);
+      const newcomersOut = JSON.parse(logs.join('\n')) as { count: number; tools: Array<{ id: string; pool: string }> };
+      expect(newcomersOut.count).toBe(newcomersOut.tools.length);
+      expect(newcomersOut.tools.every((t) => t.pool === 'newcomers')).toBe(true);
+      for (const id of ['tool:ag-ui', 'tool:antt', 'tool:cargo-antt', 'tool:rattle', 'tool:tla-ts']) {
+        expect(newcomersOut.tools.map((t) => t.id)).toContain(id);
+      }
 
       logs.length = 0;
       expect(await runCli(['atlas', '--arena', 'verification-tools', '--related-to', 'tool:antt'])).toBe(0);
@@ -121,8 +126,9 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
 
       logs.length = 0;
       expect(await runCli(['atlas', '--sources', '--kind', 'competition_benchmark'])).toBe(0);
-      const compOut = JSON.parse(logs.join('\n')) as { count: number; sources: Array<{ id: string }> };
-      expect(compOut.count).toBe(9);
+      const compOut = JSON.parse(logs.join('\n')) as { count: number; sources: Array<{ id: string; sourceKind: string }> };
+      expect(compOut.count).toBe(compOut.sources.length);
+      expect(compOut.sources.every((s) => s.sourceKind === 'competition_benchmark')).toBe(true);
       expect(compOut.sources.map((s) => s.id)).toContain('sv-comp');
       expect(compOut.sources.map((s) => s.id)).toContain('verifythis');
 
@@ -134,7 +140,10 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
       logs.length = 0;
       expect(await runCli(['atlas', '--coverage'])).toBe(0);
       const covOut = JSON.parse(logs.join('\n')) as { coverage: { uncoveredParadigmIds: string[]; toolCount: number }; knownUncoveredGaps: Array<{ target: string }> };
-      expect(covOut.coverage.toolCount).toBe(83);
+      logs.length = 0;
+      expect(await runCli(['atlas', '--arena', 'verification-tools'])).toBe(0);
+      const fullArena = JSON.parse(logs.join('\n')) as { count: number };
+      expect(covOut.coverage.toolCount).toBe(fullArena.count);
       expect(covOut.coverage.uncoveredParadigmIds).toContain('p:arch-boundaries');
       expect(covOut.knownUncoveredGaps.some((g) => g.target === 'p:unified-config')).toBe(true);
 

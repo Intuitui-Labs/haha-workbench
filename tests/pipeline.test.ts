@@ -271,7 +271,10 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
       expect(report.ok).toBe(true);
       expect(report.errorCount).toBe(0);
       expect(report.receiptsChecked).toBe(1);
-      expect(report.sourcesChecked).toBe(30);
+      const sourcesJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src', 'web', 'generated', 'sources.json'), 'utf8')) as {
+        sources: Record<string, unknown>;
+      };
+      expect(report.sourcesChecked).toBe(Object.keys(sourcesJson.sources).length);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

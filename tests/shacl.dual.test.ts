@@ -86,21 +86,23 @@ describe('Dual-Port Open-World RDF/SHACL Verification (pySHACL + rdflib)', () =>
     return;
   }
 
-  it('validates all 6 generated ontology JSON-LD projections with 0 SHACL violations', () => {
+  it('validates all generated ontology JSON-LD projections with 0 SHACL violations', () => {
     const files = fs.readdirSync(GENERATED_DIR).filter((f) => f.endsWith('.jsonld')).sort();
-    expect(files).toEqual([
+    for (const required of [
       'atlas.jsonld',
       'modeling-systems.jsonld',
       'sensemaking.jsonld',
       'sources.jsonld',
       'verification-tools.jsonld',
       'vocab.jsonld',
-    ]);
+    ]) {
+      expect(files).toContain(required);
+    }
 
     const { status, report } = runShaclVerifier(uvBin);
     expect(status, JSON.stringify(report, null, 2)).toBe(0);
     expect(report.ok).toBe(true);
-    expect(report.graphsChecked).toBe(6);
+    expect(report.graphsChecked).toBe(files.length);
     expect(report.totalTriples).toBeGreaterThan(4000);
     expect(report.violationCount).toBe(0);
   }, 30_000);

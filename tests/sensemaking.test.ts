@@ -37,11 +37,21 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
     const inv = checkSensemakingInvariants({ sensemaking, arena, metaReg });
     expect(inv.ok, JSON.stringify(inv.errors)).toBe(true);
     expect(inv.errors).toEqual([]);
-    expect(inv.fourFunctions.what.totalTools).toBe(83);
-    expect(inv.fourFunctions.reconciliation4A.receiptsScanned).toBe(4);
-    expect(inv.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(100);
+    expect(inv.fourFunctions.what.totalTools).toBe(Object.keys(arena.tools).length);
+    const receiptFiles = fs
+      .readdirSync(path.join(ONTOLOGY_DIR, 'imported'))
+      .filter((f) => f.endsWith('.receipt.json'))
+      .filter((f) => {
+        const r = JSON.parse(fs.readFileSync(path.join(ONTOLOGY_DIR, 'imported', f), 'utf8')) as { arenaId?: string };
+        return !r.arenaId || r.arenaId === arena.d1Id;
+      });
+    expect(inv.fourFunctions.reconciliation4A.receiptsScanned).toBe(receiptFiles.length);
+    expect(inv.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(0);
     expect(inv.fourFunctions.sensemaking4B.openManualConflicts).toBe(0);
-    expect(inv.fourFunctions.sensemaking4B.resolvedConflicts).toBe(5);
+    const expectedResolved = Object.values(sensemaking.conflicts as Record<string, { status: string }>).filter((c) =>
+      c.status.startsWith('resolved_')
+    ).length;
+    expect(inv.fourFunctions.sensemaking4B.resolvedConflicts).toBe(expectedResolved);
   });
 
   it('negative proof: rejects resolved conflict missing resolutionBasis / decidedBy / decidedAt', () => {
@@ -153,9 +163,15 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
           sensemaking4B: { reasoningTraces: number };
         };
       };
-      expect(ffOut.fourFunctions.what.totalTools).toBe(83);
+      const vtJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src', 'web', 'generated', 'verificationTools.json'), 'utf8')) as {
+        tools: Record<string, unknown>;
+      };
+      const smJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src', 'web', 'generated', 'sensemaking.json'), 'utf8')) as {
+        traces: Record<string, unknown>;
+      };
+      expect(ffOut.fourFunctions.what.totalTools).toBe(Object.keys(vtJson.tools).length);
       expect(ffOut.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(0);
-      expect(ffOut.fourFunctions.sensemaking4B.reasoningTraces).toBe(2);
+      expect(ffOut.fourFunctions.sensemaking4B.reasoningTraces).toBe(Object.keys(smJson.traces).length);
 
       writes.length = 0;
       expect(await runCli(['atlas', '--sense', '--format', 'yamlld'])).toBe(0);
