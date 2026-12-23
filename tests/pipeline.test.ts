@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   computeFieldDiffs,
   normalizeRepoUrl,
+  reconcileRecords,
 } from '../scripts/pipeline/contract.mjs';
 import {
   checkReceiptHygiene,
@@ -77,6 +78,36 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
     expect(normalizeRepoUrl('git+https://github.com/ORG/REPO.git')).toBe('https://github.com/org/repo');
     expect(normalizeRepoUrl('https://github.com/org/repo?tab=readme#top')).toBe('https://github.com/org/repo');
     expect(normalizeRepoUrl('not-a-url')).toBeUndefined();
+  });
+
+  it('flags monorepo siblings/forks sharing repositoryUrl with an already-mapped entry for human review', () => {
+    const res = reconcileRecords(
+      [
+        {
+          externalId: 'cpa-lockator',
+          name: 'CPA-Lockator',
+          repositoryUrl: 'https://gitlab.com/sosy-lab/software/cpachecker',
+          spdxLicense: 'Apache-2.0',
+          inputLanguages: ['C'],
+        },
+      ],
+      {
+        tools: {
+          'tool:cpachecker': {
+            id: 'tool:cpachecker',
+            name: 'CPAchecker',
+            repositoryUrl: 'https://gitlab.com/sosy-lab/software/cpachecker',
+            externalRefs: [{ catalog: 'fm-tools', externalId: 'cpachecker', status: 'mapped' }],
+          },
+        },
+      },
+      'fm-tools'
+    );
+
+    expect(res.counts.mapped).toBe(0);
+    expect(res.counts.needsHumanReview).toBe(1);
+    expect(res.needsHumanReview[0]?.externalId).toBe('cpa-lockator');
+    expect(res.needsHumanReview[0]?.candidates).toEqual(['tool:cpachecker']);
   });
 
   it('blocks upstream proposals on LOCAL_ONLY_FIELDS while proposing UPSTREAM_OWNED_FIELDS', () => {

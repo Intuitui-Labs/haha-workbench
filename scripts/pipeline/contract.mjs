@@ -316,6 +316,20 @@ export function reconcileRecords(normalizedRecords, arenaData, sourceId) {
       }
       if (repoHits.length === 1) {
         const hit = repoHits[0];
+        const existingSameSourceRefs = (hit.externalRefs ?? [])
+          .filter((r) => r.catalog === sourceId && r.externalId)
+          .map((r) => String(r.externalId));
+        if (
+          existingSameSourceRefs.length > 0 &&
+          !existingSameSourceRefs.some((eid) => eid.toLowerCase() === extKey)
+        ) {
+          needsHumanReview.push({
+            externalId: rec.externalId,
+            reason: `Normalized repositoryUrl (${normRepo}) matches "${hit.id}", which already maps to ${sourceId}:${existingSameSourceRefs.join(', ')} (likely monorepo sibling or variant fork)`,
+            candidates: [hit.id],
+          });
+          continue;
+        }
         const diffs = computeFieldDiffs(hit, rec);
         conflicts += diffs.filter((d) => d.action === 'conflict_keep_local').length;
         proposedUpdates += diffs.filter((d) => d.action === 'propose_update').length;
