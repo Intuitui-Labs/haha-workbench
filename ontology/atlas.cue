@@ -380,6 +380,17 @@ catalog: {
 			distinguishedFrom: ["subjective styling"]
 			embedsDimensions: ["dim:observer", "dim:scale"]
 		}
+		"lens:modeling-simulation": {
+			kind:               "lens"
+			label:              "Modeling & Simulation"
+			summary:            "Representation and execution formalisms across BPMN, MFA/LCA, System Dynamics, DES, ABM, Modelica, causal DAGs, and conceptual models."
+			rationaleStatus:    "verified"
+			inclusionBasis:     "domain_standard"
+			rationale:          "Unifies modeling/simulation formalisms in one canonical HOW lens and poly-hierarchical arena (ontology/arenas/modeling-systems/) linked outward to ApplicationDomains."
+			nonClaims:          "A model or simulation is an abstraction scoped to assumptions — never empirical proof of real-world validity or physical conservation without calibration."
+			distinguishedFrom: ["lens:systems-cybernetics", "lens:physics-dynamics", "dom:waste-mfa", "dom:business-operations", "dom:software-sdlc"]
+			embedsDimensions: ["dim:time", "dim:space", "dim:scale", "dim:confidence", "dim:observer"]
+		}
 	}
 
 	// 3. Application Domains (WHERE lenses are applied)
@@ -877,6 +888,13 @@ catalog: {
 			disjointFrom: ["read-only Developer Portal UI"]
 			forbiddenForms: ["Internal Developer Portal", "IDP (Portal)"]
 			rationale:      "Canonical industry acronym and explicit user ruling."
+		}
+		"term:arena-vs-domain": {
+			canonicalTerm:  "ApplicationDomain vs DisciplineLens vs Arena"
+			meaning:        "ApplicationDomain (dom:*, WHERE) names a real-world sector/topic; DisciplineLens (lens:*, HOW) names a reusable analytical/modeling frame applied across domains; Arena (arena:*, D1–D5 container) names a bounded CUE catalog file under ontology/arenas/."
+			disjointFrom: ["CrossCuttingDimension", "ResearchContext", "WorkbenchProjection", "ExecutionRuntime"]
+			forbiddenForms: ["Domain / Arena (as synonyms)", "sector as a D2 modeling family"]
+			rationale:      "Prevents duplicating modeling/verification tools inside every application domain; canonical entries live once inside an Arena and link outward via appliesLenses[] and servesDomains[]."
 		}
 	}
 
