@@ -49,7 +49,8 @@ package meta
 	"bridges_to" |
 	"alias_of" |
 	"renamed_from" |
-	"superseded_by"
+	"superseded_by" |
+	"variant_of"
 
 #ReconciliationStatus: "mapped" | "imported" | "excluded"
 
