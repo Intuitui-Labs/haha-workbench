@@ -20,6 +20,12 @@ Match depth to stakes — never apply heavy ceremony to trivial edits, and never
 6. **Make Drift Fail Loudly:** Enforce critical invariants with runnable tests, schemas, or counterexamples rather than prose rules alone.
 7. **Audit Once & Ground:** Apply steps 1–6 to your own plan or rule itself (did it over-narrow, bloat, duplicate, or miss a layer?). Stop recursing as soon as another level yields no new testable distinction — return to concrete execution or human review.
 
+## Non-Placebo Reasoning & 4-Function Completeness
+- **Prompts cannot disable token prediction:** Never claim "I reasoned deeply" in prose. Genuine reasoning requires (a) externalizing premises, competing hypotheses, and falsifiers, (b) checking computable parts with an independent verifier (`cue vet`, tests, scripts, live APIs, dual-port runs, or formal solvers when warranted), and (c) surfacing disagreements rather than smoothing them over.
+- **Name the reasoning mode (do not conflate):** `deductive` (schema/logic/typechecker), `empirical` (live run/test/snapshot), `abductive` (competing explanations, mark `unverified` until tested), `analogical` (explicit preserved vs. dropped structure), `dialectical` (counterexample, falsifier, non-claims).
+- **Check all 4 epistemic functions** on any knowledge base or architecture: **(1) What** (taxonomy/ontology), **(2) Where** (source metaregistry + `doesNotCover`), **(3) How** (retrieval + discovery + reconciliation — *fetching known IDs ≠ discovering unknown items*), **(4) Make Sense** (claim-level provenance, Belnap-style conflict state `supported|refuted|both_conflict|unknown`, and structured trade-offs — never prose-only by default).
+- **Human escalation boundary:** Never auto-resolve ambiguous identity matches, grouped-vs-single splits, or normative/value choices; emit `needs_human_review` / `both_conflict` and stop.
+
 ---
 
 ## HAHA Workbench Specifics
