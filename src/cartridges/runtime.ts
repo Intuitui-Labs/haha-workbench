@@ -18,6 +18,7 @@ export { oscillatorsCartridge, kuramotoRuntime, stepKuramoto, computeOrderParame
 export { ontologyDagCartridge, estimateOntologyNodeSize, projectCollapsedGraph } from './ontology-dag/index.js';
 export { placidSdlcCartridge, queryBlastRadius, rollupByDirectory } from './placid-sdlc/index.js';
 export { idpPortalCartridge } from './idp-portal/index.js';
+export { stockFlowRuntime, initStockFlowState, stepStockFlow, totalSystemMass } from './stock-flow/index.js';
 
 export function createDefaultRegistry(): CartridgeRegistry {
   return createCartridgeRegistry(

@@ -8,3 +8,5 @@ export * from './registry.js';
 export * from './workbenches.js';
 export * from './capabilityGraph.js';
 export * from './atlas.js';
+export * from './visualSkin.js';
+export * from './timeline.js';
