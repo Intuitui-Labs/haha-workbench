@@ -9,6 +9,11 @@ import {
   normalizeRepoUrl,
   reconcileRecords,
 } from '../scripts/pipeline/contract.mjs';
+import {
+  fetchGithubSnapshot,
+  loadGithubDir,
+  parseGithubRepoSlug,
+} from '../scripts/pipeline/adapters/github.mjs';
 import { loadSpdxIdSet, validateSpdxExpression } from '../scripts/pipeline/adapters/spdx.mjs';
 import {
   checkReceiptHygiene,
@@ -327,5 +332,61 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
     expect(res.receipt.mapped[0]?.localId).toBe('tool:ascent');
     expect(res.receipt.autoProvenance.length).toBeGreaterThan(0);
     expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
+  });
+
+  it('parses GitHub owner/repo slugs strictly and rejects non-GitHub hosts', () => {
+    expect(parseGithubRepoSlug('https://github.com/GreenDelta/olca-app')).toBe('GreenDelta/olca-app');
+    expect(parseGithubRepoSlug('git+https://github.com/SDXorg/pysd.git')).toBe('SDXorg/pysd');
+    expect(parseGithubRepoSlug('OpenModelica/OpenModelica')).toBe('OpenModelica/OpenModelica');
+    expect(parseGithubRepoSlug('https://gitlab.com/sosy-lab/benchmarking/fm-tools')).toBeUndefined();
+    expect(parseGithubRepoSlug('https://github.com/only-owner')).toBeUndefined();
+  });
+
+  it('reconciles the offline GitHub fixture against Arena #2 with NOASSERTION and tag-only edge cases', async () => {
+    const ghFixtureDir = path.join(REPO_ROOT, 'tests', 'fixtures', 'github-sample');
+    const loaded = loadGithubDir(ghFixtureDir);
+    expect(loaded.totalScanned).toBe(2);
+    expect(loaded.unmappedKeys.length).toBe(0);
+
+    const tagOnly = loaded.records.find((r: { externalId: string }) => r.externalId === 'example/tag-only-tool');
+    expect(tagOnly?.spdxLicense).toBe('NOASSERTION');
+    expect(tagOnly?.latestVersion).toBe('v0.4.0');
+    expect(tagOnly?.releaseDate).toBeUndefined();
+
+    const res = await runPipeline({
+      source: 'github',
+      arena: 'modeling-systems',
+      dir: ghFixtureDir,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+    expect(res.receipt.sourceId).toBe('github');
+    expect(res.receipt.arenaId).toBe('arena:modeling-systems');
+    const openlcaMatch = res.receipt.mapped.find((m: { localId: string }) => m.localId === 'mod:openlca');
+    expect(openlcaMatch?.matchMethod).toBe('external_ref_id');
+    expect(res.receipt.autoProvenance.length).toBeGreaterThan(0);
+    expect(validateReceiptWithCue(res.receipt).ok).toBe(true);
+  });
+
+  it('fails loudly when GitHub API returns HTTP 403 rate limit exceeded', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'haha-gh-rl-'));
+    try {
+      const mockFetch = async () => ({
+        ok: false,
+        status: 403,
+        statusText: 'rate limit exceeded',
+        headers: new Headers({ 'x-ratelimit-remaining': '0', 'x-ratelimit-reset': '1800000000' }),
+        json: async () => ({ message: 'API rate limit exceeded' }),
+      });
+      await expect(
+        fetchGithubSnapshot(
+          tmpDir,
+          { tools: { 'mod:openlca': { id: 'mod:openlca', repositoryUrl: 'https://github.com/GreenDelta/olca-app' } } },
+          { fetchFn: mockFetch as unknown as typeof globalThis.fetch }
+        )
+      ).rejects.toThrow(/rate limit/i);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
   });
 });

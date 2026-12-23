@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fetchCratesSnapshot, isCratesJsonFile, loadCratesDir } from './adapters/crates-io.mjs';
 import { fetchFmToolsSnapshot, isFmToolsYamlFile, loadFmToolsDir } from './adapters/fm-tools.mjs';
+import { fetchGithubSnapshot, isGithubJsonFile, loadGithubDir } from './adapters/github.mjs';
 import { fetchNpmSnapshot, isNpmJsonFile, loadNpmDir } from './adapters/npm.mjs';
 import { fetchPyPiSnapshot, isPyPiJsonFile, loadPyPiDir } from './adapters/pypi.mjs';
 import { checkReceiptHygiene } from './check-hygiene.mjs';
@@ -14,7 +15,7 @@ const ARENA_JSON_PATHS = {
 };
 const DEFAULT_ARENA = 'verification-tools';
 
-const SUPPORTED_SOURCES = new Set(['fm-tools', 'npm', 'pypi', 'crates-io']);
+const SUPPORTED_SOURCES = new Set(['fm-tools', 'npm', 'pypi', 'crates-io', 'github']);
 
 function todayUtcIso() {
   return new Date().toISOString().slice(0, 10);
@@ -40,6 +41,7 @@ function detectIsFixture(dirPath, explicitFlag) {
  * @param {string} [options.arena]
  * @param {string} [options.dir]
  * @param {boolean} [options.fetch]
+ * @param {boolean} [options.useGh]
  * @param {string} [options.ref]
  * @param {string} [options.outDir]
  * @param {boolean} [options.isFixture]
@@ -54,6 +56,7 @@ export async function runPipeline({
   arena = DEFAULT_ARENA,
   dir,
   fetch = false,
+  useGh = false,
   ref = 'main',
   outDir,
   isFixture,
@@ -85,6 +88,7 @@ export async function runPipeline({
     if (source === 'fm-tools') fetched = await fetchFmToolsSnapshot(destDir, ref);
     else if (source === 'npm') fetched = await fetchNpmSnapshot(destDir, arenaData);
     else if (source === 'pypi') fetched = await fetchPyPiSnapshot(destDir, arenaData);
+    else if (source === 'github') fetched = await fetchGithubSnapshot(destDir, arenaData, { useGh });
     else fetched = await fetchCratesSnapshot(destDir, arenaData);
     dataDir = fetched.dataDir;
     resolvedSnapshotRef = fetched.snapshotRef;
@@ -110,7 +114,9 @@ export async function runPipeline({
         ? isNpmJsonFile
         : source === 'pypi'
           ? isPyPiJsonFile
-          : isCratesJsonFile;
+          : source === 'github'
+            ? isGithubJsonFile
+            : isCratesJsonFile;
   const loaderFn =
     source === 'fm-tools'
       ? loadFmToolsDir
@@ -118,7 +124,9 @@ export async function runPipeline({
         ? loadNpmDir
         : source === 'pypi'
           ? loadPyPiDir
-          : loadCratesDir;
+          : source === 'github'
+            ? loadGithubDir
+            : loadCratesDir;
 
   const snapshotSha256 = hashDirectorySha256(dataDir, filterFn);
   const { records, totalScanned, unmappedKeys } = loaderFn(dataDir);
@@ -203,6 +211,7 @@ if (process.argv[1]) {
     const arena = getFlag(args, '--arena') ?? DEFAULT_ARENA;
     const dir = getFlag(args, '--dir');
     const fetch = args.includes('--fetch');
+    const useGh = args.includes('--use-gh');
     const ref = getFlag(args, '--ref') ?? 'main';
     const outDir = getFlag(args, '--out');
     const arenaPath = getFlag(args, '--arena-json');
@@ -210,12 +219,12 @@ if (process.argv[1]) {
 
     if (!source) {
       console.error(
-        'Usage: node ./scripts/pipeline/run.mjs --source <fm-tools|npm|pypi|crates-io> [--arena <verification-tools|modeling-systems>] (--dir <path> | --fetch [--ref <sha>]) [--out <dir>] [--is-fixture]'
+        'Usage: node ./scripts/pipeline/run.mjs --source <fm-tools|npm|pypi|crates-io|github> [--arena <verification-tools|modeling-systems>] (--dir <path> | --fetch [--use-gh] [--ref <sha>]) [--out <dir>] [--is-fixture]'
       );
       process.exit(1);
     }
 
-    const result = await runPipeline({ source, arena, dir, fetch, ref, outDir, arenaPath, isFixture });
+    const result = await runPipeline({ source, arena, dir, fetch, useGh, ref, outDir, arenaPath, isFixture });
     const r = result.receipt;
     console.log(
       JSON.stringify(

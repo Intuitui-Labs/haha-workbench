@@ -129,6 +129,7 @@
     "pipeline:npm": "node ./scripts/pipeline/run.mjs --source npm",
     "pipeline:pypi": "node ./scripts/pipeline/run.mjs --source pypi",
     "pipeline:crates-io": "node ./scripts/pipeline/run.mjs --source crates-io",
+    "pipeline:github": "node ./scripts/pipeline/run.mjs --source github",
     "pipeline:spdx": "node ./scripts/pipeline/adapters/spdx.mjs --fetch",
     "pipeline:check": "node ./scripts/pipeline/check-hygiene.mjs",
     "sense:check": "node ./scripts/sensemaking/check-sensemaking.mjs",

@@ -1,0 +1,19 @@
+{
+  "owner": "example",
+  "repo": "tag-only-tool",
+  "repoMeta": {
+    "full_name": "example/tag-only-tool",
+    "name": "tag-only-tool",
+    "html_url": "https://github.com/example/tag-only-tool",
+    "homepage": null,
+    "language": "Rust",
+    "pushed_at": "2026-10-01T00:00:00Z",
+    "license": {
+      "spdx_id": "NOASSERTION"
+    }
+  },
+  "latestRelease": null,
+  "latestTag": {
+    "name": "v0.4.0"
+  }
+}

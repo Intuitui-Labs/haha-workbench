@@ -1,0 +1,20 @@
+{
+  "owner": "GreenDelta",
+  "repo": "olca-app",
+  "repoMeta": {
+    "full_name": "GreenDelta/olca-app",
+    "name": "olca-app",
+    "html_url": "https://github.com/GreenDelta/olca-app",
+    "homepage": "https://www.openlca.org/",
+    "language": "Java",
+    "pushed_at": "2026-12-10T09:00:00Z",
+    "license": {
+      "spdx_id": "MPL-2.0"
+    }
+  },
+  "latestRelease": {
+    "tag_name": "v2.7.1",
+    "published_at": "2026-11-12T10:30:00Z"
+  },
+  "latestTag": null
+}
