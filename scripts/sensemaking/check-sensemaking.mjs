@@ -98,12 +98,25 @@ export function findDirectedCycles(edges, edgeType) {
 }
 
 /**
- * Computes the honest 4-Function Epistemic Scorecard across Layers 1–4.
+ * Loads committed pipeline receipts from ontology/imported/*.receipt.json (4A mechanical layer).
  */
-export function computeFourFunctionSummary({ sensemaking, arena, metaReg }) {
+export function loadImportedReceipts(importedDir = path.join(ONTOLOGY_DIR, 'imported')) {
+  if (!fs.existsSync(importedDir)) return [];
+  return fs
+    .readdirSync(importedDir)
+    .filter((f) => f.endsWith('.receipt.json'))
+    .sort()
+    .map((f) => JSON.parse(fs.readFileSync(path.join(importedDir, f), 'utf8')));
+}
+
+/**
+ * Computes the honest 4-Function Epistemic Scorecard splitting:
+ *   - 4A (Mechanical reconciliation on the Function 3 pipeline seam — zero human typing)
+ *   - 4B (Contextual sensemaking — sparse, decision-driven; NEVER scored as X/80 catalog entries)
+ */
+export function computeFourFunctionSummary({ sensemaking, arena, metaReg, receipts = loadImportedReceipts() }) {
   const tools = Object.values(arena?.tools ?? {});
   const sources = Object.values(metaReg?.sources ?? {});
-  const claims = Object.values(sensemaking?.claims ?? {});
   const conflicts = Object.values(sensemaking?.conflicts ?? {});
   const tradeoffs = Object.values(sensemaking?.tradeoffs ?? {});
   const traces = Object.values(sensemaking?.traces ?? {});
@@ -119,14 +132,14 @@ export function computeFourFunctionSummary({ sensemaking, arena, metaReg }) {
   const pulledSources = sources.filter((s) => Boolean(s.lastPulledAt)).length;
   const linkedTools = tools.filter((t) => Array.isArray(t.externalRefs) && t.externalRefs.some((r) => r.status !== 'excluded')).length;
 
-  const supportedClaims = claims.filter((c) => c.epistemicState === 'supported').length;
-  const openConflicts = conflicts.filter((c) => c.status === 'open').length;
-  const resolvedConflicts = conflicts.length - openConflicts;
-  const verifiedTradeoffs = tradeoffs.filter((t) => t.rationaleStatus === 'verified').length;
-
   const toolIdSet = new Set(tools.map((t) => t.id));
-  const toolsWithClaims = new Set(claims.map((c) => c.subjectId).filter((id) => toolIdSet.has(id))).size;
-  const toolsWithTradeoffs = new Set(tradeoffs.flatMap((t) => t.candidates ?? []).filter((id) => toolIdSet.has(id))).size;
+  const autoProvAll = receipts.flatMap((r) => r.autoProvenance ?? []);
+  const autoConflictsAll = receipts.flatMap((r) => r.openConflicts ?? []);
+  const toolsWithAutoProvenance = new Set(autoProvAll.map((p) => p.subjectId).filter((id) => toolIdSet.has(id))).size;
+
+  const openManualConflicts = conflicts.filter((c) => c.status === 'open').length;
+  const resolvedConflicts = conflicts.length - openManualConflicts;
+  const verifiedTradeoffs = tradeoffs.filter((t) => t.rationaleStatus === 'verified').length;
 
   const ratio = (num, den) => (den === 0 ? 0 : Number((num / den).toFixed(4)));
 
@@ -152,17 +165,20 @@ export function computeFourFunctionSummary({ sensemaking, arena, metaReg }) {
       linkRatio: ratio(linkedTools, totalTools),
       note: 'Fetching declared externalRefs differs from discovering unknown tools/sources.',
     },
-    makeSense: {
-      claimsCount: claims.length,
-      supportedClaims,
-      openConflicts,
-      resolvedConflicts,
-      tradeoffCards: tradeoffs.length,
+    reconciliation4A: {
+      receiptsScanned: receipts.length,
+      autoProvenanceCount: autoProvAll.length,
+      autoOpenConflictsCount: autoConflictsAll.length,
+      toolsWithAutoProvenance,
+      linkedToolProvenanceRatio: ratio(toolsWithAutoProvenance, linkedTools),
+    },
+    sensemaking4B: {
+      activeTradeoffCards: tradeoffs.length,
       verifiedTradeoffs,
       reasoningTraces: traces.length,
-      toolsWithClaims,
-      toolsWithTradeoffs,
-      claimCoverageRatio: ratio(toolsWithClaims, totalTools),
+      resolvedConflicts,
+      openManualConflicts,
+      note: 'Sparse by design — decision-driven records, never scored as X/N catalog entries.',
     },
   };
 }
@@ -170,7 +186,7 @@ export function computeFourFunctionSummary({ sensemaking, arena, metaReg }) {
 /**
  * Enforces cross-file referential integrity, Belnap consistency (R12), and acyclic edge invariants.
  */
-export function checkSensemakingInvariants({ sensemaking, arena, metaReg }) {
+export function checkSensemakingInvariants({ sensemaking, arena, metaReg, receipts = loadImportedReceipts() }) {
   const errors = [];
   const warnings = [];
 
@@ -248,7 +264,7 @@ export function checkSensemakingInvariants({ sensemaking, arena, metaReg }) {
     }
   }
 
-  const fourFunctions = computeFourFunctionSummary({ sensemaking, arena, metaReg });
+  const fourFunctions = computeFourFunctionSummary({ sensemaking, arena, metaReg, receipts });
 
   return {
     ok: errors.length === 0,
@@ -277,8 +293,9 @@ if (process.argv[1]) {
     const sensemaking = loadCueExport(cueBin, './sensemaking', 'sensemaking');
     const arena = loadCueExport(cueBin, './arenas/verification-tools.cue', 'arena');
     const metaReg = loadCueExport(cueBin, './sources/sources.cue', 'metaregistry');
+    const receipts = loadImportedReceipts();
 
-    const result = checkSensemakingInvariants({ sensemaking, arena, metaReg });
+    const result = checkSensemakingInvariants({ sensemaking, arena, metaReg, receipts });
     const report = {
       ok: result.ok && (!strict || result.warnings.length === 0),
       strict,

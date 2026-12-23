@@ -479,9 +479,10 @@ function renderSensemakingMarkdown(sense, ff) {
     `| **1. What** *(ontology)* | \`ontology/arenas/\` | ${ff.what.withD1ToD5}/${ff.what.totalTools} (${(ff.what.coverageRatio * 100).toFixed(1)}%) \`D1–D5\` + pool/maturity | Schema complete |`,
     `| **2. Where** *(sources)* | \`ontology/sources/\` | ${ff.where.verifiedSources}/${ff.where.totalSources} verified · ${ff.where.withDoesNotCover}/${ff.where.totalSources} declare \`doesNotCover\` | Unverified seeds marked explicitly |`,
     `| **3. How** *(pipeline)* | \`scripts/pipeline/\` | ${ff.how.pulledSources}/${ff.how.totalSources} pulled · ${ff.how.linkedTools}/${ff.what.totalTools} (${(ff.how.linkRatio * 100).toFixed(1)}%) linked | ${escapeMd(ff.how.note)} |`,
-    `| **4. Make Sense** *(epistemic)* | \`ontology/sensemaking/\` | ${ff.makeSense.claimsCount} claims (${ff.makeSense.toolsWithClaims}/${ff.what.totalTools} tools) · ${ff.makeSense.openConflicts} open / ${ff.makeSense.resolvedConflicts} resolved conflicts · ${ff.makeSense.tradeoffCards} trade-offs · ${ff.makeSense.reasoningTraces} traces | Intentionally minimal: seeded from verified findings only |`,
+    `| **4A. Reconcile** *(mechanical)* | \`ontology/imported/*.receipt.json\` | ${ff.reconciliation4A.autoProvenanceCount} auto-provenance · ${ff.reconciliation4A.autoOpenConflictsCount} auto-detected conflicts · ${ff.reconciliation4A.toolsWithAutoProvenance}/${ff.how.linkedTools} linked tools (${(ff.reconciliation4A.linkedToolProvenanceRatio * 100).toFixed(1)}%) | Emitted automatically by pipeline code (0 human typing) |`,
+    `| **4B. Make Sense** *(decision)* | \`ontology/sensemaking/\` | ${ff.sensemaking4B.activeTradeoffCards} trade-offs (${ff.sensemaking4B.verifiedTradeoffs} verified) · ${ff.sensemaking4B.reasoningTraces} traces · ${ff.sensemaking4B.openManualConflicts} open / ${ff.sensemaking4B.resolvedConflicts} resolved | ${escapeMd(ff.sensemaking4B.note)} |`,
     '',
-    '## 2. Disagreements & Belnap Conflicts',
+    '## 2. Conflict Resolutions & Open Disagreements (4B)',
     '',
     '| ID | Subject | Field | Status | Positions | Resolution |',
     '| :--- | :--- | :--- | :---: | :--- | :--- |',
@@ -497,7 +498,7 @@ function renderSensemakingMarkdown(sense, ff) {
     );
   }
 
-  lines.push('', '## 3. Comparative Trade-off Cards', '');
+  lines.push('', '## 3. Comparative Trade-off Cards (4B)', '');
   for (const key of Object.keys(sense.tradeoffs ?? {}).sort()) {
     const tr = sense.tradeoffs[key];
     lines.push(`### \`${tr.id}\` — ${escapeMd(tr.question)}`);
@@ -510,17 +511,7 @@ function renderSensemakingMarkdown(sense, ff) {
     lines.push(`- **Non-claims:** ${escapeMd(tr.nonClaims)}`, '');
   }
 
-  lines.push('## 4. Field-Level Claim Provenance', '');
-  lines.push('| Claim | Subject | Field | Value | State | Mode | Source | Snapshot |');
-  lines.push('| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |');
-  for (const key of Object.keys(sense.claims ?? {}).sort()) {
-    const c = sense.claims[key];
-    lines.push(
-      `| \`${c.id}\` | \`${c.subjectId}\` | \`${c.field}\` | \`${escapeMd(JSON.stringify(c.value))}\` | \`${c.epistemicState}\` | \`${c.reasoningMode}\` | \`${c.sourceId}\` | \`${c.snapshotRef.slice(0, 24)}\` |`
-    );
-  }
-
-  lines.push('', '## 5. Auditable Reasoning Traces', '');
+  lines.push('## 4. Auditable Reasoning Traces (4B)', '');
   for (const key of Object.keys(sense.traces ?? {}).sort()) {
     const tc = sense.traces[key];
     lines.push(`### \`${tc.id}\` — ${escapeMd(tc.question)}`);
@@ -529,6 +520,8 @@ function renderSensemakingMarkdown(sense, ff) {
     lines.push(`- **Conclusion:** ${escapeMd(tc.conclusion)}`);
     lines.push(`- **Non-claims:** ${escapeMd(tc.nonClaims)}`, '');
   }
+
+  lines.push('> *Mechanical 4A field-level provenance and auto-detected disagreements live directly inside `ontology/imported/*.receipt.json` (zero hand-typing).*', '');
 
   return `${lines.join('\n')}\n`;
 }

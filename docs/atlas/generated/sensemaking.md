@@ -10,9 +10,10 @@
 | **1. What** *(ontology)* | `ontology/arenas/` | 80/80 (100.0%) `D1–D5` + pool/maturity | Schema complete |
 | **2. Where** *(sources)* | `ontology/sources/` | 15/26 verified · 26/26 declare `doesNotCover` | Unverified seeds marked explicitly |
 | **3. How** *(pipeline)* | `scripts/pipeline/` | 2/26 pulled · 32/80 (40.0%) linked | Fetching declared externalRefs differs from discovering unknown tools/sources. |
-| **4. Make Sense** *(epistemic)* | `ontology/sensemaking/` | 7 claims (6/80 tools) · 1 open / 3 resolved conflicts · 3 trade-offs · 2 traces | Intentionally minimal: seeded from verified findings only |
+| **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 100 auto-provenance · 12 auto-detected conflicts · 18/32 linked tools (56.3%) | Emitted automatically by pipeline code (0 human typing) |
+| **4B. Make Sense** *(decision)* | `ontology/sensemaking/` | 3 trade-offs (2 verified) · 2 traces · 1 open / 3 resolved | Sparse by design — decision-driven records, never scored as X/N catalog entries. |
 
-## 2. Disagreements & Belnap Conflicts
+## 2. Conflict Resolutions & Open Disagreements (4B)
 
 | ID | Subject | Field | Status | Positions | Resolution |
 | :--- | :--- | :--- | :---: | :--- | :--- |
@@ -21,7 +22,7 @@
 | `conflict:quint-spdx-license` | `tool:quint` | `spdxLicense` | `open` | `npm`: `"Apache 2.0"` vs `local-seed`: `"Apache-2.0"` | *(open)* |
 | `conflict:tla-plus-fm-tools-ref` | `tool:tla-plus` | `externalRefs` | `resolved_take_upstream` | `local-seed`: `"fm-tools:tla+"` vs `fm-tools`: `null` | Removed dangling unverified fm-tools:tla+ seed ref after verifying live FM-Tools directory contains no TLA+ entry. |
 
-## 3. Comparative Trade-off Cards
+## 3. Comparative Trade-off Cards (4B)
 
 ### `tradeoff:antt-vs-lean4-vs-rocq` — Which interactive theorem prover / kernel fits agent-assisted verification?
 - **Candidates:** `tool:antt`, `tool:lean4`, `tool:rocq` · **Status:** `unverified_seed` (`secondary_only`)
@@ -44,19 +45,7 @@
 - **Rebuttals:** CUE requires installing the cue binary (v0.18.1) in dev/CI; zero runtime cost in src/core.
 - **Non-claims:** Does not benchmark CUE vs SHACL validator throughput on million-triple graphs.
 
-## 4. Field-Level Claim Provenance
-
-| Claim | Subject | Field | Value | State | Mode | Source | Snapshot |
-| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |
-| `claim:archunit.releaseDate` | `tool:archunit` | `releaseDate` | `"2026-12-21"` | `supported` | `empirical` | `npm` | `npm-registry:2026-12-21:` |
-| `claim:cbmc.latestVersion` | `tool:cbmc` | `latestVersion` | `"svcomp23"` | `supported` | `empirical` | `fm-tools` | `515b06d46c49b0582915c49c` |
-| `claim:cpachecker.doi` | `tool:cpachecker` | `doi` | `"10.5281/zenodo.24339049"` | `supported` | `empirical` | `fm-tools` | `515b06d46c49b0582915c49c` |
-| `claim:cpachecker.latestVersion` | `tool:cpachecker` | `latestVersion` | `"4.3"` | `supported` | `empirical` | `fm-tools` | `515b06d46c49b0582915c49c` |
-| `claim:esbmc.latestVersion` | `tool:esbmc` | `latestVersion` | `"svcomp27"` | `supported` | `empirical` | `fm-tools` | `515b06d46c49b0582915c49c` |
-| `claim:knip.latestVersion` | `tool:knip` | `latestVersion` | `"6.57.0"` | `supported` | `empirical` | `npm` | `npm-registry:2026-12-21:` |
-| `claim:prism.spdxLicense` | `tool:prism` | `spdxLicense` | `"GPL-2.0-only"` | `supported` | `empirical` | `fm-tools` | `515b06d46c49b0582915c49c` |
-
-## 5. Auditable Reasoning Traces
+## 4. Auditable Reasoning Traces (4B)
 
 ### `trace:fm-tools-monorepo-fork-guard` — Should Tier-2 canonical_repo_url matching auto-map when a local entry already claims a different externalId in the same catalog?
 - **Mode:** `empirical` · **State:** `supported` · **Verifier:** `pnpm test tests/pipeline.test.ts`
@@ -69,4 +58,6 @@
 - **Falsifier:** Refuted if check-sensemaking.mjs and Layer 4 records catch zero real contradictions, open conflicts, or ungrounded claims beyond registry.cue across two arenas.
 - **Conclusion:** Implemented minimal 4-record Layer 4 schema (ontology/sensemaking/) seeded strictly with live session findings; Alloy 6 relational port deferred until justified.
 - **Non-claims:** Hypothesis H2 is only partially tested on 1 arena (verification-tools); remains unknown until tested across a second arena.
+
+> *Mechanical 4A field-level provenance and auto-detected disagreements live directly inside `ontology/imported/*.receipt.json` (zero hand-typing).*
 

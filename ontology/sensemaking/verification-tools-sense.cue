@@ -1,5 +1,7 @@
-// Empirically grounded Layer 4 sensemaking records for arena:meta-verification.
-// Every record here is backed by concrete checks executed in this repository — zero fabricated claims.
+// 4B (Contextual Sensemaking — Human, Decision-Driven, Sparse by Design)
+// Mechanical 4A field provenance & detected conflicts are auto-emitted into ontology/imported/*.receipt.json
+// by scripts/pipeline/run.mjs (zero hand-typing). This file keeps ONLY human conflict resolutions,
+// decision-scoped trade-off cards, and auditable reasoning traces.
 
 package sensemaking
 
@@ -8,57 +10,8 @@ sensemaking: #SensemakingBundle & {
 	arenaId:       "arena:meta-verification"
 	recordedAt:    "2026-12-23"
 
-	claims: {
-		"claim:cpachecker.latestVersion": {
-			id: "claim:cpachecker.latestVersion", subjectId: "tool:cpachecker", field: "latestVersion", value: "4.3"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "fm-tools", snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/fm-tools.receipt.json"
-			nonClaims:   "Reflects newest SV-COMP/FM-Tools version entry, not necessarily an unaudited nightly release."
-		}
-		"claim:cpachecker.doi": {
-			id: "claim:cpachecker.doi", subjectId: "tool:cpachecker", field: "doi", value: "10.5281/zenodo.24339049"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "fm-tools", snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/fm-tools.receipt.json"
-			nonClaims:   "Zenodo DOI cited by FM-Tools YAML; archive bytes not re-downloaded or hashed here."
-		}
-		"claim:cbmc.latestVersion": {
-			id: "claim:cbmc.latestVersion", subjectId: "tool:cbmc", field: "latestVersion", value: "svcomp23"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "fm-tools", snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/fm-tools.receipt.json"
-			nonClaims:   "FM-Tools tracks SV-COMP submissions only; CBMC has newer upstream GitHub releases outside FM-Tools."
-		}
-		"claim:esbmc.latestVersion": {
-			id: "claim:esbmc.latestVersion", subjectId: "tool:esbmc", field: "latestVersion", value: "svcomp27"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "fm-tools", snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/fm-tools.receipt.json"
-			nonClaims:   "Competition snapshot tag from FM-Tools, not an audit of ESBMC soundness."
-		}
-		"claim:prism.spdxLicense": {
-			id: "claim:prism.spdxLicense", subjectId: "tool:prism", field: "spdxLicense", value: "GPL-2.0-only"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "fm-tools", snapshotRef: "515b06d46c49b0582915c49c7981111ee1163531", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/fm-tools.receipt.json"
-			nonClaims:   "SPDX identifier declared in FM-Tools YAML; LICENSE file in PRISM repo not independently read."
-		}
-		"claim:knip.latestVersion": {
-			id: "claim:knip.latestVersion", subjectId: "tool:knip", field: "latestVersion", value: "6.57.0"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "npm", snapshotRef: "npm-registry:2026-12-21:14pkgs", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/npm.receipt.json"
-			nonClaims:   "Latest published npm dist-tag at pull time; does not guarantee backwards compatibility with older configs."
-		}
-		"claim:archunit.releaseDate": {
-			id: "claim:archunit.releaseDate", subjectId: "tool:archunit", field: "releaseDate", value: "2026-12-21"
-			epistemicState: "supported", reasoningMode: "empirical", evidenceKind: "api_checked"
-			sourceId: "npm", snapshotRef: "npm-registry:2026-12-21:14pkgs", recordedAt: "2026-12-23"
-			verifierRef: "ontology/imported/npm.receipt.json"
-			nonClaims:   "Timestamp of npm dist-tag 2.6.0 publish event, not last commit date."
-		}
-	}
+	// Intentionally empty: 4A provenance lives on the Function 3 pipeline receipts (zero hand-typing).
+	claims: {}
 
 	conflicts: {
 		"conflict:cbmc-input-languages": {

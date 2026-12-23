@@ -1999,17 +1999,20 @@ export interface FourFunctionSummary {
   what: { totalTools: number; withD1ToD5: number; withPoolAndMaturity: number; coverageRatio: number };
   where: { totalSources: number; verifiedSources: number; withDoesNotCover: number; coverageRatio: number };
   how: { totalSources: number; pulledSources: number; linkedTools: number; linkRatio: number; note: string };
-  makeSense: {
-    claimsCount: number;
-    supportedClaims: number;
-    openConflicts: number;
-    resolvedConflicts: number;
-    tradeoffCards: number;
+  reconciliation4A: {
+    receiptsScanned: number;
+    autoProvenanceCount: number;
+    autoOpenConflictsCount: number;
+    toolsWithAutoProvenance: number;
+    linkedToolProvenanceRatio: number;
+  };
+  sensemaking4B: {
+    activeTradeoffCards: number;
     verifiedTradeoffs: number;
     reasoningTraces: number;
-    toolsWithClaims: number;
-    toolsWithTradeoffs: number;
-    claimCoverageRatio: number;
+    resolvedConflicts: number;
+    openManualConflicts: number;
+    note: string;
   };
 }
 

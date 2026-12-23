@@ -39,8 +39,10 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
     expect(inv.errors).toEqual([]);
     expect(inv.warnings.some((w: { kind: string }) => w.kind === 'open_conflict')).toBe(true);
     expect(inv.fourFunctions.what.totalTools).toBe(80);
-    expect(inv.fourFunctions.makeSense.openConflicts).toBe(1);
-    expect(inv.fourFunctions.makeSense.resolvedConflicts).toBe(3);
+    expect(inv.fourFunctions.reconciliation4A.receiptsScanned).toBe(2);
+    expect(inv.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(0);
+    expect(inv.fourFunctions.sensemaking4B.openManualConflicts).toBe(1);
+    expect(inv.fourFunctions.sensemaking4B.resolvedConflicts).toBe(3);
   });
 
   it('negative proof: rejects resolved conflict missing resolutionBasis / decidedBy / decidedAt', () => {
@@ -142,14 +144,21 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
 
       logs.length = 0;
       expect(await runCli(['atlas', '--four-functions'])).toBe(0);
-      const ffOut = JSON.parse(logs.join('\n')) as { fourFunctions: { what: { totalTools: number }; makeSense: { reasoningTraces: number } } };
+      const ffOut = JSON.parse(logs.join('\n')) as {
+        fourFunctions: {
+          what: { totalTools: number };
+          reconciliation4A: { autoProvenanceCount: number };
+          sensemaking4B: { reasoningTraces: number };
+        };
+      };
       expect(ffOut.fourFunctions.what.totalTools).toBe(80);
-      expect(ffOut.fourFunctions.makeSense.reasoningTraces).toBe(2);
+      expect(ffOut.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(0);
+      expect(ffOut.fourFunctions.sensemaking4B.reasoningTraces).toBe(2);
 
       writes.length = 0;
       expect(await runCli(['atlas', '--sense', '--format', 'yamlld'])).toBe(0);
       expect(writes.join('')).toContain('"@context"');
-      expect(writes.join('')).toContain('prov:Entity');
+      expect(writes.join('')).toContain('prov:Activity');
 
       expect(fs.existsSync(path.join(REPO_ROOT, 'docs/atlas/generated/sensemaking.md'))).toBe(true);
       await expect(runCli(['atlas', '--compare', 'tradeoff:missing'])).rejects.toThrow(/not found/i);
