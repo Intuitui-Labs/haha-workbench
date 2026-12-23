@@ -246,6 +246,6 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
 
   it('Layer I <-> M: keeps terminology guardrails complete across all disambiguated tokens', () => {
     const tokens = ATLAS_TERMINOLOGY_GUARDRAILS.map((g) => g.token);
-    expect(tokens).toEqual(['D1–D5', 'V0–V4+', 'L0–L3', 'M / I', 'IDP']);
+    expect(tokens).toEqual(['D1–D5', 'V0–V4+', 'L0–L3', 'E0–E3', 'M / I', 'IDP']);
   });
 });
