@@ -57,6 +57,40 @@ From `placid`'s real history (3 commits over 5 days before stalling on `2026-11-
 
 ---
 
-## 5. End-State Vision
+## 5. How the Name & Visual-Verification Loop Emerged (`2026-12-23`)
 
-Over time, **Portal (IDP)**, **Placid (SDLC)**, **Theory/Math/QCA**, and ad-hoc dashboards stop being separate bespoke apps and become **thin workbenches, modules, codecs, and views running on top of `HAHA Workbench`**.
+**HAHA = Human → Agent → Human → Agent.** It captures the actual friction-driven arc behind this repo:
+1. **Prompting alone** worked quickly, but lacked constraints and repeatability.
+2. **Adding ontologies & CLIs** gave agents exact rails, but left humans staring at opaque specs without dashboards or soul.
+3. **Decoupling standard modeling IR from swappable `VisualSkin`s** let any domain supply its own illustrated icons, palettes, and bilingual labels while keeping `src/core` and `src/export` 100% domain-free (illustrated in `examples/waste-design-demo/` using real v2 actor icons vs. an engineering blueprint skin).
+4. **Adding time, animation & anchored `oa:Annotation` comments** (`stock-flow`, bitemporal `world_changed` vs. `correction` logs, CVD-safe per-action pins) plus **dual-port verification** (`CUE` closed-world ↔ `pySHACL + rdflib` closed-shape RDF; `ArchUnitTS` ↔ `dependency-cruiser`) made the loop inspectable and falsifiable on both sides.
+
+### The Callstack / Expo Homomorphism (`analogical` — NOT an isomorphism)
+
+Mobile ecosystems such as **Expo** and **Callstack** verify apps by rendering live code inside simulators so humans and agents can inspect visual state, catch regressions, and iterate. HAHA Workbench exhibits a **structure-preserving homomorphism** with that loop:
+
+- **Preserved structure:**
+  - *Spec → Executable IR → Live rendered surface (over time) → Human/Agent inspects, annotates, compares diffs, patches → Repeat.*
+  - **Skin vs. state separation:** swappable visual themes over canonical underlying state.
+  - **ID-anchored feedback:** screen/component anchors in mobile QA correspond to `node:*` / `edge:*` W3C `oa:Annotation` anchors with verifiable patch receipts in HAHA.
+- **Dropped structure (why it is *not* an isomorphism):**
+  - Mobile simulators verify **pixel fidelity, OS native APIs, touch gestures, and frame performance** — there, the **UI is the product**.
+  - HAHA verifies **epistemic honesty, schema/graph constraints, conservation laws, and human↔agent steering** — here, the **skin is disposable** and the **model + receipts are the product**.
+  - HAHA's offline HTML stage is a deterministic IR simulator/projection, not a native device emulator.
+
+---
+
+## 6. Four Epistemic Functions & Non-Placebo Verification
+
+Every knowledge arena managed under `ontology/` (`verification-tools`, `modeling-systems`, and future domains) tracks:
+1. **What** — poly-hierarchical `D1–D5` taxonomy & facets (`ontology/arenas/`).
+2. **Where** — upstream source metaregistry with explicit `doesNotCover` (`ontology/sources/sources.cue`).
+3. **How** — retrieval/discovery adapters with receipts (`scripts/pipeline/`; *fetching known IDs ≠ discovering unknown items*).
+4. **Make Sense (`4A` + `4B`)** — mechanical field provenance & detected conflicts emitted by code (`4A`) separated from sparse, human/decision-scoped trade-offs and traces (`4B`).
+
+---
+
+## 7. End-State Vision
+
+Over time, **Portal (IDP)**, **Placid (SDLC)**, **Theory/Math/QCA**, and ad-hoc dashboards stop being separate bespoke apps and become **thin workbenches, modules, codecs, swappable skins, and views running on top of `HAHA Workbench`**.
+
