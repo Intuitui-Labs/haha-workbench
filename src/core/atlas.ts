@@ -1769,6 +1769,153 @@ export function queryVerificationTools(
   return { tools, edges };
 }
 
+// ── Arena #2 (Modeling & Simulation Systems) — Pure Zero-Dep Query Helper ──
+
+export type ModelingPurpose = 'descriptive' | 'analytical' | 'predictive' | 'prescriptive' | 'executable';
+
+export type FormalismKind =
+  | 'graphical_notation'
+  | 'textual_dsl'
+  | 'equation_based'
+  | 'discrete_event'
+  | 'agent_based'
+  | 'process_mining'
+  | 'stock_flow'
+  | 'causal_probabilistic'
+  | 'data_balance';
+
+export interface ModelingEntry {
+  id: string;
+  name: string;
+  summary: string;
+  aliases?: string[];
+  projectUrl?: string;
+  repositoryUrl?: string;
+  doi?: string;
+  d1Arena: string;
+  d2Family: string;
+  d3Paradigms: string[];
+  depth: AtlasIndexingDepth;
+  modelingPurpose: ModelingPurpose;
+  formalismKind: FormalismKind;
+  appliesLenses: string[];
+  servesDomains: string[];
+  pool: RegistryPool;
+  maturity: string;
+  spdxLicense?: string;
+  surfaces: string[];
+  runtimes: string[];
+  latestVersion?: string;
+  releaseDate?: string;
+  recordedAt: string;
+  evidenceKind: RegistryEvidenceKind;
+  sourceUrls?: string[];
+  rationaleStatus: AtlasRationaleStatus;
+  rationale?: string;
+  inclusionBasis?: string;
+  nonClaims?: string;
+  externalRefs?: Array<{
+    catalog: string;
+    externalId: string;
+    status: 'mapped' | 'imported' | 'excluded';
+    url?: string;
+    reason?: string;
+    lastCheckedAt?: string;
+  }>;
+}
+
+export interface ReverseArenaIndex {
+  byDomain: Record<string, string[]>;
+  byLens: Record<string, string[]>;
+}
+
+export interface ModelingSystemsArena {
+  schemaVersion: string;
+  d1Id: string;
+  d1Name: string;
+  recordedAt: string;
+  d2Families: Record<string, { id: string; name: string; summary: string }>;
+  d3Paradigms: Record<string, { id: string; name: string; d2Families: string[]; summary: string }>;
+  tools: Record<string, ModelingEntry>;
+  edges: VerificationToolEdge[];
+  reverseIndex?: ReverseArenaIndex;
+}
+
+export interface ModelingSystemsQuery {
+  pool?: RegistryPool;
+  d2Family?: string;
+  d3Paradigm?: string;
+  modelingPurpose?: ModelingPurpose;
+  formalismKind?: FormalismKind;
+  forDomain?: string;
+  forLens?: string;
+  maturity?: string;
+  evidenceKind?: RegistryEvidenceKind;
+  spdxLicense?: string;
+  relatedTo?: string;
+  query?: string;
+}
+
+export function queryModelingSystems(
+  arena: ModelingSystemsArena,
+  filters: ModelingSystemsQuery = {}
+): { tools: ModelingEntry[]; edges: VerificationToolEdge[] } {
+  let relatedIds: Set<string> | undefined;
+  let matchedEdges = arena.edges;
+
+  if (filters.relatedTo) {
+    const target = filters.relatedTo.trim();
+    matchedEdges = arena.edges.filter((e) => e.from === target || e.to === target);
+    relatedIds = new Set<string>([target]);
+    for (const e of matchedEdges) {
+      relatedIds.add(e.from);
+      relatedIds.add(e.to);
+    }
+  }
+
+  const q = filters.query?.trim().toLowerCase();
+  const lic = filters.spdxLicense?.trim().toLowerCase();
+
+  const tools = Object.values(arena.tools)
+    .filter((t) => {
+      if (relatedIds && !relatedIds.has(t.id)) return false;
+      if (filters.pool && t.pool !== filters.pool) return false;
+      if (filters.d2Family && t.d2Family !== filters.d2Family) return false;
+      if (filters.d3Paradigm && !t.d3Paradigms.includes(filters.d3Paradigm)) return false;
+      if (filters.modelingPurpose && t.modelingPurpose !== filters.modelingPurpose) return false;
+      if (filters.formalismKind && t.formalismKind !== filters.formalismKind) return false;
+      if (filters.forDomain && !t.servesDomains.includes(filters.forDomain)) return false;
+      if (filters.forLens && !t.appliesLenses.includes(filters.forLens)) return false;
+      if (filters.maturity && t.maturity !== filters.maturity) return false;
+      if (filters.evidenceKind && t.evidenceKind !== filters.evidenceKind) return false;
+      if (lic && !(t.spdxLicense ?? '').toLowerCase().includes(lic)) return false;
+      if (q) {
+        const hay = [
+          t.id,
+          t.name,
+          t.summary,
+          t.modelingPurpose,
+          t.formalismKind,
+          ...(t.aliases ?? []),
+          ...t.servesDomains,
+          ...t.appliesLenses,
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const visibleIds = new Set(tools.map((t) => t.id));
+  const edges = filters.relatedTo
+    ? matchedEdges
+    : arena.edges.filter((e) => visibleIds.has(e.from) && (visibleIds.has(e.to) || e.to.startsWith('tool:')));
+
+  return { tools, edges };
+}
+
 // ── Source Metaregistry ("Registry of Registries") — Pure Zero-Dep Query Helper ──
 
 export interface AuthoritySourceEdge {

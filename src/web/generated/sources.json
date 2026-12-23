@@ -1288,6 +1288,140 @@
       ],
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed"
+    },
+    "modelica-assoc": {
+      "id": "modelica-assoc",
+      "name": "Modelica Association",
+      "summary": "Non-profit consortium governing Modelica, FMI, SSP, and DCP simulation standards.",
+      "sourceKind": "standards_body",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://modelica.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-23",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "Canonical maintainer of the Modelica acausal modeling language and FMI co-simulation standard.",
+      "coversArenas": [
+        "arena:modeling-systems"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Business process BPMN, LCA databases, or formal verification benchmarks"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    "the-open-group": {
+      "id": "the-open-group",
+      "name": "The Open Group",
+      "summary": "Global standards consortium publishing ArchiMate and TOGAF enterprise architecture standards.",
+      "sourceKind": "standards_body",
+      "authorityLevel": "primary_authority",
+      "governance": "standards_consortium",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.opengroup.org/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-23",
+      "communityAcceptance": "de_jure_standard",
+      "acceptanceBasis": "Owns the ArchiMate enterprise architecture modeling specification.",
+      "coversArenas": [
+        "arena:modeling-systems"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Executable ODE/ABM simulation, MFA mass balances, or proof assistants"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    "ocel-standard": {
+      "id": "ocel-standard",
+      "name": "OCEL Standard (Object-Centric Event Log)",
+      "summary": "Community specification for object-centric process-mining event logs (OCEL 2.0).",
+      "sourceKind": "standards_body",
+      "authorityLevel": "community_curated",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.ocel-standard.org/",
+      "formats": [
+        "json",
+        "xml",
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-23",
+      "communityAcceptance": "established_niche",
+      "acceptanceBasis": "Adopted across academic and OSS process mining tools including PM4Py.",
+      "coversArenas": [
+        "arena:modeling-systems"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Simulation solvers, physical conservation equations, or theorem proving"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
+    },
+    "tuwien-stan": {
+      "id": "tuwien-stan",
+      "name": "TU Wien STAN",
+      "summary": "Official academic home of STAN (subSTance flow ANalysis) MFA software implementing ONORM S 2096.",
+      "sourceKind": "tool_registry",
+      "authorityLevel": "primary_authority",
+      "governance": "academic_jury",
+      "status": "active",
+      "accessModel": "open_free",
+      "homepageUrl": "https://www.stan2web.net/",
+      "formats": [
+        "html"
+      ],
+      "apiProtocols": [
+        "static-html"
+      ],
+      "publicationSchedule": {
+        "cadence": "periodic"
+      },
+      "recordedAt": "2026-12-23",
+      "communityAcceptance": "de_facto_anchor",
+      "acceptanceBasis": "Reference desktop freeware for Material Flow Analysis (MFA) uncertainty reconciliation.",
+      "coversArenas": [
+        "arena:modeling-systems"
+      ],
+      "coversD2Families": [],
+      "coverageClaims": [],
+      "doesNotCover": [
+        "Software architecture, BPMN, general ABM, or formal verification"
+      ],
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed"
     }
   },
   "sourceEdges": [
@@ -1443,7 +1577,7 @@
   "coverage": {
     "arenaId": "arena:meta-verification",
     "recordedAt": "2026-12-22",
-    "sourceCount": 26,
+    "sourceCount": 30,
     "toolCount": 80,
     "totalMappedTools": 43,
     "overallMappedRatio": 0.5375,

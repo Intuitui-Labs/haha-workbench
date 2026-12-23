@@ -14,13 +14,17 @@ import {
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
   queryAuthoritySources,
+  queryModelingSystems,
   querySensemaking,
   queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
   type AtlasVerificationTier,
   type ConflictStatus,
+  type FormalismKind,
   type MetaregistryData,
+  type ModelingPurpose,
+  type ModelingSystemsArena,
   type RegistryEvidenceKind,
   type RegistryPool,
   type SensemakingData,
@@ -254,6 +258,10 @@ Commands:
     const evidenceKind = getFlag(rest, '--evidence') as RegistryEvidenceKind | undefined;
     const repoAdoption = getFlag(rest, '--adoption');
     const relatedTo = getFlag(rest, '--related-to');
+    const modelingPurpose = getFlag(rest, '--purpose') as ModelingPurpose | undefined;
+    const formalismKind = getFlag(rest, '--formalism') as FormalismKind | undefined;
+    const forDomain = getFlag(rest, '--for-domain');
+    const forLens = getFlag(rest, '--for-lens');
 
     if (showGuardrails) {
       console.log(JSON.stringify({ guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
@@ -405,12 +413,62 @@ Commands:
       return 0;
     }
 
+    if (arenaId === 'modeling-systems') {
+      const repoRoot = path.resolve(import.meta.dirname, '../..');
+      if (format === 'jsonld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/modeling-systems.jsonld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'yamlld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/modeling-systems.yamlld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'md' || format === 'markdown') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/modeling-systems.md'), 'utf8'));
+        return 0;
+      }
+      const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/modelingSystems.json'), 'utf8');
+      const arena = JSON.parse(raw) as ModelingSystemsArena;
+      const result = queryModelingSystems(arena, {
+        pool,
+        d2Family,
+        d3Paradigm,
+        modelingPurpose,
+        formalismKind,
+        forDomain,
+        forLens,
+        maturity,
+        evidenceKind,
+        spdxLicense,
+        relatedTo,
+        query,
+      });
+      console.log(
+        JSON.stringify(
+          {
+            arena: arena.d1Id,
+            schemaVersion: arena.schemaVersion,
+            recordedAt: arena.recordedAt,
+            filters: { pool, d2Family, d3Paradigm, modelingPurpose, formalismKind, forDomain, forLens, maturity, evidenceKind, spdxLicense, relatedTo, query },
+            count: result.tools.length,
+            tools: result.tools,
+            edges: result.edges,
+            reverseIndex: arena.reverseIndex,
+            guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+          },
+          null,
+          2
+        )
+      );
+      return 0;
+    }
+
     if (arenaId) {
-      throw new Error(`Unknown arena "${arenaId}". Valid arenas: verification-tools`);
+      throw new Error(`Unknown arena "${arenaId}". Valid arenas: verification-tools, modeling-systems`);
     }
 
     const flagValues = new Set(
-      [arenaId, format, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, spdxLicense, maturity, evidenceKind, repoAdoption, relatedTo].filter(Boolean)
+      [arenaId, format, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, spdxLicense, maturity, evidenceKind, repoAdoption, relatedTo, modelingPurpose, formalismKind, forDomain, forLens].filter(Boolean)
     );
     const domainId = rest.find((a) => !a.startsWith('--') && !flagValues.has(a));
 

@@ -271,13 +271,19 @@ if (process.argv[1]) {
 
     let spdxLicensesChecked = 0;
     const spdxPath = DEFAULT_SPDX_PATH;
-    const arenaPath = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
-    if (fs.existsSync(spdxPath) && fs.existsSync(arenaPath)) {
+    const arenaPaths = [
+      path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'),
+      path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'),
+    ];
+    if (fs.existsSync(spdxPath)) {
       const validIds = loadSpdxIdSet(spdxPath);
-      const arenaData = JSON.parse(fs.readFileSync(arenaPath, 'utf8'));
-      const spdxRes = checkArenaSpdxLicenses(arenaData, validIds);
-      spdxLicensesChecked = spdxRes.checked;
-      allErrors.push(...spdxRes.errors);
+      for (const ap of arenaPaths) {
+        if (!fs.existsSync(ap)) continue;
+        const arenaData = JSON.parse(fs.readFileSync(ap, 'utf8'));
+        const spdxRes = checkArenaSpdxLicenses(arenaData, validIds);
+        spdxLicensesChecked += spdxRes.checked;
+        allErrors.push(...spdxRes.errors);
+      }
     }
 
     const report = {

@@ -8,7 +8,11 @@ import { checkReceiptHygiene } from './check-hygiene.mjs';
 import { extractAutoReconciliation, hashDirectorySha256, reconcileRecords } from './contract.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
-const DEFAULT_ARENA_JSON = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
+const ARENA_JSON_PATHS = {
+  'verification-tools': path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'),
+  'modeling-systems': path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'),
+};
+const DEFAULT_ARENA = 'verification-tools';
 
 const SUPPORTED_SOURCES = new Set(['fm-tools', 'npm', 'pypi', 'crates-io']);
 
@@ -33,6 +37,7 @@ function detectIsFixture(dirPath, explicitFlag) {
  *
  * @param {object} options
  * @param {string} options.source
+ * @param {string} [options.arena]
  * @param {string} [options.dir]
  * @param {boolean} [options.fetch]
  * @param {string} [options.ref]
@@ -46,12 +51,13 @@ function detectIsFixture(dirPath, explicitFlag) {
  */
 export async function runPipeline({
   source,
+  arena = DEFAULT_ARENA,
   dir,
   fetch = false,
   ref = 'main',
   outDir,
   isFixture,
-  arenaPath = DEFAULT_ARENA_JSON,
+  arenaPath,
   lastPulledAt = todayUtcIso(),
   snapshotRef,
   sourceModifiedAt,
@@ -60,8 +66,12 @@ export async function runPipeline({
   if (!SUPPORTED_SOURCES.has(source)) {
     throw new Error(`Unsupported pipeline source "${source}". Currently implemented: ${[...SUPPORTED_SOURCES].join(', ')}.`);
   }
+  const resolvedArenaPath = arenaPath ?? ARENA_JSON_PATHS[arena];
+  if (!resolvedArenaPath) {
+    throw new Error(`Unknown arena "${arena}". Valid arenas: ${Object.keys(ARENA_JSON_PATHS).join(', ')}.`);
+  }
 
-  const arenaData = JSON.parse(fs.readFileSync(path.resolve(arenaPath), 'utf8'));
+  const arenaData = JSON.parse(fs.readFileSync(path.resolve(resolvedArenaPath), 'utf8'));
 
   let dataDir;
   let resolvedSnapshotRef = snapshotRef;
@@ -69,7 +79,8 @@ export async function runPipeline({
   let resolvedIsFixture = false;
 
   if (fetch) {
-    const destDir = path.join(REPO_ROOT, '.tmp', 'source-snapshots', source);
+    const cacheKey = arena === DEFAULT_ARENA ? source : `${arena}-${source}`;
+    const destDir = path.join(REPO_ROOT, '.tmp', 'source-snapshots', cacheKey);
     let fetched;
     if (source === 'fm-tools') fetched = await fetchFmToolsSnapshot(destDir, ref);
     else if (source === 'npm') fetched = await fetchNpmSnapshot(destDir, arenaData);
@@ -155,11 +166,12 @@ export async function runPipeline({
   if (outDir) {
     const targetDir = path.resolve(outDir);
     fs.mkdirSync(targetDir, { recursive: true });
-    receiptPath = path.join(targetDir, `${source}.receipt.json`);
+    const filePrefix = arena === DEFAULT_ARENA ? source : `${arena}.${source}`;
+    receiptPath = path.join(targetDir, `${filePrefix}.receipt.json`);
     fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, 'utf8');
 
     if (!resolvedIsFixture) {
-      normalizedPath = path.join(targetDir, `${source}.normalized.json`);
+      normalizedPath = path.join(targetDir, `${filePrefix}.normalized.json`);
       const normalizedPayload = {
         schemaVersion: '0.1.0',
         sourceId: source,
@@ -188,21 +200,22 @@ if (process.argv[1]) {
   if (import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
     const args = process.argv.slice(2);
     const source = getFlag(args, '--source');
+    const arena = getFlag(args, '--arena') ?? DEFAULT_ARENA;
     const dir = getFlag(args, '--dir');
     const fetch = args.includes('--fetch');
     const ref = getFlag(args, '--ref') ?? 'main';
     const outDir = getFlag(args, '--out');
-    const arenaPath = getFlag(args, '--arena-json') ?? DEFAULT_ARENA_JSON;
+    const arenaPath = getFlag(args, '--arena-json');
     const isFixture = args.includes('--is-fixture') ? true : undefined;
 
     if (!source) {
       console.error(
-        'Usage: node ./scripts/pipeline/run.mjs --source fm-tools (--dir <path> | --fetch [--ref <sha>]) [--out <dir>] [--is-fixture]'
+        'Usage: node ./scripts/pipeline/run.mjs --source <fm-tools|npm|pypi|crates-io> [--arena <verification-tools|modeling-systems>] (--dir <path> | --fetch [--ref <sha>]) [--out <dir>] [--is-fixture]'
       );
       process.exit(1);
     }
 
-    const result = await runPipeline({ source, dir, fetch, ref, outDir, arenaPath, isFixture });
+    const result = await runPipeline({ source, arena, dir, fetch, ref, outDir, arenaPath, isFixture });
     const r = result.receipt;
     console.log(
       JSON.stringify(

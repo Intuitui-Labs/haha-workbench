@@ -266,7 +266,7 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
       expect(report.ok).toBe(true);
       expect(report.errorCount).toBe(0);
       expect(report.receiptsChecked).toBe(1);
-      expect(report.sourcesChecked).toBe(26);
+      expect(report.sourcesChecked).toBe(30);
     } finally {
       fs.rmSync(tmpDir, { recursive: true, force: true });
     }

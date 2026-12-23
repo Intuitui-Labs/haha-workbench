@@ -8,9 +8,9 @@
 | Function | Layer | Live Metric | Honest Note |
 | :--- | :--- | :--- | :--- |
 | **1. What** *(ontology)* | `ontology/arenas/` | 80/80 (100.0%) `D1–D5` + pool/maturity | Schema complete |
-| **2. Where** *(sources)* | `ontology/sources/` | 18/26 verified · 26/26 declare `doesNotCover` | Unverified seeds marked explicitly |
-| **3. How** *(pipeline)* | `scripts/pipeline/` | 5/26 pulled · 43/80 (53.8%) linked | Fetching declared externalRefs differs from discovering unknown tools/sources. |
-| **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 162 auto-provenance · 30 auto-detected conflicts · 31/43 linked tools (72.1%) | Emitted automatically by pipeline code (0 human typing) |
+| **2. Where** *(sources)* | `ontology/sources/` | 18/30 verified · 30/30 declare `doesNotCover` | Unverified seeds marked explicitly |
+| **3. How** *(pipeline)* | `scripts/pipeline/` | 5/30 pulled · 43/80 (53.8%) linked | Fetching declared externalRefs differs from discovering unknown tools/sources. |
+| **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 163 auto-provenance · 29 auto-detected conflicts · 31/43 linked tools (72.1%) | Emitted automatically by pipeline code (0 human typing) |
 | **4B. Make Sense** *(decision)* | `ontology/sensemaking/` | 3 trade-offs (2 verified) · 2 traces · 0 open / 5 resolved | Sparse by design — decision-driven records, never scored as X/N catalog entries. |
 
 ## 2. Conflict Resolutions & Open Disagreements (4B)
@@ -55,10 +55,10 @@
 - **Non-claims:** Does not automatically detect whether a flagged fork should become a standalone tool:* entry or a variant_of edge.
 
 ### `trace:four-function-split` — Does separating Layer 4 (sensemaking) from Layers 1-3 catch defects missed by entry-level prose?
-- **Mode:** `dialectical` · **State:** `unknown` · **Verifier:** `node ./scripts/sensemaking/check-sensemaking.mjs`
-- **Falsifier:** Refuted if check-sensemaking.mjs and Layer 4 records catch zero real contradictions, open conflicts, or ungrounded claims beyond registry.cue across two arenas.
-- **Conclusion:** Implemented minimal 4-record Layer 4 schema (ontology/sensemaking/) seeded strictly with live session findings; Alloy 6 relational port deferred until justified.
-- **Non-claims:** Hypothesis H2 is only partially tested on 1 arena (verification-tools); remains unknown until tested across a second arena.
+- **Mode:** `dialectical` · **State:** `supported` · **Verifier:** `node ./scripts/sensemaking/check-sensemaking.mjs`
+- **Falsifier:** Refuted if check-sensemaking.mjs and 4A/4B records catch zero real contradictions, open conflicts, or ungrounded claims beyond registry.cue across two arenas.
+- **Conclusion:** H2 supported across 2 arenas: meta/registry.cue generalized unchanged; 4A auto-emission caught 17 concrete Arena #2 conflicts on first pull. Multi-arena onboarding still surfaced 4 single-arena assumptions we had to patch (CUE 1-pkg-per-dir, hardcoded Arena #1 paths in compiler/CLI/MCP/pipeline, and unscoped receipt aggregation in check-sensemaking.mjs).
+- **Non-claims:** Does not evaluate Alloy 6 relational proofs (deferred) or verify whether 4B trade-off cards generalize equally well to Arena #2 (none authored yet).
 
 > *Mechanical 4A field-level provenance and auto-detected disagreements live directly inside `ontology/imported/*.receipt.json` (zero hand-typing).*
 

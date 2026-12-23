@@ -7,6 +7,7 @@ import { stringify as stringifyYaml } from 'yaml';
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const ONTOLOGY_DIR = path.join(REPO_ROOT, 'ontology');
 const ARENA_FILE = './arenas/verification-tools.cue';
+const MODELING_ARENA_FILE = './arenas/modeling-systems';
 
 function findCueBinary() {
   const candidates = [
@@ -196,6 +197,197 @@ function renderMarkdown(arena) {
   lines.push('| :--- | :---: | :--- | :--- |');
   for (const e of arena.edges) {
     lines.push(`| \`${e.from}\` | \`${e.type}\` | \`${e.to}\` | ${escapeMd(e.rationale ?? '')} |`);
+  }
+  lines.push('');
+  return lines.join('\n');
+}
+
+function buildReverseArenaIndex(arena) {
+  const byDomain = {};
+  const byLens = {};
+  for (const entry of Object.values(arena.tools ?? {})) {
+    for (const dom of entry.servesDomains ?? []) {
+      byDomain[dom] = byDomain[dom] ?? [];
+      if (!byDomain[dom].includes(entry.id)) byDomain[dom].push(entry.id);
+    }
+    for (const lens of entry.appliesLenses ?? []) {
+      byLens[lens] = byLens[lens] ?? [];
+      if (!byLens[lens].includes(entry.id)) byLens[lens].push(entry.id);
+    }
+  }
+  const sortRecord = (rec) => {
+    const out = {};
+    for (const k of Object.keys(rec).sort()) {
+      out[k] = rec[k].slice().sort();
+    }
+    return out;
+  };
+  return { byDomain: sortRecord(byDomain), byLens: sortRecord(byLens) };
+}
+
+function buildModelingJsonLd(arena) {
+  const context = {
+    '@vocab': 'https://intuituilabs.dev/haha/vocab#',
+    schema: 'https://schema.org/',
+    codemeta: 'https://codemeta.github.io/terms/',
+    skos: 'http://www.w3.org/2004/02/skos/core#',
+    spdx: 'http://spdx.org/rdf/terms#',
+    haha: 'https://intuituilabs.dev/haha/arena/modeling-systems#',
+    vt: 'https://intuituilabs.dev/haha/arena/verification-tools#',
+    atlas: 'https://intuituilabs.dev/haha/atlas#',
+    id: '@id',
+    type: '@type',
+    name: 'schema:name',
+    summary: 'schema:description',
+    aliases: 'skos:altLabel',
+    projectUrl: { '@id': 'schema:url', '@type': '@id' },
+    repositoryUrl: { '@id': 'codemeta:codeRepository', '@type': '@id' },
+    spdxLicense: 'spdx:licenseDeclared',
+    latestVersion: 'schema:softwareVersion',
+    releaseDate: 'schema:dateModified',
+    recordedAt: 'schema:dateCreated',
+    d2Family: { '@id': 'haha:d2Family', '@type': '@id' },
+    d3Paradigms: { '@id': 'skos:broader', '@type': '@id', '@container': '@set' },
+    appliesLenses: { '@id': 'haha:appliesLens', '@type': '@id', '@container': '@set' },
+    servesDomains: { '@id': 'haha:servesDomain', '@type': '@id', '@container': '@set' },
+    sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
+    doi: 'schema:identifier',
+  };
+
+  const iriFor = (id) => {
+    if (id.startsWith('tool:')) return `vt:${id}`;
+    if (id.startsWith('dom:') || id.startsWith('lens:')) return `atlas:${id}`;
+    return `haha:${id}`;
+  };
+
+  const graph = [];
+  for (const fam of Object.values(arena.d2Families)) {
+    graph.push({
+      '@id': `haha:${fam.id}`,
+      '@type': 'skos:Concept',
+      name: fam.name,
+      summary: fam.summary,
+      'skos:topConceptOf': 'haha:modeling-systems',
+    });
+  }
+  for (const p of Object.values(arena.d3Paradigms)) {
+    graph.push({
+      '@id': `haha:${p.id}`,
+      '@type': 'skos:Concept',
+      name: p.name,
+      summary: p.summary,
+      'skos:broader': p.d2Families.map((d) => `haha:${d}`),
+    });
+  }
+
+  const edgesByFrom = new Map();
+  for (const e of arena.edges) {
+    const list = edgesByFrom.get(e.from) ?? [];
+    list.push(e);
+    edgesByFrom.set(e.from, list);
+  }
+
+  for (const key of Object.keys(arena.tools).sort()) {
+    const t = arena.tools[key];
+    const node = {
+      '@id': `haha:${t.id}`,
+      '@type': 'schema:SoftwareApplication',
+      name: t.name,
+      summary: t.summary,
+      ...(t.aliases?.length ? { aliases: t.aliases } : {}),
+      ...(t.projectUrl ? { projectUrl: t.projectUrl } : {}),
+      ...(t.repositoryUrl ? { repositoryUrl: t.repositoryUrl } : {}),
+      ...(t.doi ? { doi: t.doi } : {}),
+      ...(t.spdxLicense ? { spdxLicense: t.spdxLicense } : {}),
+      ...(t.latestVersion ? { latestVersion: t.latestVersion } : {}),
+      ...(t.releaseDate ? { releaseDate: t.releaseDate } : {}),
+      recordedAt: t.recordedAt,
+      depth: t.depth,
+      d2Family: `haha:${t.d2Family}`,
+      d3Paradigms: t.d3Paradigms.map((p) => `haha:${p}`),
+      modelingPurpose: t.modelingPurpose,
+      formalismKind: t.formalismKind,
+      appliesLenses: t.appliesLenses.map((l) => iriFor(l)),
+      servesDomains: t.servesDomains.map((d) => iriFor(d)),
+      pool: t.pool,
+      maturity: t.maturity,
+      evidenceKind: t.evidenceKind,
+      rationaleStatus: t.rationaleStatus,
+      surfaces: t.surfaces,
+      runtimes: t.runtimes,
+      ...(t.sourceUrls?.length ? { sourceUrls: t.sourceUrls } : {}),
+      ...(t.nonClaims ? { nonClaims: t.nonClaims } : {}),
+      ...(t.externalRefs?.length ? { externalRefs: t.externalRefs } : {}),
+    };
+    for (const edge of edgesByFrom.get(t.id) ?? []) {
+      const pred = `haha:${edge.type}`;
+      node[pred] = node[pred] ?? [];
+      node[pred].push({ '@id': iriFor(edge.to), ...(edge.rationale ? { rationale: edge.rationale } : {}) });
+    }
+    graph.push(node);
+  }
+
+  return { '@context': context, '@graph': graph };
+}
+
+function renderModelingMarkdown(arena, reverseIndex) {
+  const entries = Object.values(arena.tools).sort((a, b) => a.id.localeCompare(b.id));
+  const counts = {
+    total: entries.length,
+    core: entries.filter((t) => t.pool === 'core').length,
+    newcomers: entries.filter((t) => t.pool === 'newcomers').length,
+    archived: entries.filter((t) => t.pool === 'archived').length,
+    verified: entries.filter((t) => t.rationaleStatus === 'verified').length,
+    primary: entries.filter((t) => t.evidenceKind === 'primary_source_read' || t.evidenceKind === 'api_checked').length,
+    seed: entries.filter((t) => t.evidenceKind === 'unverified_seed').length,
+  };
+
+  const lines = [
+    '<!-- AUTO-GENERATED by scripts/build-atlas-projections.mjs from ontology/arenas/modeling-systems/modeling-systems.cue — DO NOT HAND-EDIT -->',
+    '',
+    `# ${arena.d1Name} *(Generated Arena #2 Registry View)*`,
+    '',
+    `> **Snapshot:** \`${arena.recordedAt}\` · **Schema:** \`v${arena.schemaVersion}\` · **Total:** \`${counts.total}\` entries (\`${counts.core}\` core · \`${counts.newcomers}\` newcomers · \`${counts.archived}\` archived)`,
+    `> **Evidence honesty (G4):** \`${counts.verified}\` verified (\`${counts.primary}\` primary/API) · \`${counts.seed}\` unverified_seed`,
+    '',
+    '## Reverse View — By Application Domain (`dom:*` × Formalism)',
+    '',
+    '> *Auto-compiled from `servesDomains[]` — zero duplicated arrows.*',
+    '',
+    '| Application Domain | Count | Entries |',
+    '| :--- | :---: | :--- |',
+  ];
+
+  for (const dom of Object.keys(reverseIndex.byDomain).sort()) {
+    const ids = reverseIndex.byDomain[dom];
+    lines.push(`| \`${dom}\` | ${ids.length} | ${ids.map((id) => `\`${id}\``).join(', ')} |`);
+  }
+
+  lines.push('', '## Reverse View — By Discipline Lens (`lens:*` × Formalism)', '', '| Discipline Lens | Count | Entries |', '| :--- | :---: | :--- |');
+  for (const lens of Object.keys(reverseIndex.byLens).sort()) {
+    const ids = reverseIndex.byLens[lens];
+    lines.push(`| \`${lens}\` | ${ids.length} | ${ids.map((id) => `\`${id}\``).join(', ')} |`);
+  }
+
+  for (const famId of Object.keys(arena.d2Families).sort()) {
+    const fam = arena.d2Families[famId];
+    const famEntries = entries.filter((t) => t.d2Family === famId);
+    lines.push('', `## ${fam.id} — ${fam.name} *(${famEntries.length})*`, '');
+    lines.push('| ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |');
+    lines.push('| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |');
+    for (const t of famEntries) {
+      lines.push(
+        `| \`${t.id}\` | **${escapeMd(t.name)}** | \`${t.modelingPurpose}\` | \`${t.formalismKind}\` | \`${t.spdxLicense ?? 'spec-only'}\` | \`${t.evidenceKind}\` | ${t.servesDomains.map((d) => `\`${d}\``).join(', ')} | ${t.appliesLenses.map((l) => `\`${l}\``).join(', ')} |`
+      );
+    }
+  }
+
+  lines.push('', '## Intra-Arena & Cross-Arena Bridge Edges', '');
+  lines.push('| From | Relation | To | Scope | Rationale |');
+  lines.push('| :--- | :---: | :--- | :---: | :--- |');
+  for (const e of arena.edges) {
+    const scope = e.to.startsWith('tool:') ? 'cross-arena → #1' : 'intra-arena';
+    lines.push(`| \`${e.from}\` | \`${e.type}\` | \`${e.to}\` | ${scope} | ${escapeMd(e.rationale ?? '')} |`);
   }
   lines.push('');
   return lines.join('\n');
@@ -558,6 +750,25 @@ async function main() {
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/verification-tools.jsonld'), jsonLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/verification-tools.yamlld'), yamlLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/verification-tools.md'), mdOut);
+
+  // Arena #2 projections (with auto-computed reverse index byDomain / byLens)
+  const modelingArena = JSON.parse(
+    execFileSync(cueBin, ['export', MODELING_ARENA_FILE, '-e', 'arena'], {
+      cwd: ONTOLOGY_DIR,
+      encoding: 'utf8',
+    })
+  );
+  const reverseIndex = buildReverseArenaIndex(modelingArena);
+  const modelingJsonOut = `${JSON.stringify({ ...modelingArena, reverseIndex }, null, 2)}\n`;
+  const modelingJsonLd = buildModelingJsonLd(modelingArena);
+  const modelingJsonLdOut = `${JSON.stringify(modelingJsonLd, null, 2)}\n`;
+  const modelingYamlLdOut = `# AUTO-GENERATED YAML-LD 1.0 projection from ontology/arenas/modeling-systems/modeling-systems.cue — DO NOT HAND-EDIT\n${stringifyYaml(modelingJsonLd, { lineWidth: 120 })}`;
+  const modelingMdOut = renderModelingMarkdown(modelingArena, reverseIndex);
+
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'), modelingJsonOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/modeling-systems.jsonld'), modelingJsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/modeling-systems.yamlld'), modelingYamlLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/modeling-systems.md'), modelingMdOut);
 
   // Source Metaregistry + Coverage-Gap Matrix projections
   const coverage = computeCoverageReport(metaReg, arena);

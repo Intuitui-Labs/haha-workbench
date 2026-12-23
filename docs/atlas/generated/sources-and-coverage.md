@@ -2,7 +2,7 @@
 
 # Source Metaregistry & Computed Coverage-Gap Matrix
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `26` (`18` verified primary · `8` unverified_seed)
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `30` (`18` verified primary · `12` unverified_seed)
 > **Arena #1 External Linkage:** `43/80` tools (`53.8%`) carry an `externalRefs` link to a registered source.
 
 ## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*
@@ -21,7 +21,9 @@
 | `github` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `gitlab` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `iso` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `paywalled_spec` | 1947 | periodic | — | *(not pulled)* | `unverified_seed` |
+| `modelica-assoc` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
 | `npm` | `package_registry` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-22 | 2026-12-23 | `api_checked` |
+| `ocel-standard` | `standards_body` | `community_curated` | `academic_jury` | `established_niche` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
 | `omg` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
 | `pypi` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-18 | 2026-12-23 | `api_checked` |
 | `qcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2019 | periodic | — | *(not pulled)* | `primary_source_read` |
@@ -32,6 +34,8 @@
 | `sv-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2012 | annual · SV-COMP 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
 | `termcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2004 | annual | — | *(not pulled)* | `primary_source_read` |
 | `test-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2019 | annual · Test-Comp 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
+| `the-open-group` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
+| `tuwien-stan` | `tool_registry` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
 | `verifythis` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2011 | annual | — | *(not pulled)* | `primary_source_read` |
 | `w3c` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | 1994 | continuous · DCAT 3 (2024-01-18) / YAML-LD 1.0 WD (2026-11-29) | 2026-11-29 | *(not pulled)* | `primary_source_read` |
 | `wikidata` | `metaregistry` | `aggregator` | `community_open` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |

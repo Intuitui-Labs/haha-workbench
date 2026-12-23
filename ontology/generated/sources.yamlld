@@ -506,6 +506,33 @@
     rationaleStatus: unverified_seed
     haha:complemented_by:
       - "@id": haha:omg
+  - "@id": haha:modelica-assoc
+    "@type": dcat:Catalog
+    name: Modelica Association
+    summary: Non-profit consortium governing Modelica, FMI, SSP, and DCP simulation standards.
+    sourceKind: standards_body
+    authorityLevel: primary_authority
+    governance: standards_consortium
+    status: active
+    accessModel: open_free
+    homepageUrl: https://modelica.org/
+    formats:
+      - html
+    apiProtocols:
+      - static-html
+    publicationSchedule:
+      cadence: periodic
+    recordedAt: 2026-12-23
+    communityAcceptance: de_jure_standard
+    acceptanceBasis: Canonical maintainer of the Modelica acausal modeling language and FMI co-simulation standard.
+    coversArenas:
+      - arena:modeling-systems
+    coversD2Families: []
+    coverageClaims: []
+    doesNotCover:
+      - Business process BPMN, LCA databases, or formal verification benchmarks
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
   - "@id": haha:npm
     "@type": dcat:DataService
     name: npm Registry
@@ -556,6 +583,35 @@
     haha:distinguished_from:
       - "@id": haha:fm-tools
         rationale: Package distribution metadata (versions/deps) vs formal verification capability metadata.
+  - "@id": haha:ocel-standard
+    "@type": dcat:Catalog
+    name: OCEL Standard (Object-Centric Event Log)
+    summary: Community specification for object-centric process-mining event logs (OCEL 2.0).
+    sourceKind: standards_body
+    authorityLevel: community_curated
+    governance: academic_jury
+    status: active
+    accessModel: open_free
+    homepageUrl: https://www.ocel-standard.org/
+    formats:
+      - json
+      - xml
+      - html
+    apiProtocols:
+      - static-html
+    publicationSchedule:
+      cadence: periodic
+    recordedAt: 2026-12-23
+    communityAcceptance: established_niche
+    acceptanceBasis: Adopted across academic and OSS process mining tools including PM4Py.
+    coversArenas:
+      - arena:modeling-systems
+    coversD2Families: []
+    coverageClaims: []
+    doesNotCover:
+      - Simulation solvers, physical conservation equations, or theorem proving
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
   - "@id": haha:omg
     "@type": dcat:Catalog
     name: OMG (Object Management Group)
@@ -972,6 +1028,60 @@
       - https://www.sosy-lab.org/research/pub/2019-TACAS.TOOLympics_2019_An_Overview_of_Competitions_in_Formal_Methods.pdf
       - https://fm-tools.sosy-lab.org/competitions.html
     nonClaims: Does not cover web/API fuzzing (Schemathesis) or PBT.
+  - "@id": haha:the-open-group
+    "@type": dcat:Catalog
+    name: The Open Group
+    summary: Global standards consortium publishing ArchiMate and TOGAF enterprise architecture standards.
+    sourceKind: standards_body
+    authorityLevel: primary_authority
+    governance: standards_consortium
+    status: active
+    accessModel: open_free
+    homepageUrl: https://www.opengroup.org/
+    formats:
+      - html
+    apiProtocols:
+      - static-html
+    publicationSchedule:
+      cadence: periodic
+    recordedAt: 2026-12-23
+    communityAcceptance: de_jure_standard
+    acceptanceBasis: Owns the ArchiMate enterprise architecture modeling specification.
+    coversArenas:
+      - arena:modeling-systems
+    coversD2Families: []
+    coverageClaims: []
+    doesNotCover:
+      - Executable ODE/ABM simulation, MFA mass balances, or proof assistants
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+  - "@id": haha:tuwien-stan
+    "@type": dcat:Catalog
+    name: TU Wien STAN
+    summary: Official academic home of STAN (subSTance flow ANalysis) MFA software implementing ONORM S 2096.
+    sourceKind: tool_registry
+    authorityLevel: primary_authority
+    governance: academic_jury
+    status: active
+    accessModel: open_free
+    homepageUrl: https://www.stan2web.net/
+    formats:
+      - html
+    apiProtocols:
+      - static-html
+    publicationSchedule:
+      cadence: periodic
+    recordedAt: 2026-12-23
+    communityAcceptance: de_facto_anchor
+    acceptanceBasis: Reference desktop freeware for Material Flow Analysis (MFA) uncertainty reconciliation.
+    coversArenas:
+      - arena:modeling-systems
+    coversD2Families: []
+    coverageClaims: []
+    doesNotCover:
+      - Software architecture, BPMN, general ABM, or formal verification
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
   - "@id": haha:verifythis
     "@type": dcat:Catalog
     name: VerifyThis

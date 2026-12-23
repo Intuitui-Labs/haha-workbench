@@ -133,8 +133,9 @@ export function computeFourFunctionSummary({ sensemaking, arena, metaReg, receip
   const linkedTools = tools.filter((t) => Array.isArray(t.externalRefs) && t.externalRefs.some((r) => r.status !== 'excluded')).length;
 
   const toolIdSet = new Set(tools.map((t) => t.id));
-  const autoProvAll = receipts.flatMap((r) => r.autoProvenance ?? []);
-  const autoConflictsAll = receipts.flatMap((r) => r.openConflicts ?? []);
+  const arenaReceipts = arena?.d1Id ? receipts.filter((r) => !r.arenaId || r.arenaId === arena.d1Id) : receipts;
+  const autoProvAll = arenaReceipts.flatMap((r) => r.autoProvenance ?? []);
+  const autoConflictsAll = arenaReceipts.flatMap((r) => r.openConflicts ?? []);
   const toolsWithAutoProvenance = new Set(autoProvAll.map((p) => p.subjectId).filter((id) => toolIdSet.has(id))).size;
 
   const openManualConflicts = conflicts.filter((c) => c.status === 'open').length;
@@ -166,7 +167,7 @@ export function computeFourFunctionSummary({ sensemaking, arena, metaReg, receip
       note: 'Fetching declared externalRefs differs from discovering unknown tools/sources.',
     },
     reconciliation4A: {
-      receiptsScanned: receipts.length,
+      receiptsScanned: arenaReceipts.length,
       autoProvenanceCount: autoProvAll.length,
       autoOpenConflictsCount: autoConflictsAll.length,
       toolsWithAutoProvenance,

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "pypi",
+  "snapshotRef": "pypi:2026-12-21:12pkgs",
+  "snapshotSha256": "b486347a4d5fb4a1a7e3ac334eb76c57362b3d3b9760503ca6a07cee4e21d4b0",
+  "sourceModifiedAt": "2026-12-21",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 12,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "Mesa",
+      "name": "Mesa",
+      "spdxLicense": "Apache 2.0",
+      "inputLanguages": [],
+      "latestVersion": "3.5.5",
+      "releaseDate": "2026-12-21",
+      "repositoryUrl": "https://github.com/mesa/mesa",
+      "projectUrl": "https://github.com/mesa/mesa"
+    },
+    {
+      "externalId": "brightway25",
+      "name": "brightway25",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [],
+      "latestVersion": "1.1.1",
+      "releaseDate": "2025-11-27",
+      "repositoryUrl": "https://github.com/brightway-lca/brightway25",
+      "projectUrl": "https://github.com/brightway-lca/brightway25"
+    },
+    {
+      "externalId": "bw2calc",
+      "name": "bw2calc",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [],
+      "latestVersion": "4.2.0",
+      "releaseDate": "2026-11-30",
+      "repositoryUrl": "https://github.com/brightway-lca/brightway2-calc",
+      "projectUrl": "https://github.com/brightway-lca/brightway2-calc"
+    },
+    {
+      "externalId": "dowhy",
+      "name": "dowhy",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "0.14",
+      "releaseDate": "2025-11-08",
+      "repositoryUrl": "https://github.com/py-why/dowhy",
+      "projectUrl": "https://py-why.github.io/dowhy"
+    },
+    {
+      "externalId": "networkx",
+      "name": "networkx",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [],
+      "latestVersion": "3.7",
+      "releaseDate": "2026-09-21",
+      "repositoryUrl": "https://github.com/networkx/networkx",
+      "projectUrl": "https://networkx.org/documentation/stable/"
+    },
+    {
+      "externalId": "pgmpy",
+      "name": "pgmpy",
+      "spdxLicense": "The MIT License (MIT)",
+      "inputLanguages": [],
+      "latestVersion": "1.1.2",
+      "releaseDate": "2026-04-30",
+      "repositoryUrl": "https://github.com/pgmpy/pgmpy",
+      "projectUrl": "https://www.pgmpy.org"
+    },
+    {
+      "externalId": "pm4py",
+      "name": "pm4py",
+      "spdxLicense": "AGPL-3.0-or-later",
+      "inputLanguages": [],
+      "latestVersion": "2.7.23.18",
+      "releaseDate": "2026-12-21",
+      "repositoryUrl": "https://github.com/process-intelligence-solutions/pm4py",
+      "projectUrl": "https://processintelligence.solutions/pm4py/"
+    },
+    {
+      "externalId": "pymc",
+      "name": "pymc",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "6.5.1",
+      "releaseDate": "2026-12-19",
+      "repositoryUrl": "http://github.com/pymc-devs/pymc"
+    },
+    {
+      "externalId": "pysd",
+      "name": "pysd",
+      "spdxLicense": "LICENSE",
+      "inputLanguages": [],
+      "latestVersion": "3.15.0",
+      "releaseDate": "2026-12-02",
+      "projectUrl": "https://github.com/SDXorg/pysd"
+    },
+    {
+      "externalId": "salabim",
+      "name": "salabim",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [],
+      "latestVersion": "26.0.9",
+      "releaseDate": "2026-11-03",
+      "repositoryUrl": "https://github.com/salabim/salabim",
+      "projectUrl": "https://salabim.org"
+    },
+    {
+      "externalId": "scipy",
+      "name": "scipy",
+      "spdxLicense": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.",
+      "inputLanguages": [],
+      "latestVersion": "1.18.1",
+      "releaseDate": "2026-08-21",
+      "repositoryUrl": "https://github.com/scipy/scipy",
+      "projectUrl": "https://docs.scipy.org/doc/scipy/"
+    },
+    {
+      "externalId": "simpy",
+      "name": "simpy",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "4.1.2",
+      "releaseDate": "2026-05-24",
+      "repositoryUrl": "https://gitlab.com/team-simpy/simpy/",
+      "projectUrl": "https://simpy.readthedocs.io"
+    }
+  ]
+}

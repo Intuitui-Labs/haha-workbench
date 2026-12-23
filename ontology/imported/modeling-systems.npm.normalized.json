@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "npm",
+  "snapshotRef": "npm-registry:2026-12-16:2pkgs",
+  "snapshotSha256": "5b1e220fe3cc4d4d9e571bf08673fe9c42d1d8f49a01e1de2739ccf71d426afa",
+  "sourceModifiedAt": "2026-12-16",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 2,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "bpmn-js",
+      "name": "bpmn-js",
+      "spdxLicense": "SEE LICENSE IN LICENSE",
+      "inputLanguages": [],
+      "latestVersion": "18.33.1",
+      "releaseDate": "2026-11-20",
+      "repositoryUrl": "https://github.com/bpmn-io/bpmn-js",
+      "projectUrl": "https://github.com/bpmn-io/bpmn-js#readme"
+    },
+    {
+      "externalId": "mermaid",
+      "name": "mermaid",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "13.0.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/mermaid-js/mermaid"
+    }
+  ]
+}

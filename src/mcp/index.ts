@@ -16,13 +16,17 @@ import {
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
   queryAuthoritySources,
+  queryModelingSystems,
   querySensemaking,
   queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
   type AtlasVerificationTier,
   type ConflictStatus,
+  type FormalismKind,
   type MetaregistryData,
+  type ModelingPurpose,
+  type ModelingSystemsArena,
   type RegistryEvidenceKind,
   type RegistryPool,
   type SensemakingData,
@@ -186,10 +190,10 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
   server.registerTool(
     'haha_atlas_lookup',
     {
-      description: 'Look up HAHA Reference Atlas domains, Arena #1 verification-tools registry (pool: core|newcomers|archived, evidenceKind G4 gate), Source Metaregistry (DCAT 3 / re3data / FAIRsharing), computed D2/D3 coverage-gap matrix, and terminology guardrails (D1-D5, V0-V4+, L0-L3, E0-E3, M/I, IDP).',
+      description: 'Look up HAHA Reference Atlas domains, Arena #1 verification-tools, Arena #2 modeling-systems (reverse views via forDomain/forLens), Source Metaregistry (DCAT 3 / re3data / FAIRsharing), computed D2/D3 coverage-gap matrix, and terminology guardrails (D1-D5, V0-V4+, L0-L3, E0-E3, M/I, IDP).',
       inputSchema: z.object({
         mode: z.enum(['domains', 'arena', 'sources', 'coverage']).optional(),
-        arena: z.enum(['verification-tools']).optional(),
+        arena: z.enum(['verification-tools', 'modeling-systems']).optional(),
         domainId: z.string().optional(),
         workbenchId: z.string().optional(),
         query: z.string().optional(),
@@ -197,6 +201,10 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
         verificationTier: z.enum(['V0', 'V1', 'V2', 'V3', 'V4', 'V4+']).optional(),
         d2Family: z.string().optional(),
         d3Paradigm: z.string().optional(),
+        modelingPurpose: z.enum(['descriptive', 'analytical', 'predictive', 'prescriptive', 'executable']).optional(),
+        formalismKind: z.string().optional(),
+        forDomain: z.string().optional(),
+        forLens: z.string().optional(),
         spdxLicense: z.string().optional(),
         maturity: z.string().optional(),
         evidenceKind: z.enum(['api_checked', 'primary_source_read', 'secondary_only', 'unverified_seed']).optional(),
@@ -209,7 +217,7 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
         format: z.enum(['json', 'markdown', 'jsonld', 'yamlld']).default('json'),
       }),
     },
-    async ({ mode, arena: arenaId, domainId, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, spdxLicense, maturity, evidenceKind, repoAdoption, sourceKind, cadence, communityAcceptance, coversD2, relatedTo, format }) => {
+    async ({ mode, arena: arenaId, domainId, workbenchId, query, pool, verificationTier, d2Family, d3Paradigm, modelingPurpose, formalismKind, forDomain, forLens, spdxLicense, maturity, evidenceKind, repoAdoption, sourceKind, cadence, communityAcceptance, coversD2, relatedTo, format }) => {
       if (mode === 'sources' || mode === 'coverage') {
         const repoRoot = path.resolve(import.meta.dirname, '../..');
         if (format === 'jsonld') {
@@ -244,6 +252,47 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
           sources: result.sources,
           edges: result.edges,
           knownUncoveredGaps: metaReg.knownUncoveredGaps,
+          guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
+        });
+      }
+      if (arenaId === 'modeling-systems') {
+        const repoRoot = path.resolve(import.meta.dirname, '../..');
+        if (format === 'jsonld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/modeling-systems.jsonld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'yamlld') {
+          const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/modeling-systems.yamlld'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        if (format === 'markdown') {
+          const text = await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/modeling-systems.md'), 'utf8');
+          return { content: [{ type: 'text' as const, text }] };
+        }
+        const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/modelingSystems.json'), 'utf8');
+        const arenaData = JSON.parse(raw) as ModelingSystemsArena;
+        const result = queryModelingSystems(arenaData, {
+          pool: pool as RegistryPool | undefined,
+          d2Family,
+          d3Paradigm,
+          modelingPurpose: modelingPurpose as ModelingPurpose | undefined,
+          formalismKind: formalismKind as FormalismKind | undefined,
+          forDomain,
+          forLens,
+          spdxLicense,
+          maturity,
+          evidenceKind: evidenceKind as RegistryEvidenceKind | undefined,
+          relatedTo,
+          query,
+        });
+        return textResult({
+          arena: arenaData.d1Id,
+          schemaVersion: arenaData.schemaVersion,
+          recordedAt: arenaData.recordedAt,
+          count: result.tools.length,
+          tools: result.tools,
+          edges: result.edges,
+          reverseIndex: arenaData.reverseIndex,
           guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
         });
       }
