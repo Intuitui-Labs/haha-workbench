@@ -396,3 +396,76 @@ export function reconcileRecords(normalizedRecords, arenaData, sourceId) {
     needsHumanReview,
   };
 }
+
+/**
+ * 4A Mechanical Reconciliation: automatically emits field-level provenance
+ * (confirmed matches + proposed enrichments) and detected disagreements
+ * (where both local and upstream hold different non-null values) with zero human typing.
+ */
+export function extractAutoReconciliation(mapped, normalizedRecords, arenaData, sourceId, snapshotRef, recordedAt) {
+  const byExtId = new Map(normalizedRecords.map((r) => [r.externalId, r]));
+  const autoProvenance = [];
+  const openConflicts = [];
+
+  for (const m of mapped) {
+    const rec = byExtId.get(m.externalId);
+    const localTool = arenaData?.tools?.[m.localId];
+    if (!rec || !localTool) continue;
+
+    const diffByField = new Map((m.diffs ?? []).map((d) => [d.field, d]));
+    for (const field of UPSTREAM_OWNED_FIELDS) {
+      const upVal = rec[field];
+      if (!hasMeaningfulUpstreamValue(upVal)) continue;
+
+      const diff = diffByField.get(field);
+      if (!diff) {
+        autoProvenance.push({
+          subjectId: m.localId,
+          field,
+          value: localTool[field] ?? upVal,
+          state: 'confirmed',
+          sourceId,
+          snapshotRef,
+          recordedAt,
+        });
+      } else if (diff.localValue === null || diff.localValue === undefined) {
+        autoProvenance.push({
+          subjectId: m.localId,
+          field,
+          value: upVal,
+          state: 'proposed',
+          sourceId,
+          snapshotRef,
+          recordedAt,
+        });
+      } else {
+        openConflicts.push({
+          subjectId: m.localId,
+          field,
+          sourceId,
+          snapshotRef,
+          localValue: diff.localValue,
+          upstreamValue: diff.upstreamValue,
+          ownership: diff.ownership,
+        });
+      }
+    }
+
+    for (const diff of m.diffs ?? []) {
+      if (diff.ownership === 'local_only' && diff.localValue !== null && diff.localValue !== undefined) {
+        openConflicts.push({
+          subjectId: m.localId,
+          field: diff.field,
+          sourceId,
+          snapshotRef,
+          localValue: diff.localValue,
+          upstreamValue: diff.upstreamValue,
+          ownership: diff.ownership,
+        });
+      }
+    }
+  }
+
+  return { autoProvenance, openConflicts };
+}
+

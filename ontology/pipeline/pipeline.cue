@@ -70,4 +70,28 @@ package pipeline
 		candidates: [string & !="", ...string & !=""]
 	}]
 	hygieneWarnings: [...string]
+	// 4A (mechanical, zero human typing): auto-emitted provenance & detected disagreements
+	autoProvenance?: [...#AutoProvenance]
+	openConflicts?:  [...#AutoConflict]
 }
+
+#AutoProvenance: {
+	subjectId:   string & !=""
+	field:       string & !=""
+	value:       _
+	state:       "confirmed" | "proposed"
+	sourceId:    string & =~"^[a-z0-9][a-z0-9-]*$"
+	snapshotRef: string & !=""
+	recordedAt:  string & =~"^\\d{4}-\\d{2}-\\d{2}$"
+}
+
+#AutoConflict: {
+	subjectId:     string & !=""
+	field:         string & !=""
+	sourceId:      string & =~"^[a-z0-9][a-z0-9-]*$"
+	snapshotRef:   string & !=""
+	localValue:    _
+	upstreamValue: _
+	ownership:     "upstream_owned" | "local_only"
+}
+

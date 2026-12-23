@@ -245,5 +245,765 @@
   "candidateNew": [],
   "excluded": [],
   "needsHumanReview": [],
-  "hygieneWarnings": []
+  "hygieneWarnings": [],
+  "autoProvenance": [
+    {
+      "subjectId": "tool:quint",
+      "field": "repositoryUrl",
+      "value": "https://github.com/quint-co/quint",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "latestVersion",
+      "value": "0.35.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "releaseDate",
+      "value": "2026-11-27",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "repositoryUrl",
+      "value": "https://github.com/LukasNiessen/ArchUnitTS",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "projectUrl",
+      "value": "https://lukasniessen.github.io/ArchUnitTS/",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "latestVersion",
+      "value": "2.6.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "releaseDate",
+      "value": "2026-12-21",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "repositoryUrl",
+      "value": "https://github.com/arktypeio/arktype",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "projectUrl",
+      "value": "https://arktype.io",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "latestVersion",
+      "value": "3.0.11",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "releaseDate",
+      "value": "2026-12-18",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "name",
+      "value": "dependency-cruiser",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "repositoryUrl",
+      "value": "https://github.com/sverweij/dependency-cruiser",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "projectUrl",
+      "value": "https://github.com/sverweij/dependency-cruiser",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "latestVersion",
+      "value": "18.9.1",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "releaseDate",
+      "value": "2026-12-08",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "name",
+      "value": "eslint-plugin-boundaries",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "repositoryUrl",
+      "value": "https://github.com/javierbrea/eslint-plugin-boundaries",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "projectUrl",
+      "value": "https://www.jsboundaries.dev/",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "latestVersion",
+      "value": "7.4.5",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "releaseDate",
+      "value": "2026-11-25",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "name",
+      "value": "fast-check",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "repositoryUrl",
+      "value": "https://github.com/dubzzz/fast-check",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "projectUrl",
+      "value": "https://fast-check.dev/",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "latestVersion",
+      "value": "5.0.1",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "releaseDate",
+      "value": "2026-12-17",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "repositoryUrl",
+      "value": "https://github.com/webpro-nl/knip",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "projectUrl",
+      "value": "https://knip.dev",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "spdxLicense",
+      "value": "ISC",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "latestVersion",
+      "value": "6.57.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "releaseDate",
+      "value": "2026-12-19",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "repositoryUrl",
+      "value": "https://github.com/likec4/likec4",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "projectUrl",
+      "value": "https://likec4.dev",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "latestVersion",
+      "value": "1.62.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "name",
+      "value": "shacl-engine",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "repositoryUrl",
+      "value": "https://github.com/rdf-ext/shacl-engine",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "projectUrl",
+      "value": "https://github.com/rdf-ext/shacl-engine",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "latestVersion",
+      "value": "1.1.6",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "releaseDate",
+      "value": "2026-12-06",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "name",
+      "value": "ts-prune",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "repositoryUrl",
+      "value": "https://github.com/nadeesha/ts-prune",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "projectUrl",
+      "value": "https://github.com/nadeesha/ts-prune#readme",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "latestVersion",
+      "value": "0.10.3",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "releaseDate",
+      "value": "2021-12-12",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "name",
+      "value": "unimported",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "repositoryUrl",
+      "value": "https://github.com/smeijer/unimported",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "projectUrl",
+      "value": "https://github.com/smeijer/unimported#readme",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "latestVersion",
+      "value": "1.31.1",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "releaseDate",
+      "value": "2023-11-18",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "repositoryUrl",
+      "value": "https://github.com/open-circle/valibot",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "projectUrl",
+      "value": "https://valibot.dev",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "latestVersion",
+      "value": "1.6.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "releaseDate",
+      "value": "2026-12-04",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "repositoryUrl",
+      "value": "https://github.com/vitest-dev/vitest",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "projectUrl",
+      "value": "https://vitest.dev",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "latestVersion",
+      "value": "5.1.2",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "releaseDate",
+      "value": "2026-11-25",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "repositoryUrl",
+      "value": "https://github.com/colinhacks/zod",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "projectUrl",
+      "value": "https://zod.dev",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "latestVersion",
+      "value": "4.6.7",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "releaseDate",
+      "value": "2026-10-12",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23"
+    }
+  ],
+  "openConflicts": [
+    {
+      "subjectId": "tool:quint",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Quint",
+      "upstreamValue": "@informalsystems/quint",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "projectUrl",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "https://quint-lang.org/",
+      "upstreamValue": "https://quint.sh",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "spdxLicense",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Apache-2.0",
+      "upstreamValue": "Apache 2.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "archunit (ArchUnitTS)",
+      "upstreamValue": "archunit",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "ArkType",
+      "upstreamValue": "arktype",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Knip",
+      "upstreamValue": "knip",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "LikeC4",
+      "upstreamValue": "likec4",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Valibot",
+      "upstreamValue": "valibot",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Vitest",
+      "upstreamValue": "vitest",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "localValue": "Zod",
+      "upstreamValue": "zod",
+      "ownership": "upstream_owned"
+    }
+  ]
 }

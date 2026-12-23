@@ -5,6 +5,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
   computeFieldDiffs,
+  extractAutoReconciliation,
   normalizeRepoUrl,
   reconcileRecords,
 } from '../scripts/pipeline/contract.mjs';
@@ -56,6 +57,52 @@ describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', (
     expect(receipt.needsHumanReview.length).toBe(1);
     expect(receipt.needsHumanReview[0]?.externalId).toBe('dup-repo-tool');
     expect(receipt.needsHumanReview[0]?.candidates).toEqual(['tool:antt', 'tool:rattle']);
+
+    // 4A mechanical auto-emission (zero human typing)
+    expect(Array.isArray(receipt.autoProvenance)).toBe(true);
+    expect(
+      receipt.autoProvenance.some(
+        (p: { subjectId: string; field: string; state: string }) =>
+          p.subjectId === 'tool:cbmc' && p.field === 'spdxLicense' && p.state === 'confirmed'
+      )
+    ).toBe(true);
+    expect(Array.isArray(receipt.openConflicts)).toBe(true);
+
+    // Direct 4A conflict detection proof (local ["C", "C++"] vs upstream ["C"])
+    const auto = extractAutoReconciliation(
+      [
+        {
+          externalId: 'cbmc',
+          localId: 'tool:cbmc',
+          matchMethod: 'external_ref_id',
+          diffs: [
+            {
+              field: 'inputLanguages',
+              localValue: ['C', 'C++'],
+              upstreamValue: ['C'],
+              ownership: 'upstream_owned',
+              action: 'propose_update',
+            },
+          ],
+        },
+      ],
+      [{ externalId: 'cbmc', inputLanguages: ['C'] }],
+      { tools: { 'tool:cbmc': { id: 'tool:cbmc', inputLanguages: ['C', 'C++'] } } },
+      'fm-tools',
+      'snap:test',
+      '2026-12-23'
+    );
+    expect(auto.openConflicts).toEqual([
+      {
+        subjectId: 'tool:cbmc',
+        field: 'inputLanguages',
+        sourceId: 'fm-tools',
+        snapshotRef: 'snap:test',
+        localValue: ['C', 'C++'],
+        upstreamValue: ['C'],
+        ownership: 'upstream_owned',
+      },
+    ]);
 
     // Direct CUE closed-schema check on generated receipt
     const cueCheck = validateReceiptWithCue(receipt);

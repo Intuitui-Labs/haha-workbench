@@ -1981,5 +1981,296 @@
   ],
   "hygieneWarnings": [
     "Receipt for \"fm-tools\" flagged 9 item(s) for human review"
+  ],
+  "autoProvenance": [
+    {
+      "subjectId": "tool:cbmc",
+      "field": "name",
+      "value": "CBMC",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/diffblue/cbmc",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "projectUrl",
+      "value": "https://www.cprover.org/cbmc/",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "spdxLicense",
+      "value": "BSD-4-Clause",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "latestVersion",
+      "value": "svcomp23",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "doi",
+      "value": "10.5281/zenodo.10396159",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "competitionParticipations",
+      "value": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "state": "proposed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "name",
+      "value": "CPAchecker",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "repositoryUrl",
+      "value": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "inputLanguages",
+      "value": [
+        "C",
+        "SV-LIB"
+      ],
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "latestVersion",
+      "value": "4.3",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "doi",
+      "value": "10.5281/zenodo.24339049",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "competitionParticipations",
+      "value": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ],
+      "state": "proposed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "name",
+      "value": "ESBMC",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/esbmc/esbmc",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "projectUrl",
+      "value": "http://esbmc.org/",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "inputLanguages",
+      "value": [
+        "C",
+        "C++",
+        "Python",
+        "Solidity"
+      ],
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "latestVersion",
+      "value": "svcomp27",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "doi",
+      "value": "10.5281/zenodo.24325401",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "competitionParticipations",
+      "value": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ],
+      "state": "proposed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "name",
+      "value": "PRISM",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "repositoryUrl",
+      "value": "https://github.com/prismmodelchecker/prism",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "projectUrl",
+      "value": "http://www.prismmodelchecker.org/",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "spdxLicense",
+      "value": "GPL-2.0-only",
+      "state": "confirmed",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "recordedAt": "2026-12-23"
+    }
+  ],
+  "openConflicts": [
+    {
+      "subjectId": "tool:cbmc",
+      "field": "inputLanguages",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "localValue": [
+        "C",
+        "C++"
+      ],
+      "upstreamValue": [
+        "C"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cpachecker",
+      "field": "projectUrl",
+      "sourceId": "fm-tools",
+      "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+      "localValue": "https://cpachecker.sosy-lab.org/",
+      "upstreamValue": "https://cpachecker.sosy-lab.org",
+      "ownership": "upstream_owned"
+    }
   ]
 }

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fetchFmToolsSnapshot, isFmToolsYamlFile, loadFmToolsDir } from './adapters/fm-tools.mjs';
 import { fetchNpmSnapshot, isNpmJsonFile, loadNpmDir } from './adapters/npm.mjs';
 import { checkReceiptHygiene } from './check-hygiene.mjs';
-import { hashDirectorySha256, reconcileRecords } from './contract.mjs';
+import { extractAutoReconciliation, hashDirectorySha256, reconcileRecords } from './contract.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const DEFAULT_ARENA_JSON = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
@@ -90,6 +90,14 @@ export async function runPipeline({
   const snapshotSha256 = hashDirectorySha256(dataDir, source === 'fm-tools' ? isFmToolsYamlFile : isNpmJsonFile);
   const { records, totalScanned, unmappedKeys } = source === 'fm-tools' ? loadFmToolsDir(dataDir) : loadNpmDir(dataDir);
   const reconciled = reconcileRecords(records, arenaData, source);
+  const { autoProvenance, openConflicts } = extractAutoReconciliation(
+    reconciled.mapped,
+    records,
+    arenaData,
+    source,
+    resolvedSnapshotRef,
+    lastPulledAt
+  );
 
   const receipt = {
     schemaVersion: '0.1.0',
@@ -109,6 +117,8 @@ export async function runPipeline({
     excluded: reconciled.excluded,
     needsHumanReview: reconciled.needsHumanReview,
     hygieneWarnings: [],
+    autoProvenance,
+    openConflicts,
   };
 
   const hygiene = checkReceiptHygiene(receipt, { validateCue });
