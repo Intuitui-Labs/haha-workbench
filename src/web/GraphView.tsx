@@ -16,6 +16,7 @@ import {
 import { projectCollapsedGraph } from '../cartridges/ontology-dag/index.js';
 import type { DocDiff } from '../core/diff.js';
 import type { LayoutDoc } from '../core/envelope.js';
+import { NUDGE_ACTION_META, type NudgeAction, type NudgeItem } from '../core/nudges.js';
 import {
   GRAPH_DOM_SCALE_THRESHOLD,
   type EdgeSemantic,
@@ -27,6 +28,17 @@ import {
 import { Button, Pill } from './components/ui.js';
 
 type DiffStatus = 'added' | 'modified' | 'removed';
+
+function summarizeActionCounts(items?: NudgeItem[]): string | null {
+  if (!items) return null;
+  const open = items.filter((i) => i.status === 'open');
+  if (open.length === 0) return null;
+  const counts = new Map<NudgeAction, number>();
+  for (const i of open) counts.set(i.action, (counts.get(i.action) ?? 0) + 1);
+  return [...counts.entries()]
+    .map(([action, count]) => `${NUDGE_ACTION_META[action]?.glyph ?? '≡'} ${count}`)
+    .join(' · ');
+}
 
 interface HahaNodeData extends Record<string, unknown> {
   id: string;
@@ -41,6 +53,7 @@ interface HahaNodeData extends Record<string, unknown> {
   pinned: boolean;
   selected: boolean;
   nudgeCount: number;
+  nudgeSummary?: string | null;
   confidence?: string;
   diffStatus?: DiffStatus;
   diffFields?: string[];
@@ -128,7 +141,9 @@ function HahaCardNode({ data }: NodeProps<Node<HahaNodeData>>) {
           {data.diffStatus === 'removed' && <Pill tone="danger">-del</Pill>}
           {data.collapsed && data.hiddenCount > 0 && <Pill tone="accent">+{data.hiddenCount}</Pill>}
           {data.pinned && <Pill tone="accent">pin</Pill>}
-          {data.nudgeCount > 0 && <Pill tone="warning">● {data.nudgeCount}</Pill>}
+          {data.nudgeCount > 0 && (
+            <Pill tone="warning">{data.nudgeSummary ?? `● ${data.nudgeCount}`}</Pill>
+          )}
         </span>
       </div>
       {data.subtitle && data.level !== 2 && (
@@ -157,6 +172,7 @@ function GraphViewInner({
   layout,
   selectedIds,
   nudgeCounts,
+  nudgesByTarget,
   direction,
   diff,
   removedNodes = [],
@@ -172,6 +188,7 @@ function GraphViewInner({
   layout: LayoutDoc;
   selectedIds: string[];
   nudgeCounts: Record<string, number>;
+  nudgesByTarget?: Record<string, NudgeItem[]>;
   direction: 'RIGHT' | 'DOWN';
   diff?: DocDiff | null;
   removedNodes?: GraphNode[];
@@ -303,6 +320,7 @@ function GraphViewInner({
           pinned: pos.pinned,
           selected: selectedIds.includes(n.id),
           nudgeCount: nudgeCounts[n.id] ?? 0,
+          nudgeSummary: summarizeActionCounts(nudgesByTarget?.[n.id]),
           confidence: n.confidence,
           diffStatus: dEntry?.status,
           diffFields: dEntry?.changedFields,
@@ -310,7 +328,7 @@ function GraphViewInner({
         },
       };
     });
-  }, [childrenPresent, collapsedIds, diffNodeMap, layout.nodes, mergedNodes, nudgeCounts, projected.hiddenCounts, selectedIds, validIds]);
+  }, [childrenPresent, collapsedIds, diffNodeMap, layout.nodes, mergedNodes, nudgeCounts, nudgesByTarget, projected.hiddenCounts, selectedIds, validIds]);
 
   const edges: Edge[] = useMemo(
     () =>
@@ -320,6 +338,7 @@ function GraphViewInner({
           const st = edgeStyleForSemantic(e.semantic);
           const isSel = selectedIds.includes(e.id);
           const dStatus = diffEdgeMap.get(e.id);
+          const edgeNudge = summarizeActionCounts(nudgesByTarget?.[e.id]);
           const stroke =
             dStatus === 'added'
               ? 'var(--success)'
@@ -333,11 +352,13 @@ function GraphViewInner({
                       ? 'var(--accent)'
                       : 'var(--text-muted)';
           const prefix = dStatus === 'added' ? '+ ' : dStatus === 'modified' ? '~ ' : dStatus === 'removed' ? '- ' : '';
+          const baseLabel = `${prefix}${e.label ?? e.semantic ?? ''}`.trim();
+          const fullLabel = edgeNudge ? (baseLabel ? `${baseLabel} [${edgeNudge}]` : `[${edgeNudge}]`) : baseLabel;
           return {
             id: e.id,
             source: e.from,
             target: e.to,
-            label: `${prefix}${e.label ?? e.semantic ?? ''}`.trim() || undefined,
+            label: fullLabel || undefined,
             markerEnd: { type: st.marker },
             markerStart: e.bidir ? { type: MarkerType.ArrowClosed } : undefined,
             style: {
@@ -348,7 +369,7 @@ function GraphViewInner({
             },
           };
         }),
-    [diffEdgeMap, mergedEdges, selectedIds, validIds]
+    [diffEdgeMap, mergedEdges, nudgesByTarget, selectedIds, validIds]
   );
 
   const handleMultiSelect = (id: string, type: 'node' | 'edge', additive: boolean) => {

@@ -512,6 +512,7 @@ export function App() {
             layout={layout}
             selectedIds={selectedIds}
             nudgeCounts={nudgeCounts}
+            nudgeItems={nudges.items}
             direction={direction}
             docDiff={docDiff}
             removedNodes={removedNodes}

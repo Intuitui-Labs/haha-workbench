@@ -121,3 +121,87 @@ export function buildNudgeBundle(doc: NudgeDoc, selectionIds: string[] = []): {
     items: open,
   };
 }
+
+export type NudgePinShape = 'circle' | 'diamond' | 'rounded' | 'square' | 'triangle';
+
+export interface NudgeActionMeta {
+  glyph: string;
+  label: string;
+  motivation: string;
+  shape: NudgePinShape;
+}
+
+/**
+ * CVD-safe per-action visual grammar and W3C Web Annotation motivation mapping.
+ * Encodes action via distinct shape + glyph (never color alone).
+ */
+export const NUDGE_ACTION_META: Record<NudgeAction, NudgeActionMeta> = {
+  comment:       { glyph: '≡', label: 'Comment',       motivation: 'oa:commenting',  shape: 'rounded' },
+  question:      { glyph: '?', label: 'Question',      motivation: 'oa:questioning', shape: 'circle' },
+  edit_proposal: { glyph: '±', label: 'Edit proposal', motivation: 'oa:editing',     shape: 'diamond' },
+  move_nudge:    { glyph: '↔', label: 'Move',          motivation: 'oa:editing',     shape: 'triangle' },
+  approve:       { glyph: '✓', label: 'Approve',       motivation: 'oa:assessing',   shape: 'square' },
+  reject:        { glyph: '×', label: 'Reject',        motivation: 'oa:assessing',   shape: 'square' },
+};
+
+/**
+ * Export a NudgeDoc as offline-parseable W3C Web Annotation (oa:Annotation) JSON-LD.
+ * Uses an inline @context so rdflib/pySHACL validate without network lookups.
+ */
+export function toWebAnnotationJsonLd(
+  doc: NudgeDoc,
+  baseIri = 'https://intuituilabs.dev/haha/annotations#'
+): Record<string, unknown> {
+  const normalizedBase = baseIri.endsWith('#') || baseIri.endsWith('/') ? baseIri : `${baseIri}#`;
+  const artifactBase = `${normalizedBase.replace(/#$/, '')}/artifact/${encodeURIComponent(doc.artifactId)}`;
+
+  return {
+    '@context': {
+      oa: 'http://www.w3.org/ns/oa#',
+      dcterms: 'http://purl.org/dc/terms/',
+      rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+      haha: 'https://intuituilabs.dev/haha/annotations#',
+      'oa:motivatedBy': { '@type': '@id' },
+      'oa:hasSource': { '@type': '@id' },
+    },
+    '@graph': doc.items.map((item) => {
+      const meta = NUDGE_ACTION_META[item.action] ?? NUDGE_ACTION_META.comment;
+      const targetIri = `${artifactBase}#${encodeURIComponent(item.target.type)}:${encodeURIComponent(item.target.id)}${item.target.field ? `:${encodeURIComponent(item.target.field)}` : ''}`;
+      return {
+        '@id': `${normalizedBase}${encodeURIComponent(item.id)}`,
+        '@type': 'oa:Annotation',
+        'oa:motivatedBy': meta.motivation,
+        'oa:hasTarget': {
+          '@id': targetIri,
+          '@type': 'oa:SpecificResource',
+          'oa:hasSource': artifactBase,
+          'haha:targetType': item.target.type,
+          'haha:targetId': item.target.id,
+          ...(item.target.field ? { 'haha:targetField': item.target.field } : {}),
+        },
+        'oa:hasBody': {
+          '@type': 'oa:TextualBody',
+          'rdf:value': item.text,
+          'dcterms:format': 'text/plain',
+          ...(item.proposedValue !== undefined
+            ? { 'haha:proposedValueJson': JSON.stringify(item.proposedValue) }
+            : {}),
+        },
+        'dcterms:creator': item.author,
+        'dcterms:created': item.createdAt,
+        'haha:action': item.action,
+        'haha:status': item.status,
+        'haha:artifactId': doc.artifactId,
+        ...(item.receipt
+          ? {
+              'haha:receiptPatchId': item.receipt.patchId,
+              'haha:resolvedBy': item.receipt.resolvedBy,
+              'haha:resolvedAt': item.receipt.resolvedAt,
+              ...(item.receipt.note ? { 'haha:receiptNote': item.receipt.note } : {}),
+            }
+          : {}),
+      };
+    }),
+  };
+}
+

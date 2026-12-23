@@ -8,7 +8,13 @@ import wasteModelJson from '../../examples/waste-cascade-demo/model.json' with {
 import blueprintSkinJson from '../../examples/waste-cascade-demo/skin.blueprint.json' with { type: 'json' };
 import cascadeSkinJson from '../../examples/waste-cascade-demo/skin.tank-cascade.json' with { type: 'json' };
 import { initStockFlowState, stepStockFlow, type StockFlowState } from '../cartridges/stock-flow/index.js';
-import { createEmptyNudges } from '../core/nudges.js';
+import {
+  NUDGE_ACTION_META,
+  createEmptyNudges,
+  type NudgeAction,
+  type NudgeItem,
+  type NudgePinShape,
+} from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
 import { extractChangeLog, partitionBitemporal } from '../core/timeline.js';
 import {
@@ -46,10 +52,75 @@ interface SimControlDef {
   defaultValue: number;
 }
 
+function groupByAction(items: NudgeItem[]): Array<{ action: NudgeAction; count: number; shape: NudgePinShape; glyph: string; label: string }> {
+  const counts = new Map<NudgeAction, number>();
+  for (const i of items) {
+    if (i.status === 'dismissed') continue;
+    counts.set(i.action, (counts.get(i.action) ?? 0) + 1);
+  }
+  return [...counts.entries()].map(([action, count]) => {
+    const m = NUDGE_ACTION_META[action] ?? NUDGE_ACTION_META.comment;
+    return { action, count, shape: m.shape, glyph: m.glyph, label: m.label };
+  });
+}
+
+function ActionPinSvg({
+  x,
+  y,
+  shape,
+  glyph,
+  label,
+  count,
+  paper,
+  ink,
+  accent,
+  primary,
+  onClick,
+}: {
+  x: number;
+  y: number;
+  shape: NudgePinShape;
+  glyph: string;
+  label: string;
+  count: number;
+  paper: string;
+  ink: string;
+  accent: string;
+  primary: string;
+  onClick: () => void;
+}) {
+  return (
+    <g
+      transform={`translate(${x},${y})`}
+      style={{ cursor: 'pointer' }}
+      onClick={(ev) => {
+        ev.stopPropagation();
+        onClick();
+      }}
+    >
+      <title>{`${label} (${count})`}</title>
+      {shape === 'circle' && <circle r={11} fill={paper} stroke={ink} strokeWidth={1.8} />}
+      {shape === 'diamond' && <polygon points="0,-12 12,0 0,12 -12,0" fill={paper} stroke={accent} strokeWidth={1.8} />}
+      {shape === 'triangle' && <polygon points="0,-12 12,9 -12,9" fill={paper} stroke={ink} strokeWidth={1.8} />}
+      {shape === 'square' && <rect x={-10} y={-10} width={20} height={20} rx={2} fill={paper} stroke={ink} strokeWidth={1.8} />}
+      {shape === 'rounded' && <rect x={-11} y={-10} width={22} height={20} rx={6} fill={paper} stroke={primary} strokeWidth={1.8} />}
+      <text x={0} y={4} textAnchor="middle" fontSize={11.5} fontWeight={800} fill={ink}>{glyph}</text>
+      {count > 1 && (
+        <>
+          <circle cx={10} cy={-10} r={6.5} fill={ink} />
+          <text x={10} y={-7} textAnchor="middle" fontSize={8.5} fontWeight={700} fill={paper}>{count}</text>
+        </>
+      )}
+    </g>
+  );
+}
+
 export function SkinnedModelView({
+  nudges = [],
   onSelect,
   onClose,
 }: {
+  nudges?: NudgeItem[];
   onSelect?: (ids: string[], type: 'node' | 'edge') => void;
   onClose: () => void;
 }) {
@@ -77,6 +148,18 @@ export function SkinnedModelView({
   const [playing, setPlaying] = useState(true);
   const [cursor, setCursor] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [popoverOpen, setPopoverOpen] = useState(false);
+  const [threadFilter, setThreadFilter] = useState<'all' | 'open' | 'questions' | 'proposals'>('all');
+
+  const nudgesByTarget = useMemo(() => {
+    const m = new Map<string, NudgeItem[]>();
+    for (const item of nudges) {
+      const list = m.get(item.target.id) ?? [];
+      list.push(item);
+      m.set(item.target.id, list);
+    }
+    return m;
+  }, [nudges]);
 
   useEffect(() => {
     if (!skin.availableLocales.includes(locale)) setLocale(skin.defaultLocale);
@@ -122,7 +205,8 @@ export function SkinnedModelView({
   }, [skin.layoutMode]);
 
   const handleExportHtml = () => {
-    const html = exportStandaloneHtml(DEMO_DOC, null, createEmptyNudges(DEMO_DOC.envelope.id), {
+    const nudgeDoc = { ...createEmptyNudges(DEMO_DOC.envelope.id), items: nudges };
+    const html = exportStandaloneHtml(DEMO_DOC, null, nudgeDoc, {
       skin,
       locale,
       knownTermIds: ARENA2_IDS,
@@ -232,13 +316,57 @@ export function SkinnedModelView({
         </div>
       </Card>
 
+      {popoverOpen && selectedId && (nudgesByTarget.get(selectedId)?.length ?? 0) > 0 && (() => {
+        const items = nudgesByTarget.get(selectedId) ?? [];
+        const filtered = items.filter((i) => {
+          if (threadFilter === 'open') return i.status === 'open';
+          if (threadFilter === 'questions') return i.action === 'question';
+          if (threadFilter === 'proposals') return i.action === 'edit_proposal' || i.action === 'move_nudge';
+          return true;
+        });
+        return (
+          <Card>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <div>
+                <strong>@{selectedId}</strong> <span style={{ fontSize: 11, color: skin.palette.soft }}>({items.length} annotation{items.length === 1 ? '' : 's'})</span>
+              </div>
+              <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                {(['all', 'open', 'questions', 'proposals'] as const).map((f) => (
+                  <Button key={f} active={threadFilter === f} onClick={() => setThreadFilter(f)}>{f}</Button>
+                ))}
+                <Button onClick={() => setPopoverOpen(false)}>Close</Button>
+              </div>
+            </div>
+            <div style={{ display: 'grid', gap: 6 }}>
+              {filtered.map((item) => {
+                const m = NUDGE_ACTION_META[item.action] ?? NUDGE_ACTION_META.comment;
+                return (
+                  <div key={item.id} style={{ padding: 8, border: `1px solid ${skin.palette.rule}`, borderRadius: 8, fontSize: 12 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', color: skin.palette.soft, fontSize: 11 }}>
+                      <span><strong>{m.glyph} {m.label}</strong> · {item.author} · {item.createdAt.slice(0, 19).replace('T', ' ')}</span>
+                      <span>{item.status}{item.receipt ? ` · receipt:${item.receipt.patchId}` : ''}</span>
+                    </div>
+                    <div style={{ marginTop: 4 }}>{item.text}</div>
+                  </div>
+                );
+              })}
+              {filtered.length === 0 && <div style={{ fontSize: 12, color: skin.palette.soft }}>No annotations match this filter.</div>}
+            </div>
+          </Card>
+        );
+      })()}
+
       <div style={{ border: `1.5px solid ${skin.palette.rule}`, borderRadius: 12, padding: 12, background: 'rgba(255,255,255,0.45)', overflow: 'auto' }}>
         {viewMode === 'plain' ? (
           <div style={{ display: 'grid', gap: 6 }}>
             {DEMO_DOC.payload.nodes.map((n) => (
               <div
                 key={n.id}
-                onClick={() => { setSelectedId(n.id); onSelect?.([n.id], 'node'); }}
+                onClick={() => {
+                  setSelectedId(n.id);
+                  setPopoverOpen((nudgesByTarget.get(n.id)?.length ?? 0) > 0);
+                  onSelect?.([n.id], 'node');
+                }}
                 style={{ padding: 8, border: `1px solid ${skin.palette.rule}`, borderRadius: 8, cursor: 'pointer' }}
               >
                 <strong>{tLoc((n.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || n.label}</strong>{' '}
@@ -267,8 +395,17 @@ export function SkinnedModelView({
               const lbl = byLens?.display ?? (tLoc((e.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || e.label || '');
               const lx = (x1 + 2 * cx + x2) / 4;
               const ly = (y1 + 2 * cy + y2) / 4;
+              const edgePins = groupByAction(nudgesByTarget.get(e.id) ?? []);
               return (
-                <g key={e.id} onClick={() => { setSelectedId(e.id); onSelect?.([e.id], 'edge'); }} style={{ cursor: 'pointer' }}>
+                <g
+                  key={e.id}
+                  onClick={() => {
+                    setSelectedId(e.id);
+                    setPopoverOpen(edgePins.length > 0);
+                    onSelect?.([e.id], 'edge');
+                  }}
+                  style={{ cursor: 'pointer' }}
+                >
                   <path
                     d={`M${x1} ${y1} Q${cx} ${cy} ${x2} ${y2}`}
                     fill="none"
@@ -280,6 +417,26 @@ export function SkinnedModelView({
                   <text x={lx} y={ly - 4} textAnchor="middle" fontSize={10.5} fill={skin.palette.ink} style={{ paintOrder: 'stroke', stroke: skin.palette.paper, strokeWidth: 3 }}>
                     {lbl}
                   </text>
+                  {edgePins.map((pin, idx) => (
+                    <ActionPinSvg
+                      key={pin.action}
+                      x={lx + 26 + idx * 26}
+                      y={ly - 10}
+                      shape={pin.shape}
+                      glyph={pin.glyph}
+                      label={pin.label}
+                      count={pin.count}
+                      paper={skin.palette.paper}
+                      ink={skin.palette.ink}
+                      accent={skin.palette.accent}
+                      primary={skin.palette.primary}
+                      onClick={() => {
+                        setSelectedId(e.id);
+                        setPopoverOpen(true);
+                        onSelect?.([e.id], 'edge');
+                      }}
+                    />
+                  ))}
                 </g>
               );
             })}
@@ -291,11 +448,16 @@ export function SkinnedModelView({
               const cap = state.capacities[n.id] ?? 100;
               const fillW = Math.round(Math.max(0.03, Math.min(1, lvl / cap)) * 136);
               const mk = resolveEpistemicMark(n);
+              const nodePins = groupByAction(nudgesByTarget.get(n.id) ?? []);
               return (
                 <g
                   key={n.id}
                   transform={`translate(${p.x},${p.y})`}
-                  onClick={() => { setSelectedId(n.id); onSelect?.([n.id], 'node'); }}
+                  onClick={() => {
+                    setSelectedId(n.id);
+                    setPopoverOpen(nodePins.length > 0);
+                    onSelect?.([n.id], 'node');
+                  }}
                   style={{ cursor: 'pointer' }}
                 >
                   {selectedId === n.id && (
@@ -310,6 +472,26 @@ export function SkinnedModelView({
                   <text x={90} y={59} textAnchor="middle" fontSize={10} fill={skin.palette.soft}>
                     {`${Math.round(lvl)} / ${cap} · ${mk}`}
                   </text>
+                  {nodePins.map((pin, idx) => (
+                    <ActionPinSvg
+                      key={pin.action}
+                      x={166 - idx * 26}
+                      y={12}
+                      shape={pin.shape}
+                      glyph={pin.glyph}
+                      label={pin.label}
+                      count={pin.count}
+                      paper={skin.palette.paper}
+                      ink={skin.palette.ink}
+                      accent={skin.palette.accent}
+                      primary={skin.palette.primary}
+                      onClick={() => {
+                        setSelectedId(n.id);
+                        setPopoverOpen(true);
+                        onSelect?.([n.id], 'node');
+                      }}
+                    />
+                  ))}
                 </g>
               );
             })}

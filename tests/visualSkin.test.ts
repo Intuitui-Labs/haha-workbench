@@ -128,4 +128,17 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     expect(htmlBlueprint).toContain('flow-lr');
     expect(htmlBlueprint).not.toContain('වැව');
   });
+
+  it('embeds CVD-safe action pins, thread popover, and W3C oa:Annotation export in skinned HTML', () => {
+    const html = exportStandaloneHtml(wasteDoc, null, createEmptyNudges(wasteDoc.envelope.id), {
+      skin: cascadeSkin,
+      knownTermIds: Object.keys(modelingArena.tools),
+    });
+    expect(html).toContain('id="btnCopyOa"');
+    expect(html).toContain('id="threadPopover"');
+    expect(html).toContain('nudgeActionMeta');
+    expect(html).toContain('oa:Annotation');
+    expect(html).toContain('oa:questioning');
+    expect(html).toContain('pinShapeSvg');
+  });
 });

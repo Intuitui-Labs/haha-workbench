@@ -1,5 +1,6 @@
 import type { DocDiff } from '../../core/diff.js';
 import type { LayoutDoc } from '../../core/envelope.js';
+import type { NudgeItem } from '../../core/nudges.js';
 import {
   isFieldDoc,
   isGraphDoc,
@@ -30,6 +31,7 @@ export function StageRouter({
   layout,
   selectedIds,
   nudgeCounts,
+  nudgeItems = [],
   direction,
   docDiff,
   removedNodes,
@@ -62,6 +64,7 @@ export function StageRouter({
   layout: LayoutDoc;
   selectedIds: string[];
   nudgeCounts: Record<string, number>;
+  nudgeItems?: NudgeItem[];
   direction: 'RIGHT' | 'DOWN';
   docDiff: DocDiff;
   removedNodes: GraphNode[];
@@ -88,6 +91,11 @@ export function StageRouter({
   onToggleTableCell: (rowId: string, colKey: string, nextValue: number) => void;
   onOpenIdpSample: (id: string) => void;
 }) {
+  const nudgesByTarget: Record<string, NudgeItem[]> = {};
+  for (const item of nudgeItems) {
+    (nudgesByTarget[item.target.id] ??= []).push(item);
+  }
+
   return (
     <section className="haha-stage">
       {showObserverBanner && view !== 'settings' && view !== 'oss' && view !== 'atlas' && view !== 'skin' && doc.envelope.observer && (
@@ -129,6 +137,7 @@ export function StageRouter({
 
       {view === 'skin' && (
         <SkinnedModelView
+          nudges={nudgeItems}
           onSelect={(ids, t) => onSelect(ids, t)}
           onClose={() => onChangeView(defaultView)}
         />
@@ -140,6 +149,7 @@ export function StageRouter({
           layout={layout}
           selectedIds={selectedIds}
           nudgeCounts={nudgeCounts}
+          nudgesByTarget={nudgesByTarget}
           direction={direction}
           diff={docDiff}
           removedNodes={removedNodes}

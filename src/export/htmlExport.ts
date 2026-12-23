@@ -1,5 +1,5 @@
 import type { LayoutDoc } from '../core/envelope.js';
-import type { NudgeDoc } from '../core/nudges.js';
+import { NUDGE_ACTION_META, type NudgeDoc } from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
 import {
   EPISTEMIC_INK_STYLE,
@@ -252,6 +252,7 @@ function renderSkinnedStandaloneHtml(
     nudges,
     skin,
     inkStyles: EPISTEMIC_INK_STYLE,
+    nudgeActionMeta: NUDGE_ACTION_META,
     termCheck,
     initialLocale,
   });
@@ -284,6 +285,7 @@ function renderSkinnedStandaloneHtml(
   .btn{border:1.5px solid var(--skin-rule);background:transparent;color:var(--skin-ink);padding:5px 10px;border-radius:6px;font:600 12px var(--skin-font-body);cursor:pointer}
   .btn.active,.btn.primary{background:var(--skin-ink);color:var(--skin-paper);border-color:var(--skin-ink)}
   .btn.accent{background:var(--skin-accent);color:#fff;border-color:var(--skin-accent)}
+  .btn.sm{padding:2px 7px;font-size:11px}
   .seg{display:inline-flex;border:1.5px solid var(--skin-rule);border-radius:7px;overflow:hidden}
   .seg button{border:0;border-right:1px solid var(--skin-rule);background:transparent;color:var(--skin-soft);padding:5px 10px;font:600 12px var(--skin-font-body);cursor:pointer}
   .seg button:last-child{border-right:0}
@@ -297,11 +299,25 @@ function renderSkinnedStandaloneHtml(
   .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--skin-rule);border-radius:10px;background:color-mix(in srgb,var(--skin-fill) 25%,var(--skin-paper))}
   .sliders{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px}
   .sliders label{display:flex;flex-direction:column;gap:2px;min-width:130px;color:var(--skin-soft)}
-  .canvas-box{border:1.5px solid var(--skin-rule);border-radius:12px;background:color-mix(in srgb,var(--skin-paper) 65%,#ffffff);padding:12px;overflow:auto}
+  .canvas-box{position:relative;border:1.5px solid var(--skin-rule);border-radius:12px;background:color-mix(in srgb,var(--skin-paper) 65%,#ffffff);padding:12px;overflow:auto}
   .canvas-box svg{display:block;width:100%;height:auto;min-width:340px}
   .node-g{cursor:pointer}
   .node-g.selected .sel-ring{opacity:1}
   .sel-ring{opacity:0;transition:opacity .15s}
+  .pin-g{cursor:pointer}
+  .pin-g:hover .pin-shape{stroke-width:2.5}
+  .thread-popover{border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.1);font-size:12.5px}
+  .thread-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .thread-item{border:1px solid var(--skin-rule);border-radius:8px;padding:8px 10px;margin-top:6px;background:color-mix(in srgb,var(--skin-fill) 16%,var(--skin-paper))}
+  .thread-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11px;color:var(--skin-soft)}
+  .pin-glyph-chip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--skin-ink);font-size:11px;font-weight:800;line-height:1;background:var(--skin-paper);color:var(--skin-ink)}
+  .pin-glyph-chip.circle{border-radius:99px}
+  .pin-glyph-chip.rounded{border-radius:5px}
+  .pin-glyph-chip.square{border-radius:2px}
+  .pin-glyph-chip.diamond{border-radius:2px;transform:rotate(45deg)}
+  .pin-glyph-chip.diamond span{transform:rotate(-45deg);display:inline-block}
+  .pin-glyph-chip.triangle{border-radius:2px;border-style:dashed}
+  .filter-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
   @keyframes flowDash{to{stroke-dashoffset:-36}}
   .flow-anim{animation:flowDash 1.8s linear infinite}
   .paused .flow-anim{animation-play-state:paused}
@@ -329,6 +345,7 @@ function renderSkinnedStandaloneHtml(
     <span class="badge" id="termBadge"></span>
     <div class="seg" id="viewSwitch"></div>
     <div class="seg" id="langSwitch"></div>
+    <button class="btn" id="btnCopyOa">Copy oa:Annotation JSON-LD</button>
     <button class="btn accent" id="btnCopy">Copy Nudge Bundle</button>
   </div>
 </header>
@@ -348,6 +365,7 @@ function renderSkinnedStandaloneHtml(
       </div>
       <div class="sliders" id="sliders"></div>
     </div>
+    <div class="thread-popover" id="threadPopover" style="display:none"></div>
     <div class="canvas-box" id="stage"></div>
     <div class="legend" id="legend"></div>
     <div class="panel" id="timelinePanel" style="display:none"></div>
@@ -381,11 +399,14 @@ function renderSkinnedStandaloneHtml(
 (function(){
   var boot = JSON.parse(document.getElementById('haha-data').textContent);
   var doc = boot.doc, skin = boot.skin, inkStyles = boot.inkStyles, termCheck = boot.termCheck;
+  var nudgeActionMeta = boot.nudgeActionMeta || {};
   var locale = boot.initialLocale || skin.defaultLocale || 'en';
   var view = 'dressed';
   var lenses = Array.isArray(doc.envelope.meta && doc.envelope.meta.lenses) ? doc.envelope.meta.lenses : [];
   var activeLens = (doc.envelope.observer && doc.envelope.observer.lens) || (lenses[0] && lenses[0].id) || 'all';
   var selected = { type: 'doc', id: doc.envelope.id };
+  var popoverOpen = false;
+  var threadFilter = 'all';
   var storageKey = 'haha.snapshot.nudges.' + doc.envelope.id;
   var nudges = boot.nudges || { schemaVersion: '0.1', artifactId: doc.envelope.id, items: [] };
   try { var saved = localStorage.getItem(storageKey); if (saved) nudges = JSON.parse(saved); } catch (e) {}
@@ -530,6 +551,45 @@ function renderSkinnedStandaloneHtml(
       return;
     }
 
+    function actionMeta(a){
+      return nudgeActionMeta[a] || { glyph: '≡', label: a || 'Comment', motivation: 'oa:commenting', shape: 'rounded' };
+    }
+    function nudgesForTarget(id){
+      return (nudges.items || []).filter(function(i){ return i.target && i.target.id === id && i.status !== 'dismissed'; });
+    }
+    function groupByAction(items){
+      var map = {}, order = [];
+      items.forEach(function(i){
+        var k = i.action || 'comment';
+        if (!map[k]) { map[k] = 0; order.push(k); }
+        map[k] += 1;
+      });
+      return order.map(function(k){ return { action: k, count: map[k] }; });
+    }
+    function pinShapeSvg(action, count, tType, tId, x, y){
+      var m = actionMeta(action);
+      var shapeEl = '';
+      if (m.shape === 'circle') {
+        shapeEl = '<circle class="pin-shape" r="11" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else if (m.shape === 'diamond') {
+        shapeEl = '<polygon class="pin-shape" points="0,-12 12,0 0,12 -12,0" fill="var(--skin-paper)" stroke="var(--skin-accent)" stroke-width="1.8"/>';
+      } else if (m.shape === 'triangle') {
+        shapeEl = '<polygon class="pin-shape" points="0,-12 12,9 -12,9" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else if (m.shape === 'square') {
+        shapeEl = '<rect class="pin-shape" x="-10" y="-10" width="20" height="20" rx="2" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else {
+        shapeEl = '<rect class="pin-shape" x="-11" y="-10" width="22" height="20" rx="6" fill="var(--skin-paper)" stroke="var(--skin-primary)" stroke-width="1.8"/>';
+      }
+      var countBadge = count > 1
+        ? '<circle cx="10" cy="-10" r="6.5" fill="var(--skin-ink)"/><text x="10" y="-7" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--skin-paper)">' + count + '</text>'
+        : '';
+      return '<g class="pin-g" transform="translate(' + x + ',' + y + ')" data-pin-type="' + esc(tType) + '" data-pin-id="' + esc(tId) + '">' +
+        '<title>' + esc(m.label) + ' (' + count + ')</title>' +
+        shapeEl +
+        '<text x="0" y="' + (m.shape === 'triangle' ? 4 : 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)">' + esc(m.glyph) + '</text>' +
+        countBadge + '</g>';
+    }
+
     var geom = nodePositions();
     var edgeSvg = doc.payload.edges.map(function(e){
       var a = geom.pos[e.from], b = geom.pos[e.to];
@@ -546,9 +606,14 @@ function renderSkinnedStandaloneHtml(
       var dash = st.dash === 'none' ? '' : ' stroke-dasharray="' + esc(st.dash) + '"';
       var animCls = (!isSig && mk !== 'gap') ? ' class="flow-anim"' : '';
       var lx = (x1 + 2 * cx + x2) / 4, ly = (y1 + 2 * cy + y2) / 4;
+      var edgeGroups = groupByAction(nudgesForTarget(e.id));
+      var edgePins = edgeGroups.map(function(g, idx){
+        return pinShapeSvg(g.action, g.count, 'edge', e.id, lx + 26 + idx * 26, ly - 10);
+      }).join('');
       return '<g data-sel-type="edge" data-sel-id="' + esc(e.id) + '" style="cursor:pointer">' +
         '<path d="M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + stroke + '" stroke-width="' + st.width + '" stroke-linecap="round"' + dash + animCls + '/>' +
-        '<text x="' + lx + '" y="' + (ly - 4) + '" text-anchor="middle" font-size="10.5" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:3">' + esc(edgeLabel(e)) + '</text></g>';
+        '<text x="' + lx + '" y="' + (ly - 4) + '" text-anchor="middle" font-size="10.5" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:3">' + esc(edgeLabel(e)) + '</text>' +
+        edgePins + '</g>';
     }).join('');
 
     var nodeSvg = doc.payload.nodes.map(function(n){
@@ -563,6 +628,10 @@ function renderSkinnedStandaloneHtml(
       var mk = markFor(n, false);
       var st = inkStyles[mk] || inkStyles.gap;
       var selCls = 'node-g' + (selected.id === n.id ? ' selected' : '');
+      var nodeGroups = groupByAction(nudgesForTarget(n.id));
+      var nodePins = nodeGroups.map(function(g, idx){
+        return pinShapeSvg(g.action, g.count, 'node', n.id, 166 - idx * 26, 12);
+      }).join('');
       return '<g class="' + selCls + '" transform="translate(' + p.x + ',' + p.y + ')" data-sel-type="node" data-sel-id="' + esc(n.id) + '">' +
         '<rect class="sel-ring" x="-6" y="-6" width="192" height="106" rx="14" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
         glyph +
@@ -570,19 +639,90 @@ function renderSkinnedStandaloneHtml(
         '<rect x="22" y="72" width="' + fillW + '" height="6" rx="3" fill="var(--skin-primary)" fill-opacity="' + Math.max(0.35, st.fillOpacity) + '"/>' +
         '<text x="90" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(nodeLabel(n)) + '</text>' +
         '<text x="90" y="59" text-anchor="middle" font-size="10" fill="var(--skin-soft)">' + esc(Math.round(lvl)) + ' / ' + esc(cap) + ' · ' + esc(mk) + '</text>' +
-        '<text x="90" y="96" text-anchor="middle" font-size="10" fill="var(--skin-soft)">' + esc(nodeSub(n).slice(0, 48)) + '</text></g>';
+        '<text x="90" y="96" text-anchor="middle" font-size="10" fill="var(--skin-soft)">' + esc(nodeSub(n).slice(0, 48)) + '</text>' +
+        nodePins + '</g>';
     }).join('');
 
     stage.innerHTML = '<svg viewBox="0 0 ' + geom.vw + ' ' + geom.vh + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' + edgeSvg + nodeSvg + '</svg>';
     bindSelects();
   }
 
+  function renderThreadPopover(){
+    var pop = document.getElementById('threadPopover');
+    var targetItems = (nudges.items || []).filter(function(i){ return i.target && i.target.id === selected.id; });
+    if (!popoverOpen || targetItems.length === 0) {
+      pop.style.display = 'none';
+      return;
+    }
+    var filtered = targetItems.filter(function(i){
+      if (threadFilter === 'open') return i.status === 'open';
+      if (threadFilter === 'questions') return i.action === 'question';
+      if (threadFilter === 'proposals') return i.action === 'edit_proposal' || i.action === 'move_nudge';
+      return true;
+    });
+    var chips = [
+      { id: 'all', label: 'All (' + targetItems.length + ')' },
+      { id: 'open', label: 'Open (' + targetItems.filter(function(i){ return i.status === 'open'; }).length + ')' },
+      { id: 'questions', label: 'Questions' },
+      { id: 'proposals', label: 'Proposals' }
+    ];
+    pop.style.display = 'block';
+    pop.innerHTML =
+      '<div class="thread-head">' +
+        '<div><strong>@' + esc(selected.id) + '</strong> <span class="sub">(' + esc(selected.type) + ' thread)</span></div>' +
+        '<button type="button" class="btn sm" id="btnClosePop">Close</button>' +
+      '</div>' +
+      '<div class="filter-row">' + chips.map(function(c){
+        return '<button type="button" class="btn sm' + (threadFilter === c.id ? ' active' : '') + '" data-tf="' + c.id + '">' + esc(c.label) + '</button>';
+      }).join('') + '</div>' +
+      (filtered.map(function(i){
+        var m = nudgeActionMeta[i.action] || { glyph: '≡', label: i.action, shape: 'rounded' };
+        var rc = i.receipt ? (' · receipt:' + esc(i.receipt.patchId)) : '';
+        var dismissBtn = i.status === 'open' ? '<button type="button" class="btn sm" data-dismiss-id="' + esc(i.id) + '">Dismiss</button>' : '';
+        return '<div class="thread-item">' +
+          '<div class="thread-meta">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px">' +
+              '<span class="pin-glyph-chip ' + esc(m.shape) + '"><span>' + esc(m.glyph) + '</span></span>' +
+              '<strong>' + esc(m.label) + '</strong> · ' + esc(i.author || 'human') + ' · ' + esc(String(i.createdAt || '').slice(0, 19).replace('T', ' ')) +
+            '</span>' +
+            '<span>' + esc(i.status) + rc + ' ' + dismissBtn + '</span>' +
+          '</div>' +
+          '<div style="margin-top:5px">' + esc(i.text) + '</div>' +
+        '</div>';
+      }).join('') || '<div class="sub" style="margin-top:8px">No annotations match this filter.</div>');
+    document.getElementById('btnClosePop').onclick = function(){ popoverOpen = false; renderThreadPopover(); };
+    pop.querySelectorAll('[data-tf]').forEach(function(b){
+      b.onclick = function(){ threadFilter = b.getAttribute('data-tf'); renderThreadPopover(); };
+    });
+    pop.querySelectorAll('[data-dismiss-id]').forEach(function(b){
+      b.onclick = function(){
+        var id = b.getAttribute('data-dismiss-id');
+        nudges.items = nudges.items.map(function(x){
+          return x.id === id ? Object.assign({}, x, { status: 'dismissed', receipt: { patchId: 'dismissed', resolvedBy: 'human:snapshot', resolvedAt: new Date().toISOString() } }) : x;
+        });
+        save(); renderStageOnly(); renderNudges(); renderThreadPopover();
+      };
+    });
+  }
+
   function bindSelects(){
+    document.getElementById('stage').querySelectorAll('[data-pin-id]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        selected = { type: el.getAttribute('data-pin-type'), id: el.getAttribute('data-pin-id') };
+        popoverOpen = true;
+        document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+        renderStageOnly();
+        renderThreadPopover();
+      });
+    });
     document.getElementById('stage').querySelectorAll('[data-sel-id]').forEach(function(el){
       el.addEventListener('click', function(){
         selected = { type: el.getAttribute('data-sel-type'), id: el.getAttribute('data-sel-id') };
+        popoverOpen = nudges.items.some(function(i){ return i.target && i.target.id === selected.id && i.status !== 'dismissed'; });
         document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
         renderStageOnly();
+        renderThreadPopover();
       });
     });
   }
@@ -590,8 +730,70 @@ function renderSkinnedStandaloneHtml(
   function renderNudges(){
     document.getElementById('nCount').textContent = String(nudges.items.length);
     document.getElementById('nudgeList').innerHTML = nudges.items.map(function(i){
-      return '<div class="card"><div class="sub" style="display:flex;justify-content:space-between"><span>@' + esc(i.target.id) + ' · ' + esc(i.action) + '</span><span>' + esc(i.status) + '</span></div><div style="margin-top:4px">' + esc(i.text) + '</div></div>';
+      var m = nudgeActionMeta[i.action] || { glyph: '≡', label: i.action, shape: 'rounded' };
+      return '<div class="card' + (selected.id === i.target.id ? ' sel' : '') + '" data-jump-type="' + esc(i.target.type) + '" data-jump-id="' + esc(i.target.id) + '">' +
+        '<div class="sub" style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span style="display:inline-flex;align-items:center;gap:5px"><span class="pin-glyph-chip ' + esc(m.shape) + '" style="width:16px;height:16px;font-size:10px"><span>' + esc(m.glyph) + '</span></span>@' + esc(i.target.id) + ' · ' + esc(i.action) + '</span>' +
+          '<span>' + esc(i.status) + '</span>' +
+        '</div>' +
+        '<div style="margin-top:4px">' + esc(i.text) + '</div></div>';
     }).join('') || '<div class="sub">No nudges yet.</div>';
+    document.getElementById('nudgeList').querySelectorAll('[data-jump-id]').forEach(function(el){
+      el.onclick = function(){
+        selected = { type: el.getAttribute('data-jump-type'), id: el.getAttribute('data-jump-id') };
+        popoverOpen = true;
+        document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+        renderStageOnly();
+        renderThreadPopover();
+      };
+    });
+  }
+
+  function toOaJsonLd(){
+    var baseIri = 'https://intuituilabs.dev/haha/annotations#';
+    var artifactBase = baseIri.replace(/#$/, '') + '/artifact/' + encodeURIComponent(doc.envelope.id);
+    return {
+      '@context': {
+        oa: 'http://www.w3.org/ns/oa#',
+        dcterms: 'http://purl.org/dc/terms/',
+        rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+        haha: 'https://intuituilabs.dev/haha/annotations#',
+        'oa:motivatedBy': { '@type': '@id' },
+        'oa:hasSource': { '@type': '@id' }
+      },
+      '@graph': (nudges.items || []).map(function(item){
+        var m = nudgeActionMeta[item.action] || { motivation: 'oa:commenting' };
+        var tIri = artifactBase + '#' + encodeURIComponent(item.target.type) + ':' + encodeURIComponent(item.target.id) + (item.target.field ? ':' + encodeURIComponent(item.target.field) : '');
+        var node = {
+          '@id': baseIri + encodeURIComponent(item.id),
+          '@type': 'oa:Annotation',
+          'oa:motivatedBy': m.motivation,
+          'oa:hasTarget': {
+            '@id': tIri,
+            '@type': 'oa:SpecificResource',
+            'oa:hasSource': artifactBase,
+            'haha:targetType': item.target.type,
+            'haha:targetId': item.target.id
+          },
+          'oa:hasBody': {
+            '@type': 'oa:TextualBody',
+            'rdf:value': item.text,
+            'dcterms:format': 'text/plain'
+          },
+          'dcterms:creator': item.author,
+          'dcterms:created': item.createdAt,
+          'haha:action': item.action,
+          'haha:status': item.status,
+          'haha:artifactId': doc.envelope.id
+        };
+        if (item.receipt) {
+          node['haha:receiptPatchId'] = item.receipt.patchId;
+          node['haha:resolvedBy'] = item.receipt.resolvedBy;
+          node['haha:resolvedAt'] = item.receipt.resolvedAt;
+        }
+        return node;
+      })
+    };
   }
 
   function renderAll(){
@@ -684,6 +886,7 @@ function renderSkinnedStandaloneHtml(
 
     renderStageOnly();
     renderNudges();
+    renderThreadPopover();
   }
 
   document.getElementById('btnPlay').onclick = function(){ playing = !playing; renderAll(); };
@@ -695,7 +898,15 @@ function renderSkinnedStandaloneHtml(
     if (!txt) return;
     nudges.items.push({ id: 'ndg_' + Date.now().toString(36), target: { type: selected.type, id: selected.id }, action: document.getElementById('action').value, text: txt, author: 'human:snapshot', createdAt: new Date().toISOString(), status: 'open' });
     document.getElementById('nudgeText').value = '';
-    save(); renderNudges();
+    popoverOpen = true;
+    save(); renderStageOnly(); renderNudges(); renderThreadPopover();
+  };
+  document.getElementById('btnCopyOa').onclick = function(){
+    var jsonld = toOaJsonLd();
+    var text = JSON.stringify(jsonld, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ alert('Copied oa:Annotation JSON-LD (' + jsonld['@graph'].length + ' annotations)'); });
+    } else { prompt('Copy oa:Annotation JSON-LD:', text); }
   };
   document.getElementById('btnCopy').onclick = function(){
     var bundle = { artifactId: doc.envelope.id, skinId: skin.id, locale: locale, lens: activeLens, simTime: (history[cursor] || history[0]).t, selectionRef: '@' + selected.id, items: nudges.items.filter(function(i){ return i.status === 'open'; }) };
