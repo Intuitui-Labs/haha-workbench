@@ -906,7 +906,10 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-21",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Canonical package distribution registry for Node.js/TypeScript ecosystem.",
       "coversArenas": [
@@ -932,8 +935,16 @@
       "doesNotCover": [
         "Formal verification semantics, soundness caveats, non-JS tools"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/run.mjs",
+      "evidenceKind": "api_checked",
+      "sourceUrls": [
+        "https://registry.npmjs.org/zod",
+        "https://registry.npmjs.org/dependency-cruiser",
+        "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md"
+      ],
+      "rationaleStatus": "verified",
+      "rationale": "Live packument REST JSON verified directly via registry.npmjs.org and reconciled into ontology/imported/npm.receipt.json.",
+      "nonClaims": "Covers only the 14 npm-linked packages declared in verification-tools.cue (not the entire npm registry); package metadata does not imply verification soundness."
     },
     "pypi": {
       "id": "pypi",
@@ -1403,15 +1414,15 @@
     "recordedAt": "2026-12-22",
     "sourceCount": 26,
     "toolCount": 80,
-    "totalMappedTools": 24,
-    "overallMappedRatio": 0.3,
+    "totalMappedTools": 32,
+    "overallMappedRatio": 0.4,
     "byD2": [
       {
         "d2Id": "D2.1",
         "name": "Semantic Web & Upper/Domain Ontologies",
         "toolCount": 13,
-        "mappedToolCount": 6,
-        "mappedRatio": 0.4615,
+        "mappedToolCount": 7,
+        "mappedRatio": 0.5385,
         "sourceClaimCount": 1,
         "gapStatus": "covered",
         "claims": [
@@ -1426,8 +1437,8 @@
         "d2Id": "D2.2",
         "name": "Closed-World Typed Config, Contracts & Data Schemas",
         "toolCount": 13,
-        "mappedToolCount": 1,
-        "mappedRatio": 0.0769,
+        "mappedToolCount": 3,
+        "mappedRatio": 0.2308,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1436,8 +1447,8 @@
         "d2Id": "D2.3",
         "name": "Static Architecture, Boundary, Coupling & Structural Lint",
         "toolCount": 13,
-        "mappedToolCount": 2,
-        "mappedRatio": 0.1538,
+        "mappedToolCount": 7,
+        "mappedRatio": 0.5385,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1535,7 +1546,7 @@
           "D2.3"
         ],
         "toolCount": 2,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1546,7 +1557,7 @@
           "D2.3"
         ],
         "toolCount": 4,
-        "mappedToolCount": 2,
+        "mappedToolCount": 3,
         "claims": [
           {
             "sourceId": "npm",
@@ -1632,7 +1643,7 @@
           "D2.2"
         ],
         "toolCount": 3,
-        "mappedToolCount": 1,
+        "mappedToolCount": 2,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1672,7 +1683,7 @@
           "D2.6"
         ],
         "toolCount": 2,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1767,7 +1778,7 @@
           "D2.3"
         ],
         "toolCount": 4,
-        "mappedToolCount": 0,
+        "mappedToolCount": 3,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1880,7 +1891,7 @@
           "D2.8"
         ],
         "toolCount": 4,
-        "mappedToolCount": 1,
+        "mappedToolCount": 3,
         "claims": [
           {
             "sourceId": "npm",

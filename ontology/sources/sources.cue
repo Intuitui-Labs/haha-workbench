@@ -473,7 +473,8 @@ metaregistry: {
 			homepageUrl: "https://www.npmjs.com/", machineEndpoint: "https://registry.npmjs.org/"
 			formats: ["json"], apiProtocols: ["rest-json"]
 			publicationSchedule: { cadence: "continuous" }
-			recordedAt: "2026-12-22"
+			sourceModifiedAt: "2026-12-21", lastPulledAt: "2026-12-23"
+			snapshotRef: "npm-registry:2026-12-21:14pkgs", recordedAt: "2026-12-23"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Canonical package distribution registry for Node.js/TypeScript ecosystem."
 			coversArenas: ["arena:meta-verification"], coversD2Families: ["D2.2", "D2.3", "D2.8"]
@@ -482,7 +483,11 @@ metaregistry: {
 				{ target: "p:arch-boundaries", level: "minimal", scopeNote: "Distribution only — no capability or comparison taxonomy." },
 			]
 			doesNotCover: ["Formal verification semantics, soundness caveats, non-JS tools"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			reconcilerScript: "scripts/pipeline/run.mjs"
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://registry.npmjs.org/zod", "https://registry.npmjs.org/dependency-cruiser", "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md"]
+			rationale: "Live packument REST JSON verified directly via registry.npmjs.org and reconciled into ontology/imported/npm.receipt.json."
+			nonClaims: "Covers only the 14 npm-linked packages declared in verification-tools.cue (not the entire npm registry); package metadata does not imply verification soundness."
 		}
 		"pypi": {
 			id: "pypi", name: "PyPI", summary: "Python Package Index supplying package versions, metadata, and SPDX license expressions."

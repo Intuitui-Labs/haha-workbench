@@ -470,9 +470,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "archunit (ArchUnitTS)",
       "summary": "TS compiler-API architecture test library inside Vitest; fails loudly on empty selectors.",
+      "projectUrl": "https://lukasniessen.github.io/ArchUnitTS/",
       "repositoryUrl": "https://github.com/LukasNiessen/ArchUnitTS",
       "spdxLicense": "MIT",
       "latestVersion": "2.6.0",
+      "releaseDate": "2026-12-21",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.3",
@@ -507,7 +509,8 @@
         {
           "catalog": "npm",
           "externalId": "archunit",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "haha:complemented_by": [
@@ -522,7 +525,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "ArkType",
       "summary": "Type-syntax Standard Schema v1 runtime validator alternative.",
+      "repositoryUrl": "https://github.com/arktypeio/arktype",
       "spdxLicense": "MIT",
+      "latestVersion": "3.0.11",
+      "releaseDate": "2026-12-18",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.2",
@@ -541,6 +547,14 @@
       "runtimes": [
         "ts-browser",
         "ts-node"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "arktype",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -1134,9 +1148,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "dependency-cruiser",
       "summary": "Fast JS/TS dependency graph validator and DOT/JSON reporter.",
+      "projectUrl": "https://github.com/sverweij/dependency-cruiser",
       "repositoryUrl": "https://github.com/sverweij/dependency-cruiser",
       "spdxLicense": "MIT",
       "latestVersion": "18.9.1",
+      "releaseDate": "2026-12-08",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.3",
@@ -1172,7 +1188,8 @@
         {
           "catalog": "npm",
           "externalId": "dependency-cruiser",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     },
@@ -1316,8 +1333,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "eslint-plugin-boundaries",
       "summary": "ESLint plugin enforcing module-element dependency policies.",
+      "repositoryUrl": "https://github.com/javierbrea/eslint-plugin-boundaries",
       "spdxLicense": "MIT",
       "latestVersion": "7.4.5",
+      "releaseDate": "2026-11-25",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.3",
@@ -1336,6 +1355,14 @@
       ],
       "runtimes": [
         "ts-node"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "eslint-plugin-boundaries",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -1343,8 +1370,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "fast-check",
       "summary": "TypeScript/JS property-based testing library with arbitrary generation and shrinking.",
+      "projectUrl": "https://fast-check.dev/",
       "repositoryUrl": "https://github.com/dubzzz/fast-check",
       "spdxLicense": "MIT",
+      "latestVersion": "5.0.1",
+      "releaseDate": "2026-12-17",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.8",
@@ -1376,7 +1406,8 @@
         {
           "catalog": "npm",
           "externalId": "fast-check",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "haha:complemented_by": [
@@ -1587,8 +1618,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Knip",
       "summary": "JS/TS dead-code, unused files/exports/dependencies detector.",
+      "repositoryUrl": "https://github.com/webpro-nl/knip",
       "spdxLicense": "ISC",
-      "latestVersion": "6.43.0",
+      "latestVersion": "6.57.0",
+      "releaseDate": "2026-12-19",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.3",
@@ -1607,6 +1640,14 @@
       ],
       "runtimes": [
         "ts-node"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "knip",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -1648,7 +1689,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "LikeC4",
       "summary": "Architecture-as-code DSL rendering interactive C4 diagrams (with MCP server).",
+      "repositoryUrl": "https://github.com/likec4/likec4",
       "spdxLicense": "MIT",
+      "latestVersion": "1.62.0",
+      "releaseDate": "2026-12-16",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.3",
@@ -1669,6 +1713,14 @@
       "runtimes": [
         "ts-node",
         "ts-browser"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "likec4",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2146,7 +2198,10 @@
       "name": "Quint",
       "summary": "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.",
       "projectUrl": "https://quint-lang.org/",
+      "repositoryUrl": "https://github.com/quint-co/quint",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "0.35.0",
+      "releaseDate": "2026-11-27",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.6",
@@ -2176,6 +2231,14 @@
         "Model-Based Testing"
       ],
       "nonClaims": "First V4 pick when temporal invariants matter; spec is separate from TS code (bridged via MBT).",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "@informalsystems/quint",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "haha:distinguished_from": [
         {
           "@id": "haha:tool:alloy6",
@@ -2382,7 +2445,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "shacl-engine",
       "summary": "JS/TS SHACL validator (rdf-ext-cli).",
+      "repositoryUrl": "https://github.com/rdf-ext/shacl-engine",
       "spdxLicense": "MIT",
+      "latestVersion": "1.1.6",
+      "releaseDate": "2026-12-06",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.1",
@@ -2407,6 +2473,14 @@
         "RDF/Turtle",
         "JSON-LD",
         "SHACL"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "shacl-engine",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2659,13 +2733,7 @@
       "inputLanguages": [
         "TLA+"
       ],
-      "externalRefs": [
-        {
-          "catalog": "fm-tools",
-          "externalId": "tla+",
-          "status": "mapped"
-        }
-      ],
+      "nonClaims": "Removed unverified fm-tools:tla+ seed ref after live snapshot 515b06d46c49b0582915c49c7981111ee1163531 contained no TLA+ YAML entry.",
       "haha:backend_of": [
         {
           "@id": "haha:tool:quint",
@@ -2750,7 +2818,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "ts-prune",
       "summary": "Stale unused-export finder superseded by Knip.",
+      "repositoryUrl": "https://github.com/nadeesha/ts-prune",
       "spdxLicense": "MIT",
+      "latestVersion": "0.10.3",
+      "releaseDate": "2021-12-12",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.3",
@@ -2768,6 +2839,14 @@
       ],
       "runtimes": [
         "ts-node"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "ts-prune",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ],
       "haha:superseded_by": [
         {
@@ -2839,7 +2918,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "unimported",
       "summary": "Archived unused-file finder for JS/TS.",
+      "repositoryUrl": "https://github.com/smeijer/unimported",
       "spdxLicense": "MIT",
+      "latestVersion": "1.31.1",
+      "releaseDate": "2023-11-18",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.3",
@@ -2858,6 +2940,14 @@
       "runtimes": [
         "ts-node"
       ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "unimported",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "haha:superseded_by": [
         {
           "@id": "haha:tool:knip"
@@ -2869,7 +2959,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Valibot",
       "summary": "Tree-shakable Standard Schema v1 runtime validator alternative.",
+      "repositoryUrl": "https://github.com/open-circle/valibot",
       "spdxLicense": "MIT",
+      "latestVersion": "1.6.0",
+      "releaseDate": "2026-12-04",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.2",
@@ -2888,6 +2981,14 @@
       "runtimes": [
         "ts-browser",
         "ts-node"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "valibot",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2895,9 +2996,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "Vitest",
       "summary": "Fast Vite-native TS unit, integration, and contract test runner.",
+      "projectUrl": "https://vitest.dev",
       "repositoryUrl": "https://github.com/vitest-dev/vitest",
       "spdxLicense": "MIT",
       "latestVersion": "5.1.2",
+      "releaseDate": "2026-11-25",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.8",
@@ -2929,7 +3032,8 @@
         {
           "catalog": "npm",
           "externalId": "vitest",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "haha:backend_of": [
@@ -3071,9 +3175,11 @@
       "@type": "schema:SoftwareApplication",
       "name": "Zod",
       "summary": "TypeScript-first runtime validation adapter behind ISchemaValidator.",
+      "projectUrl": "https://zod.dev",
       "repositoryUrl": "https://github.com/colinhacks/zod",
       "spdxLicense": "MIT",
       "latestVersion": "4.6.7",
+      "releaseDate": "2026-10-12",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.2",
@@ -3105,7 +3211,8 @@
         {
           "catalog": "npm",
           "externalId": "zod",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     }

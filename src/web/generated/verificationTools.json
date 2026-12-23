@@ -524,6 +524,7 @@
       "id": "tool:shacl-engine",
       "name": "shacl-engine",
       "summary": "JS/TS SHACL validator (rdf-ext-cli).",
+      "repositoryUrl": "https://github.com/rdf-ext/shacl-engine",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.1",
       "d3Paradigms": [
@@ -532,9 +533,19 @@
       "depth": "D5",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "1.1.6",
+      "releaseDate": "2026-12-06",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "shacl-engine",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "MIT",
       "inputLanguages": [
@@ -932,6 +943,7 @@
       "id": "tool:zod",
       "name": "Zod",
       "summary": "TypeScript-first runtime validation adapter behind ISchemaValidator.",
+      "projectUrl": "https://zod.dev",
       "repositoryUrl": "https://github.com/colinhacks/zod",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.2",
@@ -942,6 +954,7 @@
       "pool": "core",
       "maturity": "mature",
       "latestVersion": "4.6.7",
+      "releaseDate": "2026-10-12",
       "recordedAt": "2026-12-22",
       "evidenceKind": "primary_source_read",
       "sourceUrls": [
@@ -955,7 +968,8 @@
         {
           "catalog": "npm",
           "externalId": "zod",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V2",
@@ -977,6 +991,7 @@
       "id": "tool:valibot",
       "name": "Valibot",
       "summary": "Tree-shakable Standard Schema v1 runtime validator alternative.",
+      "repositoryUrl": "https://github.com/open-circle/valibot",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.2",
       "d3Paradigms": [
@@ -985,9 +1000,19 @@
       "depth": "D5",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "1.6.0",
+      "releaseDate": "2026-12-04",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "valibot",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V2",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1003,6 +1028,7 @@
       "id": "tool:arktype",
       "name": "ArkType",
       "summary": "Type-syntax Standard Schema v1 runtime validator alternative.",
+      "repositoryUrl": "https://github.com/arktypeio/arktype",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.2",
       "d3Paradigms": [
@@ -1011,9 +1037,19 @@
       "depth": "D5",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "3.0.11",
+      "releaseDate": "2026-12-18",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "arktype",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V2",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1107,6 +1143,7 @@
       "id": "tool:archunit",
       "name": "archunit (ArchUnitTS)",
       "summary": "TS compiler-API architecture test library inside Vitest; fails loudly on empty selectors.",
+      "projectUrl": "https://lukasniessen.github.io/ArchUnitTS/",
       "repositoryUrl": "https://github.com/LukasNiessen/ArchUnitTS",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
@@ -1117,6 +1154,7 @@
       "pool": "core",
       "maturity": "active",
       "latestVersion": "2.6.0",
+      "releaseDate": "2026-12-21",
       "recordedAt": "2026-12-22",
       "evidenceKind": "primary_source_read",
       "sourceUrls": [
@@ -1130,7 +1168,8 @@
         {
           "catalog": "npm",
           "externalId": "archunit",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V1",
@@ -1155,6 +1194,7 @@
       "id": "tool:dependency-cruiser",
       "name": "dependency-cruiser",
       "summary": "Fast JS/TS dependency graph validator and DOT/JSON reporter.",
+      "projectUrl": "https://github.com/sverweij/dependency-cruiser",
       "repositoryUrl": "https://github.com/sverweij/dependency-cruiser",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
@@ -1165,6 +1205,7 @@
       "pool": "core",
       "maturity": "mature",
       "latestVersion": "18.9.1",
+      "releaseDate": "2026-12-08",
       "recordedAt": "2026-12-22",
       "evidenceKind": "primary_source_read",
       "sourceUrls": [
@@ -1178,7 +1219,8 @@
         {
           "catalog": "npm",
           "externalId": "dependency-cruiser",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V1",
@@ -1204,6 +1246,7 @@
       "id": "tool:eslint-plugin-boundaries",
       "name": "eslint-plugin-boundaries",
       "summary": "ESLint plugin enforcing module-element dependency policies.",
+      "repositoryUrl": "https://github.com/javierbrea/eslint-plugin-boundaries",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1213,9 +1256,18 @@
       "pool": "core",
       "maturity": "active",
       "latestVersion": "7.4.5",
+      "releaseDate": "2026-11-25",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "eslint-plugin-boundaries",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1257,6 +1309,7 @@
       "id": "tool:knip",
       "name": "Knip",
       "summary": "JS/TS dead-code, unused files/exports/dependencies detector.",
+      "repositoryUrl": "https://github.com/webpro-nl/knip",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1265,10 +1318,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
-      "latestVersion": "6.43.0",
+      "latestVersion": "6.57.0",
+      "releaseDate": "2026-12-19",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "knip",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "ISC",
       "surfaces": [
@@ -1311,6 +1373,7 @@
       "id": "tool:unimported",
       "name": "unimported",
       "summary": "Archived unused-file finder for JS/TS.",
+      "repositoryUrl": "https://github.com/smeijer/unimported",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1319,9 +1382,19 @@
       "depth": "D5",
       "pool": "archived",
       "maturity": "archived",
+      "latestVersion": "1.31.1",
+      "releaseDate": "2023-11-18",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "unimported",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1336,6 +1409,7 @@
       "id": "tool:ts-prune",
       "name": "ts-prune",
       "summary": "Stale unused-export finder superseded by Knip.",
+      "repositoryUrl": "https://github.com/nadeesha/ts-prune",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1344,9 +1418,19 @@
       "depth": "D5",
       "pool": "archived",
       "maturity": "archived",
+      "latestVersion": "0.10.3",
+      "releaseDate": "2021-12-12",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "ts-prune",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1442,6 +1526,7 @@
       "id": "tool:likec4",
       "name": "LikeC4",
       "summary": "Architecture-as-code DSL rendering interactive C4 diagrams (with MCP server).",
+      "repositoryUrl": "https://github.com/likec4/likec4",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1450,9 +1535,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "1.62.0",
+      "releaseDate": "2026-12-16",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "likec4",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1913,6 +2008,7 @@
       "name": "Quint",
       "summary": "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.",
       "projectUrl": "https://quint-lang.org/",
+      "repositoryUrl": "https://github.com/quint-co/quint",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.6",
       "d3Paradigms": [
@@ -1922,10 +2018,20 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "0.35.0",
+      "releaseDate": "2026-11-27",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
       "nonClaims": "First V4 pick when temporal invariants matter; spec is separate from TS code (bridged via MBT).",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "@informalsystems/quint",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V4",
       "spdxLicense": "Apache-2.0",
       "inputLanguages": [
@@ -1960,13 +2066,7 @@
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
-      "externalRefs": [
-        {
-          "catalog": "fm-tools",
-          "externalId": "tla+",
-          "status": "mapped"
-        }
-      ],
+      "nonClaims": "Removed unverified fm-tools:tla+ seed ref after live snapshot 515b06d46c49b0582915c49c7981111ee1163531 contained no TLA+ YAML entry.",
       "verificationTier": "V4",
       "spdxLicense": "MIT",
       "inputLanguages": [
@@ -2739,6 +2839,7 @@
       "id": "tool:vitest",
       "name": "Vitest",
       "summary": "Fast Vite-native TS unit, integration, and contract test runner.",
+      "projectUrl": "https://vitest.dev",
       "repositoryUrl": "https://github.com/vitest-dev/vitest",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.8",
@@ -2749,6 +2850,7 @@
       "pool": "core",
       "maturity": "active",
       "latestVersion": "5.1.2",
+      "releaseDate": "2026-11-25",
       "recordedAt": "2026-12-22",
       "evidenceKind": "primary_source_read",
       "sourceUrls": [
@@ -2762,7 +2864,8 @@
         {
           "catalog": "npm",
           "externalId": "vitest",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V0",
@@ -2820,6 +2923,7 @@
       "id": "tool:fast-check",
       "name": "fast-check",
       "summary": "TypeScript/JS property-based testing library with arbitrary generation and shrinking.",
+      "projectUrl": "https://fast-check.dev/",
       "repositoryUrl": "https://github.com/dubzzz/fast-check",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.8",
@@ -2829,6 +2933,8 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "mature",
+      "latestVersion": "5.0.1",
+      "releaseDate": "2026-12-17",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
@@ -2837,7 +2943,8 @@
         {
           "catalog": "npm",
           "externalId": "fast-check",
-          "status": "mapped"
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V1",
