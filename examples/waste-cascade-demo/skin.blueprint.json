@@ -1,0 +1,63 @@
+{
+  "schemaVersion": "0.1",
+  "id": "engineering-blueprint",
+  "title": {
+    "en": "Engineering Blueprint Skin"
+  },
+  "description": {
+    "en": "Minimal rectilinear systems-engineering skin proving the exact same HahaDoc swaps skins with zero code changes."
+  },
+  "defaultLocale": "en",
+  "availableLocales": ["en"],
+  "layoutMode": "flow-lr",
+  "palette": {
+    "paper": "#f4f6fa",
+    "ink": "#0f172a",
+    "soft": "#475569",
+    "rule": "#cbd5e1",
+    "primary": "#1d4ed8",
+    "fill": "#dbeafe",
+    "accent": "#0f766e",
+    "highlight": "#b45309"
+  },
+  "fontDisplay": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+  "fontBody": "ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "archetypes": {
+    "stock": {
+      "legendLabel": { "en": "Accumulator [Stock]" },
+      "svgBody": "<rect x=\"14\" y=\"14\" width=\"152\" height=\"62\" rx=\"4\" fill=\"var(--skin-fill)\" fill-opacity=\"0.35\" stroke=\"var(--skin-primary)\" stroke-width=\"2.2\"/><line x1=\"14\" y1=\"30\" x2=\"166\" y2=\"30\" stroke=\"var(--skin-rule)\" stroke-width=\"1\"/>"
+    },
+    "rule": {
+      "legendLabel": { "en": "Decision Gate [Rule]" },
+      "svgBody": "<polygon points=\"90,8 156,45 90,82 24,45\" fill=\"none\" stroke=\"var(--skin-accent)\" stroke-width=\"2.4\"/>"
+    },
+    "flow": {
+      "legendLabel": { "en": "Boundary Source [Flow]" },
+      "svgBody": "<rect x=\"22\" y=\"22\" width=\"136\" height=\"46\" rx=\"23\" fill=\"none\" stroke=\"var(--skin-primary)\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>"
+    }
+  },
+  "epistemicLabels": {
+    "measured": { "en": "Measured" },
+    "reported": { "en": "Reported" },
+    "estimated": { "en": "Estimated" },
+    "modelled": { "en": "Modelled" },
+    "gap": { "en": "Data Gap" }
+  },
+  "metaphorNonClaims": [
+    {
+      "en": "Box-and-gate schematics hide geographic haul distances and institutional informalities."
+    }
+  ],
+  "uiStrings": {
+    "dressed": { "en": "Blueprint (Dressed)" },
+    "plain": { "en": "Plain IR" },
+    "json": { "en": "JSON" },
+    "play": { "en": "Play" },
+    "pause": { "en": "Pause" },
+    "step": { "en": "Step" },
+    "reset": { "en": "Reset" },
+    "legend": { "en": "Epistemic Stroke Key" },
+    "limits": { "en": "Schematic Limits" },
+    "timeline": { "en": "Bitemporal Change Log" }
+  }
+}

@@ -221,11 +221,27 @@ Commands:
   if (cmd === 'export') {
     const file = rest[0];
     const format = getFlag(rest, '--format');
-    if (!file || !format) throw new Error('Usage: haha export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]');
+    if (!file || !format) throw new Error('Usage: haha export <model.json> --format html|json-canvas|mermaid|table-json [--skin <skin.json>] [--locale <code>] [--terms <json>] [--out <path>]');
     const { doc, layout, nudges } = await loadDocByFilePath(file);
     let output: string;
     if (format === 'html') {
-      output = exportStandaloneHtml(doc, layout, nudges);
+      const skinPath = getFlag(rest, '--skin');
+      const locale = getFlag(rest, '--locale');
+      const termsPath = getFlag(rest, '--terms');
+      let skin: import('../core/visualSkin.js').VisualSkin | undefined;
+      let knownTermIds: string[] | undefined;
+      if (skinPath) {
+        skin = JSON.parse(await fs.readFile(path.resolve(skinPath), 'utf8')) as import('../core/visualSkin.js').VisualSkin;
+      }
+      if (termsPath) {
+        const parsed = JSON.parse(await fs.readFile(path.resolve(termsPath), 'utf8')) as unknown;
+        if (Array.isArray(parsed)) {
+          knownTermIds = parsed.filter((x): x is string => typeof x === 'string');
+        } else if (parsed && typeof parsed === 'object' && 'tools' in parsed && (parsed as { tools?: unknown }).tools && typeof (parsed as { tools: unknown }).tools === 'object') {
+          knownTermIds = Object.keys((parsed as { tools: Record<string, unknown> }).tools);
+        }
+      }
+      output = exportStandaloneHtml(doc, layout, nudges, { skin, locale, knownTermIds });
     } else {
       const codec = codecs.find((c) => c.id === format);
       if (!codec?.encode) throw new Error(`Format "${format}" does not support encoding.`);

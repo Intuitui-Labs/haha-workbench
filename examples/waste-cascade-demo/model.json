@@ -1,0 +1,403 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "demo:waste-cascade-sl",
+    "title": "Sri Lanka Waste System (Cascade Model)",
+    "kind": "graph",
+    "description": "Illustrative 5-stage material-flow & governance model separating formal structure from pluggable visual skins, lens views, language, and time.",
+    "tags": ["waste-mfa", "stock-flow", "cascade", "demo"],
+    "time": {
+      "validFrom": "2017-01-01",
+      "recordedAt": "2026-12-23T00:00:00.000Z",
+      "timeScale": "month"
+    },
+    "observer": {
+      "observerId": "haha:waste-demo",
+      "versionTag": "0.1.0",
+      "lens": "all",
+      "boundaryNote": "Illustrative demo built from Waste_design_plan-k4vcmd.html; simulation flow rates are explicitly marked modelled/estimated, not island-wide measured totals."
+    },
+    "confidence": "estimated",
+    "evidence": [
+      {
+        "label": "Waste design plan HTML snapshot",
+        "ref": "upload:Waste_design_plan-k4vcmd.html",
+        "note": "Source for 5-stage tank cascade framing, Census 2024 polythene household lens, Ratnapura 2017 1-week caveat, and bitemporal examples."
+      }
+    ],
+    "meta": {
+      "ontologyTerms": [
+        { "id": "waste:imports-in", "label": "Goods & materials entering" },
+        { "id": "waste:home-stock", "label": "Household waste generation" },
+        { "id": "waste:gate-choice", "label": "Sorting / service choice gate" },
+        { "id": "waste:council-collection", "label": "Council collection & haul" },
+        { "id": "waste:treatment-strip", "label": "Composting & recovery treatment" },
+        { "id": "waste:disposal-exit", "label": "Burning, dumping, or leakage" },
+        { "id": "waste:blind-inflow", "label": "Unmeasured inflow channel" },
+        { "id": "waste:generation-flow", "label": "Product-to-waste conversion" },
+        { "id": "waste:collection-flow", "label": "Handed over to council" },
+        { "id": "waste:recovery-flow", "label": "Diverted to treatment" },
+        { "id": "waste:reuse-loop", "label": "Reused material loop" },
+        { "id": "waste:money-signal", "label": "Fee / payment feedback signal" },
+        { "id": "waste:leakage-flow", "label": "Burned, buried, or leaked exit" }
+      ],
+      "lenses": [
+        { "id": "all", "label": { "en": "All Sri Lanka", "si": "සමස්ත ශ්‍රී ලංකාව" } },
+        { "id": "urban", "label": { "en": "Urban", "si": "නාගරික" } },
+        { "id": "rural", "label": { "en": "Rural", "si": "ග්‍රාමීය" } }
+      ],
+      "simControls": [
+        {
+          "param": "collectionGate",
+          "label": { "en": "Collection Gate", "si": "එකතු කිරීමේ දොරටුව" },
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 1
+        },
+        {
+          "param": "treatmentGate",
+          "label": { "en": "Treatment Gate", "si": "පිරිපහදු දොරටුව" },
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 0.8
+        },
+        {
+          "param": "inflowScale",
+          "label": { "en": "Inflow Rate", "si": "ඇතුළු වීමේ වේගය" },
+          "min": 0,
+          "max": 2,
+          "step": 0.1,
+          "defaultValue": 1
+        }
+      ],
+      "changeLog": [
+        {
+          "id": "chg:puttalam-mc",
+          "kind": "world_changed",
+          "validDate": "2023-03-01",
+          "recordedDate": "2026-12-23",
+          "targetIds": ["node:council-collection"],
+          "summary": {
+            "en": "Puttalam Urban Council upgraded to Municipal Council (real-world change).",
+            "si": "පුත්තලම නගර සභාව මහ නගර සභාවක් බවට පත් විය (සැබෑ ලෝකයේ වෙනසකි)."
+          },
+          "evidenceRef": "upload:Waste_design_plan-k4vcmd.html"
+        },
+        {
+          "id": "chg:fleet-correction",
+          "kind": "correction",
+          "validDate": "2024-06-01",
+          "recordedDate": "2026-12-23",
+          "targetIds": ["node:council-collection"],
+          "summary": {
+            "en": "Working vehicle share in five councils was corrected (nothing in the world moved — we were wrong).",
+            "si": "සභා පහක ක්‍රියාකාරී වාහන අනුපාතය නිවැරදි කරන ලදී (ලෝකය වෙනස් වූයේ නැත — අපගේ දත්ත නිවැරදි කිරීමකි)."
+          },
+          "evidenceRef": "upload:Waste_design_plan-k4vcmd.html"
+        }
+      ],
+      "nonClaims": {
+        "en": [
+          "Household polythene lens uses Census 2024 reported shares of households, not waste mass/weight.",
+          "1.57 kg/day household figure is Ratnapura town (one week in 2017) — NOT an island-wide rate.",
+          "Dynamic flow-rate sliders run an illustrative stock-and-flow simulation (modelled), not calibrated official totals."
+        ],
+        "si": [
+          "ගෘහස්ථ පොලිතීන් කාචය 2024 සංගණනයේ ගෘහස්ථ කොටස් (වාර්තා කළ) පෙන්වයි — බර නොවේ.",
+          "දිනකට කි.ග්‍රෑ. 1.57 අගය රත්නපුර නගරයට (2017 එක් සතියකට) පමණි — සමස්ත දිවයිනටම නොවේ.",
+          "සජීවී දොරටු පාලකයන් ආදර්ශන අනුකරණයකි (modelled) — නිල මිනුම් නොවේ."
+        ]
+      }
+    }
+  },
+  "payload": {
+    "kind": "graph",
+    "arrangement": "dag-tb",
+    "nodes": [
+      {
+        "id": "node:imports-in",
+        "kind": "stage",
+        "archetype": "flow",
+        "level": 0,
+        "label": "1 Comes in",
+        "subtitle": "Goods, food, packaging entering (blind input)",
+        "confidence": "unknown",
+        "meta": {
+          "epistemicMark": "gap",
+          "ontologyTermId": "waste:imports-in",
+          "modelingRefs": ["mod:stan"],
+          "initialStock": 28,
+          "capacity": 100,
+          "inflowRate": 9,
+          "i18n": {
+            "label": { "en": "1 Comes in", "si": "1 ඇතුළු වීම" },
+            "subtitle": {
+              "en": "Goods, food, packaging entering (blind input)",
+              "si": "භාණ්ඩ, ආහාර හා ඇසුරුම් (නොමැන්න ඇතුළු වීම)"
+            }
+          }
+        }
+      },
+      {
+        "id": "node:home-generation",
+        "kind": "stage",
+        "archetype": "stock",
+        "level": 0,
+        "label": "2 Turns into waste",
+        "subtitle": "1.57 kg/day (Ratnapura town, 1 wk 2017 — not island-wide)",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "estimated",
+          "ontologyTermId": "waste:home-stock",
+          "modelingRefs": ["mod:stan", "mod:pysd"],
+          "initialStock": 46,
+          "capacity": 100,
+          "i18n": {
+            "label": { "en": "2 Turns into waste", "si": "2 අපද්‍රව්‍ය බවට පත්වීම" },
+            "subtitle": {
+              "en": "1.57 kg/day (Ratnapura 2017 wk — not island-wide)",
+              "si": "දිනකට කි.ග්‍රෑ. 1.57 (රත්නපුර 2017 සතිය — මුළු රටම නොවේ)"
+            }
+          }
+        }
+      },
+      {
+        "id": "node:gate-choice",
+        "kind": "gate",
+        "archetype": "rule",
+        "level": 0,
+        "label": "Keepers & Gates",
+        "subtitle": "Rules, money, officials decide where waste routes",
+        "confidence": "surveyed",
+        "meta": {
+          "epistemicMark": "reported",
+          "ontologyTermId": "waste:gate-choice",
+          "modelingRefs": ["mod:bpmn-2", "mod:ocel-2"],
+          "initialStock": 18,
+          "capacity": 80,
+          "i18n": {
+            "label": { "en": "Keepers & Gates", "si": "දොරටු සහ නීති" },
+            "subtitle": {
+              "en": "Rules, money, officials route the flow",
+              "si": "නීති, මුදල් සහ නිලධාරීන් ප්‍රවාහය මෙහෙයවයි"
+            }
+          }
+        }
+      },
+      {
+        "id": "node:council-collection",
+        "kind": "stage",
+        "archetype": "stock",
+        "level": 0,
+        "label": "3 Council takes on",
+        "subtitle": "Pick up, carry, transfer — 21% homes (all SL, Census 2024)",
+        "confidence": "surveyed",
+        "meta": {
+          "epistemicMark": "reported",
+          "ontologyTermId": "waste:council-collection",
+          "modelingRefs": ["mod:ocel-2", "mod:simpy"],
+          "initialStock": 34,
+          "capacity": 100,
+          "i18n": {
+            "label": { "en": "3 Council takes on", "si": "3 සභාව භාර ගැනීම" },
+            "subtitle": {
+              "en": "Pick up, carry, transfer (reported share)",
+              "si": "එකතු කිරීම, ප්‍රවාහනය (වාර්තා කළ කොටස)"
+            }
+          }
+        }
+      },
+      {
+        "id": "node:treatment-strip",
+        "kind": "stage",
+        "archetype": "stock",
+        "level": 0,
+        "label": "4 Treated / Recovery",
+        "subtitle": "Compost, sorting, material recovery strip",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "modelled",
+          "ontologyTermId": "waste:treatment-strip",
+          "modelingRefs": ["mod:openlca", "mod:brightway25"],
+          "initialStock": 22,
+          "capacity": 100,
+          "i18n": {
+            "label": { "en": "4 Treated / Recovery", "si": "4 පිරිපහදු / ප්‍රතිචක්‍රීකරණය" },
+            "subtitle": {
+              "en": "Composting & recovery (kattakaduwa strip)",
+              "si": "කොම්පෝස්ට් හා නැවත භාවිතය (කට්ටකාඩුව)"
+            }
+          }
+        }
+      },
+      {
+        "id": "node:disposal-exit",
+        "kind": "stage",
+        "archetype": "stock",
+        "level": 0,
+        "label": "5 Burn / Dump / Exit",
+        "subtitle": "Smoke, ash, drains — leaves the water metaphor",
+        "confidence": "surveyed",
+        "meta": {
+          "epistemicMark": "reported",
+          "ontologyTermId": "waste:disposal-exit",
+          "modelingRefs": ["mod:openlca"],
+          "initialStock": 40,
+          "capacity": 100,
+          "i18n": {
+            "label": { "en": "5 Burn / Dump / Exit", "si": "5 පිළිස්සීම / බැහැර කිරීම" },
+            "subtitle": {
+              "en": "Smoke, ash, drains (leaves cascade)",
+              "si": "දුම, අළු, කාණු (පද්ධතියෙන් පිටතට)"
+            }
+          }
+        }
+      }
+    ],
+    "edges": [
+      {
+        "id": "edge:in-to-home",
+        "from": "node:imports-in",
+        "to": "node:home-generation",
+        "label": "blind inflow",
+        "semantic": "relates",
+        "confidence": "unknown",
+        "meta": {
+          "epistemicMark": "gap",
+          "ontologyTermId": "waste:blind-inflow",
+          "flowRate": 0.25,
+          "i18n": { "label": { "en": "blind inflow (unrecorded)", "si": "නොමැන්න ඇතුළු වීම" } },
+          "byLens": {
+            "all": { "display": "gap — not held", "epistemicMark": "gap" },
+            "urban": { "display": "gap — not held", "epistemicMark": "gap" },
+            "rural": { "display": "gap — not held", "epistemicMark": "gap" }
+          }
+        }
+      },
+      {
+        "id": "edge:home-to-gate",
+        "from": "node:home-generation",
+        "to": "node:gate-choice",
+        "label": "sorted / handed",
+        "semantic": "constrains",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "estimated",
+          "ontologyTermId": "waste:generation-flow",
+          "flowRate": 0.22,
+          "i18n": { "label": { "en": "routed at home gate", "si": "ගෘහ දොරටුවේදී වෙන් කිරීම" } },
+          "byLens": {
+            "all": { "display": "Census 2024 polythene", "epistemicMark": "reported" },
+            "urban": { "display": "council leads", "epistemicMark": "reported" },
+            "rural": { "display": "burning leads", "epistemicMark": "reported" }
+          }
+        }
+      },
+      {
+        "id": "edge:gate-to-council",
+        "from": "node:gate-choice",
+        "to": "node:council-collection",
+        "label": "21% homes (all SL)",
+        "semantic": "governs",
+        "confidence": "surveyed",
+        "meta": {
+          "epistemicMark": "reported",
+          "ontologyTermId": "waste:collection-flow",
+          "flowRate": 0.35,
+          "gateParam": "collectionGate",
+          "i18n": { "label": { "en": "council collects", "si": "සභාව එකතු කරයි" } },
+          "byLens": {
+            "all": { "display": "21% homes (reported)", "epistemicMark": "reported", "flowRate": 0.35 },
+            "urban": { "display": "dominant route (urban)", "epistemicMark": "reported", "flowRate": 0.62 },
+            "rural": { "display": "minority route (rural)", "epistemicMark": "reported", "flowRate": 0.14 }
+          }
+        }
+      },
+      {
+        "id": "edge:gate-to-exit",
+        "from": "node:gate-choice",
+        "to": "node:disposal-exit",
+        "label": "48% burn · 23% bury",
+        "semantic": "relates",
+        "confidence": "surveyed",
+        "meta": {
+          "epistemicMark": "reported",
+          "ontologyTermId": "waste:leakage-flow",
+          "flowRate": 0.42,
+          "i18n": { "label": { "en": "burned / buried at home", "si": "ගෙදර පිළිස්සීම / වළ දැමීම" } },
+          "byLens": {
+            "all": { "display": "48% burn · 23% bury/left", "epistemicMark": "reported", "flowRate": 0.42 },
+            "urban": { "display": "lower burn share", "epistemicMark": "reported", "flowRate": 0.22 },
+            "rural": { "display": "burning dominates", "epistemicMark": "reported", "flowRate": 0.65 }
+          }
+        }
+      },
+      {
+        "id": "edge:council-to-treatment",
+        "from": "node:council-collection",
+        "to": "node:treatment-strip",
+        "label": "compost / recover",
+        "semantic": "derives",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "modelled",
+          "ontologyTermId": "waste:recovery-flow",
+          "flowRate": 0.28,
+          "gateParam": "treatmentGate",
+          "delaySteps": 2,
+          "i18n": { "label": { "en": "to treatment (delayed)", "si": "පිරිපහදුවට (ප්‍රමාදිතව)" } },
+          "byLens": {
+            "all": { "display": "7% composted (all)", "epistemicMark": "reported", "flowRate": 0.28 },
+            "urban": { "display": "facility-limited", "epistemicMark": "estimated", "flowRate": 0.34 },
+            "rural": { "display": "home compost", "epistemicMark": "estimated", "flowRate": 0.24 }
+          }
+        }
+      },
+      {
+        "id": "edge:council-to-exit",
+        "from": "node:council-collection",
+        "to": "node:disposal-exit",
+        "label": "open dump / tip",
+        "semantic": "relates",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "estimated",
+          "ontologyTermId": "waste:leakage-flow",
+          "flowRate": 0.16,
+          "i18n": { "label": { "en": "residue to dump", "si": "ඉතිරිය කසළ බිමට" } }
+        }
+      },
+      {
+        "id": "edge:treatment-to-imports",
+        "from": "node:treatment-strip",
+        "to": "node:imports-in",
+        "label": "reused loop",
+        "semantic": "derives",
+        "confidence": "estimated",
+        "meta": {
+          "epistemicMark": "modelled",
+          "ontologyTermId": "waste:reuse-loop",
+          "flowRate": 0.18,
+          "delaySteps": 3,
+          "i18n": { "label": { "en": "reused back to start", "si": "නැවත ආරම්භයට" } }
+        }
+      },
+      {
+        "id": "edge:money-feedback",
+        "from": "node:home-generation",
+        "to": "node:imports-in",
+        "label": "money runs back",
+        "semantic": "governs",
+        "confidence": "unknown",
+        "meta": {
+          "epistemicMark": "modelled",
+          "ontologyTermId": "waste:money-signal",
+          "isSignal": true,
+          "i18n": { "label": { "en": "price / fee signal", "si": "මිල / ගාස්තු සංඥාව" } }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": "0.1",
+  "id": "tank-cascade",
+  "title": {
+    "en": "Tank Cascade (Wewa) Skin",
+    "si": "වැව් එල්ලංගා සැලසුම"
+  },
+  "description": {
+    "en": "Village tanks hold, gate, spill, and pass flow downstream. Applied here as a pluggable skin over the generic stock-and-flow IR.",
+    "si": "ගම් වැව් පද්ධතියක් ජලය රඳවා, දොරටුවෙන් මුදාහැර, ඊළඟ වැවට ලබා දෙන ආකාරය මෙහි ආකෘතිමය සැලසුමක් ලෙස යොදා ඇත."
+  },
+  "defaultLocale": "en",
+  "availableLocales": ["en", "si"],
+  "layoutMode": "cascade-tb",
+  "palette": {
+    "paper": "#e8efe9",
+    "ink": "#122b2e",
+    "soft": "#47615f",
+    "rule": "#a9c0ba",
+    "primary": "#2a6f73",
+    "fill": "#bcd9d3",
+    "accent": "#8d4a2b",
+    "highlight": "#55702a"
+  },
+  "fontDisplay": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "fontBody": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "archetypes": {
+    "stock": {
+      "legendLabel": { "en": "Tank (Stock)", "si": "වැව (රැඳවුම)" },
+      "svgBody": "<path d=\"M24 58 C18 24 62 12 96 18 C142 18 164 36 154 58 Z\" fill=\"var(--skin-fill)\" fill-opacity=\"0.35\" stroke=\"var(--skin-primary)\" stroke-width=\"1.5\"/><path d=\"M18 56 Q90 88 162 56\" fill=\"none\" stroke=\"var(--skin-accent)\" stroke-width=\"7\" stroke-linecap=\"round\"/>"
+    },
+    "rule": {
+      "legendLabel": { "en": "Sluice Gate (Rule)", "si": "හොරොව්ව (නීතිය)" },
+      "svgBody": "<rect x=\"48\" y=\"22\" width=\"84\" height=\"46\" rx=\"6\" fill=\"none\" stroke=\"var(--skin-ink)\" stroke-width=\"3\" stroke-dasharray=\"6 4\"/><path d=\"M74 22 V68 M106 22 V68 M60 45 H120\" stroke=\"var(--skin-accent)\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>"
+    },
+    "flow": {
+      "legendLabel": { "en": "Channel Mouth (Inflow)", "si": "ඇළ මුව (ඇතුළු වීම)" },
+      "svgBody": "<path d=\"M16 44 Q54 16 90 44 T164 44\" fill=\"none\" stroke=\"var(--skin-primary)\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-dasharray=\"8 8\"/><circle cx=\"90\" cy=\"44\" r=\"16\" fill=\"var(--skin-fill)\" stroke=\"var(--skin-primary)\" stroke-width=\"2\"/>"
+    }
+  },
+  "epistemicLabels": {
+    "measured": { "en": "Measured / weighed", "si": "මැන බැලූ / කිරූ" },
+    "reported": { "en": "Reported", "si": "වාර්තා කළ" },
+    "estimated": { "en": "Estimated", "si": "ඇස්තමේන්තු කළ" },
+    "modelled": { "en": "Modelled / assumed", "si": "ආදර්ශිත / උපකල්පිත" },
+    "gap": { "en": "Unknown / blind spot", "si": "නොදන්නා / හිස්තැන" }
+  },
+  "metaphorNonClaims": [
+    {
+      "en": "Water stays water. Burned waste becomes smoke and ash and leaves the valley, so the exit node breaks the closed water metaphor.",
+      "si": "ජලය සැමවිටම ජලය ලෙස පවතී. පිළිස්සූ අපද්‍රව්‍ය දුම හා අළු ලෙස පද්ධතියෙන් පිටතට යයි."
+    },
+    {
+      "en": "Waste crosses municipal borders, which a single village tank cascade does not capture.",
+      "si": "අපද්‍රව්‍ය සභා මායිම් හරහා ගමන් කරයි; එය එක් වැව් එල්ලංගාවකට සම්පූර්ණයෙන් නොගැළපේ."
+    }
+  ],
+  "uiStrings": {
+    "dressed": { "en": "Cascade (Dressed)", "si": "වැව් සැලසුම" },
+    "plain": { "en": "Plain IR", "si": "මූලික ආකෘතිය" },
+    "json": { "en": "JSON", "si": "JSON" },
+    "play": { "en": "Play", "si": "ධාවනය" },
+    "pause": { "en": "Pause", "si": "නවතන්න" },
+    "step": { "en": "Step", "si": "පියවර" },
+    "reset": { "en": "Reset", "si": "මුලට" },
+    "legend": { "en": "Epistemic Marks", "si": "විශ්වාසනීයතා සලකුණු" },
+    "limits": { "en": "Where this metaphor stops", "si": "මෙම උපමාව නොගැළපෙන තැන්" },
+    "timeline": { "en": "World Changed vs. Corrections", "si": "ලෝකය වෙනස් වීම් / නිවැරදි කිරීම්" }
+  }
+}
