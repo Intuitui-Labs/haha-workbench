@@ -3,7 +3,7 @@
 # Source Metaregistry & Computed Coverage-Gap Matrix
 
 > **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `30` (`23` verified primary · `7` unverified_seed)
-> **Arena #1 External Linkage:** `43/80` tools (`53.8%`) carry an `externalRefs` link to a registered source.
+> **Arena #1 External Linkage:** `45/83` tools (`54.2%`) carry an `externalRefs` link to a registered source.
 
 ## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*
 
@@ -44,8 +44,8 @@
 
 | D2 Family | Tools | Mapped to External Ref | Direct Source Claims | Status |
 | :--- | :---: | :---: | :--- | :---: |
-| `D2.1` Semantic Web & Upper/Domain Ontologies | 13 | 10/13 (`77%`) | `w3c` (high) | `covered` |
-| `D2.2` Closed-World Typed Config, Contracts & Data Schemas | 13 | 4/13 (`31%`) | *(none)* | `uncovered` |
+| `D2.1` Semantic Web & Upper/Domain Ontologies | 15 | 12/15 (`80%`) | `w3c` (high) | `covered` |
+| `D2.2` Closed-World Typed Config, Contracts & Data Schemas | 14 | 4/14 (`29%`) | *(none)* | `uncovered` |
 | `D2.3` Static Architecture, Boundary, Coupling & Structural Lint | 13 | 10/13 (`77%`) | *(none)* | `uncovered` |
 | `D2.4` Requirements, MBSE Metamodels, Traceability & Policy-as-Code | 7 | 4/7 (`57%`) | `cncf` (partial) | `partial` |
 | `D2.5` Logic Programming, Knowledge Graphs & Rule Engines | 7 | 4/7 (`57%`) | *(none)* | `uncovered` |
@@ -69,7 +69,7 @@
 | `p:mbse-metamodels` Formal Systems Modeling (MBSE) | D2.4 | 1 | 1 | `omg` (high) | `covered` |
 | `p:mbt-api-fuzz` Model-Based & API Fuzzing | D2.8, D2.6 | 2 | 1 | *(none)* | `uncovered` |
 | `p:ontology-stores` Ontology Authoring, Stores & LSP | D2.1 | 3 | 1 | *(none)* | `uncovered` |
-| `p:open-world-kg` Open-World Graph & Vocabularies | D2.1 | 4 | 4 | `bartoc` (partial), `w3c` (high) | `covered` |
+| `p:open-world-kg` Open-World Graph & Vocabularies | D2.1 | 6 | 6 | `bartoc` (partial), `w3c` (high) | `covered` |
 | `p:pbt` Property-Based Testing (PBT) | D2.8 | 2 | 1 | *(none)* | `uncovered` |
 | `p:policy-as-code` Policy-as-Code | D2.4, D2.5 | 3 | 2 | `cncf` (partial) | `partial` |
 | `p:prolog` Query-Driven Logic (Prolog) | D2.5 | 1 | 0 | *(none)* | `uncovered` |
@@ -86,7 +86,7 @@
 | `p:unit-contract-gates` Unit, Integration & Contract Gates | D2.8 | 2 | 1 | *(none)* | `uncovered` |
 | `p:upper-ontology` Upper / Foundational Ontologies | D2.1 | 2 | 1 | `iso` (partial) | `partial` |
 | `p:verified-lang` Verification-Aware Systems Languages | D2.7 | 4 | 0 | `verifythis` (partial) | `partial` |
-| `p:wire-schema` JSON, Binary & API/Event Contract IDLs | D2.2 | 4 | 0 | *(none)* | `uncovered` |
+| `p:wire-schema` JSON, Binary & API/Event Contract IDLs | D2.2 | 5 | 0 | *(none)* | `uncovered` |
 
 ## 4. Explicitly Declared Blind Spots (`knownUncoveredGaps`)
 

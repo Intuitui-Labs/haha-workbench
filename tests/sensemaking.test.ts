@@ -37,7 +37,7 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
     const inv = checkSensemakingInvariants({ sensemaking, arena, metaReg });
     expect(inv.ok, JSON.stringify(inv.errors)).toBe(true);
     expect(inv.errors).toEqual([]);
-    expect(inv.fourFunctions.what.totalTools).toBe(80);
+    expect(inv.fourFunctions.what.totalTools).toBe(83);
     expect(inv.fourFunctions.reconciliation4A.receiptsScanned).toBe(4);
     expect(inv.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(100);
     expect(inv.fourFunctions.sensemaking4B.openManualConflicts).toBe(0);
@@ -153,7 +153,7 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
           sensemaking4B: { reasoningTraces: number };
         };
       };
-      expect(ffOut.fourFunctions.what.totalTools).toBe(80);
+      expect(ffOut.fourFunctions.what.totalTools).toBe(83);
       expect(ffOut.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(0);
       expect(ffOut.fourFunctions.sensemaking4B.reasoningTraces).toBe(2);
 

@@ -118,7 +118,7 @@ describe('Universal Meta-Ontology Registry & Arena #1 (verification-tools.cue)',
 
   it('quarantines newcomers separately from core (existence != mature usability)', () => {
     const newcomers = toolKeys.filter((k) => toolMap[k]!.pool === 'newcomers').sort();
-    expect(newcomers).toEqual(['tool:antt', 'tool:cargo-antt', 'tool:rattle', 'tool:tla-ts']);
+    expect(newcomers).toEqual(['tool:ag-ui', 'tool:antt', 'tool:cargo-antt', 'tool:rattle', 'tool:tla-ts']);
 
     for (const id of newcomers) {
       expect(toolMap[id]!.maturity).toBe('preview');

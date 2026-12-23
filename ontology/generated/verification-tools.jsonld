@@ -467,6 +467,36 @@
       ]
     },
     {
+      "@id": "haha:tool:ag-ui",
+      "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:ag-ui",
+      "name": "AG-UI 1.0",
+      "summary": "Agent-User Interaction event protocol translating agent lifecycle events and RFC 6902 STATE_DELTA patches; wrapped behind IAgentBridgePort in AgUiBridgeAdapter.ts.",
+      "spdxLicense": "MIT",
+      "latestVersion": "1.0",
+      "releaseDate": "2026-09-30",
+      "recordedAt": "2026-12-23",
+      "depth": "D4",
+      "d2Family": "haha:D2.2",
+      "d3Paradigms": [
+        "haha:p:wire-schema"
+      ],
+      "pool": "newcomers",
+      "maturity": "preview",
+      "verificationTier": "V2",
+      "repoAdoption": "adopted",
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "surfaces": [
+        "spec-only",
+        "api"
+      ],
+      "runtimes": [
+        "language-agnostic"
+      ],
+      "nonClaims": "Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally."
+    },
+    {
       "@id": "haha:tool:alloy6",
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:alloy6",
@@ -2366,12 +2396,12 @@
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:pyshacl",
       "name": "pySHACL",
-      "summary": "Python SHACL validation CLI and library.",
+      "summary": "Python SHACL validation CLI and library running dual-port against cue vet in scripts/verify-ontology-shacl.py.",
       "repositoryUrl": "https://github.com/RDFLib/pySHACL",
       "spdxLicense": "Apache-2.0",
       "latestVersion": "0.40.2",
       "releaseDate": "2026-10-28",
-      "recordedAt": "2026-12-22",
+      "recordedAt": "2026-12-23",
       "depth": "D5",
       "d2Family": "haha:D2.1",
       "d3Paradigms": [
@@ -2380,9 +2410,9 @@
       "pool": "core",
       "maturity": "active",
       "verificationTier": "V3",
-      "repoAdoption": "defer",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "repoAdoption": "dual_port",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
       "surfaces": [
         "cli",
         "library"
@@ -2395,6 +2425,14 @@
         "JSON-LD",
         "SHACL"
       ],
+      "techniques": [
+        "Constraint Validation",
+        "RDF Shape Checking"
+      ],
+      "sourceUrls": [
+        "https://github.com/RDFLib/pySHACL"
+      ],
+      "nonClaims": "Zero npm runtime dependency; skipped cleanly only if uv is unavailable on a bare host.",
       "externalRefs": [
         {
           "catalog": "pypi",
@@ -2576,6 +2614,52 @@
       ]
     },
     {
+      "@id": "haha:tool:rdflib",
+      "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:rdflib",
+      "name": "RDFLib",
+      "summary": "Python RDF parsing, serialization, and graph library powering JSON-LD expansion and Turtle loading in verify-ontology-shacl.py.",
+      "projectUrl": "https://rdflib.readthedocs.org/",
+      "repositoryUrl": "https://github.com/RDFLib/rdflib",
+      "spdxLicense": "BSD-3-Clause",
+      "latestVersion": "7.6.0",
+      "recordedAt": "2026-12-23",
+      "depth": "D5",
+      "d2Family": "haha:D2.1",
+      "d3Paradigms": [
+        "haha:p:open-world-kg"
+      ],
+      "pool": "core",
+      "maturity": "mature",
+      "verificationTier": "V3",
+      "repoAdoption": "adopted",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "surfaces": [
+        "library"
+      ],
+      "runtimes": [
+        "python"
+      ],
+      "inputLanguages": [
+        "RDF/Turtle",
+        "JSON-LD",
+        "SPARQL"
+      ],
+      "sourceUrls": [
+        "https://github.com/RDFLib/rdflib"
+      ],
+      "nonClaims": "Graph parser/store only — does NOT perform SHACL validation itself (paired with pySHACL).",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "rdflib",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ]
+    },
+    {
       "@id": "haha:tool:reqif-oslc-doorstop",
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:reqif-oslc-doorstop",
@@ -2687,9 +2771,10 @@
       "@id": "haha:tool:shacl",
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:shacl",
-      "name": "SHACL 1.2",
-      "summary": "RDF graph shape constraint language — closest open-world-ecosystem cousin to closed-world CUE.",
-      "recordedAt": "2026-12-22",
+      "name": "SHACL (1.0 / 1.2)",
+      "summary": "W3C RDF graph shape constraint language — closed-shape validation over an open-world RDF graph ecosystem, paired with closed-world CUE.",
+      "projectUrl": "https://www.w3.org/TR/shacl/",
+      "recordedAt": "2026-12-23",
       "depth": "D4",
       "d2Family": "haha:D2.1",
       "d3Paradigms": [
@@ -2698,9 +2783,9 @@
       "pool": "core",
       "maturity": "mature",
       "verificationTier": "V3",
-      "repoAdoption": "defer",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "repoAdoption": "dual_port",
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
       "surfaces": [
         "spec-only",
         "file-format"
@@ -2708,6 +2793,10 @@
       "runtimes": [
         "language-agnostic"
       ],
+      "sourceUrls": [
+        "https://www.w3.org/TR/shacl/"
+      ],
+      "nonClaims": "Checks closed graph shapes only — does NOT perform OWL subsumption inference or temporal model checking. Note: haha.shapes.ttl uses SHACL 1.0 core syntax.",
       "externalRefs": [
         {
           "catalog": "w3c",
@@ -2765,8 +2854,9 @@
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:skos",
       "name": "SKOS",
-      "summary": "W3C thesaurus vocabulary (broader/narrower/altLabel) — conceptual neighbor to D1–D5 and alias tables.",
-      "recordedAt": "2026-12-22",
+      "summary": "W3C thesaurus vocabulary (ConceptScheme, broader/narrower/altLabel/notation) — backbone of compiled D1–D5 JSON-LD projections.",
+      "projectUrl": "https://www.w3.org/TR/skos-reference/",
+      "recordedAt": "2026-12-23",
       "depth": "D4",
       "d2Family": "haha:D2.1",
       "d3Paradigms": [
@@ -2775,15 +2865,20 @@
       "pool": "core",
       "maturity": "mature",
       "verificationTier": "V3",
-      "repoAdoption": "reference",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "repoAdoption": "adopted",
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
       "surfaces": [
-        "spec-only"
+        "spec-only",
+        "file-format"
       ],
       "runtimes": [
         "language-agnostic"
       ],
+      "sourceUrls": [
+        "https://www.w3.org/TR/skos-reference/"
+      ],
+      "nonClaims": "Vocabulary only — does NOT validate constraints; enforced here by ontology/shapes/haha.shapes.ttl via pySHACL.",
       "externalRefs": [
         {
           "catalog": "w3c",
@@ -3342,6 +3437,41 @@
       "haha:backend_of": [
         {
           "@id": "haha:tool:haha-ontology-gate"
+        }
+      ]
+    },
+    {
+      "@id": "haha:tool:web-annotation",
+      "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:web-annotation",
+      "name": "W3C Web Annotation Data Model",
+      "summary": "Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored comments export.",
+      "projectUrl": "https://www.w3.org/TR/annotation-model/",
+      "recordedAt": "2026-12-23",
+      "depth": "D4",
+      "d2Family": "haha:D2.1",
+      "d3Paradigms": [
+        "haha:p:open-world-kg"
+      ],
+      "pool": "core",
+      "maturity": "mature",
+      "verificationTier": "V2",
+      "repoAdoption": "adopted",
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "surfaces": [
+        "spec-only",
+        "file-format"
+      ],
+      "runtimes": [
+        "language-agnostic"
+      ],
+      "nonClaims": "Marked unverified_seed until W3C Recommendation page is fetched/audited via pipeline; payload shape itself is empirically validated against haha:AnnotationShape via pySHACL.",
+      "externalRefs": [
+        {
+          "catalog": "w3c",
+          "externalId": "annotation-model",
+          "status": "mapped"
         }
       ]
     },

@@ -154,19 +154,29 @@ arena: {
 			externalRefs: [{ catalog: "w3c", externalId: "owl2", status: "mapped" }]
 		}
 		"tool:skos": {
-			id: "tool:skos", name: "SKOS", summary: "W3C thesaurus vocabulary (broader/narrower/altLabel) — conceptual neighbor to D1–D5 and alias tables."
+			id: "tool:skos", name: "SKOS", summary: "W3C thesaurus vocabulary (ConceptScheme, broader/narrower/altLabel/notation) — backbone of compiled D1–D5 JSON-LD projections."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:open-world-kg"], depth: "D4"
-			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "reference"
-			surfaces: ["spec-only"], runtimes: ["language-agnostic"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			projectUrl: "https://www.w3.org/TR/skos-reference/"
+			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "adopted"
+			surfaces: ["spec-only", "file-format"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.w3.org/TR/skos-reference/"]
+			inclusionBasis: "interop_format"
+			rationale: "Standardizes ConceptScheme, IRI-typed broader/topConceptOf/inScheme links, and compact skos:notation symbols emitted by scripts/build-atlas-projections.mjs."
+			nonClaims: "Vocabulary only — does NOT validate constraints; enforced here by ontology/shapes/haha.shapes.ttl via pySHACL."
 			externalRefs: [{ catalog: "w3c", externalId: "skos", status: "mapped" }]
 		}
 		"tool:shacl": {
-			id: "tool:shacl", name: "SHACL 1.2", summary: "RDF graph shape constraint language — closest open-world-ecosystem cousin to closed-world CUE."
+			id: "tool:shacl", name: "SHACL (1.0 / 1.2)", summary: "W3C RDF graph shape constraint language — closed-shape validation over an open-world RDF graph ecosystem, paired with closed-world CUE."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:graph-constraints"], depth: "D4"
-			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "defer"
+			projectUrl: "https://www.w3.org/TR/shacl/"
+			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "dual_port"
 			surfaces: ["spec-only", "file-format"], runtimes: ["language-agnostic"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.w3.org/TR/shacl/"]
+			inclusionBasis: "domain_standard"
+			rationale: "Validates compiled JSON-LD RDF projections (ontology/shapes/haha.shapes.ttl) for bugs invisible to CUE, such as string-literal SKOS links instead of IRIs."
+			nonClaims: "Checks closed graph shapes only — does NOT perform OWL subsumption inference or temporal model checking. Note: haha.shapes.ttl uses SHACL 1.0 core syntax."
 			externalRefs: [{ catalog: "w3c", externalId: "shacl12", status: "mapped" }]
 		}
 		"tool:shacl-engine": {
@@ -180,14 +190,44 @@ arena: {
 			externalRefs: [{ catalog: "npm", externalId: "shacl-engine", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:pyshacl": {
-			id: "tool:pyshacl", name: "pySHACL", summary: "Python SHACL validation CLI and library."
+			id: "tool:pyshacl", name: "pySHACL", summary: "Python SHACL validation CLI and library running dual-port against cue vet in scripts/verify-ontology-shacl.py."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:graph-constraints"], depth: "D5"
 			repositoryUrl: "https://github.com/RDFLib/pySHACL"
-			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "defer"
+			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "dual_port"
 			spdxLicense: "Apache-2.0", latestVersion: "0.40.2", releaseDate: "2026-10-28", surfaces: ["cli", "library"], runtimes: ["python"]
 			inputLanguages: ["RDF/Turtle", "JSON-LD", "SHACL"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			techniques: ["Constraint Validation", "RDF Shape Checking"]
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://github.com/RDFLib/pySHACL"]
+			inclusionBasis: "active_dep"
+			rationale: "Executed outside package.json via uv run --with pyshacl --with rdflib in tests/shacl.dual.test.ts; validated 6 generated JSON-LD graphs (4,480 triples, 0 violations) and caught literal-IRI negative proofs."
+			nonClaims: "Zero npm runtime dependency; skipped cleanly only if uv is unavailable on a bare host."
 			externalRefs: [{ catalog: "pypi", externalId: "pyshacl", status: "mapped", lastCheckedAt: "2026-12-23" }]
+		}
+		"tool:rdflib": {
+			id: "tool:rdflib", name: "RDFLib", summary: "Python RDF parsing, serialization, and graph library powering JSON-LD expansion and Turtle loading in verify-ontology-shacl.py."
+			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:open-world-kg"], depth: "D5"
+			projectUrl: "https://rdflib.readthedocs.org/", repositoryUrl: "https://github.com/RDFLib/rdflib"
+			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "adopted"
+			spdxLicense: "BSD-3-Clause", latestVersion: "7.6.0", surfaces: ["library"], runtimes: ["python"]
+			inputLanguages: ["RDF/Turtle", "JSON-LD", "SPARQL"]
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://github.com/RDFLib/rdflib"]
+			inclusionBasis: "active_dep"
+			rationale: "Empirically verified via uv run importlib.metadata (7.6.0, BSD-3-Clause); parses all 6 generated JSON-LD graphs offline into RDF triples."
+			nonClaims: "Graph parser/store only — does NOT perform SHACL validation itself (paired with pySHACL)."
+			externalRefs: [{ catalog: "pypi", externalId: "rdflib", status: "mapped", lastCheckedAt: "2026-12-23" }]
+		}
+		"tool:web-annotation": {
+			id: "tool:web-annotation", name: "W3C Web Annotation Data Model", summary: "Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored comments export."
+			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:open-world-kg"], depth: "D4"
+			projectUrl: "https://www.w3.org/TR/annotation-model/"
+			pool: "core", maturity: "mature", verificationTier: "V2", repoAdoption: "adopted"
+			surfaces: ["spec-only", "file-format"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			inclusionBasis: "interop_format"
+			nonClaims: "Marked unverified_seed until W3C Recommendation page is fetched/audited via pipeline; payload shape itself is empirically validated against haha:AnnotationShape via pySHACL."
+			externalRefs: [{ catalog: "w3c", externalId: "annotation-model", status: "mapped" }]
 		}
 		"tool:linkml": {
 			id: "tool:linkml", name: "LinkML", summary: "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL."
@@ -351,6 +391,16 @@ arena: {
 			spdxLicense: "NOASSERTION"
 			surfaces: ["cli", "file-format"], runtimes: ["language-agnostic"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+		}
+		"tool:ag-ui": {
+			id: "tool:ag-ui", name: "AG-UI 1.0", summary: "Agent-User Interaction event protocol translating agent lifecycle events and RFC 6902 STATE_DELTA patches; wrapped behind IAgentBridgePort in AgUiBridgeAdapter.ts."
+			d1Arena: "arena:meta-verification", d2Family: "D2.2", d3Paradigms: ["p:wire-schema"], depth: "D4"
+			pool: "newcomers", maturity: "preview", verificationTier: "V2", repoAdoption: "adopted"
+			spdxLicense: "MIT", latestVersion: "1.0", releaseDate: "2026-09-30"
+			surfaces: ["spec-only", "api"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			inclusionBasis: "interop_format"
+			nonClaims: "Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally."
 		}
 
 		// ── D2.3 Static Architecture, Boundary, Coupling & Structural Lint ──

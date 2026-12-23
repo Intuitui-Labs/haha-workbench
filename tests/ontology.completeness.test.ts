@@ -51,6 +51,9 @@ interface CueCatalog {
     workbenchIds: string[];
     webViews: string[];
     webComponents: string[];
+    adapters: string[];
+    ontologyShapes: string[];
+    scripts: string[];
     runtimeDeps: string[];
     devDeps: string[];
     forbiddenPhrases: string[];
@@ -59,6 +62,20 @@ interface CueCatalog {
 
 function listFiles(dir: string, predicate: (name: string) => boolean): string[] {
   return fs.readdirSync(dir).filter(predicate).sort();
+}
+
+function walkFiles(dir: string, base: string, predicate: (rel: string) => boolean): string[] {
+  const out: string[] = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      out.push(...walkFiles(full, base, predicate));
+    } else {
+      const rel = path.relative(base, full).replace(/\\/g, '/');
+      if (predicate(rel)) out.push(rel);
+    }
+  }
+  return out.sort();
 }
 
 function diffSets(actual: string[], declared: string[]) {
@@ -146,7 +163,7 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
     expect(missing, `Missing repo paths referenced by ontology/atlas.cue:\n${missing.join('\n')}`).toEqual([]);
   });
 
-  it('I -> M: fails loudly if any core module, port, cartridge, workbench, view, component, or package dep falls outside ontology/atlas.cue', () => {
+  it('I -> M: fails loudly if any core module, port, cartridge, workbench, view, component, adapter, shape, script, or package dep falls outside ontology/atlas.cue', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8')) as {
       dependencies?: Record<string, string>;
       devDependencies?: Record<string, string>;
@@ -168,6 +185,21 @@ describe('Ontology Completeness & Terminology Drift Gate (ontology/atlas.cue)', 
       ),
       webComponents: listFiles(path.join(REPO_ROOT, 'src/web/components'), (f) => f.endsWith('.tsx')).map((f) =>
         f.replace(/\.tsx$/, '')
+      ),
+      adapters: walkFiles(
+        path.join(REPO_ROOT, 'src/adapters'),
+        path.join(REPO_ROOT, 'src/adapters'),
+        (f) => f.endsWith('.ts') && f !== 'index.ts' && !f.endsWith('/index.ts') && !f.endsWith('.d.ts')
+      ).map((f) => f.replace(/\.ts$/, '')),
+      ontologyShapes: walkFiles(
+        path.join(REPO_ROOT, 'ontology/shapes'),
+        path.join(REPO_ROOT, 'ontology/shapes'),
+        (f) => f.endsWith('.ttl')
+      ),
+      scripts: walkFiles(
+        path.join(REPO_ROOT, 'scripts'),
+        path.join(REPO_ROOT, 'scripts'),
+        (f) => f.endsWith('.mjs') || f.endsWith('.py')
       ),
       runtimeDeps: Object.keys(pkg.dependencies ?? {}).sort(),
       devDeps: Object.keys(pkg.devDependencies ?? {}).sort(),

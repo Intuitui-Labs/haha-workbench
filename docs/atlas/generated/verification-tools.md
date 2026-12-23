@@ -2,19 +2,20 @@
 
 # Ontology, Schema, Formal Reasoning & Meta-Verification *(Generated Registry View)*
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `80` entries (`72` core · `4` newcomers · `4` archived)
-> **Evidence honesty (G4):** `14` verified (`14` primary/API) · `3` secondary_only · `63` unverified_seed
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `83` entries (`74` core · `5` newcomers · `4` archived)
+> **Evidence honesty (G4):** `18` verified (`18` primary/API) · `3` secondary_only · `62` unverified_seed
 
 ## Newcomers / Innovations Pool *(Quarantined — Existence ≠ Mature Usability)*
 
 | ID | Name | D2 | Tier | Maturity | SPDX | Evidence | Adoption | Key Non-Claim / Caveat |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
+| `tool:ag-ui` | **AG-UI 1.0** | `D2.2` | `V2` | `preview` | `MIT` | `unverified_seed` | `adopted` | Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally. |
 | `tool:antt` | **AnTT** | `D2.7` | `V4+` | `preview` | `Apache-2.0` | `secondary_only` | `watch` | Unmaintained/unaudited research preview (~3 months old); no human line-by-line kernel audit; secondary summaries drop qualifiers (commit 3237c14 not directly audited here). |
 | `tool:cargo-antt` | **cargo-antt** | `D2.7` | `V4+` | `preview` | `NOASSERTION` | `secondary_only` | `watch` | AI-assisted prototype; integration code reported unlicensed (NOASSERTION); not safe for production dependency. |
 | `tool:rattle` | **Rattle** | `D2.7` | `V4+` | `preview` | `Apache-2.0` | `secondary_only` | `watch` | Research preview, x86-64 Linux only, not maintained; surface syntax lacks formal semantics (proofs start at MIR); shipped binary unverified. |
 | `tool:tla-ts` | **TLA-ts** | `D2.6` | `V4` | `preview` | `—` | `unverified_seed` | `watch` | Early Dec 2026 preview; license and claimed bug counts await primary-source verification. |
 
-## D2.1 — Semantic Web & Upper/Domain Ontologies *(Core Pool · 13)*
+## D2.1 — Semantic Web & Upper/Domain Ontologies *(Core Pool · 15)*
 
 | ID | Name | Depth | Tier | Maturity | SPDX | Evidence | Adoption | Summary |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -24,12 +25,14 @@
 | `tool:owl2` | **OWL 2 (DL / EL / RL)** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `defer` | Open-world description-logic ontology language (Functional, OWL/XML, RDF/XML). |
 | `tool:oxigraph` | **Oxigraph** | `D4` | `V3` | `active` | `MIT OR Apache-2.0` | `unverified_seed` | `defer` | Rust/Python SPARQL 1.1/1.2 RDF triple store. |
 | `tool:protege-robot` | **Protégé / ROBOT** | `D4` | `V3` | `mature` | `BSD-2-Clause` | `unverified_seed` | `defer` | JVM desktop ontology authoring IDE and OBO CLI pipeline. |
-| `tool:pyshacl` | **pySHACL** | `D5` | `V3` | `active` | `Apache-2.0` | `unverified_seed` | `defer` | Python SHACL validation CLI and library. |
+| `tool:pyshacl` | **pySHACL** | `D5` | `V3` | `active` | `Apache-2.0` | `api_checked` | `dual_port` | Python SHACL validation CLI and library running dual-port against cue vet in scripts/verify-ontology-shacl.py. |
 | `tool:rdf-sparql` | **RDF 1.2 / RDFS / SPARQL 1.2** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `defer` | W3C open-world triple graph, schema vocabularies, and query standard (Turtle, TriG, JSON-LD, Jelly). |
-| `tool:shacl` | **SHACL 1.2** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `defer` | RDF graph shape constraint language — closest open-world-ecosystem cousin to closed-world CUE. |
+| `tool:rdflib` | **RDFLib** | `D5` | `V3` | `mature` | `BSD-3-Clause` | `api_checked` | `adopted` | Python RDF parsing, serialization, and graph library powering JSON-LD expansion and Turtle loading in verify-ontology-shacl.py. |
+| `tool:shacl` | **SHACL (1.0 / 1.2)** | `D4` | `V3` | `mature` | `spec-only` | `primary_source_read` | `dual_port` | W3C RDF graph shape constraint language — closed-shape validation over an open-world RDF graph ecosystem, paired with closed-world CUE. |
 | `tool:shacl-engine` | **shacl-engine** | `D5` | `V3` | `active` | `MIT` | `unverified_seed` | `defer` | JS/TS SHACL validator (rdf-ext-cli). |
-| `tool:skos` | **SKOS** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `reference` | W3C thesaurus vocabulary (broader/narrower/altLabel) — conceptual neighbor to D1–D5 and alias tables. |
+| `tool:skos` | **SKOS** | `D4` | `V3` | `mature` | `spec-only` | `primary_source_read` | `adopted` | W3C thesaurus vocabulary (ConceptScheme, broader/narrower/altLabel/notation) — backbone of compiled D1–D5 JSON-LD projections. |
 | `tool:turtle-ls` | **turtle-language-server** | `D5` | `V3` | `active` | `MIT` | `unverified_seed` | `reference` | LSP for Turtle, SPARQL, JSON-LD, OWL, and SHACL. |
+| `tool:web-annotation` | **W3C Web Annotation Data Model** | `D4` | `V2` | `mature` | `spec-only` | `unverified_seed` | `adopted` | Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored comments export. |
 | `tool:yaml-ld` | **YAML-LD 1.0** | `D4` | `V2` | `active` | `spec-only` | `primary_source_read` | `adopted` | W3C Working Draft serializing Linked Data in concise YAML compatible with JSON-LD and RDF 1.2. |
 
 ## D2.2 — Closed-World Typed Config, Contracts & Data Schemas *(Core Pool · 13)*

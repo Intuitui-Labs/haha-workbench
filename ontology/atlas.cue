@@ -255,9 +255,12 @@ package atlas
 	cartridges:    [string & !="", ...string & !=""]
 	workbenchIds:  [string & !="", ...string & !=""]
 	webViews:      [string & !="", ...string & !=""]
-	webComponents: [string & !="", ...string & !=""]
-	runtimeDeps:   [string & !="", ...string & !=""]
-	devDeps:       [string & !="", ...string & !=""]
+	webComponents:  [string & !="", ...string & !=""]
+	adapters:       [string & !="", ...string & !=""]
+	ontologyShapes: [string & !="", ...string & !=""]
+	scripts:        [string & !="", ...string & !=""]
+	runtimeDeps:    [string & !="", ...string & !=""]
+	devDeps:        [string & !="", ...string & !=""]
 	forbiddenPhrases: [...string & !=""]
 }
 
@@ -978,6 +981,45 @@ catalog: {
 			"TopBar",
 			"TrayPanel",
 			"ui",
+		]
+		adapters: [
+			"agent/AgUiBridgeAdapter",
+			"codecs/HahaJsonCodec",
+			"codecs/JsonCanvasCodec",
+			"codecs/MermaidCodec",
+			"codecs/PlacidImportCodec",
+			"codecs/TableJsonCodec",
+			"codecs/YamlOntologyCodec",
+			"layout/ElkLayoutAdapter",
+			"layout/ManualPinnedLayoutAdapter",
+			"portal/AuditPinPortAdapter",
+			"portal/PortalDataAdapter",
+			"portal/SidePanelPortAdapter",
+			"schema/PureSchemaAdapter",
+			"schema/StandardSchemaAdapter",
+			"storage/FsGitStorageAdapter",
+			"storage/LocalStorageAdapter",
+			"storage/MemoryStorageAdapter",
+			"workbenches/ProfileAdapters",
+		]
+		ontologyShapes: [
+			"haha.shapes.ttl",
+		]
+		scripts: [
+			"build-atlas-projections.mjs",
+			"generate-oss-inventory.mjs",
+			"pipeline/adapters/crates-io.mjs",
+			"pipeline/adapters/fm-tools.mjs",
+			"pipeline/adapters/github.mjs",
+			"pipeline/adapters/npm.mjs",
+			"pipeline/adapters/pypi.mjs",
+			"pipeline/adapters/spdx.mjs",
+			"pipeline/check-hygiene.mjs",
+			"pipeline/contract.mjs",
+			"pipeline/run.mjs",
+			"reconcile-fm-tools.mjs",
+			"sensemaking/check-sensemaking.mjs",
+			"verify-ontology-shacl.py",
 		]
 		runtimeDeps: [
 			"@excalidraw/excalidraw",

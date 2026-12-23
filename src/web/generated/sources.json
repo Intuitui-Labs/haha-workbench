@@ -1608,16 +1608,16 @@
     "arenaId": "arena:meta-verification",
     "recordedAt": "2026-12-22",
     "sourceCount": 30,
-    "toolCount": 80,
-    "totalMappedTools": 43,
-    "overallMappedRatio": 0.5375,
+    "toolCount": 83,
+    "totalMappedTools": 45,
+    "overallMappedRatio": 0.5422,
     "byD2": [
       {
         "d2Id": "D2.1",
         "name": "Semantic Web & Upper/Domain Ontologies",
-        "toolCount": 13,
-        "mappedToolCount": 10,
-        "mappedRatio": 0.7692,
+        "toolCount": 15,
+        "mappedToolCount": 12,
+        "mappedRatio": 0.8,
         "sourceClaimCount": 1,
         "gapStatus": "covered",
         "claims": [
@@ -1631,9 +1631,9 @@
       {
         "d2Id": "D2.2",
         "name": "Closed-World Typed Config, Contracts & Data Schemas",
-        "toolCount": 13,
+        "toolCount": 14,
         "mappedToolCount": 4,
-        "mappedRatio": 0.3077,
+        "mappedRatio": 0.2857,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1899,8 +1899,8 @@
         "d2Families": [
           "D2.1"
         ],
-        "toolCount": 4,
-        "mappedToolCount": 4,
+        "toolCount": 6,
+        "mappedToolCount": 6,
         "claims": [
           {
             "sourceId": "bartoc",
@@ -2158,7 +2158,7 @@
         "d2Families": [
           "D2.2"
         ],
-        "toolCount": 4,
+        "toolCount": 5,
         "mappedToolCount": 0,
         "claims": [],
         "gapStatus": "uncovered"
