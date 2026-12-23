@@ -14,13 +14,16 @@ import {
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
   queryAuthoritySources,
+  querySensemaking,
   queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
   type AtlasVerificationTier,
+  type ConflictStatus,
   type MetaregistryData,
   type RegistryEvidenceKind,
   type RegistryPool,
+  type SensemakingData,
   type VerificationToolArena,
 } from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
@@ -254,6 +257,52 @@ Commands:
 
     if (showGuardrails) {
       console.log(JSON.stringify({ guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+      return 0;
+    }
+
+    const showConflicts = rest.includes('--conflicts');
+    const compareId = getFlag(rest, '--compare');
+    const showFourFunctions = rest.includes('--four-functions');
+    const showSense = rest.includes('--sense');
+    if (showConflicts || compareId || showFourFunctions || showSense) {
+      const repoRoot = path.resolve(import.meta.dirname, '../..');
+      if (format === 'jsonld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/sensemaking.jsonld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'yamlld') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'ontology/generated/sensemaking.yamlld'), 'utf8'));
+        return 0;
+      }
+      if (format === 'md' || format === 'markdown') {
+        process.stdout.write(await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/sensemaking.md'), 'utf8'));
+        return 0;
+      }
+      const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/sensemaking.json'), 'utf8');
+      const senseData = JSON.parse(raw) as SensemakingData;
+      if (showFourFunctions) {
+        console.log(JSON.stringify({ fourFunctions: senseData.fourFunctions, guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+        return 0;
+      }
+      const statusFlag = getFlag(rest, '--status') as ConflictStatus | undefined;
+      const subjectFlag = getFlag(rest, '--subject');
+      const result = querySensemaking(senseData, {
+        subjectId: subjectFlag,
+        conflictStatus: showConflicts ? statusFlag : undefined,
+        tradeoffId: compareId,
+      });
+      if (compareId) {
+        if (result.tradeoffs.length === 0) {
+          throw new Error(`Tradeoff card "${compareId}" not found. Valid IDs: ${Object.keys(senseData.tradeoffs).join(', ')}`);
+        }
+        console.log(JSON.stringify({ tradeoff: result.tradeoffs[0], guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+        return 0;
+      }
+      if (showConflicts) {
+        console.log(JSON.stringify({ count: result.conflicts.length, conflicts: result.conflicts, guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
+        return 0;
+      }
+      console.log(JSON.stringify({ ...result, guardrails: ATLAS_TERMINOLOGY_GUARDRAILS }, null, 2));
       return 0;
     }
 

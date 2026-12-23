@@ -16,13 +16,16 @@ import {
   getAtlasDomainsByKind,
   getAtlasEntryRationaleStatus,
   queryAuthoritySources,
+  querySensemaking,
   queryVerificationTools,
   renderAtlasDomainMarkdown,
   searchAtlasIndex,
   type AtlasVerificationTier,
+  type ConflictStatus,
   type MetaregistryData,
   type RegistryEvidenceKind,
   type RegistryPool,
+  type SensemakingData,
   type VerificationToolArena,
 } from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
@@ -325,6 +328,50 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
             list.map((d) => ({ id: d.id, label: d.label, rationaleStatus: d.rationaleStatus ?? 'unverified_seed', entries: d.entries.length, ladders: d.strengthLadders.length })),
           ])
         ),
+      });
+    }
+  );
+
+  server.registerTool(
+    'haha_epistemic_check',
+    {
+      description:
+        'Read-only Layer 4 epistemic grounding tool: returns field-level claim provenance, open/resolved Belnap conflicts, Toulmin-lite trade-off cards, reasoning traces, and the 4-Function completeness scorecard before stating recommendations.',
+      inputSchema: z.object({
+        subjectId: z.string().optional().describe('Filter by tool:* or source ID'),
+        conflictStatus: z
+          .enum(['open', 'resolved_keep_local', 'resolved_take_upstream', 'resolved_split_entry', 'resolved_deferred'])
+          .optional(),
+        tradeoffId: z.string().optional().describe('Fetch a specific tradeoff:* comparison card'),
+        format: z.enum(['json', 'jsonld', 'yamlld', 'markdown']).default('json'),
+      }),
+    },
+    async ({ subjectId, conflictStatus, tradeoffId, format }) => {
+      const repoRoot = path.resolve(import.meta.dirname, '../..');
+      if (format === 'jsonld') {
+        const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/sensemaking.jsonld'), 'utf8');
+        return { content: [{ type: 'text' as const, text }] };
+      }
+      if (format === 'yamlld') {
+        const text = await fs.readFile(path.join(repoRoot, 'ontology/generated/sensemaking.yamlld'), 'utf8');
+        return { content: [{ type: 'text' as const, text }] };
+      }
+      if (format === 'markdown') {
+        const text = await fs.readFile(path.join(repoRoot, 'docs/atlas/generated/sensemaking.md'), 'utf8');
+        return { content: [{ type: 'text' as const, text }] };
+      }
+      const raw = await fs.readFile(path.join(repoRoot, 'src/web/generated/sensemaking.json'), 'utf8');
+      const senseData = JSON.parse(raw) as SensemakingData;
+      const result = querySensemaking(senseData, {
+        subjectId,
+        conflictStatus: conflictStatus as ConflictStatus | undefined,
+        tradeoffId,
+      });
+      return textResult({
+        schemaVersion: senseData.schemaVersion,
+        recordedAt: senseData.recordedAt,
+        ...result,
+        guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
       });
     }
   );

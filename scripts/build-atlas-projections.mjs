@@ -422,7 +422,119 @@ function renderSourcesMarkdown(metaReg, coverage) {
   return lines.join('\n');
 }
 
-function main() {
+function buildSensemakingJsonLd(sense) {
+  const context = {
+    '@vocab': 'https://intuituilabs.dev/haha/vocab#',
+    prov: 'http://www.w3.org/ns/prov#',
+    schema: 'https://schema.org/',
+    haha: 'https://intuituilabs.dev/haha/sensemaking#',
+    id: '@id',
+    type: '@type',
+    recordedAt: 'prov:generatedAtTime',
+    sourceId: 'prov:hadPrimarySource',
+    snapshotRef: 'prov:wasRevisionOf',
+    question: 'schema:name',
+    sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
+  };
+
+  const graph = [];
+  for (const key of Object.keys(sense.claims ?? {}).sort()) {
+    const c = sense.claims[key];
+    graph.push({ '@id': `haha:${c.id}`, '@type': 'prov:Entity', ...c });
+  }
+  for (const key of Object.keys(sense.conflicts ?? {}).sort()) {
+    const cf = sense.conflicts[key];
+    graph.push({ '@id': `haha:${cf.id}`, '@type': 'haha:ConflictRecord', ...cf });
+  }
+  for (const key of Object.keys(sense.tradeoffs ?? {}).sort()) {
+    const tr = sense.tradeoffs[key];
+    graph.push({ '@id': `haha:${tr.id}`, '@type': 'haha:TradeoffCard', ...tr });
+  }
+  for (const key of Object.keys(sense.traces ?? {}).sort()) {
+    const tc = sense.traces[key];
+    graph.push({ '@id': `haha:${tc.id}`, '@type': 'prov:Activity', ...tc });
+  }
+
+  return {
+    '@context': context,
+    '@id': `haha:${sense.arenaId}`,
+    '@type': 'prov:Bundle',
+    schemaVersion: sense.schemaVersion,
+    recordedAt: sense.recordedAt,
+    '@graph': graph,
+  };
+}
+
+function renderSensemakingMarkdown(sense, ff) {
+  const lines = [
+    '# Epistemic Sensemaking & 4-Function Scorecard',
+    '',
+    '> **Auto-generated** from `ontology/sensemaking/` via `pnpm run atlas:generate` — do not hand-edit.',
+    `> Arena: \`${sense.arenaId}\` · Schema \`v${sense.schemaVersion}\` · Recorded \`${sense.recordedAt}\``,
+    '',
+    '## 1. 4-Function Completeness Scorecard',
+    '',
+    '| Function | Layer | Live Metric | Honest Note |',
+    '| :--- | :--- | :--- | :--- |',
+    `| **1. What** *(ontology)* | \`ontology/arenas/\` | ${ff.what.withD1ToD5}/${ff.what.totalTools} (${(ff.what.coverageRatio * 100).toFixed(1)}%) \`D1–D5\` + pool/maturity | Schema complete |`,
+    `| **2. Where** *(sources)* | \`ontology/sources/\` | ${ff.where.verifiedSources}/${ff.where.totalSources} verified · ${ff.where.withDoesNotCover}/${ff.where.totalSources} declare \`doesNotCover\` | Unverified seeds marked explicitly |`,
+    `| **3. How** *(pipeline)* | \`scripts/pipeline/\` | ${ff.how.pulledSources}/${ff.how.totalSources} pulled · ${ff.how.linkedTools}/${ff.what.totalTools} (${(ff.how.linkRatio * 100).toFixed(1)}%) linked | ${escapeMd(ff.how.note)} |`,
+    `| **4. Make Sense** *(epistemic)* | \`ontology/sensemaking/\` | ${ff.makeSense.claimsCount} claims (${ff.makeSense.toolsWithClaims}/${ff.what.totalTools} tools) · ${ff.makeSense.openConflicts} open / ${ff.makeSense.resolvedConflicts} resolved conflicts · ${ff.makeSense.tradeoffCards} trade-offs · ${ff.makeSense.reasoningTraces} traces | Intentionally minimal: seeded from verified findings only |`,
+    '',
+    '## 2. Disagreements & Belnap Conflicts',
+    '',
+    '| ID | Subject | Field | Status | Positions | Resolution |',
+    '| :--- | :--- | :--- | :---: | :--- | :--- |',
+  ];
+
+  for (const key of Object.keys(sense.conflicts ?? {}).sort()) {
+    const cf = sense.conflicts[key];
+    const pos = (cf.positions ?? [])
+      .map((p) => `\`${p.sourceId}\`: \`${JSON.stringify(p.value)}\``)
+      .join(' vs ');
+    lines.push(
+      `| \`${cf.id}\` | \`${cf.subjectId}\` | \`${cf.field}\` | \`${cf.status}\` | ${escapeMd(pos)} | ${escapeMd(cf.resolutionBasis ?? '*(open)*')} |`
+    );
+  }
+
+  lines.push('', '## 3. Comparative Trade-off Cards', '');
+  for (const key of Object.keys(sense.tradeoffs ?? {}).sort()) {
+    const tr = sense.tradeoffs[key];
+    lines.push(`### \`${tr.id}\` — ${escapeMd(tr.question)}`);
+    lines.push(`- **Candidates:** ${tr.candidates.map((c) => `\`${c}\``).join(', ')} · **Status:** \`${tr.rationaleStatus}\` (\`${tr.evidenceKind}\`)`);
+    lines.push(`- **Wins when:** ${tr.winsWhen.map((w) => escapeMd(w)).join(' | ')}`);
+    lines.push(`- **Fails when:** ${tr.failsWhen.map((f) => escapeMd(f)).join(' | ')}`);
+    if (tr.rebuttals?.length) {
+      lines.push(`- **Rebuttals:** ${tr.rebuttals.map((r) => escapeMd(r)).join(' | ')}`);
+    }
+    lines.push(`- **Non-claims:** ${escapeMd(tr.nonClaims)}`, '');
+  }
+
+  lines.push('## 4. Field-Level Claim Provenance', '');
+  lines.push('| Claim | Subject | Field | Value | State | Mode | Source | Snapshot |');
+  lines.push('| :--- | :--- | :--- | :--- | :---: | :---: | :--- | :--- |');
+  for (const key of Object.keys(sense.claims ?? {}).sort()) {
+    const c = sense.claims[key];
+    lines.push(
+      `| \`${c.id}\` | \`${c.subjectId}\` | \`${c.field}\` | \`${escapeMd(JSON.stringify(c.value))}\` | \`${c.epistemicState}\` | \`${c.reasoningMode}\` | \`${c.sourceId}\` | \`${c.snapshotRef.slice(0, 24)}\` |`
+    );
+  }
+
+  lines.push('', '## 5. Auditable Reasoning Traces', '');
+  for (const key of Object.keys(sense.traces ?? {}).sort()) {
+    const tc = sense.traces[key];
+    lines.push(`### \`${tc.id}\` — ${escapeMd(tc.question)}`);
+    lines.push(`- **Mode:** \`${tc.mode}\` · **State:** \`${tc.epistemicState}\`${tc.verifierCommand ? ` · **Verifier:** \`${tc.verifierCommand}\`` : ''}`);
+    lines.push(`- **Falsifier:** ${escapeMd(tc.falsifier)}`);
+    lines.push(`- **Conclusion:** ${escapeMd(tc.conclusion)}`);
+    lines.push(`- **Non-claims:** ${escapeMd(tc.nonClaims)}`, '');
+  }
+
+  return `${lines.join('\n')}\n`;
+}
+
+async function main() {
+  const { computeFourFunctionSummary } = await import('./sensemaking/check-sensemaking.mjs');
   const cueBin = findCueBinary();
   execFileSync(cueBin, ['vet', '-c', './...'], { cwd: ONTOLOGY_DIR, stdio: 'pipe' });
 
@@ -431,6 +543,12 @@ function main() {
   );
   const metaReg = JSON.parse(
     execFileSync(cueBin, ['export', './sources/sources.cue', '-e', 'metaregistry'], {
+      cwd: ONTOLOGY_DIR,
+      encoding: 'utf8',
+    })
+  );
+  const sense = JSON.parse(
+    execFileSync(cueBin, ['export', './sensemaking', '-e', 'sensemaking'], {
       cwd: ONTOLOGY_DIR,
       encoding: 'utf8',
     })
@@ -461,6 +579,20 @@ function main() {
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sources.jsonld'), sourcesJsonLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sources.yamlld'), sourcesYamlLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/sources-and-coverage.md'), sourcesMdOut);
+
+  // Layer 4 Sensemaking projections
+  const fourFunctions = computeFourFunctionSummary({ sensemaking: sense, arena, metaReg });
+  const sensePayload = { ...sense, fourFunctions };
+  const senseJsonOut = `${JSON.stringify(sensePayload, null, 2)}\n`;
+  const senseJsonLd = buildSensemakingJsonLd(sense);
+  const senseJsonLdOut = `${JSON.stringify(senseJsonLd, null, 2)}\n`;
+  const senseYamlLdOut = `# AUTO-GENERATED PROV-O YAML-LD 1.0 projection from ontology/sensemaking/ — DO NOT HAND-EDIT\n${stringifyYaml(senseJsonLd, { lineWidth: 120 })}`;
+  const senseMdOut = renderSensemakingMarkdown(sense, fourFunctions);
+
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/sensemaking.json'), senseJsonOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sensemaking.jsonld'), senseJsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sensemaking.yamlld'), senseYamlLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/sensemaking.md'), senseMdOut);
 }
 
-main();
+await main();

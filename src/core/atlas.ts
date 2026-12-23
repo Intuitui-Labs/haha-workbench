@@ -1914,4 +1914,166 @@ export function queryAuthoritySources(
   return { sources, edges };
 }
 
+// ── Layer 4 (Make Sense): Zero-dep pure query types & helpers ──
 
+export type EpistemicState = 'supported' | 'refuted' | 'both_conflict' | 'unknown';
+export type ReasoningMode = 'deductive' | 'empirical' | 'abductive' | 'analogical' | 'dialectical';
+export type ConflictStatus =
+  | 'open'
+  | 'resolved_keep_local'
+  | 'resolved_take_upstream'
+  | 'resolved_split_entry'
+  | 'resolved_deferred';
+
+export interface ClaimRecord {
+  id: string;
+  subjectId: string;
+  field: string;
+  value: unknown;
+  epistemicState: EpistemicState;
+  reasoningMode: ReasoningMode;
+  evidenceKind: RegistryEvidenceKind;
+  sourceId: string;
+  snapshotRef: string;
+  recordedAt: string;
+  verifierRef?: string;
+  nonClaims?: string;
+}
+
+export interface ConflictPosition {
+  sourceId: string;
+  snapshotRef: string;
+  value: unknown;
+  note?: string;
+}
+
+export interface ConflictRecord {
+  id: string;
+  subjectId: string;
+  field: string;
+  positions: ConflictPosition[];
+  status: ConflictStatus;
+  resolutionBasis?: string;
+  decidedBy?: 'human' | 'policy_rule';
+  decidedAt?: string;
+}
+
+export interface TradeoffDimension {
+  name: string;
+  winner?: string;
+  notes: string;
+}
+
+export interface TradeoffCard {
+  id: string;
+  question: string;
+  candidates: string[];
+  dimensions: TradeoffDimension[];
+  winsWhen: string[];
+  failsWhen: string[];
+  rebuttals: string[];
+  evidenceKind: RegistryEvidenceKind;
+  rationaleStatus: 'verified' | 'unverified_seed';
+  sourceUrls?: string[];
+  nonClaims: string;
+  recordedAt: string;
+}
+
+export interface ReasoningTrace {
+  id: string;
+  question: string;
+  mode: ReasoningMode;
+  premises: string[];
+  competingHypotheses: string[];
+  falsifier: string;
+  verifierCommand?: string;
+  conclusion: string;
+  epistemicState: EpistemicState;
+  nonClaims: string;
+  recordedAt: string;
+}
+
+export interface FourFunctionSummary {
+  arenaId: string;
+  recordedAt: string;
+  what: { totalTools: number; withD1ToD5: number; withPoolAndMaturity: number; coverageRatio: number };
+  where: { totalSources: number; verifiedSources: number; withDoesNotCover: number; coverageRatio: number };
+  how: { totalSources: number; pulledSources: number; linkedTools: number; linkRatio: number; note: string };
+  makeSense: {
+    claimsCount: number;
+    supportedClaims: number;
+    openConflicts: number;
+    resolvedConflicts: number;
+    tradeoffCards: number;
+    verifiedTradeoffs: number;
+    reasoningTraces: number;
+    toolsWithClaims: number;
+    toolsWithTradeoffs: number;
+    claimCoverageRatio: number;
+  };
+}
+
+export interface SensemakingData {
+  schemaVersion: string;
+  arenaId: string;
+  recordedAt: string;
+  claims: Record<string, ClaimRecord>;
+  conflicts: Record<string, ConflictRecord>;
+  tradeoffs: Record<string, TradeoffCard>;
+  traces: Record<string, ReasoningTrace>;
+  fourFunctions?: FourFunctionSummary;
+}
+
+export interface SensemakingQuery {
+  subjectId?: string;
+  conflictStatus?: ConflictStatus;
+  tradeoffId?: string;
+  mode?: ReasoningMode;
+  epistemicState?: EpistemicState;
+}
+
+export function querySensemaking(
+  data: SensemakingData,
+  filters: SensemakingQuery = {}
+): {
+  claims: ClaimRecord[];
+  conflicts: ConflictRecord[];
+  tradeoffs: TradeoffCard[];
+  traces: ReasoningTrace[];
+  fourFunctions?: FourFunctionSummary;
+} {
+  const claims = Object.values(data.claims)
+    .filter((c) => {
+      if (filters.subjectId && c.subjectId !== filters.subjectId) return false;
+      if (filters.mode && c.reasoningMode !== filters.mode) return false;
+      if (filters.epistemicState && c.epistemicState !== filters.epistemicState) return false;
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const conflicts = Object.values(data.conflicts)
+    .filter((cf) => {
+      if (filters.subjectId && cf.subjectId !== filters.subjectId) return false;
+      if (filters.conflictStatus && cf.status !== filters.conflictStatus) return false;
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const tradeoffs = Object.values(data.tradeoffs)
+    .filter((tr) => {
+      if (filters.tradeoffId && tr.id !== filters.tradeoffId) return false;
+      if (filters.subjectId && !tr.candidates.includes(filters.subjectId)) return false;
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  const traces = Object.values(data.traces)
+    .filter((tc) => {
+      if (filters.mode && tc.mode !== filters.mode) return false;
+      if (filters.epistemicState && tc.epistemicState !== filters.epistemicState) return false;
+      return true;
+    })
+    .sort((a, b) => a.id.localeCompare(b.id));
+
+  return { claims, conflicts, tradeoffs, traces, fourFunctions: data.fourFunctions };
+}

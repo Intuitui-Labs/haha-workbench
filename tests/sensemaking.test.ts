@@ -1,0 +1,164 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  checkSensemakingInvariants,
+  findCueBinary,
+  findDirectedCycles,
+  validateSensemakingWithCue,
+} from '../scripts/sensemaking/check-sensemaking.mjs';
+import { runCli } from '../src/cli/index.js';
+import { createHahaMcpServer } from '../src/mcp/index.js';
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
+const ONTOLOGY_DIR = path.join(REPO_ROOT, 'ontology');
+
+function loadLiveData() {
+  const cueBin = findCueBinary();
+  const sensemaking = JSON.parse(
+    execFileSync(cueBin, ['export', './sensemaking', '-e', 'sensemaking'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const arena = JSON.parse(
+    execFileSync(cueBin, ['export', './arenas/verification-tools.cue', '-e', 'arena'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const metaReg = JSON.parse(
+    execFileSync(cueBin, ['export', './sources/sources.cue', '-e', 'metaregistry'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  return { sensemaking, arena, metaReg };
+}
+
+describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
+  it('validates live ontology/sensemaking/ against CUE schema and cross-file invariants', () => {
+    const { sensemaking, arena, metaReg } = loadLiveData();
+    const cueRes = validateSensemakingWithCue(sensemaking);
+    expect(cueRes.ok, cueRes.error).toBe(true);
+
+    const inv = checkSensemakingInvariants({ sensemaking, arena, metaReg });
+    expect(inv.ok, JSON.stringify(inv.errors)).toBe(true);
+    expect(inv.errors).toEqual([]);
+    expect(inv.warnings.some((w: { kind: string }) => w.kind === 'open_conflict')).toBe(true);
+    expect(inv.fourFunctions.what.totalTools).toBe(80);
+    expect(inv.fourFunctions.makeSense.openConflicts).toBe(1);
+    expect(inv.fourFunctions.makeSense.resolvedConflicts).toBe(3);
+  });
+
+  it('negative proof: rejects resolved conflict missing resolutionBasis / decidedBy / decidedAt', () => {
+    const { sensemaking } = loadLiveData();
+    const forged = structuredClone(sensemaking);
+    forged.conflicts['conflict:quint-spdx-license'].status = 'resolved_keep_local';
+    expect(validateSensemakingWithCue(forged).ok).toBe(false);
+  });
+
+  it('negative proof: rejects supported claim colliding with an open conflict (Belnap R12)', () => {
+    const { sensemaking, arena, metaReg } = loadLiveData();
+    const forged = structuredClone(sensemaking);
+    forged.claims['claim:quint.spdxLicense'] = {
+      id: 'claim:quint.spdxLicense',
+      subjectId: 'tool:quint',
+      field: 'spdxLicense',
+      value: 'Apache-2.0',
+      epistemicState: 'supported',
+      reasoningMode: 'empirical',
+      evidenceKind: 'api_checked',
+      sourceId: 'npm',
+      snapshotRef: 'npm-registry:2026-12-21:14pkgs',
+      recordedAt: '2026-12-23',
+      nonClaims: 'Forged claim colliding with open conflict.',
+    };
+    const inv = checkSensemakingInvariants({ sensemaking: forged, arena, metaReg });
+    expect(inv.ok).toBe(false);
+    expect(inv.errors.some((e: { kind: string }) => e.kind === 'belnap_conflict_collision')).toBe(true);
+  });
+
+  it('negative proof: rejects verified tradeoff card with secondary_only evidence', () => {
+    const { sensemaking } = loadLiveData();
+    const forged = structuredClone(sensemaking);
+    forged.tradeoffs['tradeoff:antt-vs-lean4-vs-rocq'].rationaleStatus = 'verified';
+    expect(validateSensemakingWithCue(forged).ok).toBe(false);
+  });
+
+  it('negative proof: rejects reasoning trace with empty falsifier', () => {
+    const { sensemaking } = loadLiveData();
+    const forged = structuredClone(sensemaking);
+    forged.traces['trace:four-function-split'].falsifier = '';
+    expect(validateSensemakingWithCue(forged).ok).toBe(false);
+  });
+
+  it('negative proof: detects cyclic superseded_by chains and dangling subject/source IDs', () => {
+    const cycles = findDirectedCycles(
+      [
+        { from: 'tool:a', to: 'tool:b', type: 'superseded_by' },
+        { from: 'tool:b', to: 'tool:a', type: 'superseded_by' },
+      ],
+      'superseded_by'
+    );
+    expect(cycles.length).toBeGreaterThan(0);
+
+    const { sensemaking, arena, metaReg } = loadLiveData();
+    const forged = structuredClone(sensemaking);
+    forged.claims['claim:dangling'] = {
+      id: 'claim:dangling',
+      subjectId: 'tool:does-not-exist',
+      field: 'latestVersion',
+      value: '1.0.0',
+      epistemicState: 'supported',
+      reasoningMode: 'empirical',
+      evidenceKind: 'api_checked',
+      sourceId: 'nonexistent-source',
+      snapshotRef: 'snap:0',
+      recordedAt: '2026-12-23',
+      nonClaims: 'Should fail referential checks.',
+    };
+    const inv = checkSensemakingInvariants({ sensemaking: forged, arena, metaReg });
+    expect(inv.ok).toBe(false);
+    expect(inv.errors.some((e: { kind: string }) => e.kind === 'dangling_subject')).toBe(true);
+    expect(inv.errors.some((e: { kind: string }) => e.kind === 'dangling_source')).toBe(true);
+  });
+
+  it('exposes CLI --conflicts, --compare, --four-functions, yamlld, and mounts haha_epistemic_check MCP tool', async () => {
+    const logs: string[] = [];
+    const writes: string[] = [];
+    const origLog = console.log;
+    const origWrite = process.stdout.write.bind(process.stdout);
+    console.log = (...args: unknown[]) => logs.push(args.map(String).join(' '));
+    process.stdout.write = ((chunk: string | Uint8Array) => {
+      writes.push(String(chunk));
+      return true;
+    }) as typeof process.stdout.write;
+
+    try {
+      expect(await runCli(['atlas', '--conflicts', '--status', 'open'])).toBe(0);
+      const cfOut = JSON.parse(logs.join('\n')) as { count: number; conflicts: Array<{ id: string }> };
+      expect(cfOut.count).toBe(1);
+      expect(cfOut.conflicts[0]?.id).toBe('conflict:quint-spdx-license');
+
+      logs.length = 0;
+      expect(await runCli(['atlas', '--compare', 'tradeoff:archunit-vs-depcruise'])).toBe(0);
+      const trOut = JSON.parse(logs.join('\n')) as { tradeoff: { id: string; winsWhen: string[]; failsWhen: string[] } };
+      expect(trOut.tradeoff.id).toBe('tradeoff:archunit-vs-depcruise');
+      expect(trOut.tradeoff.winsWhen.length).toBeGreaterThan(0);
+      expect(trOut.tradeoff.failsWhen.length).toBeGreaterThan(0);
+
+      logs.length = 0;
+      expect(await runCli(['atlas', '--four-functions'])).toBe(0);
+      const ffOut = JSON.parse(logs.join('\n')) as { fourFunctions: { what: { totalTools: number }; makeSense: { reasoningTraces: number } } };
+      expect(ffOut.fourFunctions.what.totalTools).toBe(80);
+      expect(ffOut.fourFunctions.makeSense.reasoningTraces).toBe(2);
+
+      writes.length = 0;
+      expect(await runCli(['atlas', '--sense', '--format', 'yamlld'])).toBe(0);
+      expect(writes.join('')).toContain('"@context"');
+      expect(writes.join('')).toContain('prov:Entity');
+
+      expect(fs.existsSync(path.join(REPO_ROOT, 'docs/atlas/generated/sensemaking.md'))).toBe(true);
+      await expect(runCli(['atlas', '--compare', 'tradeoff:missing'])).rejects.toThrow(/not found/i);
+    } finally {
+      console.log = origLog;
+      process.stdout.write = origWrite;
+    }
+
+    const srv = createHahaMcpServer();
+    expect(srv).toBeDefined();
+  });
+});

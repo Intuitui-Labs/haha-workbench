@@ -128,6 +128,7 @@
     "pipeline:fm-tools": "node ./scripts/pipeline/run.mjs --source fm-tools",
     "pipeline:npm": "node ./scripts/pipeline/run.mjs --source npm",
     "pipeline:check": "node ./scripts/pipeline/check-hygiene.mjs",
+    "sense:check": "node ./scripts/sensemaking/check-sensemaking.mjs",
     "predev": "node ./scripts/generate-oss-inventory.mjs",
     "dev": "vite",
     "prebuild": "node ./scripts/generate-oss-inventory.mjs",
