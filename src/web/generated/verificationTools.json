@@ -680,7 +680,7 @@
     "tool:web-annotation": {
       "id": "tool:web-annotation",
       "name": "W3C Web Annotation Data Model",
-      "summary": "Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored comments export.",
+      "summary": "W3C Recommendation RDF/JSON-LD model (oa:Annotation, oa:SpecificResource, oa:TextualBody, oa:motivatedBy) used by HAHA's anchored comments export.",
       "projectUrl": "https://www.w3.org/TR/annotation-model/",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.1",
@@ -690,16 +690,24 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "mature",
+      "latestVersion": "REC-20170223",
+      "releaseDate": "2017-02-23",
       "recordedAt": "2026-12-23",
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "evidenceKind": "primary_source_read",
+      "sourceUrls": [
+        "https://www.w3.org/TR/annotation-model/"
+      ],
+      "rationaleStatus": "verified",
+      "rationale": "Verified against W3C Recommendation (23 Feb 2017): covers oa:Annotation, oa:SpecificResource/oa:hasSource, oa:TextualBody, and motivations oa:commenting, oa:questioning, oa:editing, oa:assessing; validated by pySHACL against haha:AnnotationShape.",
       "inclusionBasis": "interop_format",
-      "nonClaims": "Marked unverified_seed until W3C Recommendation page is fetched/audited via pipeline; payload shape itself is empirically validated against haha:AnnotationShape via pySHACL.",
+      "nonClaims": "Offline export uses an inline @context (no runtime fetch of http://www.w3.org/ns/anno.jsonld) and full oa:* RDF property IRIs rather than compact aliases (body/target/motivation); transport protocol is not implemented.",
       "externalRefs": [
         {
           "catalog": "w3c",
           "externalId": "annotation-model",
-          "status": "mapped"
+          "status": "mapped",
+          "url": "https://www.w3.org/TR/annotation-model/",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V2",
@@ -1297,6 +1305,7 @@
       "id": "tool:ag-ui",
       "name": "AG-UI 1.0",
       "summary": "Agent-User Interaction event protocol translating agent lifecycle events and RFC 6902 STATE_DELTA patches; wrapped behind IAgentBridgePort in AgUiBridgeAdapter.ts.",
+      "repositoryUrl": "https://github.com/ag-ui-protocol/ag-ui",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.2",
       "d3Paradigms": [
@@ -1305,13 +1314,25 @@
       "depth": "D4",
       "pool": "newcomers",
       "maturity": "preview",
-      "latestVersion": "1.0",
-      "releaseDate": "2026-09-30",
+      "latestVersion": "release/2026-12-22",
+      "releaseDate": "2026-12-22",
       "recordedAt": "2026-12-23",
-      "evidenceKind": "unverified_seed",
+      "evidenceKind": "api_checked",
+      "sourceUrls": [
+        "https://github.com/ag-ui-protocol/ag-ui"
+      ],
       "rationaleStatus": "unverified_seed",
       "inclusionBasis": "interop_format",
-      "nonClaims": "Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally.",
+      "nonClaims": "Repo metadata (MIT, release/2026-12-22) checked via gh api, but kept in newcomers/preview and rationaleStatus=unverified_seed awaiting human graduation decision; HAHA keeps its own PatchOp[]/inverseOps canonical internally.",
+      "externalRefs": [
+        {
+          "catalog": "github",
+          "externalId": "ag-ui-protocol/ag-ui",
+          "status": "mapped",
+          "url": "https://github.com/ag-ui-protocol/ag-ui",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V2",
       "spdxLicense": "MIT",
       "surfaces": [

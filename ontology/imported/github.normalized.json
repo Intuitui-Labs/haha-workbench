@@ -1,0 +1,428 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "github",
+  "snapshotRef": "github:2026-12-23:36repos",
+  "snapshotSha256": "c90e7cdc99606ce62b8ce4f94e5fd1a47d92804c72471a7cf0979064aa589b2b",
+  "sourceModifiedAt": "2026-12-23",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 36,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "Intuitui-Labs/haha-workbench",
+      "name": "haha-workbench",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "repositoryUrl": "https://github.com/Intuitui-Labs/haha-workbench"
+    },
+    {
+      "externalId": "LukasNiessen/ArchUnitTS",
+      "name": "ArchUnitTS",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v2.6.0",
+      "releaseDate": "2026-12-21",
+      "repositoryUrl": "https://github.com/LukasNiessen/ArchUnitTS",
+      "projectUrl": "https://lukasniessen.github.io/ArchUnitTS/"
+    },
+    {
+      "externalId": "RDFLib/pySHACL",
+      "name": "pySHACL",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v0.40.2",
+      "releaseDate": "2026-10-28",
+      "repositoryUrl": "https://github.com/RDFLib/pySHACL"
+    },
+    {
+      "externalId": "RDFLib/rdflib",
+      "name": "rdflib",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "7.6.0",
+      "releaseDate": "2026-02-13",
+      "repositoryUrl": "https://github.com/RDFLib/rdflib",
+      "projectUrl": "https://rdflib.readthedocs.org"
+    },
+    {
+      "externalId": "Z3Prover/z3",
+      "name": "z3",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C++"
+      ],
+      "latestVersion": "z3-5.5.0",
+      "releaseDate": "2026-12-05",
+      "repositoryUrl": "https://github.com/Z3Prover/z3"
+    },
+    {
+      "externalId": "ag-ui-protocol/ag-ui",
+      "name": "ag-ui",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "release/2026-12-22",
+      "releaseDate": "2026-12-22",
+      "repositoryUrl": "https://github.com/ag-ui-protocol/ag-ui",
+      "projectUrl": "https://ag-ui.com"
+    },
+    {
+      "externalId": "anthropics/rattle",
+      "name": "rattle",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "repositoryUrl": "https://github.com/anthropics/rattle"
+    },
+    {
+      "externalId": "arktypeio/arktype",
+      "name": "arktype",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "arktype@3.0.0",
+      "releaseDate": "2026-12-02",
+      "repositoryUrl": "https://github.com/arktypeio/arktype",
+      "projectUrl": "https://arktype.io/"
+    },
+    {
+      "externalId": "ast-grep/ast-grep",
+      "name": "ast-grep",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "0.51.4",
+      "releaseDate": "2026-12-12",
+      "repositoryUrl": "https://github.com/ast-grep/ast-grep",
+      "projectUrl": "https://ast-grep.github.io/"
+    },
+    {
+      "externalId": "cedar-policy/cedar",
+      "name": "cedar",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "v4.16.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/cedar-policy/cedar",
+      "projectUrl": "https://www.cedarpolicy.com"
+    },
+    {
+      "externalId": "colinhacks/zod",
+      "name": "zod",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v4.6.7",
+      "releaseDate": "2026-10-12",
+      "repositoryUrl": "https://github.com/colinhacks/zod",
+      "projectUrl": "https://zod.dev"
+    },
+    {
+      "externalId": "cozodb/cozo",
+      "name": "cozo",
+      "spdxLicense": "MPL-2.0",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "v0.7.6",
+      "releaseDate": "2023-12-11",
+      "repositoryUrl": "https://github.com/cozodb/cozo",
+      "projectUrl": "https://cozodb.org"
+    },
+    {
+      "externalId": "cue-lang/cue",
+      "name": "cue",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Go"
+      ],
+      "latestVersion": "v0.18.1",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/cue-lang/cue",
+      "projectUrl": "https://cuelang.org"
+    },
+    {
+      "externalId": "cvc5/cvc5",
+      "name": "cvc5",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "SMT"
+      ],
+      "latestVersion": "cvc5-1.5.0",
+      "releaseDate": "2026-12-09",
+      "repositoryUrl": "https://github.com/cvc5/cvc5"
+    },
+    {
+      "externalId": "diffblue/cbmc",
+      "name": "cbmc",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C++"
+      ],
+      "latestVersion": "cbmc-6.11.0",
+      "releaseDate": "2026-08-21",
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://diffblue.github.io/cbmc"
+    },
+    {
+      "externalId": "dubzzz/fast-check",
+      "name": "fast-check",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v5.0.1",
+      "releaseDate": "2026-12-17",
+      "repositoryUrl": "https://github.com/dubzzz/fast-check",
+      "projectUrl": "https://fast-check.dev/"
+    },
+    {
+      "externalId": "esbmc/esbmc",
+      "name": "esbmc",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C++"
+      ],
+      "latestVersion": "v8.9",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/esbmc/esbmc",
+      "projectUrl": "http://esbmc.org/"
+    },
+    {
+      "externalId": "javierbrea/eslint-plugin-boundaries",
+      "name": "eslint-plugin-boundaries",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v7.4.5",
+      "releaseDate": "2026-11-25",
+      "repositoryUrl": "https://github.com/javierbrea/eslint-plugin-boundaries",
+      "projectUrl": "https://www.jsboundaries.dev"
+    },
+    {
+      "externalId": "leanprover/lean4",
+      "name": "lean4",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Lean"
+      ],
+      "latestVersion": "v4.37.1",
+      "releaseDate": "2026-12-17",
+      "repositoryUrl": "https://github.com/leanprover/lean4",
+      "projectUrl": "https://lean-lang.org"
+    },
+    {
+      "externalId": "likec4/likec4",
+      "name": "likec4",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v1.62.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/likec4/likec4",
+      "projectUrl": "https://likec4.dev"
+    },
+    {
+      "externalId": "nadeesha/ts-prune",
+      "name": "ts-prune",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v0.10.3",
+      "releaseDate": "2021-12-12",
+      "repositoryUrl": "https://github.com/nadeesha/ts-prune"
+    },
+    {
+      "externalId": "nickel-lang/nickel",
+      "name": "nickel",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "1.18.0",
+      "releaseDate": "2026-09-19",
+      "repositoryUrl": "https://github.com/nickel-lang/nickel",
+      "projectUrl": "https://nickel-lang.org/"
+    },
+    {
+      "externalId": "open-circle/valibot",
+      "name": "valibot",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v1.6.0",
+      "releaseDate": "2026-12-04",
+      "repositoryUrl": "https://github.com/open-circle/valibot",
+      "projectUrl": "https://valibot.dev"
+    },
+    {
+      "externalId": "oxigraph/oxigraph",
+      "name": "oxigraph",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "v0.5.14",
+      "releaseDate": "2026-12-09",
+      "repositoryUrl": "https://github.com/oxigraph/oxigraph"
+    },
+    {
+      "externalId": "potassco/clingo",
+      "name": "clingo",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C++"
+      ],
+      "latestVersion": "v5.8.3",
+      "releaseDate": "2026-11-03",
+      "repositoryUrl": "https://github.com/potassco/clingo",
+      "projectUrl": "https://potassco.org/clingo"
+    },
+    {
+      "externalId": "prismmodelchecker/prism",
+      "name": "prism",
+      "spdxLicense": "GPL-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "latestVersion": "v4.12",
+      "releaseDate": "2026-12-05",
+      "repositoryUrl": "https://github.com/prismmodelchecker/prism",
+      "projectUrl": "http://www.prismmodelchecker.org/"
+    },
+    {
+      "externalId": "quint-co/quint",
+      "name": "quint",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v0.35.1",
+      "releaseDate": "2026-12-23",
+      "repositoryUrl": "https://github.com/quint-co/quint",
+      "projectUrl": "https://quint.sh"
+    },
+    {
+      "externalId": "rdf-ext/shacl-engine",
+      "name": "shacl-engine",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "JavaScript"
+      ],
+      "latestVersion": "v1.1.6",
+      "repositoryUrl": "https://github.com/rdf-ext/shacl-engine"
+    },
+    {
+      "externalId": "s-arash/ascent",
+      "name": "ascent",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "latestVersion": "ascent-v0.8.1",
+      "repositoryUrl": "https://github.com/s-arash/ascent"
+    },
+    {
+      "externalId": "semgrep/semgrep",
+      "name": "semgrep",
+      "spdxLicense": "LGPL-2.1",
+      "inputLanguages": [
+        "C"
+      ],
+      "latestVersion": "v1.190.0",
+      "releaseDate": "2026-12-17",
+      "repositoryUrl": "https://github.com/semgrep/semgrep",
+      "projectUrl": "https://semgrep.dev"
+    },
+    {
+      "externalId": "smeijer/unimported",
+      "name": "unimported",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v1.31.1",
+      "releaseDate": "2023-11-18",
+      "repositoryUrl": "https://github.com/smeijer/unimported"
+    },
+    {
+      "externalId": "standard-schema/standard-schema",
+      "name": "standard-schema",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v1.1.0",
+      "releaseDate": "2025-12-15",
+      "repositoryUrl": "https://github.com/standard-schema/standard-schema",
+      "projectUrl": "https://standardschema.dev"
+    },
+    {
+      "externalId": "strictdoc-project/strictdoc",
+      "name": "strictdoc",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "0.33.1",
+      "releaseDate": "2026-12-11",
+      "repositoryUrl": "https://github.com/strictdoc-project/strictdoc",
+      "projectUrl": "https://strictdoc-project.github.io/"
+    },
+    {
+      "externalId": "sverweij/dependency-cruiser",
+      "name": "dependency-cruiser",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "JavaScript"
+      ],
+      "latestVersion": "v18.9.1",
+      "releaseDate": "2026-12-08",
+      "repositoryUrl": "https://github.com/sverweij/dependency-cruiser",
+      "projectUrl": "https://npmjs.com/dependency-cruiser"
+    },
+    {
+      "externalId": "vitest-dev/vitest",
+      "name": "vitest",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "v5.1.2",
+      "releaseDate": "2026-11-25",
+      "repositoryUrl": "https://github.com/vitest-dev/vitest",
+      "projectUrl": "https://vitest.dev"
+    },
+    {
+      "externalId": "webpro-nl/knip",
+      "name": "knip",
+      "spdxLicense": "ISC",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "knip@6.58.0",
+      "releaseDate": "2026-12-23",
+      "repositoryUrl": "https://github.com/webpro-nl/knip",
+      "projectUrl": "https://knip.dev"
+    }
+  ]
+}

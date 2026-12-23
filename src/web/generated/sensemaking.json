@@ -314,8 +314,8 @@
     "how": {
       "totalSources": 30,
       "pulledSources": 6,
-      "linkedTools": 45,
-      "linkRatio": 0.5422,
+      "linkedTools": 46,
+      "linkRatio": 0.5542,
       "note": "Fetching declared externalRefs differs from discovering unknown tools/sources."
     },
     "reconciliation4A": {
@@ -323,7 +323,7 @@
       "autoProvenanceCount": 163,
       "autoOpenConflictsCount": 29,
       "toolsWithAutoProvenance": 31,
-      "linkedToolProvenanceRatio": 0.6889
+      "linkedToolProvenanceRatio": 0.6739
     },
     "sensemaking4B": {
       "activeTradeoffCards": 3,

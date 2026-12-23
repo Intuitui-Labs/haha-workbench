@@ -1,0 +1,3369 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "github",
+  "arenaId": "arena:meta-verification",
+  "snapshotRef": "github:2026-12-23:36repos",
+  "snapshotSha256": "c90e7cdc99606ce62b8ce4f94e5fd1a47d92804c72471a7cf0979064aa589b2b",
+  "sourceModifiedAt": "2026-12-23",
+  "lastPulledAt": "2026-12-23",
+  "isFixture": false,
+  "totalScanned": 36,
+  "unmappedKeyCount": 0,
+  "unmappedKeys": [],
+  "counts": {
+    "mapped": 33,
+    "candidateNew": 1,
+    "excluded": 0,
+    "needsHumanReview": 2,
+    "conflicts": 0,
+    "proposedUpdates": 123
+  },
+  "mapped": [
+    {
+      "externalId": "LukasNiessen/ArchUnitTS",
+      "localId": "tool:archunit",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "2.6.0",
+          "upstreamValue": "v2.6.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "archunit (ArchUnitTS)",
+          "upstreamValue": "ArchUnitTS",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "RDFLib/pySHACL",
+      "localId": "tool:pyshacl",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "RDF/Turtle",
+            "JSON-LD",
+            "SHACL"
+          ],
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.40.2",
+          "upstreamValue": "v0.40.2",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "RDFLib/rdflib",
+      "localId": "tool:rdflib",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "RDF/Turtle",
+            "JSON-LD",
+            "SPARQL"
+          ],
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "RDFLib",
+          "upstreamValue": "rdflib",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://rdflib.readthedocs.org/",
+          "upstreamValue": "https://rdflib.readthedocs.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-02-13",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "Z3Prover/z3",
+      "localId": "tool:z3",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "SMT-LIB"
+          ],
+          "upstreamValue": [
+            "C++"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "z3-5.5.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Z3",
+          "upstreamValue": "z3",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-05",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "MIT",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "ag-ui-protocol/ag-ui",
+      "localId": "tool:ag-ui",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "AG-UI 1.0",
+          "upstreamValue": "ag-ui",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://ag-ui.com",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "arktypeio/arktype",
+      "localId": "tool:arktype",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "3.0.11",
+          "upstreamValue": "arktype@3.0.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "ArkType",
+          "upstreamValue": "arktype",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://arktype.io/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": "2026-12-18",
+          "upstreamValue": "2026-12-02",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "ast-grep/ast-grep",
+      "localId": "tool:ast-grep",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Rust"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://ast-grep.github.io/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "cedar-policy/cedar",
+      "localId": "tool:cedar",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Rust"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "4.16.0",
+          "upstreamValue": "v4.16.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Cedar",
+          "upstreamValue": "cedar",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.cedarpolicy.com",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "colinhacks/zod",
+      "localId": "tool:zod",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS",
+            "JSON"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "4.6.7",
+          "upstreamValue": "v4.6.7",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Zod",
+          "upstreamValue": "zod",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "cozodb/cozo",
+      "localId": "tool:cozodb",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Rust"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.7.6",
+          "upstreamValue": "v0.7.6",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "CozoDB",
+          "upstreamValue": "cozo",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://cozodb.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "cue-lang/cue",
+      "localId": "tool:cue",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "CUE",
+            "JSON",
+            "YAML"
+          ],
+          "upstreamValue": [
+            "Go"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "CUE",
+          "upstreamValue": "cue",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://cuelang.org/",
+          "upstreamValue": "https://cuelang.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "cvc5/cvc5",
+      "localId": "tool:cvc5",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "SMT-LIB"
+          ],
+          "upstreamValue": [
+            "SMT"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "cvc5-1.5.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-09",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "BSD-3-Clause",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "diffblue/cbmc",
+      "localId": "tool:cbmc",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "C",
+            "C++"
+          ],
+          "upstreamValue": [
+            "C++"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "svcomp23",
+          "upstreamValue": "cbmc-6.11.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "CBMC",
+          "upstreamValue": "cbmc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://www.cprover.org/cbmc/",
+          "upstreamValue": "https://diffblue.github.io/cbmc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-08-21",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "BSD-4-Clause",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "dubzzz/fast-check",
+      "localId": "tool:fast-check",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "5.0.1",
+          "upstreamValue": "v5.0.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "esbmc/esbmc",
+      "localId": "tool:esbmc",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "C",
+            "C++",
+            "Python",
+            "Solidity"
+          ],
+          "upstreamValue": [
+            "C++"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "svcomp27",
+          "upstreamValue": "v8.9",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "ESBMC",
+          "upstreamValue": "esbmc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-16",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "Apache-2.0",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "javierbrea/eslint-plugin-boundaries",
+      "localId": "tool:eslint-plugin-boundaries",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "7.4.5",
+          "upstreamValue": "v7.4.5",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.jsboundaries.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "leanprover/lean4",
+      "localId": "tool:lean4",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Lean"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "4.36.0",
+          "upstreamValue": "v4.37.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Lean 4",
+          "upstreamValue": "lean4",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://lean-lang.org/",
+          "upstreamValue": "https://lean-lang.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-17",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "likec4/likec4",
+      "localId": "tool:likec4",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.62.0",
+          "upstreamValue": "v1.62.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "LikeC4",
+          "upstreamValue": "likec4",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://likec4.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "nadeesha/ts-prune",
+      "localId": "tool:ts-prune",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.10.3",
+          "upstreamValue": "v0.10.3",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "open-circle/valibot",
+      "localId": "tool:valibot",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.6.0",
+          "upstreamValue": "v1.6.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Valibot",
+          "upstreamValue": "valibot",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://valibot.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "oxigraph/oxigraph",
+      "localId": "tool:oxigraph",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "RDF/Turtle",
+            "JSON-LD"
+          ],
+          "upstreamValue": [
+            "Rust"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.5.14",
+          "upstreamValue": "v0.5.14",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Oxigraph",
+          "upstreamValue": "oxigraph",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "MIT OR Apache-2.0",
+          "upstreamValue": "Apache-2.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "potassco/clingo",
+      "localId": "tool:clingo",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "C++"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "5.8.3",
+          "upstreamValue": "v5.8.3",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Clingo",
+          "upstreamValue": "clingo",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://potassco.org/clingo",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "prismmodelchecker/prism",
+      "localId": "tool:prism",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Java"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "v4.12",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "PRISM",
+          "upstreamValue": "prism",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-05",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "GPL-2.0-only",
+          "upstreamValue": "GPL-2.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "quint-co/quint",
+      "localId": "tool:quint",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TLA+"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.35.0",
+          "upstreamValue": "v0.35.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Quint",
+          "upstreamValue": "quint",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://quint.sh/",
+          "upstreamValue": "https://quint.sh",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": "2026-11-27",
+          "upstreamValue": "2026-12-23",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "rdf-ext/shacl-engine",
+      "localId": "tool:shacl-engine",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "RDF/Turtle",
+            "JSON-LD",
+            "SHACL"
+          ],
+          "upstreamValue": [
+            "JavaScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.1.6",
+          "upstreamValue": "v1.1.6",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "s-arash/ascent",
+      "localId": "tool:ascent",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Rust"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.8.1",
+          "upstreamValue": "ascent-v0.8.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Ascent",
+          "upstreamValue": "ascent",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "semgrep/semgrep",
+      "localId": "tool:semgrep",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "C"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.190.0",
+          "upstreamValue": "v1.190.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Semgrep",
+          "upstreamValue": "semgrep",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://semgrep.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "LGPL-2.1-or-later",
+          "upstreamValue": "LGPL-2.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "smeijer/unimported",
+      "localId": "tool:unimported",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.31.1",
+          "upstreamValue": "v1.31.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "standard-schema/standard-schema",
+      "localId": "tool:standard-schema",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS",
+            "JSON"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "v1.1.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Standard Schema v1",
+          "upstreamValue": "standard-schema",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://standardschema.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2025-12-15",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "strictdoc-project/strictdoc",
+      "localId": "tool:strictdoc",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "StrictDoc",
+          "upstreamValue": "strictdoc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://strictdoc-project.github.io/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "Apache-2.0",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "sverweij/dependency-cruiser",
+      "localId": "tool:dependency-cruiser",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS"
+          ],
+          "upstreamValue": [
+            "JavaScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "18.9.1",
+          "upstreamValue": "v18.9.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://github.com/sverweij/dependency-cruiser",
+          "upstreamValue": "https://npmjs.com/dependency-cruiser",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "vitest-dev/vitest",
+      "localId": "tool:vitest",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "TS/JS"
+          ],
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "5.1.2",
+          "upstreamValue": "v5.1.2",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Vitest",
+          "upstreamValue": "vitest",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "webpro-nl/knip",
+      "localId": "tool:knip",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "6.57.0",
+          "upstreamValue": "knip@6.58.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Knip",
+          "upstreamValue": "knip",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://knip.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": "2026-12-19",
+          "upstreamValue": "2026-12-23",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    }
+  ],
+  "candidateNew": [
+    {
+      "externalId": "nickel-lang/nickel",
+      "name": "nickel",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Rust"
+      ],
+      "repositoryUrl": "https://github.com/nickel-lang/nickel",
+      "projectUrl": "https://nickel-lang.org/"
+    }
+  ],
+  "excluded": [],
+  "needsHumanReview": [
+    {
+      "externalId": "Intuitui-Labs/haha-workbench",
+      "reason": "Ambiguous normalized repositoryUrl (https://github.com/intuitui-labs/haha-workbench) shared by multiple local entries",
+      "candidates": [
+        "tool:haha-ontology-gate",
+        "tool:qca-sets"
+      ]
+    },
+    {
+      "externalId": "anthropics/rattle",
+      "reason": "Ambiguous normalized repositoryUrl (https://github.com/anthropics/rattle) shared by multiple local entries",
+      "candidates": [
+        "tool:antt",
+        "tool:rattle"
+      ]
+    }
+  ],
+  "hygieneWarnings": [
+    "Receipt for \"github\" flagged 2 item(s) for human review"
+  ],
+  "autoProvenance": [
+    {
+      "subjectId": "tool:archunit",
+      "field": "repositoryUrl",
+      "value": "https://github.com/LukasNiessen/ArchUnitTS",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "projectUrl",
+      "value": "https://lukasniessen.github.io/ArchUnitTS/",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "releaseDate",
+      "value": "2026-12-21",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "name",
+      "value": "pySHACL",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "repositoryUrl",
+      "value": "https://github.com/RDFLib/pySHACL",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "releaseDate",
+      "value": "2026-10-28",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "repositoryUrl",
+      "value": "https://github.com/RDFLib/rdflib",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "spdxLicense",
+      "value": "BSD-3-Clause",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "latestVersion",
+      "value": "7.6.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "releaseDate",
+      "value": "2026-02-13",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "repositoryUrl",
+      "value": "https://github.com/Z3Prover/z3",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "latestVersion",
+      "value": "z3-5.5.0",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "releaseDate",
+      "value": "2026-12-05",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "repositoryUrl",
+      "value": "https://github.com/ag-ui-protocol/ag-ui",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "projectUrl",
+      "value": "https://ag-ui.com",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "latestVersion",
+      "value": "release/2026-12-22",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "releaseDate",
+      "value": "2026-12-22",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "repositoryUrl",
+      "value": "https://github.com/arktypeio/arktype",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "projectUrl",
+      "value": "https://arktype.io/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "name",
+      "value": "ast-grep",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "repositoryUrl",
+      "value": "https://github.com/ast-grep/ast-grep",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "projectUrl",
+      "value": "https://ast-grep.github.io/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "inputLanguages",
+      "value": [
+        "Rust"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "latestVersion",
+      "value": "0.51.4",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ast-grep",
+      "field": "releaseDate",
+      "value": "2026-12-12",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "repositoryUrl",
+      "value": "https://github.com/cedar-policy/cedar",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "projectUrl",
+      "value": "https://www.cedarpolicy.com",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "inputLanguages",
+      "value": [
+        "Rust"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "repositoryUrl",
+      "value": "https://github.com/colinhacks/zod",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "projectUrl",
+      "value": "https://zod.dev",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "releaseDate",
+      "value": "2026-10-12",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "repositoryUrl",
+      "value": "https://github.com/cozodb/cozo",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "projectUrl",
+      "value": "https://cozodb.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "spdxLicense",
+      "value": "MPL-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "inputLanguages",
+      "value": [
+        "Rust"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "releaseDate",
+      "value": "2023-12-11",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "repositoryUrl",
+      "value": "https://github.com/cue-lang/cue",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "latestVersion",
+      "value": "v0.18.1",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "name",
+      "value": "cvc5",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "repositoryUrl",
+      "value": "https://github.com/cvc5/cvc5",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "latestVersion",
+      "value": "cvc5-1.5.0",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "releaseDate",
+      "value": "2026-12-09",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/diffblue/cbmc",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "releaseDate",
+      "value": "2026-08-21",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "name",
+      "value": "fast-check",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "repositoryUrl",
+      "value": "https://github.com/dubzzz/fast-check",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "projectUrl",
+      "value": "https://fast-check.dev/",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "releaseDate",
+      "value": "2026-12-17",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/esbmc/esbmc",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "projectUrl",
+      "value": "http://esbmc.org/",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "name",
+      "value": "eslint-plugin-boundaries",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "repositoryUrl",
+      "value": "https://github.com/javierbrea/eslint-plugin-boundaries",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "projectUrl",
+      "value": "https://www.jsboundaries.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "releaseDate",
+      "value": "2026-11-25",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "repositoryUrl",
+      "value": "https://github.com/leanprover/lean4",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "inputLanguages",
+      "value": [
+        "Lean"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "releaseDate",
+      "value": "2026-12-17",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "repositoryUrl",
+      "value": "https://github.com/likec4/likec4",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "projectUrl",
+      "value": "https://likec4.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "name",
+      "value": "ts-prune",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "repositoryUrl",
+      "value": "https://github.com/nadeesha/ts-prune",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "releaseDate",
+      "value": "2021-12-12",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "repositoryUrl",
+      "value": "https://github.com/open-circle/valibot",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "projectUrl",
+      "value": "https://valibot.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "releaseDate",
+      "value": "2026-12-04",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "repositoryUrl",
+      "value": "https://github.com/oxigraph/oxigraph",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "releaseDate",
+      "value": "2026-12-09",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "repositoryUrl",
+      "value": "https://github.com/potassco/clingo",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "projectUrl",
+      "value": "https://potassco.org/clingo",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "inputLanguages",
+      "value": [
+        "C++"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "releaseDate",
+      "value": "2026-11-03",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "repositoryUrl",
+      "value": "https://github.com/prismmodelchecker/prism",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "projectUrl",
+      "value": "http://www.prismmodelchecker.org/",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "inputLanguages",
+      "value": [
+        "Java"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "latestVersion",
+      "value": "v4.12",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "releaseDate",
+      "value": "2026-12-05",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "repositoryUrl",
+      "value": "https://github.com/quint-co/quint",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "name",
+      "value": "shacl-engine",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "repositoryUrl",
+      "value": "https://github.com/rdf-ext/shacl-engine",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ascent",
+      "field": "repositoryUrl",
+      "value": "https://github.com/s-arash/ascent",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ascent",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:ascent",
+      "field": "inputLanguages",
+      "value": [
+        "Rust"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "repositoryUrl",
+      "value": "https://github.com/semgrep/semgrep",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "projectUrl",
+      "value": "https://semgrep.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "inputLanguages",
+      "value": [
+        "C"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "releaseDate",
+      "value": "2026-12-17",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "name",
+      "value": "unimported",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "repositoryUrl",
+      "value": "https://github.com/smeijer/unimported",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "releaseDate",
+      "value": "2023-11-18",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "repositoryUrl",
+      "value": "https://github.com/standard-schema/standard-schema",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "projectUrl",
+      "value": "https://standardschema.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "latestVersion",
+      "value": "v1.1.0",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "releaseDate",
+      "value": "2025-12-15",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/strictdoc-project/strictdoc",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "projectUrl",
+      "value": "https://strictdoc-project.github.io/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "latestVersion",
+      "value": "0.33.1",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "releaseDate",
+      "value": "2026-12-11",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "name",
+      "value": "dependency-cruiser",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "repositoryUrl",
+      "value": "https://github.com/sverweij/dependency-cruiser",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "releaseDate",
+      "value": "2026-12-08",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "repositoryUrl",
+      "value": "https://github.com/vitest-dev/vitest",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "projectUrl",
+      "value": "https://vitest.dev",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "releaseDate",
+      "value": "2026-11-25",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "repositoryUrl",
+      "value": "https://github.com/webpro-nl/knip",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "projectUrl",
+      "value": "https://knip.dev",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "spdxLicense",
+      "value": "ISC",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "recordedAt": "2026-12-23"
+    }
+  ],
+  "openConflicts": [
+    {
+      "subjectId": "tool:archunit",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "archunit (ArchUnitTS)",
+      "upstreamValue": "ArchUnitTS",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:archunit",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "2.6.0",
+      "upstreamValue": "v2.6.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "RDF/Turtle",
+        "JSON-LD",
+        "SHACL"
+      ],
+      "upstreamValue": [
+        "Python"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.40.2",
+      "upstreamValue": "v0.40.2",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "RDFLib",
+      "upstreamValue": "rdflib",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://rdflib.readthedocs.org/",
+      "upstreamValue": "https://rdflib.readthedocs.org",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:rdflib",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "RDF/Turtle",
+        "JSON-LD",
+        "SPARQL"
+      ],
+      "upstreamValue": [
+        "Python"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Z3",
+      "upstreamValue": "z3",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "MIT",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "SMT-LIB"
+      ],
+      "upstreamValue": [
+        "C++"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:ag-ui",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "AG-UI 1.0",
+      "upstreamValue": "ag-ui",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "ArkType",
+      "upstreamValue": "arktype",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "3.0.11",
+      "upstreamValue": "arktype@3.0.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:arktype",
+      "field": "releaseDate",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "2026-12-18",
+      "upstreamValue": "2026-12-02",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Cedar",
+      "upstreamValue": "cedar",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cedar",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "4.16.0",
+      "upstreamValue": "v4.16.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Zod",
+      "upstreamValue": "zod",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS",
+        "JSON"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:zod",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "4.6.7",
+      "upstreamValue": "v4.6.7",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "CozoDB",
+      "upstreamValue": "cozo",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cozodb",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.7.6",
+      "upstreamValue": "v0.7.6",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "CUE",
+      "upstreamValue": "cue",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://cuelang.org/",
+      "upstreamValue": "https://cuelang.org",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cue",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "CUE",
+        "JSON",
+        "YAML"
+      ],
+      "upstreamValue": [
+        "Go"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "BSD-3-Clause",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cvc5",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "SMT-LIB"
+      ],
+      "upstreamValue": [
+        "SMT"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "CBMC",
+      "upstreamValue": "cbmc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://www.cprover.org/cbmc/",
+      "upstreamValue": "https://diffblue.github.io/cbmc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "BSD-4-Clause",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "C",
+        "C++"
+      ],
+      "upstreamValue": [
+        "C++"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:cbmc",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "svcomp23",
+      "upstreamValue": "cbmc-6.11.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:fast-check",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "5.0.1",
+      "upstreamValue": "v5.0.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "ESBMC",
+      "upstreamValue": "esbmc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Apache-2.0",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "C",
+        "C++",
+        "Python",
+        "Solidity"
+      ],
+      "upstreamValue": [
+        "C++"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:esbmc",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "svcomp27",
+      "upstreamValue": "v8.9",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:eslint-plugin-boundaries",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "7.4.5",
+      "upstreamValue": "v7.4.5",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Lean 4",
+      "upstreamValue": "lean4",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://lean-lang.org/",
+      "upstreamValue": "https://lean-lang.org",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:lean4",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "4.36.0",
+      "upstreamValue": "v4.37.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "LikeC4",
+      "upstreamValue": "likec4",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:likec4",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "1.62.0",
+      "upstreamValue": "v1.62.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:ts-prune",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.10.3",
+      "upstreamValue": "v0.10.3",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Valibot",
+      "upstreamValue": "valibot",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:valibot",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "1.6.0",
+      "upstreamValue": "v1.6.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Oxigraph",
+      "upstreamValue": "oxigraph",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "MIT OR Apache-2.0",
+      "upstreamValue": "Apache-2.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "RDF/Turtle",
+        "JSON-LD"
+      ],
+      "upstreamValue": [
+        "Rust"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.5.14",
+      "upstreamValue": "v0.5.14",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Clingo",
+      "upstreamValue": "clingo",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "5.8.3",
+      "upstreamValue": "v5.8.3",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "PRISM",
+      "upstreamValue": "prism",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:prism",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "GPL-2.0-only",
+      "upstreamValue": "GPL-2.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Quint",
+      "upstreamValue": "quint",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://quint.sh/",
+      "upstreamValue": "https://quint.sh",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TLA+"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.35.0",
+      "upstreamValue": "v0.35.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:quint",
+      "field": "releaseDate",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "2026-11-27",
+      "upstreamValue": "2026-12-23",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "RDF/Turtle",
+        "JSON-LD",
+        "SHACL"
+      ],
+      "upstreamValue": [
+        "JavaScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:shacl-engine",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "1.1.6",
+      "upstreamValue": "v1.1.6",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:ascent",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Ascent",
+      "upstreamValue": "ascent",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:ascent",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "0.8.1",
+      "upstreamValue": "ascent-v0.8.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Semgrep",
+      "upstreamValue": "semgrep",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "LGPL-2.1-or-later",
+      "upstreamValue": "LGPL-2.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "1.190.0",
+      "upstreamValue": "v1.190.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:unimported",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "1.31.1",
+      "upstreamValue": "v1.31.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Standard Schema v1",
+      "upstreamValue": "standard-schema",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:standard-schema",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS",
+        "JSON"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "StrictDoc",
+      "upstreamValue": "strictdoc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Apache-2.0",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "projectUrl",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "https://github.com/sverweij/dependency-cruiser",
+      "upstreamValue": "https://npmjs.com/dependency-cruiser",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS"
+      ],
+      "upstreamValue": [
+        "JavaScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:dependency-cruiser",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "18.9.1",
+      "upstreamValue": "v18.9.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Vitest",
+      "upstreamValue": "vitest",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "inputLanguages",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": [
+        "TS/JS"
+      ],
+      "upstreamValue": [
+        "TypeScript"
+      ],
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:vitest",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "5.1.2",
+      "upstreamValue": "v5.1.2",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "Knip",
+      "upstreamValue": "knip",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "6.57.0",
+      "upstreamValue": "knip@6.58.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:knip",
+      "field": "releaseDate",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-23:36repos",
+      "localValue": "2026-12-19",
+      "upstreamValue": "2026-12-23",
+      "ownership": "upstream_owned"
+    }
+  ]
+}

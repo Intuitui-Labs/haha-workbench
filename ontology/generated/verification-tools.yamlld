@@ -355,9 +355,10 @@
     name: AG-UI 1.0
     summary: Agent-User Interaction event protocol translating agent lifecycle events and RFC 6902 STATE_DELTA patches;
       wrapped behind IAgentBridgePort in AgUiBridgeAdapter.ts.
+    repositoryUrl: https://github.com/ag-ui-protocol/ag-ui
     spdxLicense: MIT
-    latestVersion: "1.0"
-    releaseDate: 2026-09-30
+    latestVersion: release/2026-12-22
+    releaseDate: 2026-12-22
     recordedAt: 2026-12-23
     depth: D4
     d2Family: haha:D2.2
@@ -367,15 +368,24 @@
     maturity: preview
     verificationTier: V2
     repoAdoption: adopted
-    evidenceKind: unverified_seed
+    evidenceKind: api_checked
     rationaleStatus: unverified_seed
     surfaces:
       - spec-only
       - api
     runtimes:
       - language-agnostic
-    nonClaims: Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via
-      pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally.
+    sourceUrls:
+      - https://github.com/ag-ui-protocol/ag-ui
+    nonClaims: Repo metadata (MIT, release/2026-12-22) checked via gh api, but kept in newcomers/preview and
+      rationaleStatus=unverified_seed awaiting human graduation decision; HAHA keeps its own PatchOp[]/inverseOps
+      canonical internally.
+    externalRefs:
+      - catalog: github
+        externalId: ag-ui-protocol/ag-ui
+        status: mapped
+        url: https://github.com/ag-ui-protocol/ag-ui
+        lastCheckedAt: 2026-12-23
   - "@id": haha:tool:alloy6
     "@type": schema:SoftwareApplication
     skos:notation: tool:alloy6
@@ -2688,9 +2698,11 @@
     "@type": schema:SoftwareApplication
     skos:notation: tool:web-annotation
     name: W3C Web Annotation Data Model
-    summary: Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored
-      comments export.
+    summary: W3C Recommendation RDF/JSON-LD model (oa:Annotation, oa:SpecificResource, oa:TextualBody, oa:motivatedBy) used
+      by HAHA's anchored comments export.
     projectUrl: https://www.w3.org/TR/annotation-model/
+    latestVersion: REC-20170223
+    releaseDate: 2017-02-23
     recordedAt: 2026-12-23
     depth: D4
     d2Family: haha:D2.1
@@ -2700,19 +2712,23 @@
     maturity: mature
     verificationTier: V2
     repoAdoption: adopted
-    evidenceKind: unverified_seed
-    rationaleStatus: unverified_seed
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
     surfaces:
       - spec-only
       - file-format
     runtimes:
       - language-agnostic
-    nonClaims: Marked unverified_seed until W3C Recommendation page is fetched/audited via pipeline; payload shape itself is
-      empirically validated against haha:AnnotationShape via pySHACL.
+    sourceUrls:
+      - https://www.w3.org/TR/annotation-model/
+    nonClaims: Offline export uses an inline @context (no runtime fetch of http://www.w3.org/ns/anno.jsonld) and full oa:*
+      RDF property IRIs rather than compact aliases (body/target/motivation); transport protocol is not implemented.
     externalRefs:
       - catalog: w3c
         externalId: annotation-model
         status: mapped
+        url: https://www.w3.org/TR/annotation-model/
+        lastCheckedAt: 2026-12-23
   - "@id": haha:tool:yaml-ld
     "@type": schema:SoftwareApplication
     skos:notation: tool:yaml-ld

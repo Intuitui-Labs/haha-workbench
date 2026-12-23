@@ -219,15 +219,18 @@ arena: {
 			externalRefs: [{ catalog: "pypi", externalId: "rdflib", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:web-annotation": {
-			id: "tool:web-annotation", name: "W3C Web Annotation Data Model", summary: "Standard RDF/JSON-LD model (oa:Annotation, oa:hasTarget, oa:hasBody, oa:motivatedBy) used by HAHA's anchored comments export."
+			id: "tool:web-annotation", name: "W3C Web Annotation Data Model", summary: "W3C Recommendation RDF/JSON-LD model (oa:Annotation, oa:SpecificResource, oa:TextualBody, oa:motivatedBy) used by HAHA's anchored comments export."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:open-world-kg"], depth: "D4"
 			projectUrl: "https://www.w3.org/TR/annotation-model/"
 			pool: "core", maturity: "mature", verificationTier: "V2", repoAdoption: "adopted"
+			latestVersion: "REC-20170223", releaseDate: "2017-02-23"
 			surfaces: ["spec-only", "file-format"], runtimes: ["language-agnostic"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.w3.org/TR/annotation-model/"]
 			inclusionBasis: "interop_format"
-			nonClaims: "Marked unverified_seed until W3C Recommendation page is fetched/audited via pipeline; payload shape itself is empirically validated against haha:AnnotationShape via pySHACL."
-			externalRefs: [{ catalog: "w3c", externalId: "annotation-model", status: "mapped" }]
+			rationale: "Verified against W3C Recommendation (23 Feb 2017): covers oa:Annotation, oa:SpecificResource/oa:hasSource, oa:TextualBody, and motivations oa:commenting, oa:questioning, oa:editing, oa:assessing; validated by pySHACL against haha:AnnotationShape."
+			nonClaims: "Offline export uses an inline @context (no runtime fetch of http://www.w3.org/ns/anno.jsonld) and full oa:* RDF property IRIs rather than compact aliases (body/target/motivation); transport protocol is not implemented."
+			externalRefs: [{ catalog: "w3c", externalId: "annotation-model", status: "mapped", url: "https://www.w3.org/TR/annotation-model/", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:linkml": {
 			id: "tool:linkml", name: "LinkML", summary: "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL."
@@ -395,12 +398,15 @@ arena: {
 		"tool:ag-ui": {
 			id: "tool:ag-ui", name: "AG-UI 1.0", summary: "Agent-User Interaction event protocol translating agent lifecycle events and RFC 6902 STATE_DELTA patches; wrapped behind IAgentBridgePort in AgUiBridgeAdapter.ts."
 			d1Arena: "arena:meta-verification", d2Family: "D2.2", d3Paradigms: ["p:wire-schema"], depth: "D4"
+			repositoryUrl: "https://github.com/ag-ui-protocol/ag-ui"
 			pool: "newcomers", maturity: "preview", verificationTier: "V2", repoAdoption: "adopted"
-			spdxLicense: "MIT", latestVersion: "1.0", releaseDate: "2026-09-30"
+			spdxLicense: "MIT", latestVersion: "release/2026-12-22", releaseDate: "2026-12-22"
 			surfaces: ["spec-only", "api"], runtimes: ["language-agnostic"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "unverified_seed"
+			sourceUrls: ["https://github.com/ag-ui-protocol/ag-ui"]
 			inclusionBasis: "interop_format"
-			nonClaims: "Quarantined in newcomers/preview and unverified_seed until upstream AG-UI 1.0 spec/repo is pulled via pipeline; HAHA keeps its own PatchOp[]/inverseOps canonical internally."
+			nonClaims: "Repo metadata (MIT, release/2026-12-22) checked via gh api, but kept in newcomers/preview and rationaleStatus=unverified_seed awaiting human graduation decision; HAHA keeps its own PatchOp[]/inverseOps canonical internally."
+			externalRefs: [{ catalog: "github", externalId: "ag-ui-protocol/ag-ui", status: "mapped", url: "https://github.com/ag-ui-protocol/ag-ui", lastCheckedAt: "2026-12-23" }]
 		}
 
 		// ── D2.3 Static Architecture, Boundary, Coupling & Structural Lint ──

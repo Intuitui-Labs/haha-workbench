@@ -65,12 +65,12 @@ The tank-cascade mistake (`<details id="first">`) is the textbook proof: `cue ve
 
 ---
 
-## 5. Exact Snapshot of Open Debt (`2026-12-23`, `empirical`)
+## 5. Exact Snapshot of Open Debt (`2026-12-23`, Post-Remediation `empirical`)
 
 | Area | Current Verified State | Remaining Gap |
 | :--- | :--- | :--- |
-| **Arena #1 (`verification-tools`)** | `83` tools (`74` `core`, `5` `newcomers`, `4` `archived`); `18` `verified` (`11` `primary_source_read`, `7` `api_checked`), `3` `secondary_only`, `62` `unverified_seed` | `62` entries still `unverified_seed`; `36` GitHub repos not yet pulled via `github.mjs --use-gh` |
+| **Arena #1 (`verification-tools`)** | `83` tools (`74` `core`, `5` `newcomers`, `4` `archived`); `19` `verified` (`tool:web-annotation` now `REC-20170223` `primary_source_read`; `tool:ag-ui` `api_checked` MIT `release/2026-12-22`, still quarantined in `newcomers/preview`); `github:2026-12-23:36repos` pulled (`33` mapped, `1` `candidateNew`: `nickel-lang/nickel`, `2` `needsHumanReview`) | `64` entries still `rationaleStatus: "unverified_seed"`; resolve `2` GitHub URL collisions (`haha-ontology-gate`/`qca-sets`, `antt`/`rattle`) and `81` auto-emitted GitHub field conflicts |
 | **Arena #2 (`modeling-systems`)** | `28` entries (`17` `verified`, `11` `unverified_seed`) | Remaining `11` are specs/notations, closed-source freeware (`stan`), and `system-dynamics-family` |
 | **Source Metaregistry (`sources.cue`)** | `30` registered sources (`23` verified, `6` pulled) | `w3c` and `re3data` still unpulled (`check-hygiene.mjs` warnings) |
-| **Pipeline Reconciliation (`4A`)** | `4` Arena #1 receipts scanned, `163` auto-provenance entries, `29` open conflicts | `9` `fm-tools` monorepo forks still `needs_human_review` (requires human judgment) |
-| **Standalone HTML parity** | `waste_illustrated_preview.html` (`58,298` B) & `waste_blueprint_preview.html` (`54,506` B) verified clean of legacy cascade terms | Add an automated Vitest parity test comparing `htmlExport.ts` inline `toOaJsonLd()` output against `src/core/nudges.ts` `toWebAnnotationJsonLd()` |
+| **Pipeline Reconciliation (`4A`)** | `5` Arena #1 receipts scanned, **`303` auto-provenance entries**, **`110` auto-open conflicts**, `37/46` linked tools (`80.4%`) | `9` `fm-tools` monorepo forks documented in [`docs/atlas/fm-tools-review-sheet.md`](atlas/fm-tools-review-sheet.md) + `2` GitHub collisions awaiting human review |
+| **Systemic Guards (`W1–W5`)** | Derived counts across tests (`W1`), `check-adoption-parity.mjs` (`W2`), `export.parity.test.ts` (`W3`, caught & fixed `toOaJsonLd()` missing 3 fields), `inspect-source-doc.mjs` + `source.guard.test.ts` (`W4`), `test:fast` / `verify:gates` / `verify:all` lanes (`W5`) | Re-export standalone HTML previews anytime `htmlExport.ts` changes |
