@@ -26,10 +26,9 @@ Check each explicitly and mark the weakest one instead of smoothing over it:
 1. **What** *(ontology/taxonomy)*: disjoint kinds, depth cap (`D1–D5`), lifecycle separation (`core` / `newcomers` / `archived`).
 2. **Where** *(source metaregistry)*: authority level, `sourceModifiedAt` vs `lastPulledAt`, `doesNotCover`, uncovered gaps.
 3. **How** *(retrieval & discovery)*: distinguish **fetching known IDs** from **discovering unknown items**; record SHA-256 receipts, `unmappedKeys`, and ambiguous-match stops.
-4. **Make Sense** *(claim-level judgment)*:
-   - Track provenance **per field/claim**, not just per entry.
-   - Use 4-valued Belnap status (`supported` | `refuted` | `both_conflict` | `unknown`) — never force a false boolean when two authorities disagree.
-   - Compare overlapping options with structured `winsWhen` / `failsWhen` / `rebuttals` rather than one-tool prose praise.
+4. **Make Sense — split 4A vs. 4B:**
+   - **4A (mechanical, pipeline seam):** auto-emit field-level provenance and detected disagreements (`supported` | `refuted` | `both_conflict` | `unknown`) directly from code — zero hand-typing.
+   - **4B (contextual, decision-scoped):** write `winsWhen` / `failsWhen` / `rebuttals`, reasoning traces, and conflict **resolutions** only for live decisions — never chase a fake `X/N` catalog completeness score.
 
 ## 3. Execute External Checks Before Concluding
 - Run applicable repo checks (`cue vet`, `check-hygiene.mjs`, `check-sensemaking.mjs`, tests, dual-port).
