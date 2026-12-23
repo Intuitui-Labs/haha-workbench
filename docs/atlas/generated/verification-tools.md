@@ -3,7 +3,7 @@
 # Ontology, Schema, Formal Reasoning & Meta-Verification *(Generated Registry View)*
 
 > **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `80` entries (`72` core · `4` newcomers · `4` archived)
-> **Evidence honesty (G4):** `13` verified (`13` primary/API) · `3` secondary_only · `64` unverified_seed
+> **Evidence honesty (G4):** `14` verified (`14` primary/API) · `3` secondary_only · `63` unverified_seed
 
 ## Newcomers / Innovations Pool *(Quarantined — Existence ≠ Mature Usability)*
 
@@ -62,7 +62,7 @@
 | `tool:eslint-plugin-boundaries` | **eslint-plugin-boundaries** | `D5` | `V1` | `active` | `MIT` | `unverified_seed` | `defer` | ESLint plugin enforcing module-element dependency policies. |
 | `tool:knip` | **Knip** | `D4` | `V1` | `active` | `ISC` | `unverified_seed` | `defer` | JS/TS dead-code, unused files/exports/dependencies detector. |
 | `tool:likec4` | **LikeC4** | `D4` | `V1` | `active` | `MIT` | `unverified_seed` | `reference` | Architecture-as-code DSL rendering interactive C4 diagrams (with MCP server). |
-| `tool:semgrep` | **Semgrep** | `D4` | `V1` | `mature` | `LGPL-2.1-only` | `unverified_seed` | `defer` | Pattern-based static analysis and security lint engine. |
+| `tool:semgrep` | **Semgrep** | `D4` | `V1` | `mature` | `LGPL-2.1-or-later` | `primary_source_read` | `defer` | Pattern-based static analysis and security lint engine. |
 | `tool:structurizr` | **Structurizr** | `D4` | `V1` | `mature` | `Apache-2.0` | `unverified_seed` | `reference` | C4 architecture-as-code workspace DSL and viewer. |
 
 ## D2.4 — Requirements, MBSE Metamodels, Traceability & Policy-as-Code *(Core Pool · 7)*

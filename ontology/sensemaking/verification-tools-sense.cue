@@ -51,9 +51,12 @@ sensemaking: #SensemakingBundle & {
 			id: "conflict:semgrep-lgpl-version", subjectId: "tool:semgrep", field: "spdxLicense"
 			positions: [
 				{ sourceId: "local-seed", snapshotRef: "ontology/arenas/verification-tools.cue", value: "LGPL-2.1-only", note: "Local seed prior to PyPI pull." },
-				{ sourceId: "pypi", snapshotRef: "pypi:2026-12-18:7pkgs", value: "LGPL-2.1-or-later", note: "Declared in PyPI 1.190.0 metadata." },
+				{ sourceId: "pypi", snapshotRef: "pypi:2026-12-18:7pkgs", value: "LGPL-2.1-or-later", note: "Matches upstream semgrep/semgrep cli/pyproject.toml line 23." },
 			]
-			status: "open"
+			status:          "resolved_take_upstream"
+			resolutionBasis: "Upstream semgrep/semgrep develop cli/pyproject.toml (line 23) declares license = 'LGPL-2.1-or-later', agreeing with PyPI 1.190.0."
+			decidedBy:       "policy_rule"
+			decidedAt:       "2026-12-23"
 		}
 		"conflict:tla-plus-fm-tools-ref": {
 			id: "conflict:tla-plus-fm-tools-ref", subjectId: "tool:tla-plus", field: "externalRefs"

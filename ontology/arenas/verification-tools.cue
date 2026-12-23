@@ -456,9 +456,12 @@ arena: {
 			d1Arena: "arena:meta-verification", d2Family: "D2.3", d3Paradigms: ["p:ast-security-lint"], depth: "D4"
 			repositoryUrl: "https://github.com/semgrep/semgrep"
 			pool: "core", maturity: "mature", verificationTier: "V1", repoAdoption: "defer"
-			spdxLicense: "LGPL-2.1-only", latestVersion: "1.190.0", releaseDate: "2026-12-17", surfaces: ["cli", "ci-gate"], runtimes: ["python", "rust"]
-			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "Open license conflict: local seed says LGPL-2.1-only while PyPI 1.190.0 declares LGPL-2.1-or-later (see conflict:semgrep-lgpl-version)."
+			spdxLicense: "LGPL-2.1-or-later", latestVersion: "1.190.0", releaseDate: "2026-12-17", surfaces: ["cli", "ci-gate"], runtimes: ["python", "rust"]
+			recordedAt: "2026-12-22", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://raw.githubusercontent.com/semgrep/semgrep/develop/cli/pyproject.toml", "https://pypi.org/pypi/semgrep/json"]
+			rationale: "Resolved conflict:semgrep-lgpl-version: both upstream cli/pyproject.toml (line 23) and PyPI 1.190.0 declare LGPL-2.1-or-later."
+			inclusionBasis: "strength_neighbor"
+			nonClaims: "Covers CLI package license metadata only; README links shorthand 'LGPL-2.1' and commercial/pro rule packs carry separate licensing."
 			externalRefs: [{ catalog: "pypi", externalId: "semgrep", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:codeql": {

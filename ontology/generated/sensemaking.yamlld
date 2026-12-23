@@ -91,8 +91,12 @@ recordedAt: 2026-12-23
       - sourceId: pypi
         snapshotRef: pypi:2026-12-18:7pkgs
         value: LGPL-2.1-or-later
-        note: Declared in PyPI 1.190.0 metadata.
-    status: open
+        note: Matches upstream semgrep/semgrep cli/pyproject.toml line 23.
+    status: resolved_take_upstream
+    resolutionBasis: Upstream semgrep/semgrep develop cli/pyproject.toml (line 23) declares license = 'LGPL-2.1-or-later',
+      agreeing with PyPI 1.190.0.
+    decidedBy: policy_rule
+    decidedAt: 2026-12-23
   - "@id": haha:conflict:tla-plus-fm-tools-ref
     "@type": haha:ConflictRecord
     id: conflict:tla-plus-fm-tools-ref

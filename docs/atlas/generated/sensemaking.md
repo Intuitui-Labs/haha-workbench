@@ -11,7 +11,7 @@
 | **2. Where** *(sources)* | `ontology/sources/` | 18/26 verified · 26/26 declare `doesNotCover` | Unverified seeds marked explicitly |
 | **3. How** *(pipeline)* | `scripts/pipeline/` | 5/26 pulled · 43/80 (53.8%) linked | Fetching declared externalRefs differs from discovering unknown tools/sources. |
 | **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 162 auto-provenance · 30 auto-detected conflicts · 31/43 linked tools (72.1%) | Emitted automatically by pipeline code (0 human typing) |
-| **4B. Make Sense** *(decision)* | `ontology/sensemaking/` | 3 trade-offs (2 verified) · 2 traces · 1 open / 4 resolved | Sparse by design — decision-driven records, never scored as X/N catalog entries. |
+| **4B. Make Sense** *(decision)* | `ontology/sensemaking/` | 3 trade-offs (2 verified) · 2 traces · 0 open / 5 resolved | Sparse by design — decision-driven records, never scored as X/N catalog entries. |
 
 ## 2. Conflict Resolutions & Open Disagreements (4B)
 
@@ -20,7 +20,7 @@
 | `conflict:cbmc-input-languages` | `tool:cbmc` | `inputLanguages` | `resolved_keep_local` | `fm-tools`: `["C"]` vs `local-seed`: `["C","C++"]` | FM-Tools scopes CBMC to its SV-COMP C submission (svcomp23); dropping C++ would lose true upstream scope. |
 | `conflict:prism-grouped-family` | `tool:prism` | `name` | `resolved_split_entry` | `fm-tools`: `"PRISM"` vs `local-seed`: `"SPIN / UPPAAL / P / Stateright / PRISM"` | Split PRISM into standalone tool:prism (1:1 FM-Tools mapping) linked to grouped tool:specialized-mc via complemented_by. |
 | `conflict:quint-spdx-license` | `tool:quint` | `spdxLicense` | `resolved_keep_local` | `npm`: `"Apache 2.0"` vs `spdx`: `"Apache-2.0"` | SPDX License List 4103e93 validates 'Apache-2.0' (true) and rejects 'Apache 2.0' (false); canonical SPDX ID retained. |
-| `conflict:semgrep-lgpl-version` | `tool:semgrep` | `spdxLicense` | `open` | `local-seed`: `"LGPL-2.1-only"` vs `pypi`: `"LGPL-2.1-or-later"` | *(open)* |
+| `conflict:semgrep-lgpl-version` | `tool:semgrep` | `spdxLicense` | `resolved_take_upstream` | `local-seed`: `"LGPL-2.1-only"` vs `pypi`: `"LGPL-2.1-or-later"` | Upstream semgrep/semgrep develop cli/pyproject.toml (line 23) declares license = 'LGPL-2.1-or-later', agreeing with PyPI 1.190.0. |
 | `conflict:tla-plus-fm-tools-ref` | `tool:tla-plus` | `externalRefs` | `resolved_take_upstream` | `local-seed`: `"fm-tools:tla+"` vs `fm-tools`: `null` | Removed dangling unverified fm-tools:tla+ seed ref after verifying live FM-Tools directory contains no TLA+ entry. |
 
 ## 3. Comparative Trade-off Cards (4B)

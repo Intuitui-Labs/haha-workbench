@@ -37,17 +37,19 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
     const inv = checkSensemakingInvariants({ sensemaking, arena, metaReg });
     expect(inv.ok, JSON.stringify(inv.errors)).toBe(true);
     expect(inv.errors).toEqual([]);
-    expect(inv.warnings.some((w: { kind: string }) => w.kind === 'open_conflict')).toBe(true);
     expect(inv.fourFunctions.what.totalTools).toBe(80);
     expect(inv.fourFunctions.reconciliation4A.receiptsScanned).toBe(4);
     expect(inv.fourFunctions.reconciliation4A.autoProvenanceCount).toBeGreaterThan(100);
-    expect(inv.fourFunctions.sensemaking4B.openManualConflicts).toBe(1);
-    expect(inv.fourFunctions.sensemaking4B.resolvedConflicts).toBe(4);
+    expect(inv.fourFunctions.sensemaking4B.openManualConflicts).toBe(0);
+    expect(inv.fourFunctions.sensemaking4B.resolvedConflicts).toBe(5);
   });
 
   it('negative proof: rejects resolved conflict missing resolutionBasis / decidedBy / decidedAt', () => {
     const { sensemaking } = loadLiveData();
     const forged = structuredClone(sensemaking);
+    delete forged.conflicts['conflict:semgrep-lgpl-version'].resolutionBasis;
+    delete forged.conflicts['conflict:semgrep-lgpl-version'].decidedBy;
+    delete forged.conflicts['conflict:semgrep-lgpl-version'].decidedAt;
     forged.conflicts['conflict:semgrep-lgpl-version'].status = 'resolved_keep_local';
     expect(validateSensemakingWithCue(forged).ok).toBe(false);
   });
@@ -55,6 +57,7 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
   it('negative proof: rejects supported claim colliding with an open conflict (Belnap R12)', () => {
     const { sensemaking, arena, metaReg } = loadLiveData();
     const forged = structuredClone(sensemaking);
+    forged.conflicts['conflict:semgrep-lgpl-version'].status = 'open';
     forged.claims['claim:semgrep.spdxLicense'] = {
       id: 'claim:semgrep.spdxLicense',
       subjectId: 'tool:semgrep',
@@ -132,8 +135,7 @@ describe('Layer 4 Epistemic Sensemaking & 4-Function Gate (R12)', () => {
     try {
       expect(await runCli(['atlas', '--conflicts', '--status', 'open'])).toBe(0);
       const cfOut = JSON.parse(logs.join('\n')) as { count: number; conflicts: Array<{ id: string }> };
-      expect(cfOut.count).toBe(1);
-      expect(cfOut.conflicts[0]?.id).toBe('conflict:semgrep-lgpl-version');
+      expect(cfOut.count).toBe(0);
 
       logs.length = 0;
       expect(await runCli(['atlas', '--compare', 'tradeoff:archunit-vs-depcruise'])).toBe(0);

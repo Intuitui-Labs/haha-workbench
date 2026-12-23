@@ -16,7 +16,7 @@
     "excluded": 0,
     "needsHumanReview": 0,
     "conflicts": 0,
-    "proposedUpdates": 19
+    "proposedUpdates": 18
   },
   "mapped": [
     {
@@ -126,13 +126,6 @@
           "field": "projectUrl",
           "localValue": null,
           "upstreamValue": "https://semgrep.dev/docs",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "spdxLicense",
-          "localValue": "LGPL-2.1-only",
-          "upstreamValue": "LGPL-2.1-or-later",
           "ownership": "upstream_owned",
           "action": "propose_update"
         }
@@ -362,6 +355,15 @@
     },
     {
       "subjectId": "tool:semgrep",
+      "field": "spdxLicense",
+      "value": "LGPL-2.1-or-later",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
       "field": "latestVersion",
       "value": "1.190.0",
       "state": "confirmed",
@@ -513,15 +515,6 @@
       "snapshotRef": "pypi:2026-12-18:7pkgs",
       "localValue": "Semgrep",
       "upstreamValue": "semgrep",
-      "ownership": "upstream_owned"
-    },
-    {
-      "subjectId": "tool:semgrep",
-      "field": "spdxLicense",
-      "sourceId": "pypi",
-      "snapshotRef": "pypi:2026-12-18:7pkgs",
-      "localValue": "LGPL-2.1-only",
-      "upstreamValue": "LGPL-2.1-or-later",
       "ownership": "upstream_owned"
     },
     {

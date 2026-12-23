@@ -1915,7 +1915,7 @@
     name: Semgrep
     summary: Pattern-based static analysis and security lint engine.
     repositoryUrl: https://github.com/semgrep/semgrep
-    spdxLicense: LGPL-2.1-only
+    spdxLicense: LGPL-2.1-or-later
     latestVersion: 1.190.0
     releaseDate: 2026-12-17
     recordedAt: 2026-12-22
@@ -1927,16 +1927,19 @@
     maturity: mature
     verificationTier: V1
     repoAdoption: defer
-    evidenceKind: unverified_seed
-    rationaleStatus: unverified_seed
+    evidenceKind: primary_source_read
+    rationaleStatus: verified
     surfaces:
       - cli
       - ci-gate
     runtimes:
       - python
       - rust
-    nonClaims: "Open license conflict: local seed says LGPL-2.1-only while PyPI 1.190.0 declares LGPL-2.1-or-later (see
-      conflict:semgrep-lgpl-version)."
+    sourceUrls:
+      - https://raw.githubusercontent.com/semgrep/semgrep/develop/cli/pyproject.toml
+      - https://pypi.org/pypi/semgrep/json
+    nonClaims: Covers CLI package license metadata only; README links shorthand 'LGPL-2.1' and commercial/pro rule packs
+      carry separate licensing.
     externalRefs:
       - catalog: pypi
         externalId: semgrep
