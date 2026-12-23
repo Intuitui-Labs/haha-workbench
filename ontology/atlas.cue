@@ -312,12 +312,12 @@ catalog: {
 		}
 		"dim:scale": {
 			kind:               "dimension"
-			label:              "Scale & Encapsulation Level (L0–L3)"
-			summary:            "Progressive rigor (L0 Intuition -> L3 Formal) and macro/meso/micro nesting."
+			label:              "Scale & Epistemic Rigor (E0–E3)"
+			summary:            "Progressive epistemic rigor (E0 Intuition -> E3 Formal) and macro/meso/micro nesting."
 			rationaleStatus:    "verified"
 			inclusionBasis:     "active_dep"
 			rationale:          "Keeps large ontologies and codebases navigable without flattening into a single box wall."
-			nonClaims:          "Higher level is not universally better — L0 sketches and L3 proofs do distinct jobs."
+			nonClaims:          "Higher level is not universally better — E0 sketches and E3 proofs do distinct jobs."
 			implementedBy: ["src/core/payloads.ts", "src/cartridges/ontology-dag/index.ts"]
 		}
 	}
@@ -829,6 +829,8 @@ catalog: {
 		R7: { title: "Dual-Port V1 Architecture Verification", statement: "Run both archunit and dependency-cruiser behind IArchRulePort and compare outputs.", verifiedBy: "tests/arch/arch.dual.test.ts" }
 		R8: { title: "Universal Domain Indexing Cap (D1-D5)", statement: "Any exhaustive domain taxonomy stays <= 5 depths (D1..D5); orthogonal facets and release churn live on separate axes.", verifiedBy: "ontology/atlas.cue + docs/atlas/meta-verification-arena.md" }
 		R9: { title: "Non-Partial Architectural Inventory", statement: "Every core module, port, cartridge, workbench, web view/component, and direct package dep/devDep must be declared in catalog.repoInventory; unregistered items fail loudly.", verifiedBy: "tests/ontology.completeness.test.ts" }
+		R10: { title: "Universal Arena Onboarding Meta-Rule", statement: "Any finite, slowly moving arena extends ontology/meta/registry.cue: <= D5 poly-hierarchical DAG, practitioner metadata alignment, core/newcomers/archived pool split (existence != mature usability), G4 evidenceKind anti-hallucination gate, 3-way external reconciliation, and compiled projections.", verifiedBy: "ontology/meta/registry.cue + tests/ontology.registry.test.ts" }
+		R11: { title: "Source Metaregistry & Coverage-Gap Accounting", statement: "External upstream catalogs/registries/competitions/standards bodies are modeled as first-class #AuthoritySource records (DCAT 3 / re3data / FAIRsharing / Bioregistry aligned) with recurring schedules, sourceModifiedAt vs lastPulledAt, governance/acceptance basis, pairwise diffs, explicit doesNotCover, and computed D2/D3 uncovered-gap matrix.", verifiedBy: "ontology/sources/sources.cue + tests/ontology.registry.test.ts" }
 	}
 
 	terminologyDisambiguations: [string]: #TerminologyDisambiguation
@@ -836,28 +838,35 @@ catalog: {
 		"term:indexing-depth": {
 			canonicalTerm:  "IndexingDepth (D1–D5)"
 			meaning:        "Universal maximum taxonomy depth (<= 5) for organizing any domain exhaustively."
-			disjointFrom: ["VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)", "WorkLayer (M / I)"]
+			disjointFrom: ["VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)", "EpistemicLevel (E0–E3)", "WorkLayer (M / I)"]
 			forbiddenForms: ["5 levels of verification tools (when referring to D1–D5)"]
 			rationale:      "Separates human/agent domain-indexing breadth control from software layering and verification rigor."
 		}
 		"term:verification-tier": {
 			canonicalTerm:  "VerificationTier (V0–V4+)"
 			meaning:        "What a verification/schema tool proves (ground code, static arch, closed-world CUE, OWL/traceability, bounded model checking, theorem proving)."
-			disjointFrom: ["IndexingDepth (D1–D5)", "ArchitectureLayer (L0–L3)", "WorkLayer (M / I)"]
+			disjointFrom: ["IndexingDepth (D1–D5)", "ArchitectureLayer (L0–L3)", "EpistemicLevel (E0–E3)", "WorkLayer (M / I)"]
 			forbiddenForms: ["L0–L4 verification levels (use V0–V4+)"]
 			rationale:      "Prevents collision with HAHA Workbench's L0–L3 ArchitectureLayer and the user's D1–D5 IndexingDepth."
 		}
 		"term:architecture-layer": {
 			canonicalTerm:  "ArchitectureLayer (L0–L3)"
 			meaning:        "HAHA Workbench's own software stack layers: L0 Core & Ports, L1 Workbenches, L2 Cartridges/Modules, L3 Capabilities."
-			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "WorkLayer (M / I)"]
+			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "EpistemicLevel (E0–E3)", "WorkLayer (M / I)"]
 			forbiddenForms: []
 			rationale:      "Matches buildHahaCapabilityGraph() and README.md."
+		}
+		"term:epistemic-level": {
+			canonicalTerm:  "EpistemicLevel (E0–E3)"
+			meaning:        "Progressive formalization rigor for reference atlas entries: E0 Intuition -> E1 Descriptive -> E2 Structural -> E3 Formal."
+			disjointFrom: ["ArchitectureLayer (L0–L3)", "IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "WorkLayer (M / I)"]
+			forbiddenForms: ["L0–L3 Intuition..Formal (use E0–E3 to avoid colliding with ArchitectureLayer)"]
+			rationale:      "Resolves the L0–L3 collision between src/core/atlas.ts and README.md / capabilityGraph.ts."
 		}
 		"term:work-layer": {
 			canonicalTerm:  "WorkLayer (M / I)"
 			meaning:        "Process separation between Meta/Ontology specification (Layer M) and Implementation/code (Layer I)."
-			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)"]
+			disjointFrom: ["IndexingDepth (D1–D5)", "VerificationTier (V0–V4+)", "ArchitectureLayer (L0–L3)", "EpistemicLevel (E0–E3)"]
 			forbiddenForms: []
 			rationale:      "Prevents running ontology design and code refactoring in the same hurried pass (Placid lesson)."
 		}

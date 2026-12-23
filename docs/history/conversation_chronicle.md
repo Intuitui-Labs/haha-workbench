@@ -318,6 +318,44 @@ flowchart TD
 
 ---
 
+### Milestone — Verification-Tool Meta-Ontology: Real-World Modeling, Newcomer Pool & Sequence (`2026-12-22`)
+
+**1. User Arc & Intent (Compressed Summary of Prompts in Session `6db5dd73`):**
+- Asked whether **`AnTT`** is in the verification tools index, whether tools are **machine-queryable by agents** (JSON-LD / YAML-LD / structured levels & axes) rather than **Markdown-only** (for humans), and how to measure **exhaustiveness**, freshness, relatedness, and differences.
+- Pushed back on **"open world" paralysis**: the notable verification-tool universe is **closed/finite and slowly moving**, not thousands of tools per day; cited the **≤ 5-level** rule of thumb and demanded **executable tests/verification** so truth-sounding false claims aren't trusted.
+- Locked the **explicit 4-step sequence** before any `Layer I` refactor:
+  1. **Compare first:** How real people/communities in the game model software/verification tools vs. how we currently modeled them.
+  2. **Adopt real-world modeling** instead of inventing a snowflake schema.
+  3. **Separate the `Newcomers / Innovations` pool** from mature/usable tools — **`existence ≠ mature usability`** — so new inventions (`AnTT`/`Rattle`, `TLA-ts`, `cargo-antt`) enter cleanly without destabilizing the slow-moving mature core.
+  4. **Thereafter integrate external catalogs** (`FM-Tools`, etc.) as anchored sources.
+- Explicitly instructed: **chronicle first, show understanding & plan for the meta-ontology of the verification tools themselves, do NOT jump ahead into implementation.**
+
+**2. Key Corrections & Agent Self-Audit Caught in This Exchange:**
+- **Sloppy `"open world"` wording corrected:** In KR, OWA means *"unlisted ≠ false"*, not *"infinitely many tools appear daily."* SV-COMP 2024 evaluated 76 tools; the notable cross-domain verification-tool universe is hundreds, not millions. Using "open world" as an excuse against exhaustive indexing was invalid.
+- **Current repo gap audited live (`HEAD a0f88cd`):**
+  - `docs/atlas/ontology-and-meta-verification-d1-d5.md` (62 rows across `D2.1–D2.8`) is **Markdown-only** — invisible to `haha atlas` CLI, `haha_atlas_lookup` MCP, and `cue vet`.
+  - `ontology/atlas.cue` holds only **17 `ent:` entries** (missing `AnTT`, `Lean 4`, `Rocq`, `Dafny`, `Soufflé`, `Clingo`, `SysML v2`, `fast-check`, `ast-grep`) and lacks fields for `d2Family`, `d3Paradigm`, `verificationTier`, `spdxLicense`, `maturity`, `evidenceKind`, `recordedAt`, `aliases`, or external catalog IDs.
+  - `src/core/atlas.ts` still overloads **`L0–L3`** as epistemic rigor (`Intuition → Formal`) while `ontology/atlas.cue` defines **`L0–L3`** as `ArchitectureLayer` (`Core → Capabilities`).
+  - Attached screenshot (`photo-20261223-100952-pss9a9.jpg`) showed a separate session/branch adding `CsvCodec`, `ent:csv-codec`, and `fast-check` PBT tests (not yet on this `main` clone).
+- **Primary-source vs. hype lesson verified live:**
+  - **`AnTT` / `Rattle`** (`anthropics/rattle`, commit `3237c14`, Dec 17, 2026, Apache-2.0) is **absent** from this repo. An independent audit (`dev.to/naditu`) checked 44 claims from a viral YouTube video against the repo: *20 matched, 17 dropped qualifiers, 1 differed, 6 uncheckable*. Research preview, unmaintained, no human line-by-line kernel audit, proofs stop at MIR.
+  - **`cargo-antt`** also surfaced (third-party Rust → Charon/Aeneas → AnTT prototype; integration code reported unlicensed).
+
+**3. Live-Verified Real-World Reference Schemas (How Practitioners Model Tools):**
+- **`FM-Tools` (`fm-tools.sosy-lab.org`, `gitlab.com/sosy-lab/benchmarking/fm-tools`, Zenodo `10.5281/zenodo.18650756`):** Schema-validated YAML used by SV-COMP / Test-Comp / SAT Competition. Exact keys verified from `schema.html`: `id`, `name`, `description`, `project_url`, `repository_url`, `spdx_license_identifier`, `input_languages` (enum), `fmtools_format_version`, `fmtools_entry_maintainers`, `maintainers`, `versions[]` (`version`, Zenodo `doi`, `url`, `benchexec_toolinfo_options`, `required_ubuntu_packages`), `competition_participations[]` (`competition`, `track`, `label` e.g. `inactive`/`meta_tool`, `tool_version`, `categories`, `hidden_categories`, `jury_member`, `participants`), plus `techniques` & `frameworks_solvers` dependency edges.
+- **`CodeMeta` v3 + `Schema.org` + `SPDX`** *(crosswalked against 21 schemas at deRSE26 / `ECEASST 2026`)*: `codeRepository`, `author`, `softwareRequirements`, `applicationSuite`, `softwareAddOn`, `featureList`, SPDX license expressions.
+- **`ACM CCS 2012`:** Replaced a strict 3-level tree (1998) with a **poly-hierarchical DAG** (multi-parent terms + synonym/acronym thesaurus + cross-cutting concepts).
+- **`W3C YAML-LD 1.0` (`w3.org/TR/yaml-ld-10/`, updated Nov 29, 2026):** Interchange/Linked-Data serialization compatible with JSON-LD & RDF 1.2 (provides `@id`/`@context`/`@graph`, **not** closed-world validation — so `CUE` stays the authoring/validation source and JSON-LD/YAML-LD/JSON/Markdown are compiled views).
+- **`Bioregistry` metaregistry pattern:** Reconciles external catalogs via explicit 3-way curation states (`maps_to_existing_id` | `relevant_import` | `irrelevant_explicit_exclude`).
+
+**4. Agreed Direction (Layer M Only — Pause Before Layer I):**
+1. Compare & adopt the proven **`FM-Tools` + `CodeMeta/SPDX` + `ACM CCS` poly-hierarchy + `Bioregistry` reconciliation** model inside `ontology/atlas.cue`.
+2. Enforce **`existence ≠ mature usability`** via a separate **`newcomers` / `preview` pool** with explicit graduation criteria (audit, license clarity, maintained releases, real workload check).
+3. Enforce **`evidenceKind`** anti-hallucination gate (`verified` forbidden on `secondary_only` or `unverified_seed` claims).
+4. **Only after Layer M is reviewed & locked:** integrate external catalogs (`FM-Tools`, `SMT-COMP`/SMT-LIB, `W3C Specs`, `CNCF`), compile JSON-LD/YAML-LD/JSON/Markdown from `ontology/atlas.cue`, and upgrade `haha atlas` / `haha_atlas_lookup`.
+
+---
+
 ## Complete Artifact Index
 
 1. [waste_modeling_standards_and_design_language.md](file:///home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/39fb6945-18c0-4705-b52b-ff48edf5a925/waste_modeling_standards_and_design_language.md) — Standards funnel + `WasteFlow IR` + **SORTYARD** design system
