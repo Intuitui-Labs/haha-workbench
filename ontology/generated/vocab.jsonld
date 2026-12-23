@@ -1,0 +1,188 @@
+{
+  "@context": {
+    "vocab": "https://intuituilabs.dev/haha/vocab#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@graph": [
+    {
+      "@id": "vocab:applies_lens",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "applies lens",
+      "rdfs:comment": "Canonical relation type \"applies_lens\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:embeds_dimension",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "embeds dimension",
+      "rdfs:comment": "Canonical relation type \"embeds_dimension\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:spans_domains",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "spans domains",
+      "rdfs:comment": "Canonical relation type \"spans_domains\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:requires_runtime",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "requires runtime",
+      "rdfs:comment": "Canonical relation type \"requires_runtime\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:exposes_surface",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "exposes surface",
+      "rdfs:comment": "Canonical relation type \"exposes_surface\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:implemented_by",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "implemented by",
+      "rdfs:comment": "Canonical relation type \"implemented_by\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:verified_by",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "verified by",
+      "rdfs:comment": "Canonical relation type \"verified_by\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:distinguished_from",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:label": "distinguished from",
+      "rdfs:comment": "Canonical relation type \"distinguished_from\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:competes_with",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:label": "competes with",
+      "rdfs:comment": "Canonical relation type \"competes_with\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:complemented_by",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:label": "complemented by",
+      "rdfs:comment": "Canonical relation type \"complemented_by\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:exports_to",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "exports to",
+      "rdfs:comment": "Canonical relation type \"exports_to\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:constrained_by",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "constrained by",
+      "rdfs:comment": "Canonical relation type \"constrained_by\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:serves_domain",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "serves domain",
+      "rdfs:comment": "Canonical relation type \"serves_domain\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:implements_dev_support",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "implements dev support",
+      "rdfs:comment": "Canonical relation type \"implements_dev_support\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:kernel_of",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "kernel of",
+      "rdfs:comment": "Canonical relation type \"kernel_of\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:backend_of",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "backend of",
+      "rdfs:comment": "Canonical relation type \"backend_of\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:bridges_to",
+      "@type": [
+        "owl:ObjectProperty"
+      ],
+      "rdfs:label": "bridges to",
+      "rdfs:comment": "Canonical relation type \"bridges_to\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:alias_of",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:SymmetricProperty"
+      ],
+      "rdfs:label": "alias of",
+      "rdfs:comment": "Canonical relation type \"alias_of\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:renamed_from",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "renamed from",
+      "rdfs:comment": "Canonical relation type \"renamed_from\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:superseded_by",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "superseded by",
+      "rdfs:comment": "Canonical relation type \"superseded_by\" declared in ontology/meta/registry.cue (#RelationType)."
+    },
+    {
+      "@id": "vocab:variant_of",
+      "@type": [
+        "owl:ObjectProperty",
+        "owl:AsymmetricProperty"
+      ],
+      "rdfs:label": "variant of",
+      "rdfs:comment": "Canonical relation type \"variant_of\" declared in ontology/meta/registry.cue (#RelationType)."
+    }
+  ]
+}

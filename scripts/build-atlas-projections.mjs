@@ -49,11 +49,23 @@ function buildJsonLd(arena) {
     recordedAt: 'schema:dateCreated',
     d2Family: { '@id': 'haha:d2Family', '@type': '@id' },
     d3Paradigms: { '@id': 'skos:broader', '@type': '@id', '@container': '@set' },
+    'skos:topConceptOf': { '@type': '@id' },
+    'skos:inScheme': { '@type': '@id' },
+    'skos:broader': { '@type': '@id', '@container': '@set' },
     sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
     doi: 'schema:identifier',
   };
 
-  const graph = [];
+  const schemeId = 'haha:meta-verification';
+  const graph = [
+    {
+      '@id': schemeId,
+      '@type': 'skos:ConceptScheme',
+      name: arena.d1Name,
+      'skos:notation': arena.d1Id,
+      recordedAt: arena.recordedAt,
+    },
+  ];
 
   for (const fam of Object.values(arena.d2Families)) {
     graph.push({
@@ -61,7 +73,9 @@ function buildJsonLd(arena) {
       '@type': 'skos:Concept',
       name: fam.name,
       summary: fam.summary,
-      'skos:topConceptOf': 'haha:meta-verification',
+      'skos:notation': fam.id,
+      'skos:inScheme': schemeId,
+      'skos:topConceptOf': schemeId,
     });
   }
 
@@ -71,6 +85,8 @@ function buildJsonLd(arena) {
       '@type': 'skos:Concept',
       name: p.name,
       summary: p.summary,
+      'skos:notation': p.id,
+      'skos:inScheme': schemeId,
       'skos:broader': p.d2Families.map((d) => `haha:${d}`),
     });
   }
@@ -87,6 +103,7 @@ function buildJsonLd(arena) {
     const node = {
       '@id': `haha:${t.id}`,
       '@type': 'schema:SoftwareApplication',
+      'skos:notation': t.id,
       name: t.name,
       summary: t.summary,
       ...(t.aliases?.length ? { aliases: t.aliases } : {}),
@@ -248,6 +265,9 @@ function buildModelingJsonLd(arena) {
     recordedAt: 'schema:dateCreated',
     d2Family: { '@id': 'haha:d2Family', '@type': '@id' },
     d3Paradigms: { '@id': 'skos:broader', '@type': '@id', '@container': '@set' },
+    'skos:topConceptOf': { '@type': '@id' },
+    'skos:inScheme': { '@type': '@id' },
+    'skos:broader': { '@type': '@id', '@container': '@set' },
     appliesLenses: { '@id': 'haha:appliesLens', '@type': '@id', '@container': '@set' },
     servesDomains: { '@id': 'haha:servesDomain', '@type': '@id', '@container': '@set' },
     sourceUrls: { '@id': 'schema:citation', '@type': '@id', '@container': '@set' },
@@ -260,14 +280,25 @@ function buildModelingJsonLd(arena) {
     return `haha:${id}`;
   };
 
-  const graph = [];
+  const schemeId = 'haha:modeling-systems';
+  const graph = [
+    {
+      '@id': schemeId,
+      '@type': 'skos:ConceptScheme',
+      name: arena.d1Name,
+      'skos:notation': arena.d1Id,
+      recordedAt: arena.recordedAt,
+    },
+  ];
   for (const fam of Object.values(arena.d2Families)) {
     graph.push({
       '@id': `haha:${fam.id}`,
       '@type': 'skos:Concept',
       name: fam.name,
       summary: fam.summary,
-      'skos:topConceptOf': 'haha:modeling-systems',
+      'skos:notation': fam.id,
+      'skos:inScheme': schemeId,
+      'skos:topConceptOf': schemeId,
     });
   }
   for (const p of Object.values(arena.d3Paradigms)) {
@@ -276,6 +307,8 @@ function buildModelingJsonLd(arena) {
       '@type': 'skos:Concept',
       name: p.name,
       summary: p.summary,
+      'skos:notation': p.id,
+      'skos:inScheme': schemeId,
       'skos:broader': p.d2Families.map((d) => `haha:${d}`),
     });
   }
@@ -292,6 +325,7 @@ function buildModelingJsonLd(arena) {
     const node = {
       '@id': `haha:${t.id}`,
       '@type': 'schema:SoftwareApplication',
+      'skos:notation': t.id,
       name: t.name,
       summary: t.summary,
       ...(t.aliases?.length ? { aliases: t.aliases } : {}),
@@ -718,11 +752,113 @@ function renderSensemakingMarkdown(sense, ff) {
   return `${lines.join('\n')}\n`;
 }
 
+function buildVocabJsonLd() {
+  const symmetric = new Set(['competes_with', 'distinguished_from', 'complemented_by', 'alias_of']);
+  const asymmetric = new Set(['backend_of', 'kernel_of', 'superseded_by', 'variant_of', 'renamed_from', 'implemented_by', 'verified_by']);
+  const relations = [
+    'applies_lens', 'embeds_dimension', 'spans_domains', 'requires_runtime', 'exposes_surface',
+    'implemented_by', 'verified_by', 'distinguished_from', 'competes_with', 'complemented_by',
+    'exports_to', 'constrained_by', 'serves_domain', 'implements_dev_support', 'kernel_of',
+    'backend_of', 'bridges_to', 'alias_of', 'renamed_from', 'superseded_by', 'variant_of',
+  ];
+
+  const graph = relations.map((rel) => {
+    const types = ['owl:ObjectProperty'];
+    if (symmetric.has(rel)) types.push('owl:SymmetricProperty');
+    if (asymmetric.has(rel)) types.push('owl:AsymmetricProperty');
+    return {
+      '@id': `vocab:${rel}`,
+      '@type': types,
+      'rdfs:label': rel.replace(/_/g, ' '),
+      'rdfs:comment': `Canonical relation type "${rel}" declared in ontology/meta/registry.cue (#RelationType).`,
+    };
+  });
+
+  return {
+    '@context': {
+      vocab: 'https://intuituilabs.dev/haha/vocab#',
+      owl: 'http://www.w3.org/2002/07/owl#',
+      rdfs: 'http://www.w3.org/2000/01/rdf-schema#',
+    },
+    '@graph': graph,
+  };
+}
+
+function buildAtlasJsonLd(catalog) {
+  const context = {
+    '@vocab': 'https://intuituilabs.dev/haha/atlas-vocab#',
+    atlas: 'https://intuituilabs.dev/haha/atlas#',
+    skos: 'http://www.w3.org/2004/02/skos/core#',
+    schema: 'https://schema.org/',
+    name: 'schema:name',
+    summary: 'schema:description',
+    'skos:inScheme': { '@type': '@id' },
+    'skos:topConceptOf': { '@type': '@id' },
+  };
+
+  const sections = [
+    { key: 'dimensions', scheme: 'atlas:scheme:CrossCuttingDimension', label: 'Cross-Cutting Dimensions' },
+    { key: 'lenses', scheme: 'atlas:scheme:DisciplineLens', label: 'Discipline Lenses' },
+    { key: 'domains', scheme: 'atlas:scheme:ApplicationDomain', label: 'Application Domains' },
+    { key: 'contexts', scheme: 'atlas:scheme:ResearchContext', label: 'Research Contexts' },
+    { key: 'workbenches', scheme: 'atlas:scheme:WorkbenchProjection', label: 'Workbench Projections' },
+    { key: 'runtimes', scheme: 'atlas:scheme:ExecutionRuntime', label: 'Execution Runtimes' },
+    { key: 'terminologyDisambiguations', scheme: 'atlas:scheme:TerminologyDisambiguation', label: 'Terminology Disambiguations' },
+  ];
+
+  const graph = [];
+  for (const sec of sections) {
+    graph.push({
+      '@id': sec.scheme,
+      '@type': 'skos:ConceptScheme',
+      name: sec.label,
+      'skos:notation': sec.key,
+    });
+    const mapObj = catalog[sec.key] ?? {};
+    for (const key of Object.keys(mapObj).sort()) {
+      const item = mapObj[key];
+      const id = item.id ?? key;
+      const name = item.name ?? item.label ?? item.canonicalTerm ?? id;
+      const summary = item.summary ?? item.description ?? item.meaning ?? '';
+      graph.push({
+        '@id': `atlas:${id}`,
+        '@type': 'skos:Concept',
+        name,
+        ...(summary ? { summary } : {}),
+        'skos:notation': id,
+        'skos:inScheme': sec.scheme,
+        'skos:topConceptOf': sec.scheme,
+      });
+    }
+  }
+
+  // IndexingDepth (D1–D5) scheme
+  const depthScheme = 'atlas:scheme:IndexingDepth';
+  graph.push({ '@id': depthScheme, '@type': 'skos:ConceptScheme', name: 'Universal IndexingDepth (D1–D5)', 'skos:notation': 'indexingSchema' });
+  for (const k of Object.keys(catalog.indexingSchema ?? {}).sort()) {
+    const lv = catalog.indexingSchema[k];
+    graph.push({
+      '@id': `atlas:${lv.depth}`,
+      '@type': 'skos:Concept',
+      name: lv.name,
+      summary: lv.question,
+      'skos:notation': lv.depth,
+      'skos:inScheme': depthScheme,
+      'skos:topConceptOf': depthScheme,
+    });
+  }
+
+  return { '@context': context, '@graph': graph };
+}
+
 async function main() {
   const { computeFourFunctionSummary } = await import('./sensemaking/check-sensemaking.mjs');
   const cueBin = findCueBinary();
   execFileSync(cueBin, ['vet', '-c', './...'], { cwd: ONTOLOGY_DIR, stdio: 'pipe' });
 
+  const catalog = JSON.parse(
+    execFileSync(cueBin, ['export', './atlas.cue', '-e', 'catalog'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
   const arena = JSON.parse(
     execFileSync(cueBin, ['export', ARENA_FILE, '-e', 'arena'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
   );
@@ -738,6 +874,21 @@ async function main() {
       encoding: 'utf8',
     })
   );
+
+  // Workbench Atlas & Vocabulary projections
+  const atlasJsonOut = `${JSON.stringify(catalog, null, 2)}\n`;
+  const atlasJsonLd = buildAtlasJsonLd(catalog);
+  const atlasJsonLdOut = `${JSON.stringify(atlasJsonLd, null, 2)}\n`;
+  const atlasYamlLdOut = `# AUTO-GENERATED SKOS YAML-LD 1.0 projection from ontology/atlas.cue — DO NOT HAND-EDIT\n${stringifyYaml(atlasJsonLd, { lineWidth: 120 })}`;
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/atlas.json'), atlasJsonOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/atlas.jsonld'), atlasJsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/atlas.yamlld'), atlasYamlLdOut);
+
+  const vocabJsonLd = buildVocabJsonLd();
+  const vocabJsonLdOut = `${JSON.stringify(vocabJsonLd, null, 2)}\n`;
+  const vocabYamlLdOut = `# AUTO-GENERATED OWL Vocabulary YAML-LD 1.0 projection from ontology/meta/registry.cue — DO NOT HAND-EDIT\n${stringifyYaml(vocabJsonLd, { lineWidth: 120 })}`;
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/vocab.jsonld'), vocabJsonLdOut);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/vocab.yamlld'), vocabYamlLdOut);
 
   // Arena #1 projections
   const jsonOut = `${JSON.stringify(arena, null, 2)}\n`;

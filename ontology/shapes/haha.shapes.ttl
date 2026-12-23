@@ -1,0 +1,111 @@
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+@prefix skos:     <http://www.w3.org/2004/02/skos/core#> .
+@prefix schema:   <https://schema.org/> .
+@prefix dcat:     <http://www.w3.org/ns/dcat#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix oa:       <http://www.w3.org/ns/oa#> .
+@prefix haha:     <https://intuituilabs.dev/haha/shapes#> .
+@prefix vt:       <https://intuituilabs.dev/haha/arena/verification-tools#> .
+@prefix ms:       <https://intuituilabs.dev/haha/arena/modeling-systems#> .
+
+haha:ConceptShape
+    a sh:NodeShape ;
+    sh:targetClass skos:Concept ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "skos:Concept must carry a non-empty schema:name." ;
+    ] ;
+    sh:property [
+        sh:path skos:inScheme ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "skos:Concept must link skos:inScheme to an IRI (not a string literal)." ;
+    ] ;
+    sh:property [
+        sh:path skos:notation ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "skos:Concept must carry a compact skos:notation symbol." ;
+    ] ;
+    sh:property [
+        sh:path skos:topConceptOf ;
+        sh:nodeKind sh:IRI ;
+        sh:message "skos:topConceptOf must be an IRI (catches plain-string literal bugs)." ;
+    ] ;
+    sh:property [
+        sh:path skos:broader ;
+        sh:nodeKind sh:IRI ;
+        sh:message "skos:broader must be an IRI (catches plain-string literal bugs)." ;
+    ] .
+
+haha:SoftwareShape
+    a sh:NodeShape ;
+    sh:targetClass schema:SoftwareApplication ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "SoftwareApplication must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path skos:notation ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "SoftwareApplication must carry canonical skos:notation." ;
+    ] .
+
+haha:Arena1D2LinkShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf vt:d2Family ;
+    sh:property [
+        sh:path vt:d2Family ;
+        sh:nodeKind sh:IRI ;
+        sh:message "vt:d2Family must be an IRI." ;
+    ] .
+
+haha:Arena2D2LinkShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf ms:d2Family ;
+    sh:property [
+        sh:path ms:d2Family ;
+        sh:nodeKind sh:IRI ;
+        sh:message "ms:d2Family must be an IRI." ;
+    ] .
+
+haha:SourceCatalogShape
+    a sh:NodeShape ;
+    sh:targetClass dcat:Catalog, dcat:DataService ;
+    sh:property [
+        sh:path dcterms:title ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "DCAT Catalog/DataService must carry dcterms:title." ;
+    ] ;
+    sh:property [
+        sh:path schema:url ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "DCAT Catalog/DataService must carry schema:url as an IRI." ;
+    ] .
+
+haha:AnnotationShape
+    a sh:NodeShape ;
+    sh:targetClass oa:Annotation ;
+    sh:property [
+        sh:path oa:hasTarget ;
+        sh:minCount 1 ;
+        sh:message "oa:Annotation must specify oa:hasTarget." ;
+    ] ;
+    sh:property [
+        sh:path oa:hasBody ;
+        sh:minCount 1 ;
+        sh:message "oa:Annotation must specify oa:hasBody." ;
+    ] ;
+    sh:property [
+        sh:path oa:motivatedBy ;
+        sh:minCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "oa:Annotation must specify oa:motivatedBy as an IRI." ;
+    ] .

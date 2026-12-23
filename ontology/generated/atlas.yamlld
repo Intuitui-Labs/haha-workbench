@@ -1,0 +1,344 @@
+# AUTO-GENERATED SKOS YAML-LD 1.0 projection from ontology/atlas.cue — DO NOT HAND-EDIT
+"@context":
+  "@vocab": https://intuituilabs.dev/haha/atlas-vocab#
+  atlas: https://intuituilabs.dev/haha/atlas#
+  skos: http://www.w3.org/2004/02/skos/core#
+  schema: https://schema.org/
+  name: schema:name
+  summary: schema:description
+  skos:inScheme:
+    "@type": "@id"
+  skos:topConceptOf:
+    "@type": "@id"
+"@graph":
+  - "@id": atlas:scheme:CrossCuttingDimension
+    "@type": skos:ConceptScheme
+    name: Cross-Cutting Dimensions
+    skos:notation: dimensions
+  - "@id": atlas:dim:confidence
+    "@type": skos:Concept
+    name: Confidence & Evidence
+    summary: observed | surveyed | estimated | unknown paired with source evidence links.
+    skos:notation: dim:confidence
+    skos:inScheme: atlas:scheme:CrossCuttingDimension
+    skos:topConceptOf: atlas:scheme:CrossCuttingDimension
+  - "@id": atlas:dim:observer
+    "@type": skos:Concept
+    name: Observer & Provenance Frame
+    summary: Who drew the boundary cut, under which lens/version, and human vs agent patch attribution.
+    skos:notation: dim:observer
+    skos:inScheme: atlas:scheme:CrossCuttingDimension
+    skos:topConceptOf: atlas:scheme:CrossCuttingDimension
+  - "@id": atlas:dim:scale
+    "@type": skos:Concept
+    name: Scale & Epistemic Rigor (E0–E3)
+    summary: Progressive epistemic rigor (E0 Intuition -> E3 Formal) and macro/meso/micro nesting.
+    skos:notation: dim:scale
+    skos:inScheme: atlas:scheme:CrossCuttingDimension
+    skos:topConceptOf: atlas:scheme:CrossCuttingDimension
+  - "@id": atlas:dim:space
+    "@type": skos:Concept
+    name: Space (Abstract · Manifold · Earth CRS)
+    summary: abstract_canvas (layout.json), math_manifold, earth_crs (EPSG:4326), or non_spatial.
+    skos:notation: dim:space
+    skos:inScheme: atlas:scheme:CrossCuttingDimension
+    skos:topConceptOf: atlas:scheme:CrossCuttingDimension
+  - "@id": atlas:dim:time
+    "@type": skos:Concept
+    name: Temporality (4-Axis Time)
+    summary: valid_time, recorded_time (provenance/v1->v2), sim_time & delay, time_scale & serialOrder.
+    skos:notation: dim:time
+    skos:inScheme: atlas:scheme:CrossCuttingDimension
+    skos:topConceptOf: atlas:scheme:CrossCuttingDimension
+  - "@id": atlas:scheme:DisciplineLens
+    "@type": skos:ConceptScheme
+    name: Discipline Lenses
+    skos:notation: lenses
+  - "@id": atlas:lens:decision-sciences
+    "@type": skos:Concept
+    name: Decision Sciences
+    summary: Decision theory, utility/risk/uncertainty, MCDA (AHP/TOPSIS/outranking), optimization, causal inference,
+      participatory evaluation.
+    skos:notation: lens:decision-sciences
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:lens:design-accessibility
+    "@type": skos:Concept
+    name: Design Systems, A11y & Communication
+    summary: W3C DTCG/CSS tokens, dual encoding, APCA/WCAG/CVD checks, visual grammars (ISOTYPE, Eupicto, Beck).
+    skos:notation: lens:design-accessibility
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:lens:knowledge-ontology-logic
+    "@type": skos:Concept
+    name: Knowledge, Ontology & Formal Logic
+    summary: Taxonomy -> Schema -> Ontology -> Meta-Model, closed vs open world, Boolean/QCA sets, strength ladders (Analogy
+      -> Functor -> Isomorphism).
+    skos:notation: lens:knowledge-ontology-logic
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:lens:modeling-simulation
+    "@type": skos:Concept
+    name: Modeling & Simulation
+    summary: Representation and execution formalisms across BPMN, MFA/LCA, System Dynamics, DES, ABM, Modelica, causal DAGs,
+      and conceptual models.
+    skos:notation: lens:modeling-simulation
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:lens:physics-dynamics
+    "@type": skos:Concept
+    name: Physics, Fields & Dynamical Systems
+    summary: Bond Graphs, EM vector fields, coupled oscillators (Kuramoto/Swarmalators), ODEs, geometric derivations.
+    skos:notation: lens:physics-dynamics
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:lens:systems-cybernetics
+    "@type": skos:Concept
+    name: Systems Thinking & Cybernetics
+    summary: Feedback loops, delays, recursion, variety, Beer's VSM, and 2nd-order observer framing.
+    skos:notation: lens:systems-cybernetics
+    skos:inScheme: atlas:scheme:DisciplineLens
+    skos:topConceptOf: atlas:scheme:DisciplineLens
+  - "@id": atlas:scheme:ApplicationDomain
+    "@type": skos:ConceptScheme
+    name: Application Domains
+    skos:notation: domains
+  - "@id": atlas:dom:business-operations
+    "@type": skos:Concept
+    name: Business & Operations
+    summary: Operational processes, SOPs, Lean VSM, BPMN 2.0, DMN decision tables, EA repositories, OCEL 2.0 event logs.
+    skos:notation: dom:business-operations
+    skos:inScheme: atlas:scheme:ApplicationDomain
+    skos:topConceptOf: atlas:scheme:ApplicationDomain
+  - "@id": atlas:dom:education
+    "@type": skos:Concept
+    name: Education & Learning Systems
+    summary: Concept maps, curriculum prerequisite DAGs, Bloom/SOLO depth, school/zone geography (lk-edu-geo), cross-domain
+      transfer.
+    skos:notation: dom:education
+    skos:inScheme: atlas:scheme:ApplicationDomain
+    skos:topConceptOf: atlas:scheme:ApplicationDomain
+  - "@id": atlas:dom:software-sdlc
+    "@type": skos:Concept
+    name: Software Engineering & SDLC
+    summary: Code topology, C4/LikeC4, OpenAPI, dependency/DSM blast radius, architecture drift, IDP, Placid, rn-terrain.
+    skos:notation: dom:software-sdlc
+    skos:inScheme: atlas:scheme:ApplicationDomain
+    skos:topConceptOf: atlas:scheme:ApplicationDomain
+  - "@id": atlas:dom:waste-mfa
+    "@type": skos:Concept
+    name: Waste & Material Flows (MFA / Circularity)
+    summary: As-is municipal waste, informal custody, holding stocks, waterway leakage, ONORM S 2096/STAN, WFD/SFD,
+      WaCT/WABI, ISO 59000.
+    skos:notation: dom:waste-mfa
+    skos:inScheme: atlas:scheme:ApplicationDomain
+    skos:topConceptOf: atlas:scheme:ApplicationDomain
+  - "@id": atlas:scheme:ResearchContext
+    "@type": skos:ConceptScheme
+    name: Research Contexts
+    skos:notation: contexts
+  - "@id": atlas:ctx:anavaratha
+    "@type": skos:Concept
+    name: Anavaratha (Syntropy-Primary Research)
+    summary: Intuitui-Labs research program examining capability, materials, institutions, people, and ecosystems under Sri
+      Lankan ground.
+    skos:notation: ctx:anavaratha
+    skos:inScheme: atlas:scheme:ResearchContext
+    skos:topConceptOf: atlas:scheme:ResearchContext
+  - "@id": atlas:scheme:WorkbenchProjection
+    "@type": skos:ConceptScheme
+    name: Workbench Projections
+    skos:notation: workbenches
+  - "@id": atlas:wb:canvas
+    "@type": skos:Concept
+    name: Canvas
+    summary: "General H<->A visual steering loop: pin-locked graphs, freehand draw, Mermaid/.canvas, nudges, receipts."
+    skos:notation: wb:canvas
+    skos:inScheme: atlas:scheme:WorkbenchProjection
+    skos:topConceptOf: atlas:scheme:WorkbenchProjection
+  - "@id": atlas:wb:idp
+    "@type": skos:Concept
+    name: IDP (Internal Developer Platform)
+    summary: "Self-service developer platform: repo scanner, catalogs, dependency vitality, drift/CI checks, docs."
+    skos:notation: wb:idp
+    skos:inScheme: atlas:scheme:WorkbenchProjection
+    skos:topConceptOf: atlas:scheme:WorkbenchProjection
+  - "@id": atlas:wb:math
+    "@type": skos:Concept
+    name: Math & Sets
+    summary: Runnable csQCA truth tables, Boolean minimization, matrices, and live RK4 Kuramoto sims.
+    skos:notation: wb:math
+    skos:inScheme: atlas:scheme:WorkbenchProjection
+    skos:topConceptOf: atlas:scheme:WorkbenchProjection
+  - "@id": atlas:wb:ontology
+    "@type": skos:Concept
+    name: Ontology
+    summary: Hierarchical encapsulated DAG projection for YAML/schema/pack visualizations.
+    skos:notation: wb:ontology
+    skos:inScheme: atlas:scheme:WorkbenchProjection
+    skos:topConceptOf: atlas:scheme:WorkbenchProjection
+  - "@id": atlas:wb:placid
+    "@type": skos:Concept
+    name: Placid (SDLC)
+    summary: Large-graph code topology, directory-depth rollup, 1-3 hop blast radius, and DSM matrix.
+    skos:notation: wb:placid
+    skos:inScheme: atlas:scheme:WorkbenchProjection
+    skos:topConceptOf: atlas:scheme:WorkbenchProjection
+  - "@id": atlas:scheme:ExecutionRuntime
+    "@type": skos:ConceptScheme
+    name: Execution Runtimes
+    skos:notation: runtimes
+  - "@id": atlas:julia
+    "@type": skos:Concept
+    name: Julia Solver Sidecar
+    summary: Scientific / bond graph ODE solvers.
+    skos:notation: julia
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:jvm
+    "@type": skos:Concept
+    name: Java / JVM
+    summary: Formal model checkers (Alloy 6, TLA+/Apalache).
+    skos:notation: jvm
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:language-agnostic
+    "@type": skos:Concept
+    name: Language-Agnostic Spec
+    summary: Pure standard, concept, or file format.
+    skos:notation: language-agnostic
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:python
+    "@type": skos:Concept
+    name: Python Sidecar
+    summary: Heavy analytics / reconciliation / ETL via JSON.
+    skos:notation: python
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:rust
+    "@type": skos:Concept
+    name: Rust Native / Wasm
+    summary: High-speed native or RDF tooling.
+    skos:notation: rust
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:ts-browser
+    "@type": skos:Concept
+    name: TypeScript / Browser ESM
+    summary: Client-side zero-backend runtime.
+    skos:notation: ts-browser
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:ts-node
+    "@type": skos:Concept
+    name: TypeScript / Node.js >=22
+    summary: CLI, MCP, tests, build & arch gates.
+    skos:notation: ts-node
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:wasm
+    "@type": skos:Concept
+    name: WebAssembly (Browser)
+    summary: Static zero-server analytical engines.
+    skos:notation: wasm
+    skos:inScheme: atlas:scheme:ExecutionRuntime
+    skos:topConceptOf: atlas:scheme:ExecutionRuntime
+  - "@id": atlas:scheme:TerminologyDisambiguation
+    "@type": skos:ConceptScheme
+    name: Terminology Disambiguations
+    skos:notation: terminologyDisambiguations
+  - "@id": atlas:term:architecture-layer
+    "@type": skos:Concept
+    name: ArchitectureLayer (L0–L3)
+    summary: "HAHA Workbench's own software stack layers: L0 Core & Ports, L1 Workbenches, L2 Cartridges/Modules, L3
+      Capabilities."
+    skos:notation: term:architecture-layer
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:arena-vs-domain
+    "@type": skos:Concept
+    name: ApplicationDomain vs DisciplineLens vs Arena
+    summary: ApplicationDomain (dom:*, WHERE) names a real-world sector/topic; DisciplineLens (lens:*, HOW) names a reusable
+      analytical/modeling frame applied across domains; Arena (arena:*, D1–D5 container) names a bounded CUE catalog
+      file under ontology/arenas/.
+    skos:notation: term:arena-vs-domain
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:epistemic-level
+    "@type": skos:Concept
+    name: EpistemicLevel (E0–E3)
+    summary: "Progressive formalization rigor for reference atlas entries: E0 Intuition -> E1 Descriptive -> E2 Structural
+      -> E3 Formal."
+    skos:notation: term:epistemic-level
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:idp
+    "@type": skos:Concept
+    name: IDP = Internal Developer Platform
+    summary: Platform layer for repo topology, deps, docs, drift checks, and golden paths; a read-only Portal is one UI
+      surface inside it.
+    skos:notation: term:idp
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:indexing-depth
+    "@type": skos:Concept
+    name: IndexingDepth (D1–D5)
+    summary: Universal maximum taxonomy depth (<= 5) for organizing any domain exhaustively.
+    skos:notation: term:indexing-depth
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:verification-tier
+    "@type": skos:Concept
+    name: VerificationTier (V0–V4+)
+    summary: What a verification/schema tool proves (ground code, static arch, closed-world CUE, OWL/traceability, bounded
+      model checking, theorem proving).
+    skos:notation: term:verification-tier
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:term:work-layer
+    "@type": skos:Concept
+    name: WorkLayer (M / I)
+    summary: Process separation between Meta/Ontology specification (Layer M) and Implementation/code (Layer I).
+    skos:notation: term:work-layer
+    skos:inScheme: atlas:scheme:TerminologyDisambiguation
+    skos:topConceptOf: atlas:scheme:TerminologyDisambiguation
+  - "@id": atlas:scheme:IndexingDepth
+    "@type": skos:ConceptScheme
+    name: Universal IndexingDepth (D1–D5)
+    skos:notation: indexingSchema
+  - "@id": atlas:D1
+    "@type": skos:Concept
+    name: Domain / Arena
+    summary: What bounded topic or real-world arena are we mapping?
+    skos:notation: D1
+    skos:inScheme: atlas:scheme:IndexingDepth
+    skos:topConceptOf: atlas:scheme:IndexingDepth
+  - "@id": atlas:D2
+    "@type": skos:Concept
+    name: Sub-discipline / Problem Family
+    summary: What distinct class of job or question lives inside D1?
+    skos:notation: D2
+    skos:inScheme: atlas:scheme:IndexingDepth
+    skos:topConceptOf: atlas:scheme:IndexingDepth
+  - "@id": atlas:D3
+    "@type": skos:Concept
+    name: Standard / Paradigm / Method
+    summary: What formal frame, standard, or methodological school solves D2?
+    skos:notation: D3
+    skos:inScheme: atlas:scheme:IndexingDepth
+    skos:topConceptOf: atlas:scheme:IndexingDepth
+  - "@id": atlas:D4
+    "@type": skos:Concept
+    name: Tool / Format / Language / Spec
+    summary: What concrete OSS/commercial tool, DSL, or interchange format instantiates D3?
+    skos:notation: D4
+    skos:inScheme: atlas:scheme:IndexingDepth
+    skos:topConceptOf: atlas:scheme:IndexingDepth
+  - "@id": atlas:D5
+    "@type": skos:Concept
+    name: Variant / Surface / Binding / Version
+    summary: What operational binding, CLI/API/MCP surface, or version slice applies?
+    skos:notation: D5
+    skos:inScheme: atlas:scheme:IndexingDepth
+    skos:topConceptOf: atlas:scheme:IndexingDepth

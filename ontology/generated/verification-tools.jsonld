@@ -32,6 +32,16 @@
       "@type": "@id",
       "@container": "@set"
     },
+    "skos:topConceptOf": {
+      "@type": "@id"
+    },
+    "skos:inScheme": {
+      "@type": "@id"
+    },
+    "skos:broader": {
+      "@type": "@id",
+      "@container": "@set"
+    },
     "sourceUrls": {
       "@id": "schema:citation",
       "@type": "@id",
@@ -41,10 +51,19 @@
   },
   "@graph": [
     {
+      "@id": "haha:meta-verification",
+      "@type": "skos:ConceptScheme",
+      "name": "Ontology, Schema, Formal Reasoning & Meta-Verification",
+      "skos:notation": "arena:meta-verification",
+      "recordedAt": "2026-12-22"
+    },
+    {
       "@id": "haha:D2.1",
       "@type": "skos:Concept",
       "name": "Semantic Web & Upper/Domain Ontologies",
       "summary": "Open-world reasoning, RDF/OWL/SHACL, upper ontologies, Linked Data, triple stores.",
+      "skos:notation": "D2.1",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -52,6 +71,8 @@
       "@type": "skos:Concept",
       "name": "Closed-World Typed Config, Contracts & Data Schemas",
       "summary": "Unified types+constraints, JSON/wire schemas, TS runtime validators, API/event IDLs.",
+      "skos:notation": "D2.2",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -59,6 +80,8 @@
       "@type": "skos:Concept",
       "name": "Static Architecture, Boundary, Coupling & Structural Lint",
       "summary": "Import/layer boundaries, dead-code hygiene, AST pattern rules, architecture-as-code.",
+      "skos:notation": "D2.3",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -66,6 +89,8 @@
       "@type": "skos:Concept",
       "name": "Requirements, MBSE Metamodels, Traceability & Policy-as-Code",
       "summary": "SysML v2/KerML, Git traceability, ADRs, Rego/Cedar policy engines.",
+      "skos:notation": "D2.4",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -73,6 +98,8 @@
       "@type": "skos:Concept",
       "name": "Logic Programming, Knowledge Graphs & Rule Engines",
       "summary": "Datalog, Answer Set Programming, Prolog, DMN decision tables, crisp-set QCA.",
+      "skos:notation": "D2.5",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -80,6 +107,8 @@
       "@type": "skos:Concept",
       "name": "Bounded Model Checking, Relational SAT & SMT Solvers",
       "summary": "TLA+/Quint state machines, Alloy relational SAT, SMT/SAT solvers, C/Java model checkers.",
+      "skos:notation": "D2.6",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -87,6 +116,8 @@
       "@type": "skos:Concept",
       "name": "Interactive Theorem Proving & Verification-Aware Languages",
       "summary": "Proof assistants (Lean 4, Rocq, AnTT, Agda, Isabelle) and contract-verified languages (Rattle, Dafny, Verus).",
+      "skos:notation": "D2.7",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -94,6 +125,8 @@
       "@type": "skos:Concept",
       "name": "Runtime Contracts, Property-Based, Fuzz & Model-Based Testing",
       "summary": "Unit/integration/contract gates, property-based testing, API fuzzing, model-based testing.",
+      "skos:notation": "D2.8",
+      "skos:inScheme": "haha:meta-verification",
       "skos:topConceptOf": "haha:meta-verification"
     },
     {
@@ -101,6 +134,8 @@
       "@type": "skos:Concept",
       "name": "Upper / Foundational Ontologies",
       "summary": "Domain-independent ontological distinctions (e.g., BFO, DOLCE).",
+      "skos:notation": "p:upper-ontology",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.1"
       ]
@@ -110,6 +145,8 @@
       "@type": "skos:Concept",
       "name": "Open-World Graph & Vocabularies",
       "summary": "RDF, RDFS, OWL 2, SPARQL, SKOS, JSON-LD, YAML-LD.",
+      "skos:notation": "p:open-world-kg",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.1"
       ]
@@ -119,6 +156,8 @@
       "@type": "skos:Concept",
       "name": "Graph Constraint Validation",
       "summary": "SHACL shapes validating RDF graphs.",
+      "skos:notation": "p:graph-constraints",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.1",
         "haha:D2.2"
@@ -129,6 +168,8 @@
       "@type": "skos:Concept",
       "name": "Data-Schema-to-OWL Bridge",
       "summary": "Schema compilers emitting JSON Schema, Python dataclasses, and OWL.",
+      "skos:notation": "p:schema-to-owl",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.1",
         "haha:D2.2"
@@ -139,6 +180,8 @@
       "@type": "skos:Concept",
       "name": "Ontology Authoring, Stores & LSP",
       "summary": "Triple stores, ontology IDEs, CLI pipelines, and language servers.",
+      "skos:notation": "p:ontology-stores",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.1"
       ]
@@ -148,6 +191,8 @@
       "@type": "skos:Concept",
       "name": "Unified Types + Values + Constraints",
       "summary": "Closed-world constraint/config languages (CUE, Pkl, Nickel, Dhall, Jsonnet).",
+      "skos:notation": "p:unified-config",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.2"
       ]
@@ -157,6 +202,8 @@
       "@type": "skos:Concept",
       "name": "JSON, Binary & API/Event Contract IDLs",
       "summary": "JSON Schema, TypeSpec, OpenAPI, AsyncAPI, GraphQL, Protobuf, Avro.",
+      "skos:notation": "p:wire-schema",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.2"
       ]
@@ -166,6 +213,8 @@
       "@type": "skos:Concept",
       "name": "TS Runtime Schema Contract",
       "summary": "Standard Schema v1 interface and runtime validator adapters.",
+      "skos:notation": "p:ts-runtime-schema",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.2",
         "haha:D2.8"
@@ -176,6 +225,8 @@
       "@type": "skos:Concept",
       "name": "TS Import & Layer Boundaries",
       "summary": "Static module/cycle/hexagonal-layer checks.",
+      "skos:notation": "p:arch-boundaries",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.3"
       ]
@@ -185,6 +236,8 @@
       "@type": "skos:Concept",
       "name": "Dead Code, Lint & Repo Hygiene",
       "summary": "Unused exports/files, fast formatters, and linters.",
+      "skos:notation": "p:repo-hygiene",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.3"
       ]
@@ -194,6 +247,8 @@
       "@type": "skos:Concept",
       "name": "Structural AST Search & Security Lint",
       "summary": "Pattern/AST/Datalog-backed static rules.",
+      "skos:notation": "p:ast-security-lint",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.3",
         "haha:D2.5"
@@ -204,6 +259,8 @@
       "@type": "skos:Concept",
       "name": "Architecture-as-Code Diagrams",
       "summary": "DSL-driven C4/component architecture models.",
+      "skos:notation": "p:arch-as-code",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.3"
       ]
@@ -213,6 +270,8 @@
       "@type": "skos:Concept",
       "name": "Formal Systems Modeling (MBSE)",
       "summary": "SysML v2 / KerML textual and graphical systems models.",
+      "skos:notation": "p:mbse-metamodels",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.4"
       ]
@@ -222,6 +281,8 @@
       "@type": "skos:Concept",
       "name": "Requirements Traceability & ADRs",
       "summary": "Git-native and regulated requirement/decision tracing.",
+      "skos:notation": "p:req-traceability",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.4"
       ]
@@ -231,6 +292,8 @@
       "@type": "skos:Concept",
       "name": "Policy-as-Code",
       "summary": "Declarative guardrail and authorization engines.",
+      "skos:notation": "p:policy-as-code",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.4",
         "haha:D2.5"
@@ -241,6 +304,8 @@
       "@type": "skos:Concept",
       "name": "Fact-Driven Datalog",
       "summary": "Bottom-up recursive relational query engines.",
+      "skos:notation": "p:datalog",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.5"
       ]
@@ -250,6 +315,8 @@
       "@type": "skos:Concept",
       "name": "Answer Set Programming (ASP)",
       "summary": "Ground-and-solve declarative combinatorial problem solving.",
+      "skos:notation": "p:asp",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.5"
       ]
@@ -259,6 +326,8 @@
       "@type": "skos:Concept",
       "name": "Query-Driven Logic (Prolog)",
       "summary": "Tabled and ISO Prolog inference.",
+      "skos:notation": "p:prolog",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.5"
       ]
@@ -268,6 +337,8 @@
       "@type": "skos:Concept",
       "name": "Business Decision Tables & Rules",
       "summary": "OMG DMN / FEEL structured decision logic.",
+      "skos:notation": "p:decision-tables",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.5"
       ]
@@ -277,6 +348,8 @@
       "@type": "skos:Concept",
       "name": "Set-Theoretic / Boolean Config Analysis",
       "summary": "Crisp-set QCA and Quine-McCluskey minimization.",
+      "skos:notation": "p:boolean-qca",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.5"
       ]
@@ -286,6 +359,8 @@
       "@type": "skos:Concept",
       "name": "Executable State-Machine Specs",
       "summary": "TLA+/Quint/TLA-ts temporal transition specifications.",
+      "skos:notation": "p:state-machine-mc",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.6"
       ]
@@ -295,6 +370,8 @@
       "@type": "skos:Concept",
       "name": "Relational / Structural SAT",
       "summary": "Alloy-style relational counterexample finding.",
+      "skos:notation": "p:relational-sat",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.6"
       ]
@@ -304,6 +381,8 @@
       "@type": "skos:Concept",
       "name": "SMT & SAT Solvers",
       "summary": "Automated decision procedures over SMT-LIB / DIMACS CNF.",
+      "skos:notation": "p:smt-sat-solvers",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.6"
       ]
@@ -313,6 +392,8 @@
       "@type": "skos:Concept",
       "name": "Automated Software Model Checking",
       "summary": "CEGAR/BMC/abstract-interpretation verifiers tracked by FM-Tools / SV-COMP.",
+      "skos:notation": "p:software-mc",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.6",
         "haha:D2.8"
@@ -323,6 +404,8 @@
       "@type": "skos:Concept",
       "name": "Specialized Concurrent / Timed Checkers",
       "summary": "Protocol, timed automata, actor, and probabilistic checkers.",
+      "skos:notation": "p:specialized-mc",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.6"
       ]
@@ -332,6 +415,8 @@
       "@type": "skos:Concept",
       "name": "Interactive Proof Assistants (ITP)",
       "summary": "Dependent-type and higher-order logic proof checkers.",
+      "skos:notation": "p:itp",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.7"
       ]
@@ -341,6 +426,8 @@
       "@type": "skos:Concept",
       "name": "Verification-Aware Systems Languages",
       "summary": "Languages binding proofs/contracts to compilation.",
+      "skos:notation": "p:verified-lang",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.7"
       ]
@@ -350,6 +437,8 @@
       "@type": "skos:Concept",
       "name": "Unit, Integration & Contract Gates",
       "summary": "Fast deterministic test runners and M<->I completeness gates.",
+      "skos:notation": "p:unit-contract-gates",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.8"
       ]
@@ -359,6 +448,8 @@
       "@type": "skos:Concept",
       "name": "Property-Based Testing (PBT)",
       "summary": "Generator + shrinking round-trip/invariant testing.",
+      "skos:notation": "p:pbt",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.8"
       ]
@@ -368,6 +459,8 @@
       "@type": "skos:Concept",
       "name": "Model-Based & API Fuzzing",
       "summary": "Spec-to-code MBT, OpenAPI fuzzing, and consumer contracts.",
+      "skos:notation": "p:mbt-api-fuzz",
+      "skos:inScheme": "haha:meta-verification",
       "skos:broader": [
         "haha:D2.8",
         "haha:D2.6"
@@ -376,6 +469,7 @@
     {
       "@id": "haha:tool:alloy6",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:alloy6",
       "name": "Alloy 6",
       "summary": "Relational/set logic + SAT counterexample finder with temporal operators.",
       "spdxLicense": "MIT",
@@ -403,6 +497,7 @@
     {
       "@id": "haha:tool:antt",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:antt",
       "name": "AnTT",
       "summary": "Anthropic's Cartesian cubical type-theory proof assistant inside anthropics/rattle, designed for large agent-authored proof bases.",
       "repositoryUrl": "https://github.com/anthropics/rattle",
@@ -468,6 +563,7 @@
     {
       "@id": "haha:tool:archunit",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:archunit",
       "name": "archunit (ArchUnitTS)",
       "summary": "TS compiler-API architecture test library inside Vitest; fails loudly on empty selectors.",
       "projectUrl": "https://lukasniessen.github.io/ArchUnitTS/",
@@ -523,6 +619,7 @@
     {
       "@id": "haha:tool:arktype",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:arktype",
       "name": "ArkType",
       "summary": "Type-syntax Standard Schema v1 runtime validator alternative.",
       "repositoryUrl": "https://github.com/arktypeio/arktype",
@@ -560,6 +657,7 @@
     {
       "@id": "haha:tool:ascent",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:ascent",
       "name": "Ascent",
       "summary": "Embedded Rust Datalog macro DSL.",
       "repositoryUrl": "https://github.com/s-arash/ascent",
@@ -596,6 +694,7 @@
     {
       "@id": "haha:tool:ast-grep",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:ast-grep",
       "name": "ast-grep",
       "summary": "Rust-based structural AST search, lint, and rewrite CLI.",
       "repositoryUrl": "https://github.com/ast-grep/ast-grep",
@@ -633,6 +732,7 @@
     {
       "@id": "haha:tool:bfo",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:bfo",
       "name": "BFO (Basic Formal Ontology)",
       "summary": "ISO/IEC 21838-2 upper ontology used as reference discipline for disjoint kinds.",
       "recordedAt": "2026-12-22",
@@ -664,6 +764,7 @@
     {
       "@id": "haha:tool:biome",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:biome",
       "name": "Biome",
       "summary": "Fast Rust-based JS/TS formatter and linter.",
       "spdxLicense": "MIT OR Apache-2.0",
@@ -699,6 +800,7 @@
     {
       "@id": "haha:tool:bitwuzla",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:bitwuzla",
       "name": "Bitwuzla",
       "summary": "Bit-precise SMT solver succeeding Boolector (SMT-LIB, BTOR2).",
       "spdxLicense": "MIT",
@@ -736,6 +838,7 @@
     {
       "@id": "haha:tool:boolector",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:boolector",
       "name": "Boolector",
       "summary": "Archived bit-vector/array SMT solver succeeded by Bitwuzla.",
       "spdxLicense": "MIT",
@@ -767,6 +870,7 @@
     {
       "@id": "haha:tool:cargo-antt",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cargo-antt",
       "name": "cargo-antt",
       "summary": "Third-party Cargo subcommand prototype translating safe Rust via Charon + Aeneas to AnTT.",
       "spdxLicense": "NOASSERTION",
@@ -811,6 +915,7 @@
     {
       "@id": "haha:tool:cbmc",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cbmc",
       "name": "CBMC",
       "summary": "Bounded model checker for C/C++ programs (CProver framework).",
       "projectUrl": "https://www.cprover.org/cbmc/",
@@ -861,6 +966,7 @@
     {
       "@id": "haha:tool:cedar",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cedar",
       "name": "Cedar",
       "summary": "Rust authorization policy language (permit/forbid), CNCF Sandbox.",
       "repositoryUrl": "https://github.com/cedar-policy/cedar",
@@ -903,6 +1009,7 @@
     {
       "@id": "haha:tool:clingo",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:clingo",
       "name": "Clingo",
       "summary": "Ground-and-solve Answer Set Programming (ASP) solver.",
       "repositoryUrl": "https://github.com/potassco/clingo",
@@ -941,6 +1048,7 @@
     {
       "@id": "haha:tool:codeql",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:codeql",
       "name": "CodeQL",
       "summary": "Datalog-backed semantic code query and taint-analysis engine.",
       "spdxLicense": "LicenseRef-GitHub-CodeQL",
@@ -968,6 +1076,7 @@
     {
       "@id": "haha:tool:cozodb",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cozodb",
       "name": "CozoDB",
       "summary": "Embedded Rust graph/Datalog database.",
       "repositoryUrl": "https://github.com/cozodb/cozo",
@@ -1007,6 +1116,7 @@
     {
       "@id": "haha:tool:cpachecker",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cpachecker",
       "name": "CPAchecker",
       "summary": "Configurable software-verification framework for C/SV-LIB (SV-COMP anchor).",
       "projectUrl": "https://cpachecker.sosy-lab.org/",
@@ -1060,6 +1170,7 @@
     {
       "@id": "haha:tool:cue",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cue",
       "name": "CUE",
       "summary": "Closed-world unified types, values, and constraints language powering ontology/.",
       "projectUrl": "https://cuelang.org/",
@@ -1133,6 +1244,7 @@
     {
       "@id": "haha:tool:cvc5",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:cvc5",
       "name": "cvc5",
       "summary": "Proof-producing SMT solver supporting SMT-LIB and SyGuS-IF.",
       "repositoryUrl": "https://github.com/cvc5/cvc5",
@@ -1180,6 +1292,7 @@
     {
       "@id": "haha:tool:dafny",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:dafny",
       "name": "Dafny",
       "summary": "Verification-aware language compiling contract-checked programs (Z3/Boogie backend).",
       "spdxLicense": "MIT",
@@ -1207,6 +1320,7 @@
     {
       "@id": "haha:tool:dependency-cruiser",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:dependency-cruiser",
       "name": "dependency-cruiser",
       "summary": "Fast JS/TS dependency graph validator and DOT/JSON reporter.",
       "projectUrl": "https://github.com/sverweij/dependency-cruiser",
@@ -1257,6 +1371,7 @@
     {
       "@id": "haha:tool:dhall",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:dhall",
       "name": "Dhall",
       "summary": "Programmable, totality-guaranteed typed configuration language.",
       "spdxLicense": "BSD-3-Clause",
@@ -1283,6 +1398,7 @@
     {
       "@id": "haha:tool:dmn-feel",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:dmn-feel",
       "name": "OMG DMN / FEEL",
       "summary": "Standard XML business decision tables and expression language.",
       "recordedAt": "2026-12-22",
@@ -1315,6 +1431,7 @@
     {
       "@id": "haha:tool:dolce",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:dolce",
       "name": "DOLCE",
       "summary": "Description-logics foundational upper ontology (reference only).",
       "recordedAt": "2026-12-22",
@@ -1339,6 +1456,7 @@
     {
       "@id": "haha:tool:esbmc",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:esbmc",
       "name": "ESBMC",
       "summary": "Context-bounded SMT model checker for C/C++/Python/Solidity.",
       "projectUrl": "http://esbmc.org/",
@@ -1392,6 +1510,7 @@
     {
       "@id": "haha:tool:eslint-plugin-boundaries",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:eslint-plugin-boundaries",
       "name": "eslint-plugin-boundaries",
       "summary": "ESLint plugin enforcing module-element dependency policies.",
       "repositoryUrl": "https://github.com/javierbrea/eslint-plugin-boundaries",
@@ -1429,6 +1548,7 @@
     {
       "@id": "haha:tool:fast-check",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:fast-check",
       "name": "fast-check",
       "summary": "TypeScript/JS property-based testing library with arbitrary generation and shrinking.",
       "projectUrl": "https://fast-check.dev/",
@@ -1480,6 +1600,7 @@
     {
       "@id": "haha:tool:fstar-verus-kani",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:fstar-verus-kani",
       "name": "F* / Verus / Kani",
       "summary": "Verified systems/Rust verification toolchains.",
       "spdxLicense": "NOASSERTION",
@@ -1509,6 +1630,7 @@
     {
       "@id": "haha:tool:haha-ontology-gate",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:haha-ontology-gate",
       "name": "HAHA M<->I Completeness Gate",
       "summary": "In-repo Vitest + CUE gate enforcing R1–R10, D1–D5 cap, G4 evidence rules, and negative proofs.",
       "repositoryUrl": "https://github.com/Intuitui-Labs/haha-workbench",
@@ -1543,6 +1665,7 @@
     {
       "@id": "haha:tool:hypothesis-proptest",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:hypothesis-proptest",
       "name": "Hypothesis / proptest",
       "summary": "Python and Rust property-based testing libraries.",
       "spdxLicense": "NOASSERTION",
@@ -1569,6 +1692,7 @@
     {
       "@id": "haha:tool:isabelle-agda-idris",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:isabelle-agda-idris",
       "name": "Isabelle/HOL / Agda / Idris 2",
       "summary": "Higher-order logic and dependent-type proof assistants.",
       "recordedAt": "2026-12-22",
@@ -1596,6 +1720,7 @@
     {
       "@id": "haha:tool:json-schema",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:json-schema",
       "name": "JSON Schema (2020-12)",
       "summary": "Standard JSON wire validation specification emitted by CUE, Zod, and TypeSpec.",
       "recordedAt": "2026-12-22",
@@ -1624,6 +1749,7 @@
     {
       "@id": "haha:tool:jsonnet",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:jsonnet",
       "name": "Jsonnet",
       "summary": "Data templating configuration language producing JSON.",
       "spdxLicense": "Apache-2.0",
@@ -1650,6 +1776,7 @@
     {
       "@id": "haha:tool:kcl",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:kcl",
       "name": "KCL",
       "summary": "Configuration and constraint policy language for cloud/K8s.",
       "spdxLicense": "Apache-2.0",
@@ -1677,6 +1804,7 @@
     {
       "@id": "haha:tool:knip",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:knip",
       "name": "Knip",
       "summary": "JS/TS dead-code, unused files/exports/dependencies detector.",
       "repositoryUrl": "https://github.com/webpro-nl/knip",
@@ -1714,6 +1842,7 @@
     {
       "@id": "haha:tool:lean4",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:lean4",
       "name": "Lean 4",
       "summary": "Dependent-type interactive theorem prover and programming language (Mathlib ecosystem).",
       "projectUrl": "https://lean-lang.org/",
@@ -1748,6 +1877,7 @@
     {
       "@id": "haha:tool:likec4",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:likec4",
       "name": "LikeC4",
       "summary": "Architecture-as-code DSL rendering interactive C4 diagrams (with MCP server).",
       "repositoryUrl": "https://github.com/likec4/likec4",
@@ -1787,6 +1917,7 @@
     {
       "@id": "haha:tool:linkml",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:linkml",
       "name": "LinkML",
       "summary": "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL.",
       "spdxLicense": "Apache-2.0",
@@ -1828,6 +1959,7 @@
     {
       "@id": "haha:tool:madr",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:madr",
       "name": "MADR / ADR",
       "summary": "Markdown Architectural Decision Records in Git.",
       "recordedAt": "2026-12-22",
@@ -1853,6 +1985,7 @@
     {
       "@id": "haha:tool:mbt-api-fuzz-family",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:mbt-api-fuzz-family",
       "name": "Quint Connect / Schemathesis / Pact",
       "summary": "Spec-to-code MBT, OpenAPI fuzzing, and consumer-driven contract testing.",
       "spdxLicense": "NOASSERTION",
@@ -1884,6 +2017,7 @@
     {
       "@id": "haha:tool:nickel",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:nickel",
       "name": "Nickel",
       "summary": "Gradually typed functional configuration language written in Rust.",
       "repositoryUrl": "https://github.com/tweag/nickel",
@@ -1921,6 +2055,7 @@
     {
       "@id": "haha:tool:opa",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:opa",
       "name": "OPA (Rego)",
       "summary": "General Datalog-like CNCF policy-as-code engine.",
       "spdxLicense": "Apache-2.0",
@@ -1956,6 +2091,7 @@
     {
       "@id": "haha:tool:openapi-asyncapi-graphql",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:openapi-asyncapi-graphql",
       "name": "OpenAPI / AsyncAPI / GraphQL SDL",
       "summary": "Industry REST, event, and query contract IDL specifications.",
       "recordedAt": "2026-12-22",
@@ -1981,6 +2117,7 @@
     {
       "@id": "haha:tool:owl2",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:owl2",
       "name": "OWL 2 (DL / EL / RL)",
       "summary": "Open-world description-logic ontology language (Functional, OWL/XML, RDF/XML).",
       "recordedAt": "2026-12-22",
@@ -2014,6 +2151,7 @@
     {
       "@id": "haha:tool:oxigraph",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:oxigraph",
       "name": "Oxigraph",
       "summary": "Rust/Python SPARQL 1.1/1.2 RDF triple store.",
       "repositoryUrl": "https://github.com/oxigraph/oxigraph",
@@ -2063,6 +2201,7 @@
     {
       "@id": "haha:tool:pkl",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:pkl",
       "name": "Apple Pkl",
       "summary": "Object-oriented configuration-as-code language with evaluator CLI and LSP.",
       "spdxLicense": "Apache-2.0",
@@ -2091,6 +2230,7 @@
     {
       "@id": "haha:tool:prism",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:prism",
       "name": "PRISM",
       "summary": "Probabilistic model checker for Markov chains, MDPs, and timed stochastic systems (split out from tool:specialized-mc for 1:1 FM-Tools mapping).",
       "projectUrl": "http://www.prismmodelchecker.org/",
@@ -2138,6 +2278,7 @@
     {
       "@id": "haha:tool:prolog-family",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:prolog-family",
       "name": "XSB / SWI-Prolog / Scryer",
       "summary": "Tabled and ISO Prolog query-driven logic engines.",
       "spdxLicense": "BSD-2-Clause",
@@ -2165,6 +2306,7 @@
     {
       "@id": "haha:tool:protege-robot",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:protege-robot",
       "name": "Protégé / ROBOT",
       "summary": "JVM desktop ontology authoring IDE and OBO CLI pipeline.",
       "spdxLicense": "BSD-2-Clause",
@@ -2195,6 +2337,7 @@
     {
       "@id": "haha:tool:protobuf-avro-capnp",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:protobuf-avro-capnp",
       "name": "Protobuf / Avro / Cap'n Proto",
       "summary": "Binary serialization and schema-evolution wire IDLs.",
       "spdxLicense": "NOASSERTION",
@@ -2221,6 +2364,7 @@
     {
       "@id": "haha:tool:pyshacl",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:pyshacl",
       "name": "pySHACL",
       "summary": "Python SHACL validation CLI and library.",
       "repositoryUrl": "https://github.com/RDFLib/pySHACL",
@@ -2263,6 +2407,7 @@
     {
       "@id": "haha:tool:qca-sets",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:qca-sets",
       "name": "HAHA csQCA (Quine-McCluskey)",
       "summary": "Built-in pure TS crisp-set Qualitative Comparative Analysis evaluator.",
       "repositoryUrl": "https://github.com/Intuitui-Labs/haha-workbench",
@@ -2303,6 +2448,7 @@
     {
       "@id": "haha:tool:quint",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:quint",
       "name": "Quint",
       "summary": "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.",
       "projectUrl": "https://quint.sh/",
@@ -2357,6 +2503,7 @@
     {
       "@id": "haha:tool:rattle",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:rattle",
       "name": "Rattle",
       "summary": "Anthropic's Rust-like dependently typed systems language compiling via verified O3 backend against x86-64/Linux model.",
       "repositoryUrl": "https://github.com/anthropics/rattle",
@@ -2398,6 +2545,7 @@
     {
       "@id": "haha:tool:rdf-sparql",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:rdf-sparql",
       "name": "RDF 1.2 / RDFS / SPARQL 1.2",
       "summary": "W3C open-world triple graph, schema vocabularies, and query standard (Turtle, TriG, JSON-LD, Jelly).",
       "recordedAt": "2026-12-22",
@@ -2430,6 +2578,7 @@
     {
       "@id": "haha:tool:reqif-oslc-doorstop",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:reqif-oslc-doorstop",
       "name": "ReqIF / OSLC / Doorstop / Sphinx-Needs",
       "summary": "Regulated and docs-as-code requirements interchange and traceability formats.",
       "recordedAt": "2026-12-22",
@@ -2457,6 +2606,7 @@
     {
       "@id": "haha:tool:rocq",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:rocq",
       "name": "The Rocq Prover",
       "summary": "Industrial dependent-type proof assistant (renamed from Coq in Mar 2025).",
       "aliases": [
@@ -2492,6 +2642,7 @@
     {
       "@id": "haha:tool:semgrep",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:semgrep",
       "name": "Semgrep",
       "summary": "Pattern-based static analysis and security lint engine.",
       "repositoryUrl": "https://github.com/semgrep/semgrep",
@@ -2535,6 +2686,7 @@
     {
       "@id": "haha:tool:shacl",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:shacl",
       "name": "SHACL 1.2",
       "summary": "RDF graph shape constraint language — closest open-world-ecosystem cousin to closed-world CUE.",
       "recordedAt": "2026-12-22",
@@ -2567,6 +2719,7 @@
     {
       "@id": "haha:tool:shacl-engine",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:shacl-engine",
       "name": "shacl-engine",
       "summary": "JS/TS SHACL validator (rdf-ext-cli).",
       "repositoryUrl": "https://github.com/rdf-ext/shacl-engine",
@@ -2610,6 +2763,7 @@
     {
       "@id": "haha:tool:skos",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:skos",
       "name": "SKOS",
       "summary": "W3C thesaurus vocabulary (broader/narrower/altLabel) — conceptual neighbor to D1–D5 and alias tables.",
       "recordedAt": "2026-12-22",
@@ -2641,6 +2795,7 @@
     {
       "@id": "haha:tool:souffle",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:souffle",
       "name": "Soufflé",
       "summary": "High-performance C++-compiled Datalog engine for static analysis and reachability.",
       "spdxLicense": "UPL-1.0",
@@ -2666,6 +2821,7 @@
     {
       "@id": "haha:tool:specialized-mc",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:specialized-mc",
       "name": "SPIN / UPPAAL / P / Stateright",
       "summary": "Domain-specialized checkers for protocols, timed automata, and Rust actors.",
       "recordedAt": "2026-12-22",
@@ -2694,6 +2850,7 @@
     {
       "@id": "haha:tool:standard-schema",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:standard-schema",
       "name": "Standard Schema v1",
       "summary": "Zero-dep TypeScript schema validator interface behind src/ports/ISchemaValidator.ts.",
       "repositoryUrl": "https://github.com/standard-schema/standard-schema",
@@ -2741,6 +2898,7 @@
     {
       "@id": "haha:tool:strictdoc",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:strictdoc",
       "name": "StrictDoc",
       "summary": "Python Git-native requirements traceability tool (.sdoc).",
       "repositoryUrl": "https://github.com/strictdoc-project/strictdoc",
@@ -2779,6 +2937,7 @@
     {
       "@id": "haha:tool:structurizr",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:structurizr",
       "name": "Structurizr",
       "summary": "C4 architecture-as-code workspace DSL and viewer.",
       "spdxLicense": "Apache-2.0",
@@ -2805,6 +2964,7 @@
     {
       "@id": "haha:tool:sysml-v2",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:sysml-v2",
       "name": "SysML v2 / KerML 1.0",
       "summary": "OMG formal systems modeling language (textual + graphical).",
       "recordedAt": "2026-12-22",
@@ -2841,6 +3001,7 @@
     {
       "@id": "haha:tool:tla-plus",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:tla-plus",
       "name": "TLA+ (TLC / Apalache)",
       "summary": "Classic temporal specification language with explicit-state TLC and symbolic Apalache checkers.",
       "spdxLicense": "MIT",
@@ -2878,6 +3039,7 @@
     {
       "@id": "haha:tool:tla-ts",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:tla-ts",
       "name": "TLA-ts",
       "summary": "Dec 2026 preview transpiling TypeScript directly into TLA+ for formal checking.",
       "recordedAt": "2026-12-22",
@@ -2919,6 +3081,7 @@
     {
       "@id": "haha:tool:ts-arch",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:ts-arch",
       "name": "ts-arch (tsarch)",
       "summary": "Older TS architecture test library (stale TS 3.9 base, silent empty tests).",
       "spdxLicense": "MIT",
@@ -2950,6 +3113,7 @@
     {
       "@id": "haha:tool:ts-prune",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:ts-prune",
       "name": "ts-prune",
       "summary": "Stale unused-export finder superseded by Knip.",
       "repositoryUrl": "https://github.com/nadeesha/ts-prune",
@@ -2991,6 +3155,7 @@
     {
       "@id": "haha:tool:turtle-ls",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:turtle-ls",
       "name": "turtle-language-server",
       "summary": "LSP for Turtle, SPARQL, JSON-LD, OWL, and SHACL.",
       "spdxLicense": "MIT",
@@ -3023,6 +3188,7 @@
     {
       "@id": "haha:tool:typespec",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:typespec",
       "name": "TypeSpec",
       "summary": "API description language emitting OpenAPI, JSON Schema, and client stubs.",
       "spdxLicense": "MIT",
@@ -3050,6 +3216,7 @@
     {
       "@id": "haha:tool:unimported",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:unimported",
       "name": "unimported",
       "summary": "Archived unused-file finder for JS/TS.",
       "repositoryUrl": "https://github.com/smeijer/unimported",
@@ -3091,6 +3258,7 @@
     {
       "@id": "haha:tool:valibot",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:valibot",
       "name": "Valibot",
       "summary": "Tree-shakable Standard Schema v1 runtime validator alternative.",
       "repositoryUrl": "https://github.com/open-circle/valibot",
@@ -3128,6 +3296,7 @@
     {
       "@id": "haha:tool:vitest",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:vitest",
       "name": "Vitest",
       "summary": "Fast Vite-native TS unit, integration, and contract test runner.",
       "projectUrl": "https://vitest.dev",
@@ -3179,6 +3348,7 @@
     {
       "@id": "haha:tool:yaml-ld",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:yaml-ld",
       "name": "YAML-LD 1.0",
       "summary": "W3C Working Draft serializing Linked Data in concise YAML compatible with JSON-LD and RDF 1.2.",
       "projectUrl": "https://www.w3.org/TR/yaml-ld-10/",
@@ -3219,6 +3389,7 @@
     {
       "@id": "haha:tool:yices2",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:yices2",
       "name": "Yices 2",
       "summary": "Fast C SMT solver used for BMC and invariant generation.",
       "spdxLicense": "GPL-3.0-or-later",
@@ -3255,6 +3426,7 @@
     {
       "@id": "haha:tool:z3",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:z3",
       "name": "Z3",
       "summary": "High-performance SMT solver from Microsoft Research.",
       "repositoryUrl": "https://github.com/Z3Prover/z3",
@@ -3313,6 +3485,7 @@
     {
       "@id": "haha:tool:zod",
       "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:zod",
       "name": "Zod",
       "summary": "TypeScript-first runtime validation adapter behind ISchemaValidator.",
       "projectUrl": "https://zod.dev",

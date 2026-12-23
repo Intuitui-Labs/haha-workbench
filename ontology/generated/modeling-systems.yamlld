@@ -30,6 +30,13 @@
     "@id": skos:broader
     "@type": "@id"
     "@container": "@set"
+  skos:topConceptOf:
+    "@type": "@id"
+  skos:inScheme:
+    "@type": "@id"
+  skos:broader:
+    "@type": "@id"
+    "@container": "@set"
   appliesLenses:
     "@id": haha:appliesLens
     "@type": "@id"
@@ -44,46 +51,67 @@
     "@container": "@set"
   doi: schema:identifier
 "@graph":
+  - "@id": haha:modeling-systems
+    "@type": skos:ConceptScheme
+    name: Modeling & Simulation Systems
+    skos:notation: arena:modeling-systems
+    recordedAt: 2026-12-23
   - "@id": haha:D2.1
     "@type": skos:Concept
     name: Process, Workflow & Event-Sequence
     summary: BPMN, Petri nets, object-centric event logs, process mining, and discrete-event simulation.
+    skos:notation: D2.1
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:D2.2
     "@type": skos:Concept
     name: Material, Energy & Stock-Flow Balance
     summary: MFA/STAN, LCA, and System Dynamics accumulation/flow modeling.
+    skos:notation: D2.2
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:D2.3
     "@type": skos:Concept
     name: Systems Architecture & Enterprise
     summary: Enterprise, software, and diagram-as-code architecture notations (bridges to SysML v2 & C4).
+    skos:notation: D2.3
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:D2.4
     "@type": skos:Concept
     name: Dynamic, Physical & Agent-Based Simulation
     summary: Continuous ODE/DAE equation models, Modelica, and agent-based simulations.
+    skos:notation: D2.4
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:D2.5
     "@type": skos:Concept
     name: Causal, Probabilistic & Qualitative Set Models
     summary: Causal DAGs/SCM, Bayesian networks, probabilistic programming (bridges to QCA).
+    skos:notation: D2.5
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:D2.6
     "@type": skos:Concept
     name: Conceptual, Domain & Strategy Models
     summary: EventStorming, ER/ORM, Viable System Model (VSM), and graph/network analysis.
+    skos:notation: D2.6
+    skos:inScheme: haha:modeling-systems
     skos:topConceptOf: haha:modeling-systems
   - "@id": haha:p:process-notation
     "@type": skos:Concept
     name: Process & Workflow Notations
     summary: BPMN 2.0, Petri nets, and browser process editors.
+    skos:notation: p:process-notation
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.1
   - "@id": haha:p:process-mining
     "@type": skos:Concept
     name: Event Logs & Process Mining
     summary: OCEL 2.0 and discovery/conformance mining from real logs.
+    skos:notation: p:process-mining
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.1
       - haha:D2.6
@@ -91,6 +119,8 @@
     "@type": skos:Concept
     name: Discrete-Event Simulation (DES)
     summary: Queue, resource, and event-schedule simulation.
+    skos:notation: p:des
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.1
       - haha:D2.4
@@ -98,12 +128,16 @@
     "@type": skos:Concept
     name: Material Flow & Life-Cycle Balance
     summary: Mass-balanced MFA/STAN and ISO 14040 LCA engines.
+    skos:notation: p:mfa-lca
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.2
   - "@id": haha:p:system-dynamics
     "@type": skos:Concept
     name: System Dynamics (Stocks & Flows)
     summary: Feedback loops with explicit accumulation/delay equations.
+    skos:notation: p:system-dynamics
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.2
       - haha:D2.4
@@ -111,41 +145,54 @@
     "@type": skos:Concept
     name: Enterprise & Software Architecture Models
     summary: ArchiMate, UML 2.5, Mermaid, and diagram-as-code.
+    skos:notation: p:enterprise-arch
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.3
   - "@id": haha:p:equation-physics
     "@type": skos:Concept
     name: Continuous ODE/DAE & Acausal Physics
     summary: Modelica, OpenModelica, and SciPy ODE solvers.
+    skos:notation: p:equation-physics
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.4
   - "@id": haha:p:abm
     "@type": skos:Concept
     name: Agent-Based Modeling (ABM)
     summary: Bottom-up heterogeneous agent simulation.
+    skos:notation: p:abm
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.4
   - "@id": haha:p:causal-inference
     "@type": skos:Concept
     name: Causal DAGs & Structural Causal Models
     summary: Intervention/do-calculus and counterfactual reasoning.
+    skos:notation: p:causal-inference
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.5
   - "@id": haha:p:probabilistic
     "@type": skos:Concept
     name: Bayesian Networks & Probabilistic Programming
     summary: Graphical models and MCMC/variational inference.
+    skos:notation: p:probabilistic
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.5
   - "@id": haha:p:conceptual-domain
     "@type": skos:Concept
     name: Conceptual, Domain & Viable-System Models
     summary: EventStorming, ER/ORM, VSM, and structural network graphs.
+    skos:notation: p:conceptual-domain
+    skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.6
       - haha:D2.3
   - "@id": haha:mod:archimate
     "@type": schema:SoftwareApplication
+    skos:notation: mod:archimate
     name: ArchiMate 3.2
     summary: The Open Group enterprise architecture modeling language spanning motivation, business, application, and
       technology layers.
@@ -179,6 +226,7 @@
         rationale: Enterprise architecture vs formal MBSE systems specification (canonical in verification-tools.cue).
   - "@id": haha:mod:bpmn-2
     "@type": schema:SoftwareApplication
+    skos:notation: mod:bpmn-2
     name: BPMN 2.0
     summary: OMG standard graphical notation and XML interchange for single-case business processes.
     recordedAt: 2026-12-23
@@ -213,6 +261,7 @@
         rationale: Process choreography (BPMN) pairs with decision tables (DMN canonical in verification-tools.cue).
   - "@id": haha:mod:bpmn-js
     "@type": schema:SoftwareApplication
+    skos:notation: mod:bpmn-js
     name: bpmn-js
     summary: JavaScript BPMN 2.0 diagram viewer and editor library.
     repositoryUrl: https://github.com/bpmn-io/bpmn-js
@@ -254,6 +303,7 @@
       - "@id": haha:mod:bpmn-2
   - "@id": haha:mod:brightway25
     "@type": schema:SoftwareApplication
+    skos:notation: mod:brightway25
     name: Brightway 2.5
     summary: Python open-source LCA meta-package bundling the Brightway 2.5 ecosystem.
     repositoryUrl: https://github.com/brightway-lca/brightway25
@@ -290,6 +340,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:bw2calc
     "@type": schema:SoftwareApplication
+    skos:notation: mod:bw2calc
     name: bw2calc
     summary: Core matrix-based LCA calculation and Monte Carlo uncertainty engine backing Brightway 2.5.
     repositoryUrl: https://github.com/brightway-lca/brightway2-calc
@@ -329,6 +380,7 @@
         rationale: Core matrix-based LCA calculation engine backing the Brightway 2.5 meta-package.
   - "@id": haha:mod:causal-dag
     "@type": schema:SoftwareApplication
+    skos:notation: mod:causal-dag
     name: Causal DAGs / SCM (Pearl)
     summary: Directed acyclic structural causal models distinguishing association, intervention, and counterfactuals.
     recordedAt: 2026-12-23
@@ -362,6 +414,7 @@
         rationale: Probabilistic/interventional DAGs vs Boolean crisp-set QCA (canonical in verification-tools.cue).
   - "@id": haha:mod:dowhy
     "@type": schema:SoftwareApplication
+    skos:notation: mod:dowhy
     name: DoWhy
     summary: Python causal inference library following the 4-step model -> identify -> estimate -> refute workflow.
     repositoryUrl: https://github.com/py-why/dowhy
@@ -402,6 +455,7 @@
       - "@id": haha:mod:causal-dag
   - "@id": haha:mod:er-orm
     "@type": schema:SoftwareApplication
+    skos:notation: mod:er-orm
     name: ER / Fact-Based Modeling (ORM 2)
     summary: Entity-Relationship and Object-Role Modeling for conceptual relational/fact schemas.
     recordedAt: 2026-12-23
@@ -428,6 +482,7 @@
       - language-agnostic
   - "@id": haha:mod:eventstorming
     "@type": schema:SoftwareApplication
+    skos:notation: mod:eventstorming
     name: EventStorming
     summary: Collaborative domain-discovery workshop modeling domain events, commands, policies, and bounded contexts.
     recordedAt: 2026-12-23
@@ -453,6 +508,7 @@
       - language-agnostic
   - "@id": haha:mod:mermaid
     "@type": schema:SoftwareApplication
+    skos:notation: mod:mermaid
     name: Mermaid
     summary: Markdown-friendly text-to-diagram DSL (flowcharts, sequence, state, ER, C4, Sankey, XY charts).
     repositoryUrl: https://github.com/mermaid-js/mermaid
@@ -498,6 +554,7 @@
       - "@id": vt:tool:structurizr
   - "@id": haha:mod:mesa
     "@type": schema:SoftwareApplication
+    skos:notation: mod:mesa
     name: Mesa
     summary: Modular Python framework for building, analyzing, and visualizing agent-based models (ABM).
     repositoryUrl: https://github.com/mesa/mesa
@@ -540,6 +597,7 @@
       - "@id": haha:mod:netlogo
   - "@id": haha:mod:netlogo
     "@type": schema:SoftwareApplication
+    skos:notation: mod:netlogo
     name: NetLogo
     summary: Multi-agent programmable modeling environment widely used for education and complex-systems research.
     repositoryUrl: https://github.com/NetLogo/NetLogo
@@ -575,6 +633,7 @@
       extensions.
   - "@id": haha:mod:networkx
     "@type": schema:SoftwareApplication
+    skos:notation: mod:networkx
     name: NetworkX
     summary: Python graph and complex-network creation, manipulation, and structural-analysis library.
     projectUrl: https://networkx.org/
@@ -614,6 +673,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:ocel-2
     "@type": schema:SoftwareApplication
+    skos:notation: mod:ocel-2
     name: OCEL 2.0
     summary: Object-Centric Event Log standard capturing many-to-many object interactions across real processes.
     recordedAt: 2026-12-23
@@ -650,6 +710,7 @@
       - "@id": haha:mod:pm4py
   - "@id": haha:mod:openlca
     "@type": schema:SoftwareApplication
+    skos:notation: mod:openlca
     name: openLCA
     summary: Open-source Life-Cycle Assessment (ISO 14040/14044) desktop suite and JSON-LD schema (olca-app).
     repositoryUrl: https://github.com/GreenDelta/olca-app
@@ -689,6 +750,7 @@
       - "@id": haha:mod:brightway25
   - "@id": haha:mod:openmodelica
     "@type": schema:SoftwareApplication
+    skos:notation: mod:openmodelica
     name: OpenModelica
     summary: Open-source acausal equation-based physical/cyber-physical modeling and simulation environment (Modelica / FMI).
     repositoryUrl: https://github.com/OpenModelica/OpenModelica
@@ -728,6 +790,7 @@
         status: mapped
   - "@id": haha:mod:petri-nets
     "@type": schema:SoftwareApplication
+    skos:notation: mod:petri-nets
     name: Petri Nets
     summary: Formal bipartite place/transition formalism for concurrency, tokens, and resource contention.
     recordedAt: 2026-12-23
@@ -758,6 +821,7 @@
         rationale: Graphical concurrent token nets vs temporal state-machine verification.
   - "@id": haha:mod:pgmpy
     "@type": schema:SoftwareApplication
+    skos:notation: mod:pgmpy
     name: pgmpy
     summary: Python library for Probabilistic Graphical Models (Bayesian networks, Markov networks, causal discovery).
     repositoryUrl: https://github.com/pgmpy/pgmpy
@@ -798,6 +862,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:pm4py
     "@type": schema:SoftwareApplication
+    skos:notation: mod:pm4py
     name: PM4Py
     summary: Python process mining library (Petri nets, DFG, OCEL 2.0 discovery & conformance checking).
     repositoryUrl: https://github.com/process-intelligence-solutions/pm4py
@@ -836,6 +901,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:pymc
     "@type": schema:SoftwareApplication
+    skos:notation: mod:pymc
     name: PyMC
     summary: Python probabilistic programming framework for Bayesian inference (MCMC, variational inference).
     repositoryUrl: https://github.com/pymc-devs/pymc
@@ -876,6 +942,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:pysd
     "@type": schema:SoftwareApplication
+    skos:notation: mod:pysd
     name: PySD
     summary: Python library translating Vensim/XMILE System Dynamics stock-and-flow models into executable Python.
     repositoryUrl: https://github.com/SDXorg/pysd
@@ -919,6 +986,7 @@
         rationale: Executes Vensim/XMILE stock-and-flow models in Python.
   - "@id": haha:mod:salabim
     "@type": schema:SoftwareApplication
+    skos:notation: mod:salabim
     name: salabim
     summary: Python discrete-event simulation library with built-in animation and resource monitoring.
     repositoryUrl: https://github.com/salabim/salabim
@@ -957,6 +1025,7 @@
         lastCheckedAt: 2026-12-23
   - "@id": haha:mod:scipy-ode
     "@type": schema:SoftwareApplication
+    skos:notation: mod:scipy-ode
     name: SciPy (integrate / optimize)
     summary: Python scientific ODE/DAE integration and constrained mass-balance reconciliation backbone.
     repositoryUrl: https://github.com/scipy/scipy
@@ -998,6 +1067,7 @@
         rationale: Programmatic Python reconciliation alongside GUI STAN.
   - "@id": haha:mod:simpy
     "@type": schema:SoftwareApplication
+    skos:notation: mod:simpy
     name: SimPy
     summary: Process-based discrete-event simulation framework in pure Python.
     projectUrl: https://simpy.readthedocs.io
@@ -1038,6 +1108,7 @@
       - "@id": haha:mod:salabim
   - "@id": haha:mod:stan
     "@type": schema:SoftwareApplication
+    skos:notation: mod:stan
     name: STAN (subSTance flow ANalysis)
     summary: Freeware MFA tool implementing ONORM S 2096 with error propagation and data reconciliation.
     spdxLicense: NOASSERTION
@@ -1068,6 +1139,7 @@
         status: mapped
   - "@id": haha:mod:system-dynamics-family
     "@type": schema:SoftwareApplication
+    skos:notation: mod:system-dynamics-family
     name: Vensim / Stella / Insight Maker
     summary: Visual stock-and-flow System Dynamics tools (XMILE interchange across commercial and web OSS tools).
     spdxLicense: NOASSERTION
@@ -1097,6 +1169,7 @@
     nonClaims: Grouped family with mixed commercial/OSS licenses; not individually audited.
   - "@id": haha:mod:uml-2
     "@type": schema:SoftwareApplication
+    skos:notation: mod:uml-2
     name: UML 2.5
     summary: OMG unified object-oriented structural and behavioral software modeling specification.
     recordedAt: 2026-12-23
@@ -1126,6 +1199,7 @@
         status: mapped
   - "@id": haha:mod:vsm
     "@type": schema:SoftwareApplication
+    skos:notation: mod:vsm
     name: Viable System Model (Beer)
     summary: Cybernetic organizational architecture (Systems 1-5, algedonic signals, Ashby's Law of Requisite Variety).
     recordedAt: 2026-12-23
