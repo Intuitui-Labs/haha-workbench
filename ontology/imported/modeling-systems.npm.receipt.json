@@ -16,7 +16,7 @@
     "excluded": 0,
     "needsHumanReview": 0,
     "conflicts": 0,
-    "proposedUpdates": 7
+    "proposedUpdates": 5
   },
   "mapped": [
     {
@@ -39,15 +39,8 @@
           "action": "propose_update"
         },
         {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/bpmn-io/bpmn-js",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
           "field": "spdxLicense",
-          "localValue": "NOASSERTION",
+          "localValue": "LicenseRef-bpmn-io-watermark",
           "upstreamValue": "SEE LICENSE IN LICENSE",
           "ownership": "upstream_owned",
           "action": "propose_update"
@@ -72,13 +65,6 @@
           "upstreamValue": "2026-12-16",
           "ownership": "upstream_owned",
           "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/mermaid-js/mermaid",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
         }
       ]
     }
@@ -101,7 +87,7 @@
       "subjectId": "mod:bpmn-js",
       "field": "repositoryUrl",
       "value": "https://github.com/bpmn-io/bpmn-js",
-      "state": "proposed",
+      "state": "confirmed",
       "sourceId": "npm",
       "snapshotRef": "npm-registry:2026-12-16:2pkgs",
       "recordedAt": "2026-12-23"
@@ -137,7 +123,7 @@
       "subjectId": "mod:mermaid",
       "field": "repositoryUrl",
       "value": "https://github.com/mermaid-js/mermaid",
-      "state": "proposed",
+      "state": "confirmed",
       "sourceId": "npm",
       "snapshotRef": "npm-registry:2026-12-16:2pkgs",
       "recordedAt": "2026-12-23"
@@ -176,7 +162,7 @@
       "field": "spdxLicense",
       "sourceId": "npm",
       "snapshotRef": "npm-registry:2026-12-16:2pkgs",
-      "localValue": "NOASSERTION",
+      "localValue": "LicenseRef-bpmn-io-watermark",
       "upstreamValue": "SEE LICENSE IN LICENSE",
       "ownership": "upstream_owned"
     },

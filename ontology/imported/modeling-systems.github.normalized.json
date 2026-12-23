@@ -1,0 +1,186 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "github",
+  "snapshotRef": "github:2026-12-22:15repos",
+  "snapshotSha256": "6b4410eecbc3c6681ee5abe31e90e86f072094277af3ce52c04f302e01e50aad",
+  "sourceModifiedAt": "2026-12-22",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 15,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "GreenDelta/olca-app",
+      "name": "olca-app",
+      "spdxLicense": "MPL-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "latestVersion": "v2.7.1",
+      "repositoryUrl": "https://github.com/GreenDelta/olca-app"
+    },
+    {
+      "externalId": "NetLogo/NetLogo",
+      "name": "NetLogo",
+      "spdxLicense": "GPL-2.0",
+      "inputLanguages": [
+        "Scala"
+      ],
+      "latestVersion": "v7.0.4",
+      "releaseDate": "2026-05-01",
+      "repositoryUrl": "https://github.com/NetLogo/NetLogo",
+      "projectUrl": "https://netlogo.org"
+    },
+    {
+      "externalId": "OpenModelica/OpenModelica",
+      "name": "OpenModelica",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "Modelica"
+      ],
+      "latestVersion": "v1.28.0-dev.beta.2",
+      "releaseDate": "2026-12-18",
+      "repositoryUrl": "https://github.com/OpenModelica/OpenModelica",
+      "projectUrl": "https://openmodelica.org"
+    },
+    {
+      "externalId": "SDXorg/pysd",
+      "name": "pysd",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v3.15.0",
+      "releaseDate": "2026-12-02",
+      "repositoryUrl": "https://github.com/SDXorg/pysd",
+      "projectUrl": "http://pysd.readthedocs.org/"
+    },
+    {
+      "externalId": "bpmn-io/bpmn-js",
+      "name": "bpmn-js",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "JavaScript"
+      ],
+      "latestVersion": "v18.33.1",
+      "releaseDate": "2026-11-20",
+      "repositoryUrl": "https://github.com/bpmn-io/bpmn-js",
+      "projectUrl": "https://bpmn.io/toolkit/bpmn-js/"
+    },
+    {
+      "externalId": "brightway-lca/brightway2-calc",
+      "name": "brightway2-calc",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "4.2.0",
+      "repositoryUrl": "https://github.com/brightway-lca/brightway2-calc"
+    },
+    {
+      "externalId": "brightway-lca/brightway25",
+      "name": "brightway25",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Jupyter Notebook"
+      ],
+      "latestVersion": "1.1.1",
+      "repositoryUrl": "https://github.com/brightway-lca/brightway25"
+    },
+    {
+      "externalId": "mermaid-js/mermaid",
+      "name": "mermaid",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "TypeScript"
+      ],
+      "latestVersion": "mermaid@13.0.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/mermaid-js/mermaid",
+      "projectUrl": "https://mermaid.js.org"
+    },
+    {
+      "externalId": "mesa/mesa",
+      "name": "mesa",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v3.5.5",
+      "releaseDate": "2026-12-21",
+      "repositoryUrl": "https://github.com/mesa/mesa",
+      "projectUrl": "https://mesa.readthedocs.io"
+    },
+    {
+      "externalId": "pgmpy/pgmpy",
+      "name": "pgmpy",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v1.1.2",
+      "releaseDate": "2026-04-30",
+      "repositoryUrl": "https://github.com/pgmpy/pgmpy",
+      "projectUrl": "https://pgmpy.org/"
+    },
+    {
+      "externalId": "process-intelligence-solutions/pm4py",
+      "name": "pm4py",
+      "spdxLicense": "AGPL-3.0",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "2.7.22",
+      "releaseDate": "2026-03-20",
+      "repositoryUrl": "https://github.com/process-intelligence-solutions/pm4py",
+      "projectUrl": "https://processintelligence.solutions/pm4py"
+    },
+    {
+      "externalId": "py-why/dowhy",
+      "name": "dowhy",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v0.14",
+      "releaseDate": "2025-11-08",
+      "repositoryUrl": "https://github.com/py-why/dowhy",
+      "projectUrl": "https://www.pywhy.org/dowhy"
+    },
+    {
+      "externalId": "pymc-devs/pymc",
+      "name": "pymc",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v6.5.1",
+      "releaseDate": "2026-12-19",
+      "repositoryUrl": "https://github.com/pymc-devs/pymc",
+      "projectUrl": "https://www.pymc.io"
+    },
+    {
+      "externalId": "salabim/salabim",
+      "name": "salabim",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "26.0.1",
+      "releaseDate": "2026-02-12",
+      "repositoryUrl": "https://github.com/salabim/salabim",
+      "projectUrl": "https://www.salabim.org"
+    },
+    {
+      "externalId": "scipy/scipy",
+      "name": "scipy",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Python"
+      ],
+      "latestVersion": "v1.18.1",
+      "releaseDate": "2026-08-21",
+      "repositoryUrl": "https://github.com/scipy/scipy",
+      "projectUrl": "https://scipy.org"
+    }
+  ]
+}

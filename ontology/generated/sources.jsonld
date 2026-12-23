@@ -544,19 +544,28 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
+      "sourceModifiedAt": "2026-12-22",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "github:2026-12-22:15repos",
       "recordedAt": "2026-12-22",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Primary host for most OSS verification, config, and ontology repositories (incl. haha-workbench, CUE, Lean 4, Rattle).",
       "coversArenas": [
-        "arena:meta-verification"
+        "arena:meta-verification",
+        "arena:modeling-systems"
       ],
       "coversD2Families": [],
       "coverageClaims": [],
       "doesNotCover": [
         "Cross-tool taxonomy or independent benchmark evaluation"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "reconcilerScript": "scripts/pipeline/adapters/github.mjs",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://api.github.com/"
+      ],
+      "nonClaims": "Pulled Arena #2 repos only (15 repos); Arena #1's 36 GitHub repos not yet pulled through github.mjs.",
       "haha:hosts_source_for": [
         {
           "@id": "haha:cncf"
@@ -693,8 +702,12 @@
       "doesNotCover": [
         "Business process BPMN, LCA databases, or formal verification benchmarks"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://modelica.org/"
+      ],
+      "nonClaims": "Homepage reachability verified; no machine-readable catalog endpoint pulled in this pass."
     },
     {
       "@id": "haha:npm",
@@ -795,8 +808,12 @@
       "doesNotCover": [
         "Simulation solvers, physical conservation equations, or theorem proving"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.ocel-standard.org/"
+      ],
+      "nonClaims": "Homepage verified; schema artifacts and reference logs not pulled into pipeline."
     },
     {
       "@id": "haha:omg",
@@ -1341,7 +1358,7 @@
       "governance": "standards_consortium",
       "status": "active",
       "accessModel": "open_free",
-      "homepageUrl": "https://www.opengroup.org/",
+      "homepageUrl": "https://www.opengroup.org/archimate-forum",
       "formats": [
         "html"
       ],
@@ -1362,8 +1379,12 @@
       "doesNotCover": [
         "Executable ODE/ABM simulation, MFA mass balances, or proof assistants"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.opengroup.org/archimate-forum"
+      ],
+      "nonClaims": "Forum landing page verified; ArchiMate PDF specification text not ingested."
     },
     {
       "@id": "haha:tuwien-stan",
@@ -1396,8 +1417,12 @@
       "doesNotCover": [
         "Software architecture, BPMN, general ABM, or formal verification"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "evidenceKind": "primary_source_read",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://www.stan2web.net/"
+      ],
+      "nonClaims": "Landing page verified only; closed-source freeware version/license not exposed via API."
     },
     {
       "@id": "haha:verifythis",

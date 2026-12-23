@@ -1,0 +1,1486 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "github",
+  "arenaId": "arena:modeling-systems",
+  "snapshotRef": "github:2026-12-22:15repos",
+  "snapshotSha256": "6b4410eecbc3c6681ee5abe31e90e86f072094277af3ce52c04f302e01e50aad",
+  "sourceModifiedAt": "2026-12-22",
+  "lastPulledAt": "2026-12-23",
+  "isFixture": false,
+  "totalScanned": 15,
+  "unmappedKeyCount": 0,
+  "unmappedKeys": [],
+  "counts": {
+    "mapped": 15,
+    "candidateNew": 0,
+    "excluded": 0,
+    "needsHumanReview": 0,
+    "conflicts": 0,
+    "proposedUpdates": 57
+  },
+  "mapped": [
+    {
+      "externalId": "GreenDelta/olca-app",
+      "localId": "mod:openlca",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Java"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "openLCA",
+          "upstreamValue": "olca-app",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "NetLogo/NetLogo",
+      "localId": "mod:netlogo",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Scala"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://netlogo.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "GPL-2.0-only",
+          "upstreamValue": "GPL-2.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "OpenModelica/OpenModelica",
+      "localId": "mod:openmodelica",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Modelica"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://openmodelica.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "SDXorg/pysd",
+      "localId": "mod:pysd",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "3.15.0",
+          "upstreamValue": "v3.15.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "PySD",
+          "upstreamValue": "pysd",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "http://pysd.readthedocs.org/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "bpmn-io/bpmn-js",
+      "localId": "mod:bpmn-js",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "JavaScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "18.33.1",
+          "upstreamValue": "v18.33.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://bpmn.io/toolkit/bpmn-js/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-11-20",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "LicenseRef-bpmn-io-watermark",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "brightway-lca/brightway2-calc",
+      "localId": "mod:bw2calc",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "bw2calc",
+          "upstreamValue": "brightway2-calc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "brightway-lca/brightway25",
+      "localId": "mod:brightway25",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Jupyter Notebook"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Brightway 2.5",
+          "upstreamValue": "brightway25",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "mermaid-js/mermaid",
+      "localId": "mod:mermaid",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "TypeScript"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "13.0.0",
+          "upstreamValue": "mermaid@13.0.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Mermaid",
+          "upstreamValue": "mermaid",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://mermaid.js.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-16",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "mesa/mesa",
+      "localId": "mod:mesa",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "3.5.5",
+          "upstreamValue": "v3.5.5",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Mesa",
+          "upstreamValue": "mesa",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://mesa.readthedocs.io",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "pgmpy/pgmpy",
+      "localId": "mod:pgmpy",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.1.2",
+          "upstreamValue": "v1.1.2",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://pgmpy.org/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "process-intelligence-solutions/pm4py",
+      "localId": "mod:pm4py",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "2.7.23.18",
+          "upstreamValue": "2.7.22",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "PM4Py",
+          "upstreamValue": "pm4py",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://processintelligence.solutions/pm4py",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": "2026-12-21",
+          "upstreamValue": "2026-03-20",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "AGPL-3.0-or-later",
+          "upstreamValue": "AGPL-3.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "py-why/dowhy",
+      "localId": "mod:dowhy",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "0.14",
+          "upstreamValue": "v0.14",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "DoWhy",
+          "upstreamValue": "dowhy",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.pywhy.org/dowhy",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "pymc-devs/pymc",
+      "localId": "mod:pymc",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "6.5.1",
+          "upstreamValue": "v6.5.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "PyMC",
+          "upstreamValue": "pymc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.pymc.io",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "Apache-2.0",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "salabim/salabim",
+      "localId": "mod:salabim",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "26.0.9",
+          "upstreamValue": "26.0.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.salabim.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": "2026-11-03",
+          "upstreamValue": "2026-02-12",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "MIT",
+          "upstreamValue": "NOASSERTION",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "scipy/scipy",
+      "localId": "mod:scipy-ode",
+      "matchMethod": "canonical_repo_url",
+      "diffs": [
+        {
+          "field": "inputLanguages",
+          "localValue": null,
+          "upstreamValue": [
+            "Python"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": "1.18.1",
+          "upstreamValue": "v1.18.1",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "SciPy (integrate / optimize)",
+          "upstreamValue": "scipy",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://scipy.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-08-21",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    }
+  ],
+  "candidateNew": [],
+  "excluded": [],
+  "needsHumanReview": [],
+  "hygieneWarnings": [],
+  "autoProvenance": [
+    {
+      "subjectId": "mod:openlca",
+      "field": "repositoryUrl",
+      "value": "https://github.com/GreenDelta/olca-app",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openlca",
+      "field": "spdxLicense",
+      "value": "MPL-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openlca",
+      "field": "inputLanguages",
+      "value": [
+        "Java"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openlca",
+      "field": "latestVersion",
+      "value": "v2.7.1",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "name",
+      "value": "NetLogo",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "repositoryUrl",
+      "value": "https://github.com/NetLogo/NetLogo",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "projectUrl",
+      "value": "https://netlogo.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "inputLanguages",
+      "value": [
+        "Scala"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "latestVersion",
+      "value": "v7.0.4",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "releaseDate",
+      "value": "2026-05-01",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "name",
+      "value": "OpenModelica",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "repositoryUrl",
+      "value": "https://github.com/OpenModelica/OpenModelica",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "projectUrl",
+      "value": "https://openmodelica.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "spdxLicense",
+      "value": "NOASSERTION",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "inputLanguages",
+      "value": [
+        "Modelica"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "latestVersion",
+      "value": "v1.28.0-dev.beta.2",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:openmodelica",
+      "field": "releaseDate",
+      "value": "2026-12-18",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "repositoryUrl",
+      "value": "https://github.com/SDXorg/pysd",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "projectUrl",
+      "value": "http://pysd.readthedocs.org/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "releaseDate",
+      "value": "2026-12-02",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "name",
+      "value": "bpmn-js",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "repositoryUrl",
+      "value": "https://github.com/bpmn-io/bpmn-js",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "projectUrl",
+      "value": "https://bpmn.io/toolkit/bpmn-js/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "inputLanguages",
+      "value": [
+        "JavaScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "releaseDate",
+      "value": "2026-11-20",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/brightway-lca/brightway2-calc",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
+      "field": "spdxLicense",
+      "value": "BSD-3-Clause",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
+      "field": "latestVersion",
+      "value": "4.2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:brightway25",
+      "field": "repositoryUrl",
+      "value": "https://github.com/brightway-lca/brightway25",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:brightway25",
+      "field": "spdxLicense",
+      "value": "BSD-3-Clause",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:brightway25",
+      "field": "inputLanguages",
+      "value": [
+        "Jupyter Notebook"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:brightway25",
+      "field": "latestVersion",
+      "value": "1.1.1",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "repositoryUrl",
+      "value": "https://github.com/mermaid-js/mermaid",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "projectUrl",
+      "value": "https://mermaid.js.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "inputLanguages",
+      "value": [
+        "TypeScript"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "releaseDate",
+      "value": "2026-12-16",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "repositoryUrl",
+      "value": "https://github.com/mesa/mesa",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "projectUrl",
+      "value": "https://mesa.readthedocs.io",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "releaseDate",
+      "value": "2026-12-21",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "name",
+      "value": "pgmpy",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "repositoryUrl",
+      "value": "https://github.com/pgmpy/pgmpy",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "projectUrl",
+      "value": "https://pgmpy.org/",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "releaseDate",
+      "value": "2026-04-30",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "repositoryUrl",
+      "value": "https://github.com/process-intelligence-solutions/pm4py",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "projectUrl",
+      "value": "https://processintelligence.solutions/pm4py",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "repositoryUrl",
+      "value": "https://github.com/py-why/dowhy",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "projectUrl",
+      "value": "https://www.pywhy.org/dowhy",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "releaseDate",
+      "value": "2025-11-08",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/pymc-devs/pymc",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "projectUrl",
+      "value": "https://www.pymc.io",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "releaseDate",
+      "value": "2026-12-19",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "name",
+      "value": "salabim",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "repositoryUrl",
+      "value": "https://github.com/salabim/salabim",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "projectUrl",
+      "value": "https://www.salabim.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "repositoryUrl",
+      "value": "https://github.com/scipy/scipy",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "projectUrl",
+      "value": "https://scipy.org",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "spdxLicense",
+      "value": "BSD-3-Clause",
+      "state": "confirmed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "inputLanguages",
+      "value": [
+        "Python"
+      ],
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "releaseDate",
+      "value": "2026-08-21",
+      "state": "proposed",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "recordedAt": "2026-12-23"
+    }
+  ],
+  "openConflicts": [
+    {
+      "subjectId": "mod:openlca",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "openLCA",
+      "upstreamValue": "olca-app",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:netlogo",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "GPL-2.0-only",
+      "upstreamValue": "GPL-2.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "PySD",
+      "upstreamValue": "pysd",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pysd",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "3.15.0",
+      "upstreamValue": "v3.15.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "LicenseRef-bpmn-io-watermark",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:bpmn-js",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "18.33.1",
+      "upstreamValue": "v18.33.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:bw2calc",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "bw2calc",
+      "upstreamValue": "brightway2-calc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:brightway25",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "Brightway 2.5",
+      "upstreamValue": "brightway25",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "Mermaid",
+      "upstreamValue": "mermaid",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:mermaid",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "13.0.0",
+      "upstreamValue": "mermaid@13.0.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "Mesa",
+      "upstreamValue": "mesa",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:mesa",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "3.5.5",
+      "upstreamValue": "v3.5.5",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pgmpy",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "1.1.2",
+      "upstreamValue": "v1.1.2",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "PM4Py",
+      "upstreamValue": "pm4py",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "AGPL-3.0-or-later",
+      "upstreamValue": "AGPL-3.0",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "2.7.23.18",
+      "upstreamValue": "2.7.22",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pm4py",
+      "field": "releaseDate",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "2026-12-21",
+      "upstreamValue": "2026-03-20",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "DoWhy",
+      "upstreamValue": "dowhy",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:dowhy",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "0.14",
+      "upstreamValue": "v0.14",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "PyMC",
+      "upstreamValue": "pymc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "Apache-2.0",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:pymc",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "6.5.1",
+      "upstreamValue": "v6.5.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "spdxLicense",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "MIT",
+      "upstreamValue": "NOASSERTION",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "26.0.9",
+      "upstreamValue": "26.0.1",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "releaseDate",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "2026-11-03",
+      "upstreamValue": "2026-02-12",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "name",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "SciPy (integrate / optimize)",
+      "upstreamValue": "scipy",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:scipy-ode",
+      "field": "latestVersion",
+      "sourceId": "github",
+      "snapshotRef": "github:2026-12-22:15repos",
+      "localValue": "1.18.1",
+      "upstreamValue": "v1.18.1",
+      "ownership": "upstream_owned"
+    }
+  ]
+}

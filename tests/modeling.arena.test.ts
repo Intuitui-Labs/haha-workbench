@@ -67,7 +67,7 @@ describe('Arena #2: modeling-systems & cross-arena generalization', () => {
     const vtIds = new Set(Object.keys(verification.tools));
     const atlasIds = new Set([...Object.keys(catalog.domains), ...Object.keys(catalog.lenses)]);
 
-    expect(modIds.length).toBeGreaterThanOrEqual(27);
+    expect(modIds.length).toBeGreaterThanOrEqual(28);
     for (const id of modIds) {
       expect(vtIds.has(id), `collision with Arena #1: ${id}`).toBe(false);
       expect(atlasIds.has(id), `collision with atlas.cue: ${id}`).toBe(false);
@@ -103,7 +103,7 @@ describe('Arena #2: modeling-systems & cross-arena generalization', () => {
 
   it('compiles accurate reverseIndex views (byDomain, byLens) without duplicating entries', () => {
     const waste = modeling.reverseIndex?.byDomain['dom:waste-mfa'] ?? [];
-    for (const id of ['mod:stan', 'mod:openlca', 'mod:brightway25', 'mod:pysd', 'mod:pm4py']) {
+    for (const id of ['mod:stan', 'mod:openlca', 'mod:brightway25', 'mod:bw2calc', 'mod:pysd', 'mod:pm4py']) {
       expect(waste).toContain(id);
     }
 

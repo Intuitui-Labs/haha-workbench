@@ -99,13 +99,17 @@ arena: {
 		"mod:bpmn-js": {
 			id: "mod:bpmn-js", name: "bpmn-js", summary: "JavaScript BPMN 2.0 diagram viewer and editor library."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.1", d3Paradigms: ["p:process-notation"], depth: "D5"
+			repositoryUrl: "https://github.com/bpmn-io/bpmn-js"
 			modelingPurpose: "descriptive", formalismKind: "graphical_notation"
 			appliesLenses: ["lens:modeling-simulation", "lens:design-accessibility"]
 			servesDomains: ["dom:business-operations", "dom:software-sdlc"]
-			pool: "core", maturity: "active", spdxLicense: "NOASSERTION", latestVersion: "18.33.1"
+			pool: "core", maturity: "active", spdxLicense: "LicenseRef-bpmn-io-watermark", latestVersion: "18.33.1"
 			surfaces: ["library", "gui"], runtimes: ["ts-browser", "ts-node"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "npm package.json declares 'SEE LICENSE IN LICENSE' (requires watermark/attribution per bpmn.io license; stored as NOASSERTION pending LICENSE file read)."
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://github.com/bpmn-io/bpmn-js/blob/develop/LICENSE"]
+			rationale: "Read upstream LICENSE: MIT-like terms plus mandatory visible bpmn.io watermark clause (hence LicenseRef-bpmn-io-watermark, not pure MIT)."
+			inclusionBasis: "interop_format"
+			nonClaims: "npm package.json declares 'SEE LICENSE IN LICENSE'; upstream LICENSE prohibits removing, changing, or obscuring the bpmn.io watermark."
 			externalRefs: [{ catalog: "npm", externalId: "bpmn-js", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:petri-nets": {
@@ -166,10 +170,13 @@ arena: {
 			modelingPurpose: "predictive", formalismKind: "discrete_event"
 			appliesLenses: ["lens:modeling-simulation"]
 			servesDomains: ["dom:business-operations", "dom:waste-mfa"]
-			pool: "core", maturity: "active", spdxLicense: "NOASSERTION", latestVersion: "26.0.9", releaseDate: "2026-11-03"
+			pool: "core", maturity: "active", spdxLicense: "MIT", latestVersion: "26.0.9", releaseDate: "2026-11-03"
 			surfaces: ["library", "gui"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "PyPI metadata omits license field (stored as NOASSERTION pending LICENSE file read)."
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/salabim/json", "https://github.com/salabim/salabim/blob/master/pyproject.toml"]
+			rationale: "Live PyPI metadata (26.0.9) and upstream pyproject.toml classifier declare 'License :: OSI Approved :: MIT License'."
+			inclusionBasis: "domain_standard"
+			nonClaims: "No standalone LICENSE file exists at repository root; PyPI JSON omits the license field."
 			externalRefs: [{ catalog: "pypi", externalId: "salabim", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 
@@ -194,23 +201,44 @@ arena: {
 			servesDomains: ["dom:waste-mfa"]
 			pool: "core", maturity: "active", spdxLicense: "MPL-2.0", latestVersion: "v2.7.1"
 			surfaces: ["gui", "cli", "file-format"], runtimes: ["jvm"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "Tag v2.7.1 checked via GitHub API; MPL-2.0 license string unverified against LICENSE file in this session."
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/repos/GreenDelta/olca-app"]
+			rationale: "GitHub API verified GreenDelta/olca-app SPDX license MPL-2.0 and tag v2.7.1."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Software license is MPL-2.0; external LCI databases imported into openLCA carry separate licensing."
+			externalRefs: [{ catalog: "github", externalId: "GreenDelta/olca-app", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:brightway25": {
-			id: "mod:brightway25", name: "Brightway 2.5 (bw2calc)", summary: "Python open-source LCA framework for matrix-based inventory, impact assessment, and Monte Carlo uncertainty."
+			id: "mod:brightway25", name: "Brightway 2.5", summary: "Python open-source LCA meta-package bundling the Brightway 2.5 ecosystem."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.2", d3Paradigms: ["p:mfa-lca"], depth: "D4"
+			repositoryUrl: "https://github.com/brightway-lca/brightway25"
 			modelingPurpose: "analytical", formalismKind: "data_balance"
 			appliesLenses: ["lens:modeling-simulation", "lens:decision-sciences"]
 			servesDomains: ["dom:waste-mfa"]
 			pool: "core", maturity: "active", spdxLicense: "BSD-3-Clause", latestVersion: "1.1.1"
 			surfaces: ["library"], runtimes: ["python"]
 			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
-			sourceUrls: ["https://pypi.org/pypi/brightway25/json", "https://pypi.org/pypi/bw2calc/json"]
-			rationale: "Live PyPI metadata checked (brightway25 1.1.1, bw2calc 4.2.0, BSD-3-Clause)."
+			sourceUrls: ["https://pypi.org/pypi/brightway25/json", "https://api.github.com/repos/brightway-lca/brightway25"]
+			rationale: "Split from bw2calc (Option A) to match separate PyPI release lines; brightway25 1.1.1, BSD-3-Clause verified via PyPI and GitHub API."
 			inclusionBasis: "domain_standard"
 			nonClaims: "Software license is BSD-3-Clause; commercial background LCI databases (e.g. ecoinvent) have separate licensing."
-			externalRefs: [{ catalog: "pypi", externalId: "brightway25", status: "mapped", lastCheckedAt: "2026-12-23" }, { catalog: "pypi", externalId: "bw2calc", status: "mapped", lastCheckedAt: "2026-12-23" }]
+			externalRefs: [{ catalog: "pypi", externalId: "brightway25", status: "mapped", lastCheckedAt: "2026-12-23" }]
+		}
+		"mod:bw2calc": {
+			id: "mod:bw2calc", name: "bw2calc", summary: "Core matrix-based LCA calculation and Monte Carlo uncertainty engine backing Brightway 2.5."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.2", d3Paradigms: ["p:mfa-lca"], depth: "D5"
+			repositoryUrl: "https://github.com/brightway-lca/brightway2-calc"
+			modelingPurpose: "analytical", formalismKind: "data_balance"
+			appliesLenses: ["lens:modeling-simulation", "lens:decision-sciences"]
+			servesDomains: ["dom:waste-mfa"]
+			pool: "core", maturity: "active", spdxLicense: "BSD-3-Clause", latestVersion: "4.2.0"
+			surfaces: ["library"], runtimes: ["python"]
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/bw2calc/json", "https://api.github.com/repos/brightway-lca/brightway2-calc"]
+			rationale: "Split from mod:brightway25 (Option A) so bw2calc 4.2.0 and brightway25 1.1.1 map 1:1 to PyPI without spurious version conflicts."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Calculation kernel only; relies on bw2data/bw2io and external LCI databases for data management."
+			externalRefs: [{ catalog: "pypi", externalId: "bw2calc", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:pysd": {
 			id: "mod:pysd", name: "PySD", summary: "Python library translating Vensim/XMILE System Dynamics stock-and-flow models into executable Python."
@@ -219,10 +247,13 @@ arena: {
 			modelingPurpose: "predictive", formalismKind: "stock_flow"
 			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
 			servesDomains: ["dom:waste-mfa", "dom:business-operations", "dom:education"]
-			pool: "core", maturity: "active", spdxLicense: "NOASSERTION", latestVersion: "3.15.0", releaseDate: "2026-12-02"
+			pool: "core", maturity: "active", spdxLicense: "MIT", latestVersion: "3.15.0", releaseDate: "2026-12-02"
 			surfaces: ["library", "cli"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "PyPI returns raw non-SPDX string 'LICENSE' (stored as NOASSERTION pending repo LICENSE check)."
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/pysd/json", "https://github.com/SDXorg/pysd/blob/master/LICENSE"]
+			rationale: "GitHub License API verified SDXorg/pysd LICENSE is canonical MIT (PyPI returns raw 'LICENSE')."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Translates a supported subset of Vensim/XMILE syntax; proprietary model macros may fail translation."
 			externalRefs: [{ catalog: "pypi", externalId: "pysd", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:system-dynamics-family": {
@@ -260,6 +291,7 @@ arena: {
 		"mod:mermaid": {
 			id: "mod:mermaid", name: "Mermaid", summary: "Markdown-friendly text-to-diagram DSL (flowcharts, sequence, state, ER, C4, Sankey, XY charts)."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.3", d3Paradigms: ["p:enterprise-arch", "p:conceptual-domain"], depth: "D4"
+			repositoryUrl: "https://github.com/mermaid-js/mermaid"
 			modelingPurpose: "descriptive", formalismKind: "textual_dsl"
 			appliesLenses: ["lens:modeling-simulation", "lens:design-accessibility"]
 			servesDomains: ["dom:software-sdlc", "dom:business-operations", "dom:education"]
@@ -283,20 +315,27 @@ arena: {
 			servesDomains: ["dom:waste-mfa", "dom:education"]
 			pool: "core", maturity: "active", spdxLicense: "NOASSERTION", latestVersion: "v1.28.0-dev.beta.2", releaseDate: "2026-12-18"
 			surfaces: ["cli", "gui", "library"], runtimes: ["language-agnostic"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "Latest GitHub release checked is a beta prerelease (v1.28.0-dev.beta.2); OSMC-PL license not yet in local SPDX audit."
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://raw.githubusercontent.com/OpenModelica/OpenModelica/master/OSMC-License.txt"]
+			rationale: "Read upstream OSMC-License.txt; custom OSMC Public License is not in spdx@4103e93 (hence NOASSERTION)."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Latest GitHub release checked is a beta prerelease (v1.28.0-dev.beta.2); OSMC-PL license is absent from SPDX 4103e93."
 			externalRefs: [{ catalog: "modelica-assoc", externalId: "modelica", status: "mapped" }]
 		}
 		"mod:mesa": {
 			id: "mod:mesa", name: "Mesa", summary: "Modular Python framework for building, analyzing, and visualizing agent-based models (ABM)."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm"], depth: "D4"
+			repositoryUrl: "https://github.com/mesa/mesa"
 			modelingPurpose: "predictive", formalismKind: "agent_based"
 			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
 			servesDomains: ["dom:waste-mfa", "dom:business-operations", "dom:education"]
 			pool: "core", maturity: "active", spdxLicense: "Apache-2.0", latestVersion: "3.5.5", releaseDate: "2026-12-21"
 			surfaces: ["library", "gui"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "PyPI returns non-SPDX 'Apache 2.0' string (canonical Apache-2.0 stored pending repo LICENSE read)."
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/mesa/json", "https://github.com/mesa/mesa/blob/main/LICENSE"]
+			rationale: "GitHub License API verified mesa/mesa (redirected from projectmesa/mesa) is canonical Apache-2.0 (PyPI returns 'Apache 2.0')."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Metadata verified via PyPI and GitHub License API only; does not benchmark large-population ABM scaling."
 			externalRefs: [{ catalog: "pypi", externalId: "mesa", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:netlogo": {
@@ -308,19 +347,26 @@ arena: {
 			servesDomains: ["dom:education", "dom:waste-mfa"]
 			pool: "core", maturity: "mature", spdxLicense: "GPL-2.0-only", latestVersion: "v7.0.4", releaseDate: "2026-05-01"
 			surfaces: ["gui", "cli"], runtimes: ["jvm"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "Release v7.0.4 checked via GitHub API; license string unverified against LICENSE file in this session."
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://github.com/NetLogo/NetLogo/blob/main/LICENSE", "https://api.github.com/repos/NetLogo/NetLogo"]
+			rationale: "Upstream LICENSE is GNU General Public License v2 (GitHub API reports deprecated short ID GPL-2.0); release v7.0.4 checked."
+			inclusionBasis: "domain_standard"
+			nonClaims: "GPL-2.0 copyleft applies; verify whether 'only' vs 'or-later' exception applies if redistributing bundled extensions."
 		}
 		"mod:scipy-ode": {
 			id: "mod:scipy-ode", name: "SciPy (integrate / optimize)", summary: "Python scientific ODE/DAE integration and constrained mass-balance reconciliation backbone."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:equation-physics", "p:mfa-lca"], depth: "D4"
+			repositoryUrl: "https://github.com/scipy/scipy"
 			modelingPurpose: "analytical", formalismKind: "equation_based"
 			appliesLenses: ["lens:modeling-simulation", "lens:physics-dynamics"]
 			servesDomains: ["dom:waste-mfa", "dom:education"]
 			pool: "core", maturity: "mature", spdxLicense: "BSD-3-Clause", latestVersion: "1.18.1"
 			surfaces: ["library"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "Complements atlas.cue ent:scipy-reconcile; PyPI returns multi-line copyright text instead of short SPDX ID."
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/scipy/json", "https://github.com/scipy/scipy/blob/main/LICENSE.txt"]
+			rationale: "GitHub License API verified scipy/scipy LICENSE.txt is canonical BSD-3-Clause (PyPI returns multi-line copyright notice)."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Complements atlas.cue ent:scipy-reconcile; general numerical library rather than domain-specific MFA UI."
 			externalRefs: [{ catalog: "pypi", externalId: "scipy", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 
@@ -360,23 +406,27 @@ arena: {
 			servesDomains: ["dom:business-operations", "dom:waste-mfa", "dom:education"]
 			pool: "core", maturity: "active", spdxLicense: "MIT", latestVersion: "1.1.2", releaseDate: "2026-04-30"
 			surfaces: ["library"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			nonClaims: "PyPI returns verbose 'The MIT License (MIT)' string instead of short SPDX ID 'MIT'."
+			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/pgmpy/json", "https://github.com/pgmpy/pgmpy/blob/dev/LICENSE"]
+			rationale: "GitHub License API verified pgmpy/pgmpy LICENSE is canonical MIT (PyPI returns verbose 'The MIT License (MIT)')."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Metadata verified via PyPI and GitHub License API only; causal discovery outputs require domain assumption checks."
 			externalRefs: [{ catalog: "pypi", externalId: "pgmpy", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"mod:pymc": {
 			id: "mod:pymc", name: "PyMC", summary: "Python probabilistic programming framework for Bayesian inference (MCMC, variational inference)."
 			d1Arena: "arena:modeling-systems", d2Family: "D2.5", d3Paradigms: ["p:probabilistic"], depth: "D4"
+			repositoryUrl: "https://github.com/pymc-devs/pymc"
 			modelingPurpose: "predictive", formalismKind: "causal_probabilistic"
 			appliesLenses: ["lens:modeling-simulation", "lens:decision-sciences"]
 			servesDomains: ["dom:waste-mfa", "dom:business-operations", "dom:education"]
 			pool: "core", maturity: "active", spdxLicense: "Apache-2.0", latestVersion: "6.5.1", releaseDate: "2026-12-19"
 			surfaces: ["library"], runtimes: ["python"]
-			recordedAt: "2026-12-23", evidenceKind: "api_checked", rationaleStatus: "verified"
-			sourceUrls: ["https://pypi.org/pypi/pymc/json"]
-			rationale: "Live PyPI metadata verified (pymc 6.5.1, Apache-2.0)."
+			recordedAt: "2026-12-23", evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/pymc/json", "https://github.com/pymc-devs/pymc/blob/main/LICENSE"]
+			rationale: "Upstream LICENSE states Apache-2.0 (agreeing with PyPI 6.5.1) with embedded MIT-licensed AePPL code (explaining GitHub NOASSERTION)."
 			inclusionBasis: "domain_standard"
-			nonClaims: "Metadata verified via PyPI only; posterior accuracy depends on model specification and prior assumptions."
+			nonClaims: "Contains MIT-licensed AePPL code and historical Academic Free License notices; posterior accuracy depends on priors and model specification."
 			externalRefs: [{ catalog: "pypi", externalId: "pymc", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 
@@ -435,6 +485,7 @@ arena: {
 		{ from: "mod:ocel-2", to: "mod:pm4py", type: "backend_of" }
 		{ from: "mod:simpy", to: "mod:salabim", type: "competes_with" }
 		{ from: "mod:openlca", to: "mod:brightway25", type: "competes_with" }
+		{ from: "mod:bw2calc", to: "mod:brightway25", type: "backend_of", rationale: "Core matrix-based LCA calculation engine backing the Brightway 2.5 meta-package." }
 		{ from: "mod:pysd", to: "mod:system-dynamics-family", type: "bridges_to", rationale: "Executes Vensim/XMILE stock-and-flow models in Python." }
 		{ from: "mod:mesa", to: "mod:netlogo", type: "competes_with" }
 		{ from: "mod:dowhy", to: "mod:causal-dag", type: "implemented_by" }

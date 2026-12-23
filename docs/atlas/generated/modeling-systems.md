@@ -2,8 +2,8 @@
 
 # Modeling & Simulation Systems *(Generated Arena #2 Registry View)*
 
-> **Snapshot:** `2026-12-23` · **Schema:** `v0.1.0` · **Total:** `27` entries (`27` core · `0` newcomers · `0` archived)
-> **Evidence honesty (G4):** `7` verified (`7` primary/API) · `20` unverified_seed
+> **Snapshot:** `2026-12-23` · **Schema:** `v0.1.0` · **Total:** `28` entries (`28` core · `0` newcomers · `0` archived)
+> **Evidence honesty (G4):** `17` verified (`17` primary/API) · `11` unverified_seed
 
 ## Reverse View — By Application Domain (`dom:*` × Formalism)
 
@@ -14,16 +14,16 @@
 | `dom:business-operations` | 21 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:mesa`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:simpy`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
 | `dom:education` | 14 | `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:openmodelica`, `mod:pgmpy`, `mod:pymc`, `mod:pysd`, `mod:scipy-ode`, `mod:system-dynamics-family`, `mod:vsm` |
 | `dom:software-sdlc` | 12 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:pm4py`, `mod:simpy`, `mod:uml-2` |
-| `dom:waste-mfa` | 21 | `mod:bpmn-2`, `mod:brightway25`, `mod:causal-dag`, `mod:dowhy`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
+| `dom:waste-mfa` | 22 | `mod:bpmn-2`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
 
 ## Reverse View — By Discipline Lens (`lens:*` × Formalism)
 
 | Discipline Lens | Count | Entries |
 | :--- | :---: | :--- |
-| `lens:decision-sciences` | 8 | `mod:brightway25`, `mod:causal-dag`, `mod:dowhy`, `mod:openlca`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:simpy` |
+| `lens:decision-sciences` | 9 | `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:openlca`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:simpy` |
 | `lens:design-accessibility` | 2 | `mod:bpmn-js`, `mod:mermaid` |
 | `lens:knowledge-ontology-logic` | 5 | `mod:er-orm`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:uml-2` |
-| `lens:modeling-simulation` | 27 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:brightway25`, `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
+| `lens:modeling-simulation` | 28 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
 | `lens:physics-dynamics` | 2 | `mod:openmodelica`, `mod:scipy-ode` |
 | `lens:systems-cybernetics` | 9 | `mod:archimate`, `mod:bpmn-2`, `mod:eventstorming`, `mod:mesa`, `mod:netlogo`, `mod:pysd`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
 
@@ -32,20 +32,21 @@
 | ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `mod:bpmn-2` | **BPMN 2.0** | `descriptive` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:business-operations`, `dom:software-sdlc`, `dom:waste-mfa` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
-| `mod:bpmn-js` | **bpmn-js** | `descriptive` | `graphical_notation` | `NOASSERTION` | `unverified_seed` | `dom:business-operations`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:design-accessibility` |
+| `mod:bpmn-js` | **bpmn-js** | `descriptive` | `graphical_notation` | `LicenseRef-bpmn-io-watermark` | `primary_source_read` | `dom:business-operations`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:design-accessibility` |
 | `mod:ocel-2` | **OCEL 2.0** | `descriptive` | `data_balance` | `spec-only` | `unverified_seed` | `dom:business-operations`, `dom:waste-mfa`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
 | `mod:petri-nets` | **Petri Nets** | `analytical` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:business-operations`, `dom:software-sdlc`, `dom:waste-mfa` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
 | `mod:pm4py` | **PM4Py** | `analytical` | `process_mining` | `AGPL-3.0-or-later` | `api_checked` | `dom:business-operations`, `dom:waste-mfa`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:decision-sciences` |
-| `mod:salabim` | **salabim** | `predictive` | `discrete_event` | `NOASSERTION` | `unverified_seed` | `dom:business-operations`, `dom:waste-mfa` | `lens:modeling-simulation` |
+| `mod:salabim` | **salabim** | `predictive` | `discrete_event` | `MIT` | `primary_source_read` | `dom:business-operations`, `dom:waste-mfa` | `lens:modeling-simulation` |
 | `mod:simpy` | **SimPy** | `predictive` | `discrete_event` | `MIT` | `api_checked` | `dom:business-operations`, `dom:waste-mfa`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:decision-sciences` |
 
-## D2.2 — Material, Energy & Stock-Flow Balance *(5)*
+## D2.2 — Material, Energy & Stock-Flow Balance *(6)*
 
 | ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `mod:brightway25` | **Brightway 2.5 (bw2calc)** | `analytical` | `data_balance` | `BSD-3-Clause` | `api_checked` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:decision-sciences` |
-| `mod:openlca` | **openLCA** | `analytical` | `data_balance` | `MPL-2.0` | `unverified_seed` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:decision-sciences` |
-| `mod:pysd` | **PySD** | `predictive` | `stock_flow` | `NOASSERTION` | `unverified_seed` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:brightway25` | **Brightway 2.5** | `analytical` | `data_balance` | `BSD-3-Clause` | `api_checked` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:decision-sciences` |
+| `mod:bw2calc` | **bw2calc** | `analytical` | `data_balance` | `BSD-3-Clause` | `api_checked` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:decision-sciences` |
+| `mod:openlca` | **openLCA** | `analytical` | `data_balance` | `MPL-2.0` | `api_checked` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:decision-sciences` |
+| `mod:pysd` | **PySD** | `predictive` | `stock_flow` | `MIT` | `api_checked` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:stan` | **STAN (subSTance flow ANalysis)** | `analytical` | `data_balance` | `NOASSERTION` | `unverified_seed` | `dom:waste-mfa` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:system-dynamics-family` | **Vensim / Stella / Insight Maker** | `predictive` | `stock_flow` | `NOASSERTION` | `unverified_seed` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 
@@ -61,10 +62,10 @@
 
 | ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `mod:mesa` | **Mesa** | `predictive` | `agent_based` | `Apache-2.0` | `unverified_seed` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
-| `mod:netlogo` | **NetLogo** | `executable` | `agent_based` | `GPL-2.0-only` | `unverified_seed` | `dom:education`, `dom:waste-mfa` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
-| `mod:openmodelica` | **OpenModelica** | `executable` | `equation_based` | `NOASSERTION` | `unverified_seed` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
-| `mod:scipy-ode` | **SciPy (integrate / optimize)** | `analytical` | `equation_based` | `BSD-3-Clause` | `unverified_seed` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
+| `mod:mesa` | **Mesa** | `predictive` | `agent_based` | `Apache-2.0` | `api_checked` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:netlogo` | **NetLogo** | `executable` | `agent_based` | `GPL-2.0-only` | `primary_source_read` | `dom:education`, `dom:waste-mfa` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:openmodelica` | **OpenModelica** | `executable` | `equation_based` | `NOASSERTION` | `primary_source_read` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
+| `mod:scipy-ode` | **SciPy (integrate / optimize)** | `analytical` | `equation_based` | `BSD-3-Clause` | `api_checked` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
 
 ## D2.5 — Causal, Probabilistic & Qualitative Set Models *(4)*
 
@@ -72,8 +73,8 @@
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `mod:causal-dag` | **Causal DAGs / SCM (Pearl)** | `analytical` | `causal_probabilistic` | `spec-only` | `unverified_seed` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
 | `mod:dowhy` | **DoWhy** | `analytical` | `causal_probabilistic` | `MIT` | `api_checked` | `dom:business-operations`, `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
-| `mod:pgmpy` | **pgmpy** | `predictive` | `causal_probabilistic` | `MIT` | `unverified_seed` | `dom:business-operations`, `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
-| `mod:pymc` | **PyMC** | `predictive` | `causal_probabilistic` | `Apache-2.0` | `api_checked` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
+| `mod:pgmpy` | **pgmpy** | `predictive` | `causal_probabilistic` | `MIT` | `api_checked` | `dom:business-operations`, `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
+| `mod:pymc` | **PyMC** | `predictive` | `causal_probabilistic` | `Apache-2.0` | `primary_source_read` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
 
 ## D2.6 — Conceptual, Domain & Strategy Models *(4)*
 
@@ -93,6 +94,7 @@
 | `mod:ocel-2` | `backend_of` | `mod:pm4py` | intra-arena |  |
 | `mod:simpy` | `competes_with` | `mod:salabim` | intra-arena |  |
 | `mod:openlca` | `competes_with` | `mod:brightway25` | intra-arena |  |
+| `mod:bw2calc` | `backend_of` | `mod:brightway25` | intra-arena | Core matrix-based LCA calculation engine backing the Brightway 2.5 meta-package. |
 | `mod:pysd` | `bridges_to` | `mod:system-dynamics-family` | intra-arena | Executes Vensim/XMILE stock-and-flow models in Python. |
 | `mod:mesa` | `competes_with` | `mod:netlogo` | intra-arena |  |
 | `mod:dowhy` | `implemented_by` | `mod:causal-dag` | intra-arena |  |

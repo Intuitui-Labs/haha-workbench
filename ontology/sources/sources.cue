@@ -540,13 +540,20 @@ metaregistry: {
 			homepageUrl: "https://github.com/", machineEndpoint: "https://api.github.com/"
 			formats: ["json", "yaml", "html"], apiProtocols: ["rest-json", "graphql"]
 			publicationSchedule: { cadence: "continuous" }
+			sourceModifiedAt: "2026-12-22"
+			lastPulledAt: "2026-12-23"
+			snapshotRef: "github:2026-12-22:15repos"
 			recordedAt: "2026-12-22"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Primary host for most OSS verification, config, and ontology repositories (incl. haha-workbench, CUE, Lean 4, Rattle)."
-			coversArenas: ["arena:meta-verification"], coversD2Families: []
+			coversArenas: ["arena:meta-verification", "arena:modeling-systems"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Cross-tool taxonomy or independent benchmark evaluation"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			reconcilerScript: "scripts/pipeline/adapters/github.mjs"
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/"]
+			rationale: "Live GitHub REST API pull succeeded via scripts/pipeline/adapters/github.mjs (--use-gh) across 15 Arena #2 repos (15/15 mapped, 0 unmapped keys)."
+			nonClaims: "Pulled Arena #2 repos only (15 repos); Arena #1's 36 GitHub repos not yet pulled through github.mjs."
 		}
 		"gitlab": {
 			id: "gitlab", name: "GitLab", summary: "Primary host for SoSy-Lab formal-methods repositories including FM-Tools and SV-Benchmarks."
@@ -641,12 +648,15 @@ metaregistry: {
 			coversArenas: ["arena:modeling-systems"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Business process BPMN, LCA databases, or formal verification benchmarks"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://modelica.org/"]
+			rationale: "Live homepage verified reachable (title: 'Modelica')."
+			nonClaims: "Homepage reachability verified; no machine-readable catalog endpoint pulled in this pass."
 		}
 		"the-open-group": {
 			id: "the-open-group", name: "The Open Group", summary: "Global standards consortium publishing ArchiMate and TOGAF enterprise architecture standards."
 			sourceKind: "standards_body", authorityLevel: "primary_authority", governance: "standards_consortium", status: "active", accessModel: "open_free"
-			homepageUrl: "https://www.opengroup.org/"
+			homepageUrl: "https://www.opengroup.org/archimate-forum"
 			formats: ["html"], apiProtocols: ["static-html"]
 			publicationSchedule: { cadence: "periodic" }
 			recordedAt: "2026-12-23"
@@ -655,7 +665,10 @@ metaregistry: {
 			coversArenas: ["arena:modeling-systems"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Executable ODE/ABM simulation, MFA mass balances, or proof assistants"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.opengroup.org/archimate-forum"]
+			rationale: "Live ArchiMate Forum page verified reachable (title: 'ArchiMate® Forum | www.opengroup.org')."
+			nonClaims: "Forum landing page verified; ArchiMate PDF specification text not ingested."
 		}
 		"ocel-standard": {
 			id: "ocel-standard", name: "OCEL Standard (Object-Centric Event Log)", summary: "Community specification for object-centric process-mining event logs (OCEL 2.0)."
@@ -669,7 +682,10 @@ metaregistry: {
 			coversArenas: ["arena:modeling-systems"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Simulation solvers, physical conservation equations, or theorem proving"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.ocel-standard.org/"]
+			rationale: "Live OCEL 2.0 homepage verified reachable (title: 'OCEL 2.0 - Object-Centric Event Log 2.0')."
+			nonClaims: "Homepage verified; schema artifacts and reference logs not pulled into pipeline."
 		}
 		"tuwien-stan": {
 			id: "tuwien-stan", name: "TU Wien STAN", summary: "Official academic home of STAN (subSTance flow ANalysis) MFA software implementing ONORM S 2096."
@@ -683,7 +699,10 @@ metaregistry: {
 			coversArenas: ["arena:modeling-systems"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Software architecture, BPMN, general ABM, or formal verification"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://www.stan2web.net/"]
+			rationale: "Live STAN website verified reachable (https://www.stan2web.net/)."
+			nonClaims: "Landing page verified only; closed-source freeware version/license not exposed via API."
 		}
 	}
 

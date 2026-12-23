@@ -307,13 +307,13 @@
     },
     "where": {
       "totalSources": 30,
-      "verifiedSources": 18,
+      "verifiedSources": 23,
       "withDoesNotCover": 30,
       "coverageRatio": 1
     },
     "how": {
       "totalSources": 30,
-      "pulledSources": 5,
+      "pulledSources": 6,
       "linkedTools": 43,
       "linkRatio": 0.5375,
       "note": "Fetching declared externalRefs differs from discovering unknown tools/sources."

@@ -16,7 +16,7 @@
     "excluded": 0,
     "needsHumanReview": 0,
     "conflicts": 0,
-    "proposedUpdates": 34
+    "proposedUpdates": 28
   },
   "mapped": [
     {
@@ -26,13 +26,6 @@
       "diffs": [
         {
           "field": "projectUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/mesa/mesa",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
           "localValue": null,
           "upstreamValue": "https://github.com/mesa/mesa",
           "ownership": "upstream_owned",
@@ -54,7 +47,7 @@
       "diffs": [
         {
           "field": "name",
-          "localValue": "Brightway 2.5 (bw2calc)",
+          "localValue": "Brightway 2.5",
           "upstreamValue": "brightway25",
           "ownership": "upstream_owned",
           "action": "propose_update"
@@ -72,35 +65,14 @@
           "upstreamValue": "2025-11-27",
           "ownership": "upstream_owned",
           "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/brightway-lca/brightway25",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
         }
       ]
     },
     {
       "externalId": "bw2calc",
-      "localId": "mod:brightway25",
+      "localId": "mod:bw2calc",
       "matchMethod": "external_ref_id",
       "diffs": [
-        {
-          "field": "latestVersion",
-          "localValue": "1.1.1",
-          "upstreamValue": "4.2.0",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "name",
-          "localValue": "Brightway 2.5 (bw2calc)",
-          "upstreamValue": "bw2calc",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
         {
           "field": "projectUrl",
           "localValue": null,
@@ -112,13 +84,6 @@
           "field": "releaseDate",
           "localValue": null,
           "upstreamValue": "2026-11-30",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/brightway-lca/brightway2-calc",
           "ownership": "upstream_owned",
           "action": "propose_update"
         }
@@ -226,13 +191,6 @@
           "upstreamValue": "pymc",
           "ownership": "upstream_owned",
           "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "http://github.com/pymc-devs/pymc",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
         }
       ]
     },
@@ -257,7 +215,7 @@
         },
         {
           "field": "spdxLicense",
-          "localValue": "NOASSERTION",
+          "localValue": "MIT",
           "upstreamValue": "LICENSE",
           "ownership": "upstream_owned",
           "action": "propose_update"
@@ -273,6 +231,13 @@
           "field": "projectUrl",
           "localValue": null,
           "upstreamValue": "https://salabim.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "MIT",
+          "upstreamValue": "NOASSERTION",
           "ownership": "upstream_owned",
           "action": "propose_update"
         }
@@ -301,13 +266,6 @@
           "field": "releaseDate",
           "localValue": null,
           "upstreamValue": "2026-08-21",
-          "ownership": "upstream_owned",
-          "action": "propose_update"
-        },
-        {
-          "field": "repositoryUrl",
-          "localValue": null,
-          "upstreamValue": "https://github.com/scipy/scipy",
           "ownership": "upstream_owned",
           "action": "propose_update"
         },
@@ -360,7 +318,7 @@
       "subjectId": "mod:mesa",
       "field": "repositoryUrl",
       "value": "https://github.com/mesa/mesa",
-      "state": "proposed",
+      "state": "confirmed",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
       "recordedAt": "2026-12-23"
@@ -396,7 +354,7 @@
       "subjectId": "mod:brightway25",
       "field": "repositoryUrl",
       "value": "https://github.com/brightway-lca/brightway25",
-      "state": "proposed",
+      "state": "confirmed",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
       "recordedAt": "2026-12-23"
@@ -438,16 +396,25 @@
       "recordedAt": "2026-12-23"
     },
     {
-      "subjectId": "mod:brightway25",
-      "field": "repositoryUrl",
-      "value": "https://github.com/brightway-lca/brightway2-calc",
-      "state": "proposed",
+      "subjectId": "mod:bw2calc",
+      "field": "name",
+      "value": "bw2calc",
+      "state": "confirmed",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
       "recordedAt": "2026-12-23"
     },
     {
-      "subjectId": "mod:brightway25",
+      "subjectId": "mod:bw2calc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/brightway-lca/brightway2-calc",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-21:12pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
       "field": "projectUrl",
       "value": "https://github.com/brightway-lca/brightway2-calc",
       "state": "proposed",
@@ -456,7 +423,7 @@
       "recordedAt": "2026-12-23"
     },
     {
-      "subjectId": "mod:brightway25",
+      "subjectId": "mod:bw2calc",
       "field": "spdxLicense",
       "value": "BSD-3-Clause",
       "state": "confirmed",
@@ -465,7 +432,16 @@
       "recordedAt": "2026-12-23"
     },
     {
-      "subjectId": "mod:brightway25",
+      "subjectId": "mod:bw2calc",
+      "field": "latestVersion",
+      "value": "4.2.0",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-21:12pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "mod:bw2calc",
       "field": "releaseDate",
       "value": "2026-11-30",
       "state": "proposed",
@@ -647,8 +623,8 @@
     {
       "subjectId": "mod:pymc",
       "field": "repositoryUrl",
-      "value": "http://github.com/pymc-devs/pymc",
-      "state": "proposed",
+      "value": "https://github.com/pymc-devs/pymc",
+      "state": "confirmed",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
       "recordedAt": "2026-12-23"
@@ -736,15 +712,6 @@
     },
     {
       "subjectId": "mod:salabim",
-      "field": "spdxLicense",
-      "value": "NOASSERTION",
-      "state": "confirmed",
-      "sourceId": "pypi",
-      "snapshotRef": "pypi:2026-12-21:12pkgs",
-      "recordedAt": "2026-12-23"
-    },
-    {
-      "subjectId": "mod:salabim",
       "field": "latestVersion",
       "value": "26.0.9",
       "state": "confirmed",
@@ -765,7 +732,7 @@
       "subjectId": "mod:scipy-ode",
       "field": "repositoryUrl",
       "value": "https://github.com/scipy/scipy",
-      "state": "proposed",
+      "state": "confirmed",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
       "recordedAt": "2026-12-23"
@@ -858,26 +825,8 @@
       "field": "name",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
-      "localValue": "Brightway 2.5 (bw2calc)",
+      "localValue": "Brightway 2.5",
       "upstreamValue": "brightway25",
-      "ownership": "upstream_owned"
-    },
-    {
-      "subjectId": "mod:brightway25",
-      "field": "name",
-      "sourceId": "pypi",
-      "snapshotRef": "pypi:2026-12-21:12pkgs",
-      "localValue": "Brightway 2.5 (bw2calc)",
-      "upstreamValue": "bw2calc",
-      "ownership": "upstream_owned"
-    },
-    {
-      "subjectId": "mod:brightway25",
-      "field": "latestVersion",
-      "sourceId": "pypi",
-      "snapshotRef": "pypi:2026-12-21:12pkgs",
-      "localValue": "1.1.1",
-      "upstreamValue": "4.2.0",
       "ownership": "upstream_owned"
     },
     {
@@ -948,8 +897,17 @@
       "field": "spdxLicense",
       "sourceId": "pypi",
       "snapshotRef": "pypi:2026-12-21:12pkgs",
-      "localValue": "NOASSERTION",
+      "localValue": "MIT",
       "upstreamValue": "LICENSE",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "mod:salabim",
+      "field": "spdxLicense",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-21:12pkgs",
+      "localValue": "MIT",
+      "upstreamValue": "NOASSERTION",
       "ownership": "upstream_owned"
     },
     {
