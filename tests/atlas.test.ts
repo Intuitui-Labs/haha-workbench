@@ -142,6 +142,11 @@ describe('Reference Atlas (3-axis: Domain × Workbench × Level)', () => {
       expect(await runCli(['atlas', '--sources', '--format', 'jsonld'])).toBe(0);
       expect(writes.join('')).toContain('dcat:Catalog');
 
+      writes.length = 0;
+      expect(await runCli(['atlas', '--sources', '--format', 'yamlld'])).toBe(0);
+      expect(writes.join('')).toContain('"@context"');
+      expect(writes.join('')).toContain('dcat:Catalog');
+
       await expect(runCli(['atlas', 'nonexistent-domain'])).rejects.toThrow(/not found/i);
       await expect(runCli(['atlas', '--arena', 'nonexistent-arena'])).rejects.toThrow(/Unknown arena/i);
     } finally {

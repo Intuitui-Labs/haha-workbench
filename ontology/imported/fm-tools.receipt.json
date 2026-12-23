@@ -1,0 +1,2131 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "fm-tools",
+  "arenaId": "arena:meta-verification",
+  "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+  "snapshotSha256": "f398d4f2bfc7d8725a0a12ab86726f4f40b1411b9aa65bf8a1936c1fea8fea09",
+  "sourceModifiedAt": "2026-12-05",
+  "lastPulledAt": "2026-12-23",
+  "isFixture": false,
+  "totalScanned": 173,
+  "unmappedKeyCount": 0,
+  "unmappedKeys": [],
+  "counts": {
+    "mapped": 4,
+    "candidateNew": 169,
+    "excluded": 0,
+    "needsHumanReview": 0,
+    "conflicts": 0,
+    "proposedUpdates": 20
+  },
+  "mapped": [
+    {
+      "externalId": "cbmc",
+      "localId": "tool:cbmc",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "competitionParticipations",
+          "localValue": null,
+          "upstreamValue": [
+            "SV-COMP 2023",
+            "SV-COMP 2024",
+            "SV-COMP 2025",
+            "SV-COMP 2026"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "doi",
+          "localValue": null,
+          "upstreamValue": "10.5281/zenodo.10396159",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "inputLanguages",
+          "localValue": [
+            "C",
+            "C++"
+          ],
+          "upstreamValue": [
+            "C"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "svcomp23",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://www.cprover.org/cbmc/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/diffblue/cbmc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "cpachecker",
+      "localId": "tool:cpachecker",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "competitionParticipations",
+          "localValue": null,
+          "upstreamValue": [
+            "SV-COMP 2023",
+            "SV-COMP 2024",
+            "SV-COMP 2025",
+            "SV-COMP 2026",
+            "SV-COMP 2027"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "doi",
+          "localValue": null,
+          "upstreamValue": "10.5281/zenodo.24339049",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "4.3",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": "https://cpachecker.sosy-lab.org/",
+          "upstreamValue": "https://cpachecker.sosy-lab.org",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": null,
+          "upstreamValue": "https://gitlab.com/sosy-lab/software/cpachecker",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "esbmc",
+      "localId": "tool:esbmc",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "competitionParticipations",
+          "localValue": null,
+          "upstreamValue": [
+            "SV-COMP 2023",
+            "SV-COMP 2024",
+            "SV-COMP 2025",
+            "SV-COMP 2026",
+            "SV-COMP 2027",
+            "Test-Comp 2023",
+            "Test-Comp 2024",
+            "Test-Comp 2025",
+            "Test-Comp 2026",
+            "Test-Comp 2027"
+          ],
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "doi",
+          "localValue": null,
+          "upstreamValue": "10.5281/zenodo.24325401",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "svcomp27",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "http://esbmc.org/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/esbmc/esbmc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "prism",
+      "localId": "tool:specialized-mc",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "SPIN / UPPAAL / P / Stateright / PRISM",
+          "upstreamValue": "PRISM",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "http://www.prismmodelchecker.org/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/prismmodelchecker/prism",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": null,
+          "upstreamValue": "GPL-2.0-only",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    }
+  ],
+  "candidateNew": [
+    {
+      "externalId": "2ls",
+      "name": "2LS",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/2ls",
+      "projectUrl": "https://github.com/diffblue/2ls"
+    },
+    {
+      "externalId": "adaptivesv",
+      "name": "AdaptiveSV",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/alexbf/adaptivesv",
+      "projectUrl": "https://gitlab.com/alexbf/adaptivesv"
+    },
+    {
+      "externalId": "afltc",
+      "name": "AFL-to-Test-Case",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/test-to-witness",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/test-to-witness"
+    },
+    {
+      "externalId": "aise",
+      "name": "aise",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/zbchen/aise-verifier",
+      "projectUrl": "https://github.com/zbchen/aise-verifier"
+    },
+    {
+      "externalId": "amsat",
+      "name": "AMSAT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "amsat-rgc",
+      "name": "AMSAT_RGC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "amsat",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "aprove",
+      "name": "AProVE (KoAT+LoAT)",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-AProVE",
+      "inputLanguages": [
+        "C"
+      ],
+      "projectUrl": "https://aprove.informatik.rwth-aachen.de/"
+    },
+    {
+      "externalId": "blast",
+      "name": "BLAST",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://forge.ispras.ru/projects/blast/repository",
+      "projectUrl": "http://forge.ispras.ru/projects/blast"
+    },
+    {
+      "externalId": "breakid-kissat",
+      "name": "BreakID-Kissat",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://bitbucket.org/krr/breakid",
+      "projectUrl": "https://bitbucket.org/krr/breakid"
+    },
+    {
+      "externalId": "brick",
+      "name": "BRICK",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/brick-tool-dev/BRICK-2.0",
+      "projectUrl": "https://github.com/brick-tool-dev/BRICK-2.0"
+    },
+    {
+      "externalId": "bubaak",
+      "name": "Bubaak",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://gitlab.com/mchalupa/bubaak",
+      "projectUrl": "https://gitlab.com/mchalupa/bubaak"
+    },
+    {
+      "externalId": "bubaak-split",
+      "name": "Bubaak-SpLit",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "bubaak",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/mchalupa/bubaak",
+      "projectUrl": "https://gitlab.com/mchalupa/bubaak"
+    },
+    {
+      "externalId": "c2btor",
+      "name": "C2Btor",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/westtide/c2btor",
+      "projectUrl": "https://github.com/westtide/c2btor"
+    },
+    {
+      "externalId": "cadical",
+      "name": "CaDiCaL",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/arminbiere/cadical",
+      "projectUrl": "https://fmv.jku.at/cadical/"
+    },
+    {
+      "externalId": "cadical-esa",
+      "name": "Cadical_ESA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "cadical",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "cadp",
+      "name": "CADP",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-INRIA-CADP",
+      "inputLanguages": [],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "http://cadp.inria.fr"
+    },
+    {
+      "externalId": "cake-lpr",
+      "name": "Cake LPR",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/tanyongkiam/cake_lpr",
+      "projectUrl": "https://github.com/tanyongkiam/cake_lpr"
+    },
+    {
+      "externalId": "cake-pb-cnf",
+      "name": "CakePB",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/CakeML/cakeml/tree/master/examples/pseudo_bool",
+      "projectUrl": "https://gitlab.com/MIAOresearch/software/cakepb"
+    },
+    {
+      "externalId": "carat",
+      "name": "Carat",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Btor2"
+      ],
+      "repositoryUrl": "https://github.com/youyusama/Carat",
+      "projectUrl": "https://github.com/youyusama/Carat"
+    },
+    {
+      "externalId": "cetfuzz",
+      "name": "cetfuzz",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Sarathkrishnan/cetfuzz",
+      "projectUrl": "https://gitlab.com/Sarathkrishnan/cetfuzz"
+    },
+    {
+      "externalId": "chyra",
+      "name": "Chyra",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Lapulatos/chyra",
+      "projectUrl": "https://gitlab.com/Lapulatos/chyra"
+    },
+    {
+      "externalId": "civl",
+      "name": "CIVL",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/verified-software-lab/civl",
+      "projectUrl": "https://civl.dev"
+    },
+    {
+      "externalId": "coastal",
+      "name": "COASTAL",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/DeepseaPlatform/coastal",
+      "projectUrl": "https://github.com/DeepseaPlatform/coastal"
+    },
+    {
+      "externalId": "codex",
+      "name": "Codex",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-2.1-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://git.frama-c.com/codex/codex",
+      "projectUrl": "https://codex.top/"
+    },
+    {
+      "externalId": "concurrentwitness2test",
+      "name": "ConcurrentWitness2Test",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/ConcurrentWitness2Test",
+      "projectUrl": "https://github.com/ftsrg/ConcurrentWitness2Test"
+    },
+    {
+      "externalId": "cooperace",
+      "name": "CoOpeRace",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sws-lab/cooperace",
+      "projectUrl": "https://github.com/sws-lab/cooperace"
+    },
+    {
+      "externalId": "coveriteam-verifier-algo-selection",
+      "name": "CoVeriTeam-Verifier-AlgoSelection",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/coveriteam"
+    },
+    {
+      "externalId": "coveriteam-verifier-parallel-portfolio",
+      "name": "CoVeriTeam-Verifier-ParallelPortfolio",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/coveriteam"
+    },
+    {
+      "externalId": "coveritest",
+      "name": "CoVeriTest",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org/"
+    },
+    {
+      "externalId": "cpa-bam-bnb",
+      "name": "CPA-BAM-BnB",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "cpachecker",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org"
+    },
+    {
+      "externalId": "cpa-bam-smg",
+      "name": "CPA-BAM-SMG",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "cpachecker",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org"
+    },
+    {
+      "externalId": "cpa-lockator",
+      "name": "CPALockator",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "cpachecker",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org"
+    },
+    {
+      "externalId": "cpa-witness2test",
+      "name": "CPA-witness2test",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "cpachecker",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org"
+    },
+    {
+      "externalId": "cpv",
+      "name": "CPV",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/cpv"
+    },
+    {
+      "externalId": "crux",
+      "name": "Crux",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/GaloisInc/crucible",
+      "projectUrl": "https://github.com/GaloisInc/crucible"
+    },
+    {
+      "externalId": "cseq",
+      "name": "CSeq",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/omainv/cseq",
+      "projectUrl": "https://github.com/omainv/cseq/releases"
+    },
+    {
+      "externalId": "cuvee",
+      "name": "Cuvée",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://github.com/gernst/cuvee-plus",
+      "projectUrl": "https://github.com/gernst/cuvee-plus"
+    },
+    {
+      "externalId": "dartagnan",
+      "name": "Dartagnan",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hernanponcedeleon/Dat3M",
+      "projectUrl": "https://github.com/hernanponcedeleon/Dat3M"
+    },
+    {
+      "externalId": "dasa",
+      "name": "DASA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/UzL-ITS/DASA-sv-comp-submission",
+      "projectUrl": "https://www.its.uni-luebeck.de/en/research/tools/dasa/"
+    },
+    {
+      "externalId": "deagle",
+      "name": "Deagle",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/thufv/Deagle",
+      "projectUrl": "https://github.com/thufv/Deagle"
+    },
+    {
+      "externalId": "divine",
+      "name": "DIVINE",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "ISC",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://divine.fi.muni.cz/"
+    },
+    {
+      "externalId": "dpr",
+      "name": "DPR-Trim",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/marijnheule/dpr-trim",
+      "projectUrl": "https://github.com/marijnheule/dpr-trim"
+    },
+    {
+      "externalId": "ebf",
+      "name": "EBF",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/fatimahkj/EBF",
+      "projectUrl": "https://github.com/fatimahkj/EBF"
+    },
+    {
+      "externalId": "emergentheta",
+      "name": "EmergenTheta",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta"
+    },
+    {
+      "externalId": "esbmc-incr",
+      "name": "ESBMC-incr",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "esbmc",
+      "inputLanguages": [
+        "C",
+        "C++",
+        "Solidity"
+      ],
+      "repositoryUrl": "https://github.com/esbmc/esbmc",
+      "projectUrl": "http://esbmc.org/"
+    },
+    {
+      "externalId": "esbmc-pathcov",
+      "name": "ESBMC-PathCov",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "esbmc",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/VishalKumarSwain/pathcovc",
+      "projectUrl": "https://gitlab.com/VishalKumarSwain/pathcovc"
+    },
+    {
+      "externalId": "fdse",
+      "name": "FDSE",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/zbchen/fdse-test-comp",
+      "projectUrl": "https://github.com/zbchen/fdse-test-comp"
+    },
+    {
+      "externalId": "fizzer",
+      "name": "Fizzer",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/fizzer",
+      "projectUrl": "https://github.com/staticafi/fizzer"
+    },
+    {
+      "externalId": "forester",
+      "name": "Forester",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ondrik/forester",
+      "projectUrl": "http://www.fit.vutbr.cz/research/groups/verifit/tools/forester/"
+    },
+    {
+      "externalId": "frama-c",
+      "name": "Frama-C/Eva",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0 AND LGPL-2.1",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://git.frama-c.com/pub/frama-c",
+      "projectUrl": "https://www.frama-c.com"
+    },
+    {
+      "externalId": "frama-c-sv",
+      "name": "Frama-C-SV",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0 AND LGPL-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv"
+    },
+    {
+      "externalId": "fshell-witness2test",
+      "name": "CProver-witness2test",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://www.cprover.org/cbmc/"
+    },
+    {
+      "externalId": "function-res",
+      "name": "ReFuncTion",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "CC-BY-4.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/naim-mr/refunction",
+      "projectUrl": "https://caterinaurban.github.io/project/function/"
+    },
+    {
+      "externalId": "fusebmc",
+      "name": "FuSeBMC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/FuSeBMC/",
+      "projectUrl": "https://github.com/FuSeBMC"
+    },
+    {
+      "externalId": "fusebmc-ia",
+      "name": "FuSeBMC-AI",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "fusebmc",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/FuSeBMC/",
+      "projectUrl": "https://github.com/FuSeBMC/"
+    },
+    {
+      "externalId": "gazer-theta",
+      "name": "Gazer-Theta",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/gazer",
+      "projectUrl": "https://github.com/ftsrg/gazer"
+    },
+    {
+      "externalId": "gdart",
+      "name": "GDart",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-GDART",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gdart-svcomp",
+      "projectUrl": "https://github.com/tudo-aqua/gdart-svcomp"
+    },
+    {
+      "externalId": "gdart-llvm",
+      "name": "GDart-LLVM",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-2.0-only",
+      "variantHint": "gdart",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gdart-llvm",
+      "projectUrl": "https://github.com/tudo-aqua/gdart-llvm"
+    },
+    {
+      "externalId": "goblint",
+      "name": "Goblint",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://goblint.in.tum.de/"
+    },
+    {
+      "externalId": "goblint-par",
+      "name": "Goblint-Par",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "goblint",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://goblint.in.tum.de/"
+    },
+    {
+      "externalId": "goblitch",
+      "name": "Goblitch",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://github.com/goblint/analyzer"
+    },
+    {
+      "externalId": "gratchk",
+      "name": "GRATchk",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/GRAT/",
+      "projectUrl": "https://web.archive.org/web/20250612084651/https://www21.in.tum.de/~lammich/grat/"
+    },
+    {
+      "externalId": "gratgen",
+      "name": "GRAT-Gen",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/GRAT/",
+      "projectUrl": "https://web.archive.org/web/20250612084651/https://www21.in.tum.de/~lammich/grat/"
+    },
+    {
+      "externalId": "graves",
+      "name": "Graves-CPA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/will-leeson/cpachecker",
+      "projectUrl": "https://github.com/will-leeson/cpachecker"
+    },
+    {
+      "externalId": "graves-par",
+      "name": "Graves-Par",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "graves",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/mgerrard/graves-par",
+      "projectUrl": "https://github.com/mgerrard/graves-par"
+    },
+    {
+      "externalId": "gwit",
+      "name": "GWIT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-GWIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gwit",
+      "projectUrl": "https://github.com/tudo-aqua/gwit"
+    },
+    {
+      "externalId": "hcad-bva",
+      "name": "hCaD-bva",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "hcad-pbva",
+      "name": "hCaD-pbva",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "hipsleek",
+      "name": "HIP/SLEEK",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hipsleek/hipsleek",
+      "projectUrl": "https://github.com/hipsleek/hipsleek"
+    },
+    {
+      "externalId": "hkis-bva",
+      "name": "hKis-bva",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "hkis-pbva",
+      "name": "hKis-pbva",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "hornix",
+      "name": "Hornix",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/d3sformal/hornix",
+      "projectUrl": "https://github.com/d3sformal/hornix"
+    },
+    {
+      "externalId": "hybridtiger",
+      "name": "HybridTiger",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/cpachecker"
+    },
+    {
+      "externalId": "iekke",
+      "name": "iekke",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/pac-lab00/Iekke",
+      "projectUrl": "https://github.com/pac-lab00/Iekke"
+    },
+    {
+      "externalId": "ikos-conc",
+      "name": "IKOS-ConC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "NASA-1.3",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/2393591260/ikos-conc",
+      "projectUrl": "https://github.com/2393591260/ikos-conc"
+    },
+    {
+      "externalId": "infer",
+      "name": "Infer",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/infer-sv",
+      "projectUrl": "https://fbinfer.com/"
+    },
+    {
+      "externalId": "isasat",
+      "name": "IsaSAT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/Weidenbach_Book/IsaSAT",
+      "projectUrl": "https://m-fleury.github.io/isasat/isasat-presentation/"
+    },
+    {
+      "externalId": "java-ranger",
+      "name": "Java-Ranger",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/vaibhavbsharma/java-ranger",
+      "projectUrl": "https://github.com/vaibhavbsharma/java-ranger"
+    },
+    {
+      "externalId": "jayhorn",
+      "name": "JayHorn",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/jayhorn/jayhorn",
+      "projectUrl": "https://github.com/jayhorn/jayhorn"
+    },
+    {
+      "externalId": "jbmc",
+      "name": "JBMC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-JBMC",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://github.com/diffblue/cbmc"
+    },
+    {
+      "externalId": "jcwit",
+      "name": "JCWIT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/Chriszai/JCWIT",
+      "projectUrl": "https://github.com/Chriszai/JCWIT"
+    },
+    {
+      "externalId": "jdart",
+      "name": "JDart",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/jdart",
+      "projectUrl": "https://github.com/tudo-aqua/jdart"
+    },
+    {
+      "externalId": "jlisa",
+      "name": "JLiSA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/lisa-analyzer/jlisa",
+      "projectUrl": "https://github.com/lisa-analyzer/jlisa"
+    },
+    {
+      "externalId": "key",
+      "name": "KeY",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/KeYProject/key",
+      "projectUrl": "https://www.key-project.org/"
+    },
+    {
+      "externalId": "kissat",
+      "name": "kissat",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/arminbiere/kissat",
+      "projectUrl": "https://fmv.jku.at/kissat/"
+    },
+    {
+      "externalId": "kissat-mab-binary",
+      "name": "Kissat_MAB_Binary",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "kissat",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "kissat-mab-dc",
+      "name": "Kissat_MAB-DC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "kissat",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "kissat-mab-esa",
+      "name": "Kissat_MAB_ESA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "kissat",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com"
+    },
+    {
+      "externalId": "klee",
+      "name": "KLEE",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "NCSA",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/klee/klee",
+      "projectUrl": "https://klee.github.io"
+    },
+    {
+      "externalId": "kleef",
+      "name": "KLEEF",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "NCSA",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/UnitTestBot/klee",
+      "projectUrl": "https://github.com/UnitTestBot/klee"
+    },
+    {
+      "externalId": "kmoxi",
+      "name": "kMoXI",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://github.com/kind2-mc/kind2",
+      "projectUrl": "https://kind.cs.uiowa.edu/kmoxi/"
+    },
+    {
+      "externalId": "korn",
+      "name": "Korn",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/gernst/korn",
+      "projectUrl": "https://github.com/gernst/korn"
+    },
+    {
+      "externalId": "lazycseq",
+      "name": "Lazy-CSeq",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/omainv/cseq",
+      "projectUrl": "https://github.com/omainv/cseq/releases"
+    },
+    {
+      "externalId": "legion",
+      "name": "Legion",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Alan32Liu/Legion/tree/TestComp2020-ASE2020v3",
+      "projectUrl": "https://github.com/Alan32Liu/Legion/tree/TestComp2020-ASE2020v3"
+    },
+    {
+      "externalId": "legion-symcc",
+      "name": "Legion/SymCC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "legion",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/gernst/legion-symcc",
+      "projectUrl": "https://github.com/gernst/legion-symcc"
+    },
+    {
+      "externalId": "lf-checker",
+      "name": "LF-checker",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Anthonysdu/lf-checker",
+      "projectUrl": "https://github.com/Anthonysdu/lf-checker"
+    },
+    {
+      "externalId": "liv",
+      "name": "LIV",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/liv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/liv"
+    },
+    {
+      "externalId": "locksmith",
+      "name": "Locksmith",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "http://www.cs.umd.edu/projects/PL/locksmith/download.html",
+      "projectUrl": "http://www.cs.umd.edu/projects/PL/locksmith/"
+    },
+    {
+      "externalId": "ltsmin",
+      "name": "LTSmin",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "B",
+        "DVE",
+        "ETF",
+        "Event-B",
+        "MCRL",
+        "MCRL2",
+        "PNML",
+        "Promela",
+        "TLA+",
+        "Z"
+      ],
+      "repositoryUrl": "https://github.com/utwente-fmt/ltsmin",
+      "projectUrl": "http://ltsmin.utwente.nl/"
+    },
+    {
+      "externalId": "map2check",
+      "name": "Map2Check",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-2.0-only",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hbgit/Map2Check",
+      "projectUrl": "https://github.com/hbgit/Map2Check"
+    },
+    {
+      "externalId": "metaval",
+      "name": "MetaVal",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/metaval",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/metaval"
+    },
+    {
+      "externalId": "metaval++",
+      "name": "MetaVal++",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/metavalpp",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/metavalpp"
+    },
+    {
+      "externalId": "mlb",
+      "name": "MLB",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/MLB-SE/Experiment",
+      "projectUrl": "https://github.com/MLB-SE/Experiment"
+    },
+    {
+      "externalId": "moirae",
+      "name": "Moirae",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/TDacik/moirae",
+      "projectUrl": "https://github.com/TDacik/moirae"
+    },
+    {
+      "externalId": "mopsa",
+      "name": "Mopsa",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C",
+        "Python"
+      ],
+      "repositoryUrl": "https://gitlab.com/mopsa/mopsa-analyzer",
+      "projectUrl": "https://mopsa.lip6.fr"
+    },
+    {
+      "externalId": "moxi-mc-flow",
+      "name": "moxi-mc-flow",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://github.com/ModelChecker/moxi-mc-flow",
+      "projectUrl": "https://www.aere.iastate.edu/modelchecker/"
+    },
+    {
+      "externalId": "moxichecker",
+      "name": "MoXIchecker",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/moxichecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/moxichecker"
+    },
+    {
+      "externalId": "muval",
+      "name": "MuVal",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hiroshi-unno/coar/",
+      "projectUrl": "https://github.com/hiroshi-unno/coar/"
+    },
+    {
+      "externalId": "nacpa",
+      "name": "Nacpa",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/nacpa",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/nacpa"
+    },
+    {
+      "externalId": "nitwit",
+      "name": "NITWIT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/moves-rwth/nitwit-validator/",
+      "projectUrl": "https://github.com/moves-rwth/nitwit-validator/"
+    },
+    {
+      "externalId": "ogchecker",
+      "name": "OGChecker",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/mujtke/ogchecker",
+      "projectUrl": "https://gitlab.com/mujtke/ogchecker"
+    },
+    {
+      "externalId": "owic",
+      "name": "Owi",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "AGPL-3.0-only",
+      "inputLanguages": [
+        "C",
+        "Wasm"
+      ],
+      "repositoryUrl": "https://github.com/OCamlPro/owi",
+      "projectUrl": "https://ocamlpro.github.io/owi"
+    },
+    {
+      "externalId": "pesco",
+      "name": "PeSCo-CPA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/cedricrupb/pesco",
+      "projectUrl": "https://github.com/cedricrupb/pesco"
+    },
+    {
+      "externalId": "pichecker",
+      "name": "PIChecker",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Lapulatos/pichecker",
+      "projectUrl": "https://gitlab.com/Lapulatos/pichecker"
+    },
+    {
+      "externalId": "pinaka",
+      "name": "Pinaka",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sbjoshi/Pinaka",
+      "projectUrl": "https://github.com/sbjoshi/Pinaka"
+    },
+    {
+      "externalId": "pono",
+      "name": "Pono",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Btor2",
+        "MoXI",
+        "SMV",
+        "VMT-LIB"
+      ],
+      "repositoryUrl": "https://github.com/stanford-centaur/pono",
+      "projectUrl": "https://github.com/stanford-centaur/pono"
+    },
+    {
+      "externalId": "predatorhp",
+      "name": "PredatorHP",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/versokova/predatorhp",
+      "projectUrl": "https://www.fit.vutbr.cz/research/groups/verifit/tools/predatorhp/"
+    },
+    {
+      "externalId": "proton",
+      "name": "PROTON",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/kumarmadhukar/term",
+      "projectUrl": "https://github.com/kumarmadhukar/term"
+    },
+    {
+      "externalId": "prtest",
+      "name": "PRTest",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/prtest",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/prtest"
+    },
+    {
+      "externalId": "pylisa",
+      "name": "PyLiSA",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/lisa-analyzer/pylisa",
+      "projectUrl": "https://github.com/lisa-analyzer/pylisa"
+    },
+    {
+      "externalId": "pysvlib-chc",
+      "name": "PySvLib-CHC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/"
+    },
+    {
+      "externalId": "pysvlib-linter",
+      "name": "PySvLib-Linter",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/"
+    },
+    {
+      "externalId": "pysvlib-validator",
+      "name": "PySvLib-Validator",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/"
+    },
+    {
+      "externalId": "racerf",
+      "name": "RacerF",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/TDacik/Deadlock_Racer",
+      "projectUrl": "https://github.com/TDacik/Deadlock_Racer"
+    },
+    {
+      "externalId": "re3ver",
+      "name": "Re3ver",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.fi.muni.cz/xstepkov/reverser",
+      "projectUrl": "https://gitlab.fi.muni.cz/xstepkov/reverser"
+    },
+    {
+      "externalId": "relay-sv",
+      "name": "RELAY-SV",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/vesalvojdani/relay-sv",
+      "projectUrl": "https://cseweb.ucsd.edu/~jvoung/race"
+    },
+    {
+      "externalId": "rizzer",
+      "name": "Rizzer",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/sbt-fizzer/tree/rizzer",
+      "projectUrl": "https://github.com/staticafi/sbt-fizzer/tree/rizzer"
+    },
+    {
+      "externalId": "saf",
+      "name": "SAF",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Static-Analyzer-Factory/static-analyzer-factory",
+      "projectUrl": "https://github.com/Static-Analyzer-Factory/static-analyzer-factory"
+    },
+    {
+      "externalId": "seal",
+      "name": "SEAL",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/pepega007xd/seal",
+      "projectUrl": "https://github.com/pepega007xd/seal"
+    },
+    {
+      "externalId": "sikraken",
+      "name": "Sikraken",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-only",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/echancrure/Sikraken",
+      "projectUrl": "https://github.com/echancrure/Sikraken"
+    },
+    {
+      "externalId": "smack",
+      "name": "SMACK",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://github.com/smackers/smack",
+      "projectUrl": "https://smackers.github.io/"
+    },
+    {
+      "externalId": "spf",
+      "name": "SPF",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/SymbolicPathFinder/jpf-symbc",
+      "projectUrl": "https://github.com/SymbolicPathFinder/jpf-symbc"
+    },
+    {
+      "externalId": "sv-sanitizers",
+      "name": "SV-sanitizers",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sim642/sv-sanitizers",
+      "projectUrl": "https://github.com/sim642/sv-sanitizers"
+    },
+    {
+      "externalId": "svf-svc",
+      "name": "SVF-SVC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "AGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Lasagnenator/svf-svc-comp/",
+      "projectUrl": "https://github.com/Lasagnenator/svf-svc-comp/"
+    },
+    {
+      "externalId": "svlibchecker",
+      "name": "SvLibChecker",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/svlibchecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/svlibchecker"
+    },
+    {
+      "externalId": "swat",
+      "name": "SWAT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-2-Clause",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/SWAT-project/SWAT",
+      "projectUrl": "https://www.its.uni-luebeck.de/en/research/tools/swat/"
+    },
+    {
+      "externalId": "symbiotic",
+      "name": "Symbiotic",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/symbiotic",
+      "projectUrl": "https://github.com/staticafi/symbiotic"
+    },
+    {
+      "externalId": "symbiotic-witch",
+      "name": "Symbiotic-Witch",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "variantHint": "symbiotic",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ayazip/witch-klee",
+      "projectUrl": "https://github.com/ayazip/witch-klee"
+    },
+    {
+      "externalId": "symbolictheta",
+      "name": "SymbolicTheta",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta"
+    },
+    {
+      "externalId": "testcoca",
+      "name": "TestCoCa",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/TestCoCa",
+      "projectUrl": "https://github.com/staticafi/TestCoCa"
+    },
+    {
+      "externalId": "testcov",
+      "name": "TestCov",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/test-suite-validator",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/test-suite-validator"
+    },
+    {
+      "externalId": "tharkun",
+      "name": "Tharkun",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "EUPL-1.2",
+      "inputLanguages": [
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/ardier/tharkun",
+      "projectUrl": "https://github.com/ardier/tharkun"
+    },
+    {
+      "externalId": "theta",
+      "name": "Theta",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta"
+    },
+    {
+      "externalId": "thorn",
+      "name": "Thorn",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta"
+    },
+    {
+      "externalId": "tracerx",
+      "name": "TracerX",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tracer-x/TracerX",
+      "projectUrl": "https://tracer-x.github.io/"
+    },
+    {
+      "externalId": "tracerx-wp",
+      "name": "TracerX-WP",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "variantHint": "tracerx",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tracer-x/TracerX",
+      "projectUrl": "https://tracer-x.github.io/"
+    },
+    {
+      "externalId": "uautomizer",
+      "name": "UAutomizer",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org"
+    },
+    {
+      "externalId": "ugemcutter",
+      "name": "UGemCutter",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org"
+    },
+    {
+      "externalId": "ukojak",
+      "name": "UKojak",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org"
+    },
+    {
+      "externalId": "uparalizer",
+      "name": "UParalizer",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate.informatik.uni-freiburg.de"
+    },
+    {
+      "externalId": "ureferee",
+      "name": "UReferee",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org"
+    },
+    {
+      "externalId": "utaipan",
+      "name": "UTaipan",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org"
+    },
+    {
+      "externalId": "utestgen",
+      "name": "UTestGen",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate.informatik.uni-freiburg.de"
+    },
+    {
+      "externalId": "vercors",
+      "name": "VerCors",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MPL-2.0",
+      "inputLanguages": [
+        "C",
+        "CUDA",
+        "Java",
+        "LLVM-IR",
+        "OpenCL",
+        "SYCL"
+      ],
+      "repositoryUrl": "https://github.com/utwente-fmt/vercors",
+      "projectUrl": "https://vercors.ewi.utwente.nl/"
+    },
+    {
+      "externalId": "veriabs",
+      "name": "VeriAbs",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-TCS-VeriAbs",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/sv-comp/archives-2023/-/raw/svcomp23/2023/veriabs.zip",
+      "projectUrl": "https://www.tcs.com"
+    },
+    {
+      "externalId": "veriabsl",
+      "name": "VeriAbsL",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-TCS-VeriAbsL",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/sv-comp/archives-2023/-/raw/svcomp23/2023/veriabsl.zip",
+      "projectUrl": "https://www.tcs.com"
+    },
+    {
+      "externalId": "verifuzz",
+      "name": "VeriFuzz",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "LicenseRef-TCS-VeriFuzz",
+      "inputLanguages": [
+        "C"
+      ],
+      "projectUrl": "https://www.tcs.com"
+    },
+    {
+      "externalId": "verioover",
+      "name": "VeriOover",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/PaperSheeper/VeriOover-SV",
+      "projectUrl": "https://github.com/PaperSheeper/VeriOover-SV"
+    },
+    {
+      "externalId": "veripb",
+      "name": "VeriPB",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "Pseudo-Boolean"
+      ],
+      "repositoryUrl": "https://gitlab.com/MIAOresearch/software/veripb",
+      "projectUrl": "https://www.bartbogaerts.eu/talks/veripb-tutorial-series/"
+    },
+    {
+      "externalId": "veripick",
+      "name": "VeriPick",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/veripick",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/veripick"
+    },
+    {
+      "externalId": "viap",
+      "name": "VIAP",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/VerifierIntegerAssignment/VIAP-SVCOMP2018",
+      "projectUrl": "https://verifierintegerassignment.github.io/"
+    },
+    {
+      "externalId": "vvt",
+      "name": "VVT",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://github.com/hgoes/vvt",
+      "projectUrl": "https://github.com/hgoes/vvt"
+    },
+    {
+      "externalId": "wasp-c",
+      "name": "WASP-C",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/wasp-platform/wasp",
+      "projectUrl": "https://github.com/wasp-platform/wasp"
+    },
+    {
+      "externalId": "wit4java",
+      "name": "Wit4Java",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/Anthonysdu/wit4java",
+      "projectUrl": "https://github.com/Anthonysdu/wit4java"
+    },
+    {
+      "externalId": "witch",
+      "name": "Witch",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ayazip/witch",
+      "projectUrl": "https://github.com/ayazip/witch"
+    },
+    {
+      "externalId": "witness2test-match",
+      "name": "witness2test-match",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/lembergerth/witness2test-match",
+      "projectUrl": "https://github.com/lembergerth/witness2test-match"
+    },
+    {
+      "externalId": "witnesslint",
+      "name": "WitnessLint",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "Java",
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/sosy-lab/sv-witnesses",
+      "projectUrl": "https://github.com/sosy-lab/sv-witnesses"
+    },
+    {
+      "externalId": "witnessmap",
+      "name": "WitnessMap",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/witnessmap",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/witnessmap"
+    },
+    {
+      "externalId": "yogar-cbmc",
+      "name": "Yogar-CBMC",
+      "suggestedPool": "newcomers",
+      "spdxLicense": "MIT AND BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/yinliangze/yogar-cbmc",
+      "projectUrl": "https://github.com/yinliangze/yogar-cbmc"
+    }
+  ],
+  "excluded": [],
+  "needsHumanReview": [],
+  "hygieneWarnings": []
+}

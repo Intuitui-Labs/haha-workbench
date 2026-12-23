@@ -1,0 +1,195 @@
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import {
+  computeFieldDiffs,
+  normalizeRepoUrl,
+} from '../scripts/pipeline/contract.mjs';
+import {
+  checkReceiptHygiene,
+  checkSourcePullLag,
+  validateReceiptWithCue,
+} from '../scripts/pipeline/check-hygiene.mjs';
+import { runPipeline } from '../scripts/pipeline/run.mjs';
+import { reconcileFmToolsDir } from '../scripts/reconcile-fm-tools.mjs';
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..');
+const FIXTURE_DIR = path.join(REPO_ROOT, 'tests', 'fixtures', 'fm-tools-sample');
+const ARENA_JSON = path.join(REPO_ROOT, 'src', 'web', 'generated', 'verificationTools.json');
+
+describe('Source -> Arena deterministic pipeline & 3-level epistemic hygiene', () => {
+  it('reconciles the offline FM-Tools sample into exact triage buckets with SHA-256 and unmappedKeys', async () => {
+    const first = await runPipeline({
+      source: 'fm-tools',
+      dir: FIXTURE_DIR,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+    const second = await runPipeline({
+      source: 'fm-tools',
+      dir: FIXTURE_DIR,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+
+    const receipt = first.receipt;
+    expect(receipt.sourceId).toBe('fm-tools');
+    expect(receipt.isFixture).toBe(true);
+    expect(receipt.snapshotRef).toBe('fixture:fm-tools-sample');
+    expect(receipt.snapshotSha256).toMatch(/^[a-f0-9]{64}$/);
+    expect(receipt.snapshotSha256).toBe(second.receipt.snapshotSha256);
+    expect(receipt.totalScanned).toBe(5);
+    expect(receipt.unmappedKeys).toEqual(['custom_experimental_flag']);
+    expect(receipt.unmappedKeyCount).toBe(1);
+
+    expect(receipt.mapped.map((m: { externalId: string }) => m.externalId)).toEqual(['cbmc', 'cpachecker']);
+    expect(receipt.mapped.every((m: { matchMethod: string }) => m.matchMethod === 'external_ref_id')).toBe(true);
+
+    expect(receipt.candidateNew.map((c: { externalId: string }) => c.externalId)).toEqual(['2ls', 'esbmc-incr']);
+    expect(receipt.candidateNew.every((c: { suggestedPool: string }) => c.suggestedPool === 'newcomers')).toBe(true);
+    const esbmcIncr = receipt.candidateNew.find((c: { externalId: string }) => c.externalId === 'esbmc-incr');
+    expect(esbmcIncr?.variantHint).toBe('esbmc');
+
+    expect(receipt.needsHumanReview.length).toBe(1);
+    expect(receipt.needsHumanReview[0]?.externalId).toBe('dup-repo-tool');
+    expect(receipt.needsHumanReview[0]?.candidates).toEqual(['tool:antt', 'tool:rattle']);
+
+    // Direct CUE closed-schema check on generated receipt
+    const cueCheck = validateReceiptWithCue(receipt);
+    expect(cueCheck.ok, cueCheck.error).toBe(true);
+  });
+
+  it('keeps legacy reconcile-fm-tools.mjs wrapper backwards-compatible', () => {
+    const arenaData = JSON.parse(fs.readFileSync(ARENA_JSON, 'utf8'));
+    const legacy = reconcileFmToolsDir(FIXTURE_DIR, arenaData);
+    expect(legacy.catalog).toBe('fm-tools');
+    expect(legacy.totalScanned).toBe(5);
+    expect(legacy.mappedCount).toBe(2);
+    expect(legacy.unmappedCount).toBe(2);
+    expect(legacy.needsHumanReviewCount).toBe(1);
+    expect(legacy.mapped.map((m: { externalId: string }) => m.externalId)).toEqual(['cbmc', 'cpachecker']);
+  });
+
+  it('canonicalizes repository URLs deterministically', () => {
+    expect(normalizeRepoUrl('http://www.GitHub.com/Org/Repo.git/')).toBe('https://github.com/org/repo');
+    expect(normalizeRepoUrl('git+https://github.com/ORG/REPO.git')).toBe('https://github.com/org/repo');
+    expect(normalizeRepoUrl('https://github.com/org/repo?tab=readme#top')).toBe('https://github.com/org/repo');
+    expect(normalizeRepoUrl('not-a-url')).toBeUndefined();
+  });
+
+  it('blocks upstream proposals on LOCAL_ONLY_FIELDS while proposing UPSTREAM_OWNED_FIELDS', () => {
+    const diffs = computeFieldDiffs(
+      {
+        name: 'CBMC',
+        spdxLicense: 'BSD-4-Clause',
+        nonClaims: 'Curated local non-claim',
+        repoAdoption: 'none',
+      },
+      {
+        name: 'CBMC',
+        spdxLicense: 'MIT',
+        nonClaims: 'Upstream overwrite attempt',
+        repoAdoption: 'core_dep',
+      }
+    );
+
+    const byField = new Map(diffs.map((d: { field: string; ownership: string; action: string }) => [d.field, d]));
+    expect(byField.get('spdxLicense')).toMatchObject({ ownership: 'upstream_owned', action: 'propose_update' });
+    expect(byField.get('nonClaims')).toMatchObject({ ownership: 'local_only', action: 'conflict_keep_local' });
+    expect(byField.get('repoAdoption')).toMatchObject({ ownership: 'local_only', action: 'conflict_keep_local' });
+  });
+
+  it('negative hygiene proof: rejects forged suggestedPool="core" via both JS guard and CUE', async () => {
+    const { receipt } = await runPipeline({
+      source: 'fm-tools',
+      dir: FIXTURE_DIR,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+
+    const forged = structuredClone(receipt);
+    expect(forged.candidateNew[0]).toBeDefined();
+    forged.candidateNew[0]!.suggestedPool = 'core';
+
+    const check = checkReceiptHygiene(forged, { validateCue: true });
+    expect(check.ok).toBe(false);
+    expect(check.errors.some((e: { kind: string }) => e.kind === 'auto_core_promotion_attempt')).toBe(true);
+    expect(check.errors.some((e: { kind: string }) => e.kind === 'cue_schema_violation')).toBe(true);
+  });
+
+  it('negative hygiene proof: rejects forged upstream_owned/propose_update on local_only field "nonClaims"', async () => {
+    const { receipt } = await runPipeline({
+      source: 'fm-tools',
+      dir: FIXTURE_DIR,
+      isFixture: true,
+      lastPulledAt: '2026-12-23',
+    });
+
+    const forged = structuredClone(receipt);
+    expect(forged.mapped[0]).toBeDefined();
+    forged.mapped[0]!.diffs.push({
+      field: 'nonClaims',
+      localValue: 'keep me',
+      upstreamValue: 'clobber me',
+      ownership: 'upstream_owned',
+      action: 'propose_update',
+    });
+
+    const jsCheck = checkReceiptHygiene(forged, { validateCue: false });
+    expect(jsCheck.ok).toBe(false);
+    expect(jsCheck.errors.some((e: { kind: string }) => e.kind === 'local_only_overwrite_attempt')).toBe(true);
+
+    // Also verify CUE rejects local_only + propose_update directly
+    const cueForged = structuredClone(receipt);
+    expect(cueForged.mapped[0]).toBeDefined();
+    cueForged.mapped[0]!.diffs.push({
+      field: 'nonClaims',
+      localValue: 'keep me',
+      upstreamValue: 'clobber me',
+      ownership: 'local_only',
+      action: 'propose_update',
+    });
+    expect(validateReceiptWithCue(cueForged).ok).toBe(false);
+  });
+
+  it('detects source pull-lag staleness when sourceModifiedAt > lastPulledAt', () => {
+    const res = checkSourcePullLag([
+      { id: 'w3c', sourceModifiedAt: '2026-12-20', lastPulledAt: '2026-12-01' },
+      { id: 're3data', snapshotRef: 'abc123', sourceModifiedAt: '2023-06-08' },
+      { id: 'fm-tools', reconcilerScript: 'scripts/reconcile-fm-tools.mjs' },
+    ]);
+
+    expect(res.errors.some((e: { sourceId: string; kind: string }) => e.sourceId === 'w3c' && e.kind === 'pull_lag')).toBe(true);
+    expect(res.warnings.some((w: { sourceId: string; kind: string }) => w.sourceId === 're3data' && w.kind === 'unpulled_snapshot_ref')).toBe(true);
+    expect(res.warnings.some((w: { sourceId: string; kind: string }) => w.sourceId === 'fm-tools' && w.kind === 'unpulled_reconciler_source')).toBe(true);
+  });
+
+  it('runs check-hygiene.mjs CLI cleanly against ontology/sources/sources.cue and a generated fixture receipt', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'haha-pipeline-test-'));
+    try {
+      const { receiptPath } = await runPipeline({
+        source: 'fm-tools',
+        dir: FIXTURE_DIR,
+        isFixture: true,
+        outDir: tmpDir,
+        lastPulledAt: '2026-12-23',
+      });
+      expect(receiptPath).toBeTruthy();
+
+      const out = execFileSync(
+        process.execPath,
+        [path.join(REPO_ROOT, 'scripts', 'pipeline', 'check-hygiene.mjs'), '--receipt', String(receiptPath)],
+        { cwd: REPO_ROOT, encoding: 'utf8' }
+      );
+      const report = JSON.parse(out) as { ok: boolean; errorCount: number; receiptsChecked: number; sourcesChecked: number };
+      expect(report.ok).toBe(true);
+      expect(report.errorCount).toBe(0);
+      expect(report.receiptsChecked).toBe(1);
+      expect(report.sourcesChecked).toBe(26);
+    } finally {
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+});

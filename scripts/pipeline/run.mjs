@@ -1,0 +1,192 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fetchFmToolsSnapshot, isFmToolsYamlFile, loadFmToolsDir } from './adapters/fm-tools.mjs';
+import { checkReceiptHygiene } from './check-hygiene.mjs';
+import { hashDirectorySha256, reconcileRecords } from './contract.mjs';
+
+const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
+const DEFAULT_ARENA_JSON = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
+
+function todayUtcIso() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function getFlag(args, name) {
+  const idx = args.indexOf(name);
+  return idx === -1 ? undefined : args[idx + 1];
+}
+
+function detectIsFixture(dirPath, explicitFlag) {
+  if (typeof explicitFlag === 'boolean') return explicitFlag;
+  const normalized = path.resolve(dirPath).split(path.sep).join('/');
+  return normalized.includes('/tests/fixtures/');
+}
+
+/**
+ * Runs the deterministic 5-stage Source -> Arena pipeline.
+ * Never mutates curated ontology/arenas/*.cue files and never auto-promotes to core.
+ *
+ * @param {object} options
+ * @param {string} options.source
+ * @param {string} [options.dir]
+ * @param {boolean} [options.fetch]
+ * @param {string} [options.ref]
+ * @param {string} [options.outDir]
+ * @param {boolean} [options.isFixture]
+ * @param {string} [options.arenaPath]
+ * @param {string} [options.lastPulledAt]
+ * @param {string} [options.snapshotRef]
+ * @param {string} [options.sourceModifiedAt]
+ * @param {boolean} [options.validateCue]
+ */
+export async function runPipeline({
+  source,
+  dir,
+  fetch = false,
+  ref = 'main',
+  outDir,
+  isFixture,
+  arenaPath = DEFAULT_ARENA_JSON,
+  lastPulledAt = todayUtcIso(),
+  snapshotRef,
+  sourceModifiedAt,
+  validateCue = true,
+}) {
+  if (source !== 'fm-tools') {
+    throw new Error(`Unsupported pipeline source "${source}". Currently implemented: fm-tools.`);
+  }
+
+  let dataDir;
+  let resolvedSnapshotRef = snapshotRef;
+  let resolvedSourceModifiedAt = sourceModifiedAt;
+  let resolvedIsFixture = false;
+
+  if (fetch) {
+    const destDir = path.join(REPO_ROOT, '.tmp', 'source-snapshots', source);
+    const fetched = await fetchFmToolsSnapshot(destDir, ref);
+    dataDir = fetched.dataDir;
+    resolvedSnapshotRef = fetched.snapshotRef;
+    resolvedSourceModifiedAt = fetched.sourceModifiedAt;
+    resolvedIsFixture = false;
+  } else {
+    if (!dir) {
+      throw new Error('Either --dir <path> or --fetch must be provided.');
+    }
+    dataDir = path.resolve(dir);
+    if (!fs.existsSync(dataDir) || !fs.statSync(dataDir).isDirectory()) {
+      throw new Error(`Snapshot directory not found: ${dataDir}`);
+    }
+    resolvedIsFixture = detectIsFixture(dataDir, isFixture);
+    resolvedSnapshotRef = resolvedSnapshotRef ?? (resolvedIsFixture ? `fixture:${path.basename(dataDir)}` : `local:${path.basename(dataDir)}`);
+  }
+
+  const arenaData = JSON.parse(fs.readFileSync(path.resolve(arenaPath), 'utf8'));
+  const snapshotSha256 = hashDirectorySha256(dataDir, isFmToolsYamlFile);
+  const { records, totalScanned, unmappedKeys } = loadFmToolsDir(dataDir);
+  const reconciled = reconcileRecords(records, arenaData, source);
+
+  const receipt = {
+    schemaVersion: '0.1.0',
+    sourceId: source,
+    arenaId: arenaData.d1Id ?? 'verification-tools',
+    snapshotRef: resolvedSnapshotRef,
+    snapshotSha256,
+    ...(resolvedSourceModifiedAt ? { sourceModifiedAt: resolvedSourceModifiedAt } : {}),
+    lastPulledAt,
+    isFixture: resolvedIsFixture,
+    totalScanned,
+    unmappedKeyCount: unmappedKeys.length,
+    unmappedKeys,
+    counts: reconciled.counts,
+    mapped: reconciled.mapped,
+    candidateNew: reconciled.candidateNew,
+    excluded: reconciled.excluded,
+    needsHumanReview: reconciled.needsHumanReview,
+    hygieneWarnings: [],
+  };
+
+  const hygiene = checkReceiptHygiene(receipt, { validateCue });
+  receipt.hygieneWarnings = hygiene.warnings.map((w) => w.message);
+  if (!hygiene.ok) {
+    const details = hygiene.errors.map((e) => `- [${e.kind}] ${e.message}`).join('\n');
+    throw new Error(`Pipeline receipt failed epistemic hygiene checks:\n${details}`);
+  }
+
+  let receiptPath = null;
+  let normalizedPath = null;
+  if (outDir) {
+    const targetDir = path.resolve(outDir);
+    fs.mkdirSync(targetDir, { recursive: true });
+    receiptPath = path.join(targetDir, `${source}.receipt.json`);
+    fs.writeFileSync(receiptPath, `${JSON.stringify(receipt, null, 2)}\n`, 'utf8');
+
+    if (!resolvedIsFixture) {
+      normalizedPath = path.join(targetDir, `${source}.normalized.json`);
+      const normalizedPayload = {
+        schemaVersion: '0.1.0',
+        sourceId: source,
+        snapshotRef: resolvedSnapshotRef,
+        snapshotSha256,
+        ...(resolvedSourceModifiedAt ? { sourceModifiedAt: resolvedSourceModifiedAt } : {}),
+        lastPulledAt,
+        totalScanned,
+        unmappedKeys,
+        records,
+      };
+      fs.writeFileSync(normalizedPath, `${JSON.stringify(normalizedPayload, null, 2)}\n`, 'utf8');
+    }
+  }
+
+  return {
+    receipt,
+    normalizedRecords: records,
+    receiptPath,
+    normalizedPath,
+  };
+}
+
+if (process.argv[1]) {
+  const { pathToFileURL } = await import('node:url');
+  if (import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+    const args = process.argv.slice(2);
+    const source = getFlag(args, '--source');
+    const dir = getFlag(args, '--dir');
+    const fetch = args.includes('--fetch');
+    const ref = getFlag(args, '--ref') ?? 'main';
+    const outDir = getFlag(args, '--out');
+    const arenaPath = getFlag(args, '--arena-json') ?? DEFAULT_ARENA_JSON;
+    const isFixture = args.includes('--is-fixture') ? true : undefined;
+
+    if (!source) {
+      console.error(
+        'Usage: node ./scripts/pipeline/run.mjs --source fm-tools (--dir <path> | --fetch [--ref <sha>]) [--out <dir>] [--is-fixture]'
+      );
+      process.exit(1);
+    }
+
+    const result = await runPipeline({ source, dir, fetch, ref, outDir, arenaPath, isFixture });
+    const r = result.receipt;
+    console.log(
+      JSON.stringify(
+        {
+          sourceId: r.sourceId,
+          arenaId: r.arenaId,
+          snapshotRef: r.snapshotRef,
+          snapshotSha256: r.snapshotSha256,
+          ...(r.sourceModifiedAt ? { sourceModifiedAt: r.sourceModifiedAt } : {}),
+          lastPulledAt: r.lastPulledAt,
+          isFixture: r.isFixture,
+          totalScanned: r.totalScanned,
+          unmappedKeyCount: r.unmappedKeyCount,
+          unmappedKeys: r.unmappedKeys,
+          counts: r.counts,
+          hygieneWarnings: r.hygieneWarnings,
+          ...(result.receiptPath ? { receiptPath: path.relative(REPO_ROOT, result.receiptPath) } : {}),
+          ...(result.normalizedPath ? { normalizedPath: path.relative(REPO_ROOT, result.normalizedPath) } : {}),
+        },
+        null,
+        2
+      )
+    );
+  }
+}

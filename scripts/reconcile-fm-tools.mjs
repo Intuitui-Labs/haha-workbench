@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { parse as parseYaml } from 'yaml';
+import { loadFmToolsDir } from './pipeline/adapters/fm-tools.mjs';
+import { reconcileRecords } from './pipeline/contract.mjs';
 
 const REPO_ROOT = path.resolve(import.meta.dirname, '..');
 const DEFAULT_ARENA_JSON = path.join(REPO_ROOT, 'src/web/generated/verificationTools.json');
@@ -10,57 +11,33 @@ function getFlag(args, name) {
   return idx === -1 ? undefined : args[idx + 1];
 }
 
+/**
+ * Thin backwards-compatible wrapper delegating to scripts/pipeline/adapters/fm-tools.mjs
+ * and scripts/pipeline/contract.mjs.
+ */
 export function reconcileFmToolsDir(fmToolsDir, arenaData) {
-  const files = fs
-    .readdirSync(fmToolsDir)
-    .filter((f) => f.endsWith('.yml') || f.endsWith('.yaml'))
-    .sort();
-
-  const mapped = [];
-  const excluded = [];
-  const unmappedToImport = [];
-
-  const refsByExternalId = new Map();
-  for (const tool of Object.values(arenaData.tools)) {
-    for (const ref of tool.externalRefs ?? []) {
-      if (ref.catalog === 'fm-tools') {
-        refsByExternalId.set(ref.externalId.toLowerCase(), { toolId: tool.id, status: ref.status, reason: ref.reason });
-      }
-    }
-  }
-
-  for (const file of files) {
-    const raw = fs.readFileSync(path.join(fmToolsDir, file), 'utf8');
-    const doc = parseYaml(raw);
-    const id = String(doc?.id ?? path.basename(file, path.extname(file))).trim();
-    const key = id.toLowerCase();
-    const match = refsByExternalId.get(key);
-
-    if (match?.status === 'mapped' || match?.status === 'imported') {
-      mapped.push({ externalId: id, localId: match.toolId, status: match.status });
-    } else if (match?.status === 'excluded') {
-      excluded.push({ externalId: id, localId: match.toolId, reason: match.reason ?? 'unspecified' });
-    } else {
-      unmappedToImport.push({
-        externalId: id,
-        name: doc?.name ?? id,
-        spdxLicense: doc?.spdx_license_identifier ?? 'NOASSERTION',
-        inputLanguages: doc?.input_languages ?? [],
-      });
-    }
-  }
+  const { records, totalScanned } = loadFmToolsDir(fmToolsDir);
+  const res = reconcileRecords(records, arenaData, 'fm-tools');
 
   return {
     catalog: 'fm-tools',
     snapshotDir: fmToolsDir,
-    totalScanned: files.length,
-    mappedCount: mapped.length,
-    excludedCount: excluded.length,
-    unmappedCount: unmappedToImport.length,
-    coverageRatio: files.length === 0 ? 1 : Number(((mapped.length + excluded.length) / files.length).toFixed(4)),
-    mapped,
-    excluded,
-    unmappedToImport,
+    totalScanned,
+    mappedCount: res.counts.mapped,
+    excludedCount: res.counts.excluded,
+    unmappedCount: res.counts.candidateNew,
+    needsHumanReviewCount: res.counts.needsHumanReview,
+    coverageRatio: totalScanned === 0 ? 1 : Number(((res.counts.mapped + res.counts.excluded) / totalScanned).toFixed(4)),
+    mapped: res.mapped.map((m) => ({ externalId: m.externalId, localId: m.localId, status: 'mapped', matchMethod: m.matchMethod })),
+    excluded: res.excluded,
+    unmappedToImport: res.candidateNew.map((c) => ({
+      externalId: c.externalId,
+      name: c.name,
+      spdxLicense: c.spdxLicense,
+      inputLanguages: c.inputLanguages,
+      ...(c.variantHint ? { variantHint: c.variantHint } : {}),
+    })),
+    needsHumanReview: res.needsHumanReview,
   };
 }
 

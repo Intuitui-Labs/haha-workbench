@@ -1,0 +1,6 @@
+id: dup-repo-tool
+name: Duplicate Repo Tool
+spdx_license_identifier: Apache-2.0
+repository_url: https://github.com/anthropics/rattle
+input_languages:
+  - Rust

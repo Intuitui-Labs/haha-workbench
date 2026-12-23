@@ -1,0 +1,2997 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "fm-tools",
+  "snapshotRef": "515b06d46c49b0582915c49c7981111ee1163531",
+  "snapshotSha256": "f398d4f2bfc7d8725a0a12ab86726f4f40b1411b9aa65bf8a1936c1fea8fea09",
+  "sourceModifiedAt": "2026-12-05",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 173,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "2ls",
+      "name": "2LS",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/2ls",
+      "projectUrl": "https://github.com/diffblue/2ls",
+      "latestVersion": "svcomp25",
+      "doi": "10.5281/zenodo.10184626",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "adaptivesv",
+      "name": "AdaptiveSV",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/alexbf/adaptivesv",
+      "projectUrl": "https://gitlab.com/alexbf/adaptivesv",
+      "latestVersion": "0.3",
+      "doi": "10.5281/zenodo.23755806",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "afltc",
+      "name": "AFL-to-Test-Case",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/test-to-witness",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/test-to-witness",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.24657197",
+      "competitionParticipations": [
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "aise",
+      "name": "aise",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/zbchen/aise-verifier",
+      "projectUrl": "https://github.com/zbchen/aise-verifier",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17876286",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "amsat",
+      "name": "AMSAT",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19854302",
+      "competitionParticipations": [
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "amsat-rgc",
+      "name": "AMSAT_RGC",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19855089",
+      "competitionParticipations": [
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ],
+      "variantHint": "amsat"
+    },
+    {
+      "externalId": "aprove",
+      "name": "AProVE (KoAT+LoAT)",
+      "spdxLicense": "LicenseRef-AProVE",
+      "inputLanguages": [
+        "C"
+      ],
+      "projectUrl": "https://aprove.informatik.rwth-aachen.de/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.23321505",
+      "competitionParticipations": [
+        "SV-COMP 2022",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "blast",
+      "name": "BLAST",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://forge.ispras.ru/projects/blast/repository",
+      "projectUrl": "http://forge.ispras.ru/projects/blast",
+      "latestVersion": "svcomp17-zip",
+      "doi": "10.5281/zenodo.14535214",
+      "competitionParticipations": [
+        "SV-COMP 2017"
+      ]
+    },
+    {
+      "externalId": "breakid-kissat",
+      "name": "BreakID-Kissat",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://bitbucket.org/krr/breakid",
+      "projectUrl": "https://bitbucket.org/krr/breakid",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19855169",
+      "competitionParticipations": [
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024"
+      ]
+    },
+    {
+      "externalId": "brick",
+      "name": "BRICK",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/brick-tool-dev/BRICK-2.0",
+      "projectUrl": "https://github.com/brick-tool-dev/BRICK-2.0",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17630615",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "bubaak",
+      "name": "Bubaak",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://gitlab.com/mchalupa/bubaak",
+      "projectUrl": "https://gitlab.com/mchalupa/bubaak",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24148056",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "bubaak-split",
+      "name": "Bubaak-SpLit",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/mchalupa/bubaak",
+      "projectUrl": "https://gitlab.com/mchalupa/bubaak",
+      "latestVersion": "svcomp25",
+      "doi": "10.5281/zenodo.14205712",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "bubaak"
+    },
+    {
+      "externalId": "c2btor",
+      "name": "C2Btor",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/westtide/c2btor",
+      "projectUrl": "https://github.com/westtide/c2btor",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24309220",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "cadical",
+      "name": "CaDiCaL",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/arminbiere/cadical",
+      "projectUrl": "https://fmv.jku.at/cadical/",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881352",
+      "competitionParticipations": [
+        "SAT Competition 2017",
+        "SAT Competition 2018",
+        "SAT Competition 2020",
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "cadical-esa",
+      "name": "Cadical_ESA",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881412",
+      "competitionParticipations": [
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ],
+      "variantHint": "cadical"
+    },
+    {
+      "externalId": "cadp",
+      "name": "CADP",
+      "spdxLicense": "LicenseRef-INRIA-CADP",
+      "inputLanguages": [],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "http://cadp.inria.fr"
+    },
+    {
+      "externalId": "cake-lpr",
+      "name": "Cake LPR",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/tanyongkiam/cake_lpr",
+      "projectUrl": "https://github.com/tanyongkiam/cake_lpr",
+      "latestVersion": "satcomp24",
+      "doi": "10.5281/zenodo.19881493"
+    },
+    {
+      "externalId": "cake-pb-cnf",
+      "name": "CakePB",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/CakeML/cakeml/tree/master/examples/pseudo_bool",
+      "projectUrl": "https://gitlab.com/MIAOresearch/software/cakepb",
+      "latestVersion": "satcomp24",
+      "doi": "10.5281/zenodo.19881543"
+    },
+    {
+      "externalId": "carat",
+      "name": "Carat",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Btor2"
+      ],
+      "repositoryUrl": "https://github.com/youyusama/Carat",
+      "projectUrl": "https://github.com/youyusama/Carat",
+      "latestVersion": "0.9",
+      "doi": "10.5281/zenodo.24341173"
+    },
+    {
+      "externalId": "cbmc",
+      "name": "CBMC",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://www.cprover.org/cbmc/",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10396159",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "cetfuzz",
+      "name": "cetfuzz",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Sarathkrishnan/cetfuzz",
+      "projectUrl": "https://gitlab.com/Sarathkrishnan/cetfuzz",
+      "latestVersion": "testcomp24",
+      "doi": "10.5281/zenodo.10207018",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "chyra",
+      "name": "Chyra",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Lapulatos/chyra",
+      "projectUrl": "https://gitlab.com/Lapulatos/chyra",
+      "latestVersion": "4.1.0",
+      "doi": "10.5281/zenodo.24362984",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "civl",
+      "name": "CIVL",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/verified-software-lab/civl",
+      "projectUrl": "https://civl.dev",
+      "latestVersion": "svcomp16",
+      "competitionParticipations": [
+        "SV-COMP 2016",
+        "SV-COMP 2017"
+      ]
+    },
+    {
+      "externalId": "coastal",
+      "name": "COASTAL",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/DeepseaPlatform/coastal",
+      "projectUrl": "https://github.com/DeepseaPlatform/coastal",
+      "latestVersion": "svcomp20",
+      "doi": "10.5281/zenodo.3679243",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "codex",
+      "name": "Codex",
+      "spdxLicense": "LGPL-2.1-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://git.frama-c.com/codex/codex",
+      "projectUrl": "https://codex.top/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24494575",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "concurrentwitness2test",
+      "name": "ConcurrentWitness2Test",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/ConcurrentWitness2Test",
+      "projectUrl": "https://github.com/ftsrg/ConcurrentWitness2Test",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.23929735",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "cooperace",
+      "name": "CoOpeRace",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sws-lab/cooperace",
+      "projectUrl": "https://github.com/sws-lab/cooperace",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24375068",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "coveriteam-verifier-algo-selection",
+      "name": "CoVeriTeam-Verifier-AlgoSelection",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10213624",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024"
+      ]
+    },
+    {
+      "externalId": "coveriteam-verifier-parallel-portfolio",
+      "name": "CoVeriTeam-Verifier-ParallelPortfolio",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/coveriteam",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10213624",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024"
+      ]
+    },
+    {
+      "externalId": "coveritest",
+      "name": "CoVeriTest",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org/",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.24339049",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "cpa-bam-bnb",
+      "name": "CPA-BAM-BnB",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10396208",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "cpachecker"
+    },
+    {
+      "externalId": "cpa-bam-smg",
+      "name": "CPA-BAM-SMG",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org",
+      "latestVersion": "svcomp22",
+      "doi": "10.5281/zenodo.10396261",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "cpachecker"
+    },
+    {
+      "externalId": "cpa-lockator",
+      "name": "CPALockator",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org",
+      "latestVersion": "svcomp21",
+      "doi": "10.5281/zenodo.10396305",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "cpachecker"
+    },
+    {
+      "externalId": "cpa-witness2test",
+      "name": "CPA-witness2test",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org",
+      "latestVersion": "2.3",
+      "doi": "10.5281/zenodo.10203297",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "cpachecker"
+    },
+    {
+      "externalId": "cpachecker",
+      "name": "CPAchecker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://cpachecker.sosy-lab.org",
+      "latestVersion": "4.3",
+      "doi": "10.5281/zenodo.24339049",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "cpv",
+      "name": "CPV",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/cpv",
+      "latestVersion": "1.1.1-73-gc2601bd",
+      "doi": "10.5281/zenodo.24318461",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "crux",
+      "name": "Crux",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/GaloisInc/crucible",
+      "projectUrl": "https://github.com/GaloisInc/crucible",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10396721",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "cseq",
+      "name": "CSeq",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/omainv/cseq",
+      "projectUrl": "https://github.com/omainv/cseq/releases",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17722257",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "cuvee",
+      "name": "Cuvée",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://github.com/gernst/cuvee-plus",
+      "projectUrl": "https://github.com/gernst/cuvee-plus",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.23841653",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "dartagnan",
+      "name": "Dartagnan",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hernanponcedeleon/Dat3M",
+      "projectUrl": "https://github.com/hernanponcedeleon/Dat3M",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24326544",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "dasa",
+      "name": "DASA",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/UzL-ITS/DASA-sv-comp-submission",
+      "projectUrl": "https://www.its.uni-luebeck.de/en/research/tools/dasa/",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17693012",
+      "competitionParticipations": [
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "deagle",
+      "name": "Deagle",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/thufv/Deagle",
+      "projectUrl": "https://github.com/thufv/Deagle",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24356707",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "divine",
+      "name": "DIVINE",
+      "spdxLicense": "ISC",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://divine.fi.muni.cz/",
+      "latestVersion": "svcomp22",
+      "doi": "10.5281/zenodo.10396745",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "dpr",
+      "name": "DPR-Trim",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/marijnheule/dpr-trim",
+      "projectUrl": "https://github.com/marijnheule/dpr-trim",
+      "latestVersion": "satcomp24",
+      "doi": "10.5281/zenodo.19881662"
+    },
+    {
+      "externalId": "ebf",
+      "name": "EBF",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/fatimahkj/EBF",
+      "projectUrl": "https://github.com/fatimahkj/EBF",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10171482",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "emergentheta",
+      "name": "EmergenTheta",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24323545",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "esbmc",
+      "name": "ESBMC",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "C++",
+        "Python",
+        "Solidity"
+      ],
+      "repositoryUrl": "https://github.com/esbmc/esbmc",
+      "projectUrl": "http://esbmc.org/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24325401",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "esbmc-incr",
+      "name": "ESBMC-incr",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "C++",
+        "Solidity"
+      ],
+      "repositoryUrl": "https://github.com/esbmc/esbmc",
+      "projectUrl": "http://esbmc.org/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24039184",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ],
+      "variantHint": "esbmc"
+    },
+    {
+      "externalId": "esbmc-pathcov",
+      "name": "ESBMC-PathCov",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/VishalKumarSwain/pathcovc",
+      "projectUrl": "https://gitlab.com/VishalKumarSwain/pathcovc",
+      "latestVersion": "0.3.3",
+      "doi": "10.5281/zenodo.24252474",
+      "competitionParticipations": [
+        "Test-Comp 2027"
+      ],
+      "variantHint": "esbmc"
+    },
+    {
+      "externalId": "fdse",
+      "name": "FDSE",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/zbchen/fdse-test-comp",
+      "projectUrl": "https://github.com/zbchen/fdse-test-comp",
+      "latestVersion": "testcomp26",
+      "doi": "10.5281/zenodo.24778227",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "fizzer",
+      "name": "Fizzer",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/fizzer",
+      "projectUrl": "https://github.com/staticafi/fizzer",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.23834805",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "forester",
+      "name": "Forester",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ondrik/forester",
+      "projectUrl": "http://www.fit.vutbr.cz/research/groups/verifit/tools/forester/",
+      "latestVersion": "svcomp18",
+      "competitionParticipations": [
+        "SV-COMP 2015",
+        "SV-COMP 2016",
+        "SV-COMP 2017",
+        "SV-COMP 2018"
+      ]
+    },
+    {
+      "externalId": "frama-c",
+      "name": "Frama-C/Eva",
+      "spdxLicense": "Apache-2.0 AND LGPL-2.1",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://git.frama-c.com/pub/frama-c",
+      "projectUrl": "https://www.frama-c.com",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24222811",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "frama-c-sv",
+      "name": "Frama-C-SV",
+      "spdxLicense": "Apache-2.0 AND LGPL-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/frama-c-sv",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10125011",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "fshell-witness2test",
+      "name": "CProver-witness2test",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://www.cprover.org/cbmc/",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10206716",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "function-res",
+      "name": "ReFuncTion",
+      "spdxLicense": "CC-BY-4.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/naim-mr/refunction",
+      "projectUrl": "https://caterinaurban.github.io/project/function/",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17525389",
+      "competitionParticipations": [
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "fusebmc",
+      "name": "FuSeBMC",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/FuSeBMC/",
+      "projectUrl": "https://github.com/FuSeBMC",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.24301810",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "fusebmc-ia",
+      "name": "FuSeBMC-AI",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/FuSeBMC/",
+      "projectUrl": "https://github.com/FuSeBMC/",
+      "latestVersion": "testcomp24",
+      "doi": "10.5281/zenodo.10199336",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ],
+      "variantHint": "fusebmc"
+    },
+    {
+      "externalId": "gazer-theta",
+      "name": "Gazer-Theta",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/gazer",
+      "projectUrl": "https://github.com/ftsrg/gazer",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10396776",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "gdart",
+      "name": "GDart",
+      "spdxLicense": "LicenseRef-GDART",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gdart-svcomp",
+      "projectUrl": "https://github.com/tudo-aqua/gdart-svcomp",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339408",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "gdart-llvm",
+      "name": "GDart-LLVM",
+      "spdxLicense": "LGPL-2.0-only",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gdart-llvm",
+      "projectUrl": "https://github.com/tudo-aqua/gdart-llvm",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397137",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "gdart"
+    },
+    {
+      "externalId": "goblint",
+      "name": "Goblint",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://goblint.in.tum.de/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24822513",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "goblint-par",
+      "name": "Goblint-Par",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://goblint.in.tum.de/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24280014",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ],
+      "variantHint": "goblint"
+    },
+    {
+      "externalId": "goblitch",
+      "name": "Goblitch",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/goblint/analyzer",
+      "projectUrl": "https://github.com/goblint/analyzer",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.23944381",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "gratchk",
+      "name": "GRATchk",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/GRAT/",
+      "projectUrl": "https://web.archive.org/web/20250612084651/https://www21.in.tum.de/~lammich/grat/",
+      "latestVersion": "1.3.1-sat",
+      "doi": "10.5281/zenodo.19881683"
+    },
+    {
+      "externalId": "gratgen",
+      "name": "GRAT-Gen",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "GRAT"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/GRAT/",
+      "projectUrl": "https://web.archive.org/web/20250612084651/https://www21.in.tum.de/~lammich/grat/",
+      "latestVersion": "satcomp24",
+      "doi": "10.5281/zenodo.19881710"
+    },
+    {
+      "externalId": "graves",
+      "name": "Graves-CPA",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/will-leeson/cpachecker",
+      "projectUrl": "https://github.com/will-leeson/cpachecker",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397102",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "graves-par",
+      "name": "Graves-Par",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/mgerrard/graves-par",
+      "projectUrl": "https://github.com/mgerrard/graves-par",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397157",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024"
+      ],
+      "variantHint": "graves"
+    },
+    {
+      "externalId": "gwit",
+      "name": "GWIT",
+      "spdxLicense": "LicenseRef-GWIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/gwit",
+      "projectUrl": "https://github.com/tudo-aqua/gwit",
+      "latestVersion": "svcomp-27",
+      "doi": "10.5281/zenodo.24295188",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "hcad-bva",
+      "name": "hCaD-bva",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024-bva",
+      "doi": "10.5281/zenodo.19881740",
+      "competitionParticipations": [
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2024"
+      ]
+    },
+    {
+      "externalId": "hcad-pbva",
+      "name": "hCaD-pbva",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024-pbva",
+      "doi": "10.5281/zenodo.19881739",
+      "competitionParticipations": [
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "hipsleek",
+      "name": "HIP/SLEEK",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hipsleek/hipsleek",
+      "projectUrl": "https://github.com/hipsleek/hipsleek",
+      "competitionParticipations": [
+        "SV-COMP 2015",
+        "SV-COMP 2016",
+        "SV-COMP 2017"
+      ]
+    },
+    {
+      "externalId": "hkis-bva",
+      "name": "hKis-bva",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024-bva",
+      "doi": "10.5281/zenodo.19881815",
+      "competitionParticipations": [
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024"
+      ]
+    },
+    {
+      "externalId": "hkis-pbva",
+      "name": "hKis-pbva",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024-pbva",
+      "doi": "10.5281/zenodo.19881814",
+      "competitionParticipations": [
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "hornix",
+      "name": "Hornix",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/d3sformal/hornix",
+      "projectUrl": "https://github.com/d3sformal/hornix",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17638644",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "hybridtiger",
+      "name": "HybridTiger",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/cpachecker",
+      "latestVersion": "testcomp23",
+      "doi": "10.5281/zenodo.10412240",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "iekke",
+      "name": "iekke",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/pac-lab00/Iekke",
+      "projectUrl": "https://github.com/pac-lab00/Iekke",
+      "latestVersion": "2.0",
+      "doi": "10.5281/zenodo.24279954",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "ikos-conc",
+      "name": "IKOS-ConC",
+      "spdxLicense": "NASA-1.3",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/2393591260/ikos-conc",
+      "projectUrl": "https://github.com/2393591260/ikos-conc",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24225248",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "infer",
+      "name": "Infer",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/infer-sv",
+      "projectUrl": "https://fbinfer.com/",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10079740",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "isasat",
+      "name": "IsaSAT",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/IsaFoL/IsaFoL/tree/master/Weidenbach_Book/IsaSAT",
+      "projectUrl": "https://m-fleury.github.io/isasat/isasat-presentation/",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881842",
+      "competitionParticipations": [
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "java-ranger",
+      "name": "Java-Ranger",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/vaibhavbsharma/java-ranger",
+      "projectUrl": "https://github.com/vaibhavbsharma/java-ranger",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24322917",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "jayhorn",
+      "name": "JayHorn",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/jayhorn/jayhorn",
+      "projectUrl": "https://github.com/jayhorn/jayhorn",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17670300",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "jbmc",
+      "name": "JBMC",
+      "spdxLicense": "LicenseRef-JBMC",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/diffblue/cbmc",
+      "projectUrl": "https://github.com/diffblue/cbmc",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24158312",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "jcwit",
+      "name": "JCWIT",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/Chriszai/JCWIT",
+      "projectUrl": "https://github.com/Chriszai/JCWIT",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10207438",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "jdart",
+      "name": "JDart",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/tudo-aqua/jdart",
+      "projectUrl": "https://github.com/tudo-aqua/jdart",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397175",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "jlisa",
+      "name": "JLiSA",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/lisa-analyzer/jlisa",
+      "projectUrl": "https://github.com/lisa-analyzer/jlisa",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24325386",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "key",
+      "name": "KeY",
+      "spdxLicense": "GPL-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/KeYProject/key",
+      "projectUrl": "https://www.key-project.org/",
+      "latestVersion": "2.13",
+      "doi": "10.5281/zenodo.12945286"
+    },
+    {
+      "externalId": "kissat",
+      "name": "kissat",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://github.com/arminbiere/kissat",
+      "projectUrl": "https://fmv.jku.at/kissat/",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19882112",
+      "competitionParticipations": [
+        "SAT Competition 2020",
+        "SAT Competition 2021",
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ]
+    },
+    {
+      "externalId": "kissat-mab-binary",
+      "name": "Kissat_MAB_Binary",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881870",
+      "competitionParticipations": [
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ],
+      "variantHint": "kissat"
+    },
+    {
+      "externalId": "kissat-mab-dc",
+      "name": "Kissat_MAB-DC",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881971",
+      "competitionParticipations": [
+        "SAT Competition 2024"
+      ],
+      "variantHint": "kissat"
+    },
+    {
+      "externalId": "kissat-mab-esa",
+      "name": "Kissat_MAB_ESA",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF"
+      ],
+      "repositoryUrl": "https://example.com",
+      "projectUrl": "https://example.com",
+      "latestVersion": "sc2024",
+      "doi": "10.5281/zenodo.19881959",
+      "competitionParticipations": [
+        "SAT Competition 2022",
+        "SAT Competition 2023",
+        "SAT Competition 2024",
+        "SAT Competition 2025"
+      ],
+      "variantHint": "kissat"
+    },
+    {
+      "externalId": "klee",
+      "name": "KLEE",
+      "spdxLicense": "NCSA",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/klee/klee",
+      "projectUrl": "https://klee.github.io",
+      "latestVersion": "testcomp23",
+      "doi": "10.5281/zenodo.10412702",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "kleef",
+      "name": "KLEEF",
+      "spdxLicense": "NCSA",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/UnitTestBot/klee",
+      "projectUrl": "https://github.com/UnitTestBot/klee",
+      "latestVersion": "testcomp25",
+      "doi": "10.5281/zenodo.14354572",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "kmoxi",
+      "name": "kMoXI",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://github.com/kind2-mc/kind2",
+      "projectUrl": "https://kind.cs.uiowa.edu/kmoxi/",
+      "latestVersion": "0.1.0",
+      "doi": "10.5281/zenodo.23511022",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "korn",
+      "name": "Korn",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/gernst/korn",
+      "projectUrl": "https://github.com/gernst/korn",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24251522",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "lazycseq",
+      "name": "Lazy-CSeq",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/omainv/cseq",
+      "projectUrl": "https://github.com/omainv/cseq/releases",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397183",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "legion",
+      "name": "Legion",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Alan32Liu/Legion/tree/TestComp2020-ASE2020v3",
+      "projectUrl": "https://github.com/Alan32Liu/Legion/tree/TestComp2020-ASE2020v3",
+      "latestVersion": "testcomp23",
+      "doi": "10.5281/zenodo.10412740",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024"
+      ]
+    },
+    {
+      "externalId": "legion-symcc",
+      "name": "Legion/SymCC",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/gernst/legion-symcc",
+      "projectUrl": "https://github.com/gernst/legion-symcc",
+      "latestVersion": "testcomp23",
+      "doi": "10.5281/zenodo.10412853",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024"
+      ],
+      "variantHint": "legion"
+    },
+    {
+      "externalId": "lf-checker",
+      "name": "LF-checker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Anthonysdu/lf-checker",
+      "projectUrl": "https://github.com/Anthonysdu/lf-checker",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10397206",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "liv",
+      "name": "LIV",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/liv",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/liv",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24861356",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "locksmith",
+      "name": "Locksmith",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "http://www.cs.umd.edu/projects/PL/locksmith/download.html",
+      "projectUrl": "http://www.cs.umd.edu/projects/PL/locksmith/",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10407379",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "ltsmin",
+      "name": "LTSmin",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "B",
+        "DVE",
+        "ETF",
+        "Event-B",
+        "MCRL",
+        "MCRL2",
+        "PNML",
+        "Promela",
+        "TLA+",
+        "Z"
+      ],
+      "repositoryUrl": "https://github.com/utwente-fmt/ltsmin",
+      "projectUrl": "http://ltsmin.utwente.nl/",
+      "latestVersion": "pnml2lts-sym-3.0.2"
+    },
+    {
+      "externalId": "map2check",
+      "name": "Map2Check",
+      "spdxLicense": "GPL-2.0-only",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hbgit/Map2Check",
+      "projectUrl": "https://github.com/hbgit/Map2Check",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.24060867",
+      "competitionParticipations": [
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "metaval",
+      "name": "MetaVal",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/metaval",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/metaval",
+      "latestVersion": "svcomp27-correctness",
+      "doi": "10.5281/zenodo.24861356",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "metaval++",
+      "name": "MetaVal++",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/metavalpp",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/metavalpp",
+      "latestVersion": "svcomp25-correctness",
+      "doi": "10.5281/zenodo.14194293",
+      "competitionParticipations": [
+        "SV-COMP 2025"
+      ]
+    },
+    {
+      "externalId": "mlb",
+      "name": "MLB",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/MLB-SE/Experiment",
+      "projectUrl": "https://github.com/MLB-SE/Experiment",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24221375",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "moirae",
+      "name": "Moirae",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/TDacik/moirae",
+      "projectUrl": "https://github.com/TDacik/moirae",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24340768",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "mopsa",
+      "name": "Mopsa",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C",
+        "Python"
+      ],
+      "repositoryUrl": "https://gitlab.com/mopsa/mopsa-analyzer",
+      "projectUrl": "https://mopsa.lip6.fr",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24334312",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "moxi-mc-flow",
+      "name": "moxi-mc-flow",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://github.com/ModelChecker/moxi-mc-flow",
+      "projectUrl": "https://www.aere.iastate.edu/modelchecker/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.23519335",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "moxichecker",
+      "name": "MoXIchecker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "MoXI"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/moxichecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/moxichecker",
+      "latestVersion": "0.2-208-gbada763",
+      "doi": "10.5281/zenodo.24287007",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "muval",
+      "name": "MuVal",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/hiroshi-unno/coar/",
+      "projectUrl": "https://github.com/hiroshi-unno/coar/",
+      "latestVersion": "2.3",
+      "doi": "10.5281/zenodo.24339154",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "nacpa",
+      "name": "Nacpa",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/nacpa",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/nacpa",
+      "latestVersion": "2.2.0",
+      "doi": "10.5281/zenodo.24375160",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "nitwit",
+      "name": "NITWIT",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/moves-rwth/nitwit-validator/",
+      "projectUrl": "https://github.com/moves-rwth/nitwit-validator/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24009419",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "ogchecker",
+      "name": "OGChecker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/mujtke/ogchecker",
+      "projectUrl": "https://gitlab.com/mujtke/ogchecker",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24775415",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "owic",
+      "name": "Owi",
+      "spdxLicense": "AGPL-3.0-only",
+      "inputLanguages": [
+        "C",
+        "Wasm"
+      ],
+      "repositoryUrl": "https://github.com/OCamlPro/owi",
+      "projectUrl": "https://ocamlpro.github.io/owi",
+      "latestVersion": "testcomp24",
+      "doi": "10.5281/zenodo.10213245",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "pesco",
+      "name": "PeSCo-CPA",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/cedricrupb/pesco",
+      "projectUrl": "https://github.com/cedricrupb/pesco",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10203346",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "pichecker",
+      "name": "PIChecker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/Lapulatos/pichecker",
+      "projectUrl": "https://gitlab.com/Lapulatos/pichecker",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.7471378",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "pinaka",
+      "name": "Pinaka",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sbjoshi/Pinaka",
+      "projectUrl": "https://github.com/sbjoshi/Pinaka",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10407406",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "pono",
+      "name": "Pono",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "Btor2",
+        "MoXI",
+        "SMV",
+        "VMT-LIB"
+      ],
+      "repositoryUrl": "https://github.com/stanford-centaur/pono",
+      "projectUrl": "https://github.com/stanford-centaur/pono",
+      "latestVersion": "2.0.0-253-g20b3aec0",
+      "doi": "10.5281/zenodo.24318466",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "predatorhp",
+      "name": "PredatorHP",
+      "spdxLicense": "GPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/versokova/predatorhp",
+      "projectUrl": "https://www.fit.vutbr.cz/research/groups/verifit/tools/predatorhp/",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10183805",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "prism",
+      "name": "PRISM",
+      "spdxLicense": "GPL-2.0-only",
+      "inputLanguages": [],
+      "repositoryUrl": "https://github.com/prismmodelchecker/prism",
+      "projectUrl": "http://www.prismmodelchecker.org/"
+    },
+    {
+      "externalId": "proton",
+      "name": "PROTON",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/kumarmadhukar/term",
+      "projectUrl": "https://github.com/kumarmadhukar/term",
+      "latestVersion": "2.3",
+      "doi": "10.5281/zenodo.24184821",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "prtest",
+      "name": "PRTest",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/prtest",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/prtest",
+      "latestVersion": "3.0",
+      "doi": "10.5281/zenodo.24200769",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "pylisa",
+      "name": "PyLiSA",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/lisa-analyzer/pylisa",
+      "projectUrl": "https://github.com/lisa-analyzer/pylisa",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24311317",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "pysvlib-chc",
+      "name": "PySvLib-CHC",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "latestVersion": "0.0.0+g4fe6ace",
+      "doi": "10.5281/zenodo.24338810",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "pysvlib-linter",
+      "name": "PySvLib-Linter",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "latestVersion": "0.0.0+g4fe6ace",
+      "doi": "10.5281/zenodo.24338810",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "pysvlib-validator",
+      "name": "PySvLib-Validator",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "projectUrl": "https://gitlab.com/sosy-lab/benchmarking/sv-lib/",
+      "latestVersion": "0.0.0+g4fe6ace",
+      "doi": "10.5281/zenodo.24338810",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "racerf",
+      "name": "RacerF",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/TDacik/Deadlock_Racer",
+      "projectUrl": "https://github.com/TDacik/Deadlock_Racer",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24328871",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "re3ver",
+      "name": "Re3ver",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.fi.muni.cz/xstepkov/reverser",
+      "projectUrl": "https://gitlab.fi.muni.cz/xstepkov/reverser",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.17672678",
+      "competitionParticipations": [
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "relay-sv",
+      "name": "RELAY-SV",
+      "spdxLicense": "BSD-3-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/vesalvojdani/relay-sv",
+      "projectUrl": "https://cseweb.ucsd.edu/~jvoung/race",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10066462",
+      "competitionParticipations": [
+        "SV-COMP 2024"
+      ]
+    },
+    {
+      "externalId": "rizzer",
+      "name": "Rizzer",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/sbt-fizzer/tree/rizzer",
+      "projectUrl": "https://github.com/staticafi/sbt-fizzer/tree/rizzer",
+      "latestVersion": "testcomp24",
+      "doi": "10.5281/zenodo.10202006",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "saf",
+      "name": "SAF",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Static-Analyzer-Factory/static-analyzer-factory",
+      "projectUrl": "https://github.com/Static-Analyzer-Factory/static-analyzer-factory",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24267653",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "seal",
+      "name": "SEAL",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/pepega007xd/seal",
+      "projectUrl": "https://github.com/pepega007xd/seal",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24341576",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "sikraken",
+      "name": "Sikraken",
+      "spdxLicense": "LGPL-3.0-only",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/echancrure/Sikraken",
+      "projectUrl": "https://github.com/echancrure/Sikraken",
+      "latestVersion": "1.3.4",
+      "doi": "10.5281/zenodo.18062402",
+      "competitionParticipations": [
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "smack",
+      "name": "SMACK",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://github.com/smackers/smack",
+      "projectUrl": "https://smackers.github.io/",
+      "latestVersion": "svcomp21",
+      "competitionParticipations": [
+        "SV-COMP 2015",
+        "SV-COMP 2016",
+        "SV-COMP 2017",
+        "SV-COMP 2019",
+        "SV-COMP 2021",
+        "SV-COMP 2022"
+      ]
+    },
+    {
+      "externalId": "spf",
+      "name": "SPF",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/SymbolicPathFinder/jpf-symbc",
+      "projectUrl": "https://github.com/SymbolicPathFinder/jpf-symbc",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10407521",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "sv-sanitizers",
+      "name": "SV-sanitizers",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/sim642/sv-sanitizers",
+      "projectUrl": "https://github.com/sim642/sv-sanitizers",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24117367",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "svf-svc",
+      "name": "SVF-SVC",
+      "spdxLicense": "AGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/Lasagnenator/svf-svc-comp/",
+      "projectUrl": "https://github.com/Lasagnenator/svf-svc-comp/",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24309791",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "svlibchecker",
+      "name": "SvLibChecker",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/svlibchecker",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/svlibchecker",
+      "latestVersion": "1.1",
+      "doi": "10.5281/zenodo.24319390",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "swat",
+      "name": "SWAT",
+      "spdxLicense": "BSD-2-Clause",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/SWAT-project/SWAT",
+      "projectUrl": "https://www.its.uni-luebeck.de/en/research/tools/swat/",
+      "latestVersion": "svcomp24",
+      "doi": "10.5281/zenodo.10206092",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "symbiotic",
+      "name": "Symbiotic",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/symbiotic",
+      "projectUrl": "https://github.com/staticafi/symbiotic",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24332540",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027",
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "symbiotic-witch",
+      "name": "Symbiotic-Witch",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ayazip/witch-klee",
+      "projectUrl": "https://github.com/ayazip/witch-klee",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.18462288",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ],
+      "variantHint": "symbiotic"
+    },
+    {
+      "externalId": "symbolictheta",
+      "name": "SymbolicTheta",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24322774",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "testcoca",
+      "name": "TestCoCa",
+      "spdxLicense": "Zlib",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/staticafi/TestCoCa",
+      "projectUrl": "https://github.com/staticafi/TestCoCa",
+      "latestVersion": "testcomp27",
+      "doi": "10.5281/zenodo.24092690",
+      "competitionParticipations": [
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "testcov",
+      "name": "TestCov",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/test-suite-validator",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/test-suite-validator",
+      "latestVersion": "testcomp27-clang-formatted",
+      "doi": "10.5281/zenodo.24283263",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "tharkun",
+      "name": "Tharkun",
+      "spdxLicense": "EUPL-1.2",
+      "inputLanguages": [
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/ardier/tharkun",
+      "projectUrl": "https://github.com/ardier/tharkun",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24324706",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "theta",
+      "name": "Theta",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "SV-LIB"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339979",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "thorn",
+      "name": "Thorn",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ftsrg/theta",
+      "projectUrl": "https://github.com/ftsrg/theta",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24322786",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "tracerx",
+      "name": "TracerX",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tracer-x/TracerX",
+      "projectUrl": "https://tracer-x.github.io/",
+      "latestVersion": "testcomp25",
+      "doi": "10.5281/zenodo.14349664",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "tracerx-wp",
+      "name": "TracerX-WP",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/tracer-x/TracerX",
+      "projectUrl": "https://tracer-x.github.io/",
+      "latestVersion": "testcomp25",
+      "doi": "10.5281/zenodo.14349699",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ],
+      "variantHint": "tracerx"
+    },
+    {
+      "externalId": "uautomizer",
+      "name": "UAutomizer",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339828",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "ugemcutter",
+      "name": "UGemCutter",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339861",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "ukojak",
+      "name": "UKojak",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339833",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "uparalizer",
+      "name": "UParalizer",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate.informatik.uni-freiburg.de",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24337985",
+      "competitionParticipations": [
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "ureferee",
+      "name": "UReferee",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339865",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "utaipan",
+      "name": "UTaipan",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate-pa.org",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24339848",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "utestgen",
+      "name": "UTestGen",
+      "spdxLicense": "LGPL-3.0-or-later",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ultimate-pa/ultimate",
+      "projectUrl": "https://ultimate.informatik.uni-freiburg.de",
+      "latestVersion": "testcomp26",
+      "doi": "10.5281/zenodo.17792491",
+      "competitionParticipations": [
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "vercors",
+      "name": "VerCors",
+      "spdxLicense": "MPL-2.0",
+      "inputLanguages": [
+        "C",
+        "CUDA",
+        "Java",
+        "LLVM-IR",
+        "OpenCL",
+        "SYCL"
+      ],
+      "repositoryUrl": "https://github.com/utwente-fmt/vercors",
+      "projectUrl": "https://vercors.ewi.utwente.nl/",
+      "latestVersion": "2.3.0"
+    },
+    {
+      "externalId": "veriabs",
+      "name": "VeriAbs",
+      "spdxLicense": "LicenseRef-TCS-VeriAbs",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/sv-comp/archives-2023/-/raw/svcomp23/2023/veriabs.zip",
+      "projectUrl": "https://www.tcs.com",
+      "latestVersion": "1.6.2",
+      "doi": "10.5281/zenodo.14030466",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "veriabsl",
+      "name": "VeriAbsL",
+      "spdxLicense": "LicenseRef-TCS-VeriAbsL",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/sv-comp/archives-2023/-/raw/svcomp23/2023/veriabsl.zip",
+      "projectUrl": "https://www.tcs.com",
+      "latestVersion": "1.6.2",
+      "doi": "10.5281/zenodo.14030454",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "verifuzz",
+      "name": "VeriFuzz",
+      "spdxLicense": "LicenseRef-TCS-VeriFuzz",
+      "inputLanguages": [
+        "C"
+      ],
+      "projectUrl": "https://www.tcs.com",
+      "latestVersion": "svcomp23",
+      "competitionParticipations": [
+        "SV-COMP 2023"
+      ]
+    },
+    {
+      "externalId": "verioover",
+      "name": "VeriOover",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/PaperSheeper/VeriOover-SV",
+      "projectUrl": "https://github.com/PaperSheeper/VeriOover-SV",
+      "latestVersion": "svcomp23",
+      "doi": "10.5281/zenodo.10407457",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "veripb",
+      "name": "VeriPB",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "DIMACS CNF",
+        "Pseudo-Boolean"
+      ],
+      "repositoryUrl": "https://gitlab.com/MIAOresearch/software/veripb",
+      "projectUrl": "https://www.bartbogaerts.eu/talks/veripb-tutorial-series/",
+      "latestVersion": "satcomp24",
+      "doi": "10.5281/zenodo.19882163"
+    },
+    {
+      "externalId": "veripick",
+      "name": "VeriPick",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/veripick",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/veripick",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24372898",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "viap",
+      "name": "VIAP",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/VerifierIntegerAssignment/VIAP-SVCOMP2018",
+      "projectUrl": "https://verifierintegerassignment.github.io/",
+      "latestVersion": "1.1",
+      "competitionParticipations": [
+        "SV-COMP 2018",
+        "SV-COMP 2019"
+      ]
+    },
+    {
+      "externalId": "vvt",
+      "name": "VVT",
+      "spdxLicense": "NOASSERTION",
+      "inputLanguages": [
+        "C",
+        "LLVM-IR"
+      ],
+      "repositoryUrl": "https://github.com/hgoes/vvt",
+      "projectUrl": "https://github.com/hgoes/vvt",
+      "latestVersion": "svcomp16",
+      "competitionParticipations": [
+        "SV-COMP 2016"
+      ]
+    },
+    {
+      "externalId": "wasp-c",
+      "name": "WASP-C",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/wasp-platform/wasp",
+      "projectUrl": "https://github.com/wasp-platform/wasp",
+      "latestVersion": "testcomp23",
+      "doi": "10.5281/zenodo.10412766",
+      "competitionParticipations": [
+        "Test-Comp 2023",
+        "Test-Comp 2024",
+        "Test-Comp 2025",
+        "Test-Comp 2026",
+        "Test-Comp 2027"
+      ]
+    },
+    {
+      "externalId": "wit4java",
+      "name": "Wit4Java",
+      "spdxLicense": "BSD-4-Clause",
+      "inputLanguages": [
+        "Java"
+      ],
+      "repositoryUrl": "https://github.com/Anthonysdu/wit4java",
+      "projectUrl": "https://github.com/Anthonysdu/wit4java",
+      "latestVersion": "svcomp26",
+      "doi": "10.5281/zenodo.18001116",
+      "competitionParticipations": [
+        "SV-COMP 2023",
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026"
+      ]
+    },
+    {
+      "externalId": "witch",
+      "name": "Witch",
+      "spdxLicense": "MIT",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/ayazip/witch",
+      "projectUrl": "https://github.com/ayazip/witch",
+      "latestVersion": "svcomp27",
+      "doi": "10.5281/zenodo.24340653",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "witness2test-match",
+      "name": "witness2test-match",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/lembergerth/witness2test-match",
+      "projectUrl": "https://github.com/lembergerth/witness2test-match",
+      "latestVersion": "1.0",
+      "doi": "10.5281/zenodo.24340761",
+      "competitionParticipations": [
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "witnesslint",
+      "name": "WitnessLint",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C",
+        "Java",
+        "Python"
+      ],
+      "repositoryUrl": "https://github.com/sosy-lab/sv-witnesses",
+      "projectUrl": "https://github.com/sosy-lab/sv-witnesses",
+      "latestVersion": "2.4-correctness-witnesses-v2",
+      "doi": "10.5281/zenodo.24089806",
+      "competitionParticipations": [
+        "SV-COMP 2024",
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "witnessmap",
+      "name": "WitnessMap",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://gitlab.com/sosy-lab/software/witnessmap",
+      "projectUrl": "https://gitlab.com/sosy-lab/software/witnessmap",
+      "latestVersion": "0.0.2",
+      "doi": "10.5281/zenodo.17769876",
+      "competitionParticipations": [
+        "SV-COMP 2025",
+        "SV-COMP 2026",
+        "SV-COMP 2027"
+      ]
+    },
+    {
+      "externalId": "yogar-cbmc",
+      "name": "Yogar-CBMC",
+      "spdxLicense": "MIT AND BSD-4-Clause",
+      "inputLanguages": [
+        "C"
+      ],
+      "repositoryUrl": "https://github.com/yinliangze/yogar-cbmc",
+      "projectUrl": "https://github.com/yinliangze/yogar-cbmc",
+      "latestVersion": "svcomp20",
+      "competitionParticipations": [
+        "SV-COMP 2017",
+        "SV-COMP 2018",
+        "SV-COMP 2019",
+        "SV-COMP 2020"
+      ]
+    }
+  ]
+}
