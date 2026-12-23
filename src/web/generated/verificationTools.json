@@ -567,6 +567,7 @@
       "id": "tool:pyshacl",
       "name": "pySHACL",
       "summary": "Python SHACL validation CLI and library.",
+      "repositoryUrl": "https://github.com/RDFLib/pySHACL",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.1",
       "d3Paradigms": [
@@ -575,9 +576,19 @@
       "depth": "D5",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "0.40.2",
+      "releaseDate": "2026-10-28",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "pyshacl",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "Apache-2.0",
       "inputLanguages": [
@@ -606,10 +617,20 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "1.12.2",
+      "releaseDate": "2026-12-18",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
       "nonClaims": "Misfit for ontology/constraint checking per LinkML FAQ; fine as codec fixture format.",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "linkml",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "Apache-2.0",
       "inputLanguages": [
@@ -659,6 +680,7 @@
       "id": "tool:oxigraph",
       "name": "Oxigraph",
       "summary": "Rust/Python SPARQL 1.1/1.2 RDF triple store.",
+      "repositoryUrl": "https://github.com/oxigraph/oxigraph",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.1",
       "d3Paradigms": [
@@ -667,10 +689,25 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
-      "latestVersion": "v0.5.14",
+      "latestVersion": "0.5.14",
+      "releaseDate": "2026-12-09",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "pyoxigraph",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        },
+        {
+          "catalog": "crates-io",
+          "externalId": "oxigraph-cli",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "MIT OR Apache-2.0",
       "inputLanguages": [
@@ -798,6 +835,7 @@
       "id": "tool:nickel",
       "name": "Nickel",
       "summary": "Gradually typed functional configuration language written in Rust.",
+      "repositoryUrl": "https://github.com/tweag/nickel",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.2",
       "d3Paradigms": [
@@ -806,10 +844,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
-      "latestVersion": "1.17.0",
+      "latestVersion": "1.18.0",
+      "releaseDate": "2026-09-19",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "nickel-lang-cli",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V2",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1354,10 +1401,18 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
-      "latestVersion": "2.5.x",
+      "latestVersion": "2.6.12",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "@biomejs/biome",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT OR Apache-2.0",
       "surfaces": [
@@ -1445,6 +1500,7 @@
       "id": "tool:ast-grep",
       "name": "ast-grep",
       "summary": "Rust-based structural AST search, lint, and rewrite CLI.",
+      "repositoryUrl": "https://github.com/ast-grep/ast-grep",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1453,10 +1509,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
-      "latestVersion": "0.51.3",
+      "latestVersion": "0.51.4",
+      "releaseDate": "2026-12-12",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "ast-grep",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1472,6 +1537,7 @@
       "id": "tool:semgrep",
       "name": "Semgrep",
       "summary": "Pattern-based static analysis and security lint engine.",
+      "repositoryUrl": "https://github.com/semgrep/semgrep",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.3",
       "d3Paradigms": [
@@ -1480,9 +1546,20 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "mature",
+      "latestVersion": "1.190.0",
+      "releaseDate": "2026-12-17",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "nonClaims": "Open license conflict: local seed says LGPL-2.1-only while PyPI 1.190.0 declares LGPL-2.1-or-later (see conflict:semgrep-lgpl-version).",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "semgrep",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V1",
       "spdxLicense": "LGPL-2.1-only",
       "surfaces": [
@@ -1627,6 +1704,7 @@
       "id": "tool:strictdoc",
       "name": "StrictDoc",
       "summary": "Python Git-native requirements traceability tool (.sdoc).",
+      "repositoryUrl": "https://github.com/strictdoc-project/strictdoc",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.4",
       "d3Paradigms": [
@@ -1635,10 +1713,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "maintenance_only",
-      "latestVersion": "0.28.1",
+      "latestVersion": "0.33.1",
+      "releaseDate": "2026-12-11",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "strictdoc",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V2",
       "spdxLicense": "Apache-2.0",
       "surfaces": [
@@ -1742,6 +1829,7 @@
       "id": "tool:cedar",
       "name": "Cedar",
       "summary": "Rust authorization policy language (permit/forbid), CNCF Sandbox.",
+      "repositoryUrl": "https://github.com/cedar-policy/cedar",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.4",
       "d3Paradigms": [
@@ -1750,6 +1838,8 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "4.16.0",
+      "releaseDate": "2026-12-16",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
@@ -1758,6 +1848,12 @@
           "catalog": "cncf",
           "externalId": "cedar",
           "status": "mapped"
+        },
+        {
+          "catalog": "crates-io",
+          "externalId": "cedar-policy",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V2",
@@ -1827,6 +1923,7 @@
       "id": "tool:cozodb",
       "name": "CozoDB",
       "summary": "Embedded Rust graph/Datalog database.",
+      "repositoryUrl": "https://github.com/cozodb/cozo",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.5",
       "d3Paradigms": [
@@ -1835,9 +1932,20 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "0.7.6",
+      "releaseDate": "2023-12-11",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "nonClaims": "Last crates.io release was 2023-12-11 (0.7.6); kept active pending direct GitHub commit/activity check.",
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "cozo",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "MPL-2.0",
       "surfaces": [
@@ -1854,6 +1962,7 @@
       "id": "tool:ascent",
       "name": "Ascent",
       "summary": "Embedded Rust Datalog macro DSL.",
+      "repositoryUrl": "https://github.com/s-arash/ascent",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.5",
       "d3Paradigms": [
@@ -1862,9 +1971,19 @@
       "depth": "D5",
       "pool": "core",
       "maturity": "active",
+      "latestVersion": "0.8.1",
+      "releaseDate": "2026-08-29",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "ascent",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -1879,6 +1998,7 @@
       "id": "tool:clingo",
       "name": "Clingo",
       "summary": "Ground-and-solve Answer Set Programming (ASP) solver.",
+      "repositoryUrl": "https://github.com/potassco/clingo",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.5",
       "d3Paradigms": [
@@ -1887,9 +2007,19 @@
       "depth": "D4",
       "pool": "core",
       "maturity": "mature",
+      "latestVersion": "5.8.3",
+      "releaseDate": "2026-11-03",
       "recordedAt": "2026-12-22",
       "evidenceKind": "unverified_seed",
       "rationaleStatus": "unverified_seed",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "clingo",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ],
       "verificationTier": "V3",
       "spdxLicense": "MIT",
       "surfaces": [
@@ -2007,7 +2137,7 @@
       "id": "tool:quint",
       "name": "Quint",
       "summary": "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.",
-      "projectUrl": "https://quint-lang.org/",
+      "projectUrl": "https://quint.sh/",
       "repositoryUrl": "https://github.com/quint-co/quint",
       "d1Arena": "arena:meta-verification",
       "d2Family": "D2.6",
@@ -2167,6 +2297,12 @@
           "catalog": "smt-comp",
           "externalId": "z3",
           "status": "mapped"
+        },
+        {
+          "catalog": "pypi",
+          "externalId": "z3-solver",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "verificationTier": "V4",

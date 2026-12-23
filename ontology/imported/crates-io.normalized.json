@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "crates-io",
+  "snapshotRef": "crates-io:2026-12-16:6crates",
+  "snapshotSha256": "ba02b7ee2ddce635daaad14098a5385a8cc785a9f76083d141ff15763a4c7bb9",
+  "sourceModifiedAt": "2026-12-16",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 6,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "ascent",
+      "name": "ascent",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "0.8.1",
+      "releaseDate": "2026-08-29",
+      "repositoryUrl": "https://github.com/s-arash/ascent",
+      "projectUrl": "https://s-arash.github.io/ascent/"
+    },
+    {
+      "externalId": "ast-grep",
+      "name": "ast-grep",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "0.51.4",
+      "releaseDate": "2026-12-12",
+      "repositoryUrl": "https://github.com/ast-grep/ast-grep",
+      "projectUrl": "https://ast-grep.github.io/"
+    },
+    {
+      "externalId": "cedar-policy",
+      "name": "cedar-policy",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "4.16.0",
+      "releaseDate": "2026-12-16",
+      "repositoryUrl": "https://github.com/cedar-policy/cedar",
+      "projectUrl": "https://cedarpolicy.com"
+    },
+    {
+      "externalId": "cozo",
+      "name": "cozo",
+      "spdxLicense": "MPL-2.0",
+      "inputLanguages": [],
+      "latestVersion": "0.7.6",
+      "releaseDate": "2023-12-11",
+      "repositoryUrl": "https://github.com/cozodb/cozo",
+      "projectUrl": "https://www.cozodb.org"
+    },
+    {
+      "externalId": "nickel-lang-cli",
+      "name": "nickel-lang-cli",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "1.18.0",
+      "releaseDate": "2026-09-19",
+      "repositoryUrl": "https://github.com/tweag/nickel",
+      "projectUrl": "https://nickel-lang.org"
+    },
+    {
+      "externalId": "oxigraph-cli",
+      "name": "oxigraph-cli",
+      "spdxLicense": "MIT OR Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "0.5.14",
+      "releaseDate": "2026-12-09",
+      "repositoryUrl": "https://github.com/oxigraph/oxigraph/tree/main/cli",
+      "projectUrl": "https://oxigraph.org/cli/"
+    }
+  ]
+}

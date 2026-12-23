@@ -358,7 +358,10 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-16",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "crates-io:2026-12-16:6crates",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Official Rust ecosystem crate registry.",
       "coversArenas": [
@@ -373,8 +376,14 @@
       "doesNotCover": [
         "Formal verification semantics, benchmarks, non-Rust tools"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/run.mjs",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://crates.io/api/v1/crates/cedar-policy",
+        "https://crates.io/policies"
+      ],
+      "nonClaims": "Covers only the 6 crates.io-linked crates declared in verification-tools.cue (kcl-lang/kclvm absent on crates.io); crate release age alone does not prove archival."
     },
     {
       "@id": "haha:fairsharing",
@@ -674,9 +683,9 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "sourceModifiedAt": "2026-12-21",
+      "sourceModifiedAt": "2026-12-22",
       "lastPulledAt": "2026-12-23",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Canonical package distribution registry for Node.js/TypeScript ecosystem.",
@@ -711,7 +720,7 @@
         "https://registry.npmjs.org/dependency-cruiser",
         "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md"
       ],
-      "nonClaims": "Covers only the 14 npm-linked packages declared in verification-tools.cue (not the entire npm registry); package metadata does not imply verification soundness.",
+      "nonClaims": "Covers only the 15 npm-linked packages declared in verification-tools.cue (incl. @biomejs/biome); package metadata does not imply verification soundness.",
       "haha:distinguished_from": [
         {
           "@id": "haha:fm-tools",
@@ -790,7 +799,10 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-18",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Canonical package registry maintained by the Python Software Foundation.",
       "coversArenas": [
@@ -805,8 +817,14 @@
       "doesNotCover": [
         "Formal verification semantics, benchmarks, non-Python tools"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/run.mjs",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://pypi.org/pypi/pyshacl/json",
+        "https://warehouse.pypa.io/api-reference/json.html"
+      ],
+      "nonClaims": "Covers only the 7 PyPI-linked packages declared in verification-tools.cue; package metadata does not imply verification soundness."
     },
     {
       "@id": "haha:qcomp",
@@ -1043,9 +1061,13 @@
         "static-html"
       ],
       "publicationSchedule": {
-        "cadence": "periodic"
+        "cadence": "periodic",
+        "latestEdition": "4103e93"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-11-25",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "spdx-license-list:4103e93:745",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_jure_standard",
       "acceptanceBasis": "ISO/IEC 5962 standard license expression vocabulary required across package and verification ecosystems.",
       "coversArenas": [
@@ -1056,8 +1078,14 @@
       "doesNotCover": [
         "Tool capabilities, benchmarks, or taxonomy placement (licenses only)."
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed",
+      "reconcilerScript": "scripts/pipeline/adapters/spdx.mjs",
+      "evidenceKind": "api_checked",
+      "rationaleStatus": "verified",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json",
+        "https://spdx.org/licenses/"
+      ],
+      "nonClaims": "Validates license expression syntax and canonical IDs only; does not verify legal compliance or audit upstream LICENSE files.",
       "haha:complemented_by": [
         {
           "@id": "haha:fm-tools",

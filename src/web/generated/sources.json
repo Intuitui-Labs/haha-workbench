@@ -786,9 +786,13 @@
         "static-html"
       ],
       "publicationSchedule": {
-        "cadence": "periodic"
+        "cadence": "periodic",
+        "latestEdition": "4103e93"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-11-25",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "spdx-license-list:4103e93:745",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_jure_standard",
       "acceptanceBasis": "ISO/IEC 5962 standard license expression vocabulary required across package and verification ecosystems.",
       "coversArenas": [
@@ -799,8 +803,15 @@
       "doesNotCover": [
         "Tool capabilities, benchmarks, or taxonomy placement (licenses only)."
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/adapters/spdx.mjs",
+      "evidenceKind": "api_checked",
+      "sourceUrls": [
+        "https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json",
+        "https://spdx.org/licenses/"
+      ],
+      "rationaleStatus": "verified",
+      "rationale": "Live SPDX licenses.json (745 IDs, version 4103e93) pulled into ontology/imported/spdx.licenses.json and enforced across all tool spdxLicense expressions.",
+      "nonClaims": "Validates license expression syntax and canonical IDs only; does not verify legal compliance or audit upstream LICENSE files."
     },
     "acm-ccs": {
       "id": "acm-ccs",
@@ -906,9 +917,9 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "sourceModifiedAt": "2026-12-21",
+      "sourceModifiedAt": "2026-12-22",
       "lastPulledAt": "2026-12-23",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Canonical package distribution registry for Node.js/TypeScript ecosystem.",
@@ -944,7 +955,7 @@
       ],
       "rationaleStatus": "verified",
       "rationale": "Live packument REST JSON verified directly via registry.npmjs.org and reconciled into ontology/imported/npm.receipt.json.",
-      "nonClaims": "Covers only the 14 npm-linked packages declared in verification-tools.cue (not the entire npm registry); package metadata does not imply verification soundness."
+      "nonClaims": "Covers only the 15 npm-linked packages declared in verification-tools.cue (incl. @biomejs/biome); package metadata does not imply verification soundness."
     },
     "pypi": {
       "id": "pypi",
@@ -966,7 +977,10 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-18",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Canonical package registry maintained by the Python Software Foundation.",
       "coversArenas": [
@@ -981,8 +995,15 @@
       "doesNotCover": [
         "Formal verification semantics, benchmarks, non-Python tools"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/run.mjs",
+      "evidenceKind": "api_checked",
+      "sourceUrls": [
+        "https://pypi.org/pypi/pyshacl/json",
+        "https://warehouse.pypa.io/api-reference/json.html"
+      ],
+      "rationaleStatus": "verified",
+      "rationale": "Live PyPI JSON API pulled for 7 linked Python packages (pyshacl, linkml, pyoxigraph, semgrep, strictdoc, clingo, z3-solver) into ontology/imported/pypi.receipt.json.",
+      "nonClaims": "Covers only the 7 PyPI-linked packages declared in verification-tools.cue; package metadata does not imply verification soundness."
     },
     "crates-io": {
       "id": "crates-io",
@@ -1004,7 +1025,10 @@
       "publicationSchedule": {
         "cadence": "continuous"
       },
-      "recordedAt": "2026-12-22",
+      "sourceModifiedAt": "2026-12-16",
+      "lastPulledAt": "2026-12-23",
+      "snapshotRef": "crates-io:2026-12-16:6crates",
+      "recordedAt": "2026-12-23",
       "communityAcceptance": "de_facto_anchor",
       "acceptanceBasis": "Official Rust ecosystem crate registry.",
       "coversArenas": [
@@ -1019,8 +1043,15 @@
       "doesNotCover": [
         "Formal verification semantics, benchmarks, non-Rust tools"
       ],
-      "evidenceKind": "unverified_seed",
-      "rationaleStatus": "unverified_seed"
+      "reconcilerScript": "scripts/pipeline/run.mjs",
+      "evidenceKind": "api_checked",
+      "sourceUrls": [
+        "https://crates.io/api/v1/crates/cedar-policy",
+        "https://crates.io/policies"
+      ],
+      "rationaleStatus": "verified",
+      "rationale": "Live crates.io REST JSON pulled for 6 linked Rust crates (oxigraph-cli, nickel-lang-cli, ast-grep, cedar-policy, cozo, ascent) into ontology/imported/crates-io.receipt.json.",
+      "nonClaims": "Covers only the 6 crates.io-linked crates declared in verification-tools.cue (kcl-lang/kclvm absent on crates.io); crate release age alone does not prove archival."
     },
     "github": {
       "id": "github",
@@ -1414,15 +1445,15 @@
     "recordedAt": "2026-12-22",
     "sourceCount": 26,
     "toolCount": 80,
-    "totalMappedTools": 32,
-    "overallMappedRatio": 0.4,
+    "totalMappedTools": 43,
+    "overallMappedRatio": 0.5375,
     "byD2": [
       {
         "d2Id": "D2.1",
         "name": "Semantic Web & Upper/Domain Ontologies",
         "toolCount": 13,
-        "mappedToolCount": 7,
-        "mappedRatio": 0.5385,
+        "mappedToolCount": 10,
+        "mappedRatio": 0.7692,
         "sourceClaimCount": 1,
         "gapStatus": "covered",
         "claims": [
@@ -1437,8 +1468,8 @@
         "d2Id": "D2.2",
         "name": "Closed-World Typed Config, Contracts & Data Schemas",
         "toolCount": 13,
-        "mappedToolCount": 3,
-        "mappedRatio": 0.2308,
+        "mappedToolCount": 4,
+        "mappedRatio": 0.3077,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1447,8 +1478,8 @@
         "d2Id": "D2.3",
         "name": "Static Architecture, Boundary, Coupling & Structural Lint",
         "toolCount": 13,
-        "mappedToolCount": 7,
-        "mappedRatio": 0.5385,
+        "mappedToolCount": 10,
+        "mappedRatio": 0.7692,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1457,8 +1488,8 @@
         "d2Id": "D2.4",
         "name": "Requirements, MBSE Metamodels, Traceability & Policy-as-Code",
         "toolCount": 7,
-        "mappedToolCount": 3,
-        "mappedRatio": 0.4286,
+        "mappedToolCount": 4,
+        "mappedRatio": 0.5714,
         "sourceClaimCount": 1,
         "gapStatus": "partial",
         "claims": [
@@ -1473,8 +1504,8 @@
         "d2Id": "D2.5",
         "name": "Logic Programming, Knowledge Graphs & Rule Engines",
         "toolCount": 7,
-        "mappedToolCount": 1,
-        "mappedRatio": 0.1429,
+        "mappedToolCount": 4,
+        "mappedRatio": 0.5714,
         "sourceClaimCount": 0,
         "gapStatus": "uncovered",
         "claims": []
@@ -1574,7 +1605,7 @@
           "D2.5"
         ],
         "toolCount": 1,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1586,7 +1617,7 @@
           "D2.5"
         ],
         "toolCount": 3,
-        "mappedToolCount": 0,
+        "mappedToolCount": 2,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1608,7 +1639,7 @@
           "D2.5"
         ],
         "toolCount": 5,
-        "mappedToolCount": 1,
+        "mappedToolCount": 3,
         "claims": [
           {
             "sourceId": "chc-comp",
@@ -1643,7 +1674,7 @@
           "D2.2"
         ],
         "toolCount": 3,
-        "mappedToolCount": 2,
+        "mappedToolCount": 3,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1694,7 +1725,7 @@
           "D2.1"
         ],
         "toolCount": 3,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1778,7 +1809,7 @@
           "D2.3"
         ],
         "toolCount": 4,
-        "mappedToolCount": 3,
+        "mappedToolCount": 4,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1789,7 +1820,7 @@
           "D2.4"
         ],
         "toolCount": 3,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1801,7 +1832,7 @@
           "D2.2"
         ],
         "toolCount": 1,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },
@@ -1908,7 +1939,7 @@
           "D2.2"
         ],
         "toolCount": 6,
-        "mappedToolCount": 0,
+        "mappedToolCount": 1,
         "claims": [],
         "gapStatus": "uncovered"
       },

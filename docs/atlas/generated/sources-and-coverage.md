@@ -2,8 +2,8 @@
 
 # Source Metaregistry & Computed Coverage-Gap Matrix
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `26` (`15` verified primary · `11` unverified_seed)
-> **Arena #1 External Linkage:** `32/80` tools (`40.0%`) carry an `externalRefs` link to a registered source.
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `26` (`18` verified primary · `8` unverified_seed)
+> **Arena #1 External Linkage:** `43/80` tools (`53.8%`) carry an `externalRefs` link to a registered source.
 
 ## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*
 
@@ -15,20 +15,20 @@
 | `casc` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 1996 | annual | — | *(not pulled)* | `primary_source_read` |
 | `chc-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2018 | annual | — | *(not pulled)* | `primary_source_read` |
 | `cncf` | `landscape_catalog` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
-| `crates-io` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
+| `crates-io` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-16 | 2026-12-23 | `api_checked` |
 | `fairsharing` | `metaregistry` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_with_registration` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `fm-tools` | `tool_registry` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | continuous · SV-COMP 2027 data | 2026-12-05 | 2026-12-23 | `primary_source_read` |
 | `github` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `gitlab` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `iso` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `paywalled_spec` | 1947 | periodic | — | *(not pulled)* | `unverified_seed` |
-| `npm` | `package_registry` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-21 | 2026-12-23 | `api_checked` |
+| `npm` | `package_registry` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-22 | 2026-12-23 | `api_checked` |
 | `omg` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
-| `pypi` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
+| `pypi` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-18 | 2026-12-23 | `api_checked` |
 | `qcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2019 | periodic | — | *(not pulled)* | `primary_source_read` |
 | `re3data` | `metaregistry` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous · Metadata Schema v4.0 (2023-06-08) | 2023-06-08 | *(not pulled)* | `primary_source_read` |
 | `sat-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 1992 | annual · SAT Competition 2025 | — | *(not pulled)* | `primary_source_read` |
 | `smt-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2005 | annual | — | *(not pulled)* | `primary_source_read` |
-| `spdx` | `vocabulary_registry` | `primary_authority` | `foundation_board` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
+| `spdx` | `vocabulary_registry` | `primary_authority` | `foundation_board` | `de_jure_standard` | `open_free` | — | periodic · 4103e93 | 2026-11-25 | 2026-12-23 | `api_checked` |
 | `sv-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2012 | annual · SV-COMP 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
 | `termcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2004 | annual | — | *(not pulled)* | `primary_source_read` |
 | `test-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2019 | annual · Test-Comp 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
@@ -40,11 +40,11 @@
 
 | D2 Family | Tools | Mapped to External Ref | Direct Source Claims | Status |
 | :--- | :---: | :---: | :--- | :---: |
-| `D2.1` Semantic Web & Upper/Domain Ontologies | 13 | 7/13 (`54%`) | `w3c` (high) | `covered` |
-| `D2.2` Closed-World Typed Config, Contracts & Data Schemas | 13 | 3/13 (`23%`) | *(none)* | `uncovered` |
-| `D2.3` Static Architecture, Boundary, Coupling & Structural Lint | 13 | 7/13 (`54%`) | *(none)* | `uncovered` |
-| `D2.4` Requirements, MBSE Metamodels, Traceability & Policy-as-Code | 7 | 3/7 (`43%`) | `cncf` (partial) | `partial` |
-| `D2.5` Logic Programming, Knowledge Graphs & Rule Engines | 7 | 1/7 (`14%`) | *(none)* | `uncovered` |
+| `D2.1` Semantic Web & Upper/Domain Ontologies | 13 | 10/13 (`77%`) | `w3c` (high) | `covered` |
+| `D2.2` Closed-World Typed Config, Contracts & Data Schemas | 13 | 4/13 (`31%`) | *(none)* | `uncovered` |
+| `D2.3` Static Architecture, Boundary, Coupling & Structural Lint | 13 | 10/13 (`77%`) | *(none)* | `uncovered` |
+| `D2.4` Requirements, MBSE Metamodels, Traceability & Policy-as-Code | 7 | 4/7 (`57%`) | `cncf` (partial) | `partial` |
+| `D2.5` Logic Programming, Knowledge Graphs & Rule Engines | 7 | 4/7 (`57%`) | *(none)* | `uncovered` |
 | `D2.6` Bounded Model Checking, Relational SAT & SMT Solvers | 14 | 9/14 (`64%`) | `fm-tools` (partial), `sv-comp` (partial) | `partial` |
 | `D2.7` Interactive Theorem Proving & Verification-Aware Languages | 8 | 0/8 (`0%`) | `casc` (minimal) | `minimal` |
 | `D2.8` Runtime Contracts, Property-Based, Fuzz & Model-Based Testing | 5 | 2/5 (`40%`) | `fm-tools` (partial), `test-comp` (partial) | `partial` |
@@ -55,30 +55,30 @@
 | :--- | :--- | :---: | :---: | :--- | :---: |
 | `p:arch-as-code` Architecture-as-Code Diagrams | D2.3 | 2 | 1 | *(none)* | `uncovered` |
 | `p:arch-boundaries` TS Import & Layer Boundaries | D2.3 | 4 | 3 | `npm` (minimal) | `minimal` |
-| `p:asp` Answer Set Programming (ASP) | D2.5 | 1 | 0 | *(none)* | `uncovered` |
-| `p:ast-security-lint` Structural AST Search & Security Lint | D2.3, D2.5 | 3 | 0 | *(none)* | `uncovered` |
+| `p:asp` Answer Set Programming (ASP) | D2.5 | 1 | 1 | *(none)* | `uncovered` |
+| `p:ast-security-lint` Structural AST Search & Security Lint | D2.3, D2.5 | 3 | 2 | *(none)* | `uncovered` |
 | `p:boolean-qca` Set-Theoretic / Boolean Config Analysis | D2.5 | 1 | 0 | *(none)* | `uncovered` |
-| `p:datalog` Fact-Driven Datalog | D2.5 | 5 | 1 | `chc-comp` (minimal) | `minimal` |
+| `p:datalog` Fact-Driven Datalog | D2.5 | 5 | 3 | `chc-comp` (minimal) | `minimal` |
 | `p:decision-tables` Business Decision Tables & Rules | D2.5 | 1 | 1 | `omg` (high) | `covered` |
-| `p:graph-constraints` Graph Constraint Validation | D2.1, D2.2 | 3 | 2 | *(none)* | `uncovered` |
+| `p:graph-constraints` Graph Constraint Validation | D2.1, D2.2 | 3 | 3 | *(none)* | `uncovered` |
 | `p:itp` Interactive Proof Assistants (ITP) | D2.7 | 4 | 0 | *(none)* | `uncovered` |
 | `p:mbse-metamodels` Formal Systems Modeling (MBSE) | D2.4 | 1 | 1 | `omg` (high) | `covered` |
 | `p:mbt-api-fuzz` Model-Based & API Fuzzing | D2.8, D2.6 | 2 | 1 | *(none)* | `uncovered` |
-| `p:ontology-stores` Ontology Authoring, Stores & LSP | D2.1 | 3 | 0 | *(none)* | `uncovered` |
+| `p:ontology-stores` Ontology Authoring, Stores & LSP | D2.1 | 3 | 1 | *(none)* | `uncovered` |
 | `p:open-world-kg` Open-World Graph & Vocabularies | D2.1 | 4 | 4 | `bartoc` (partial), `w3c` (high) | `covered` |
 | `p:pbt` Property-Based Testing (PBT) | D2.8 | 2 | 1 | *(none)* | `uncovered` |
 | `p:policy-as-code` Policy-as-Code | D2.4, D2.5 | 3 | 2 | `cncf` (partial) | `partial` |
 | `p:prolog` Query-Driven Logic (Prolog) | D2.5 | 1 | 0 | *(none)* | `uncovered` |
 | `p:relational-sat` Relational / Structural SAT | D2.6 | 1 | 0 | *(none)* | `uncovered` |
-| `p:repo-hygiene` Dead Code, Lint & Repo Hygiene | D2.3 | 4 | 3 | *(none)* | `uncovered` |
-| `p:req-traceability` Requirements Traceability & ADRs | D2.4 | 3 | 0 | *(none)* | `uncovered` |
-| `p:schema-to-owl` Data-Schema-to-OWL Bridge | D2.1, D2.2 | 1 | 0 | *(none)* | `uncovered` |
+| `p:repo-hygiene` Dead Code, Lint & Repo Hygiene | D2.3 | 4 | 4 | *(none)* | `uncovered` |
+| `p:req-traceability` Requirements Traceability & ADRs | D2.4 | 3 | 1 | *(none)* | `uncovered` |
+| `p:schema-to-owl` Data-Schema-to-OWL Bridge | D2.1, D2.2 | 1 | 1 | *(none)* | `uncovered` |
 | `p:smt-sat-solvers` SMT & SAT Solvers | D2.6 | 5 | 4 | `sat-comp` (partial), `smt-comp` (high) | `covered` |
 | `p:software-mc` Automated Software Model Checking | D2.6, D2.8 | 3 | 3 | `fm-tools` (high), `sv-comp` (high), `termcomp` (minimal) | `covered` |
 | `p:specialized-mc` Specialized Concurrent / Timed Checkers | D2.6 | 2 | 1 | `qcomp` (partial) | `partial` |
 | `p:state-machine-mc` Executable State-Machine Specs | D2.6 | 3 | 1 | *(none)* | `uncovered` |
 | `p:ts-runtime-schema` TS Runtime Schema Contract | D2.2, D2.8 | 4 | 3 | `npm` (partial) | `partial` |
-| `p:unified-config` Unified Types + Values + Constraints | D2.2 | 6 | 0 | *(none)* | `uncovered` |
+| `p:unified-config` Unified Types + Values + Constraints | D2.2 | 6 | 1 | *(none)* | `uncovered` |
 | `p:unit-contract-gates` Unit, Integration & Contract Gates | D2.8 | 2 | 1 | *(none)* | `uncovered` |
 | `p:upper-ontology` Upper / Foundational Ontologies | D2.1 | 2 | 1 | `iso` (partial) | `partial` |
 | `p:verified-lang` Verification-Aware Systems Languages | D2.7 | 4 | 0 | `verifythis` (partial) | `partial` |

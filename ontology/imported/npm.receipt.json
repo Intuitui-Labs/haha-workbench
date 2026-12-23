@@ -2,23 +2,58 @@
   "schemaVersion": "0.1.0",
   "sourceId": "npm",
   "arenaId": "arena:meta-verification",
-  "snapshotRef": "npm-registry:2026-12-21:14pkgs",
-  "snapshotSha256": "044da2837c5f864fc9faf10dbda325a02b19a3eac9e8524fb18d5ac19dba5a43",
-  "sourceModifiedAt": "2026-12-21",
+  "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+  "snapshotSha256": "d31fa5f0eb299bad6583eb86106bf71923db637744117ee0e842246214651ba5",
+  "sourceModifiedAt": "2026-12-22",
   "lastPulledAt": "2026-12-23",
   "isFixture": false,
-  "totalScanned": 14,
+  "totalScanned": 15,
   "unmappedKeyCount": 0,
   "unmappedKeys": [],
   "counts": {
-    "mapped": 14,
+    "mapped": 15,
     "candidateNew": 0,
     "excluded": 0,
     "needsHumanReview": 0,
     "conflicts": 0,
-    "proposedUpdates": 18
+    "proposedUpdates": 22
   },
   "mapped": [
+    {
+      "externalId": "@biomejs/biome",
+      "localId": "tool:biome",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Biome",
+          "upstreamValue": "@biomejs/biome",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://biomejs.dev",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-22",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/biomejs/biome",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
     {
       "externalId": "@informalsystems/quint",
       "localId": "tool:quint",
@@ -33,7 +68,7 @@
         },
         {
           "field": "projectUrl",
-          "localValue": "https://quint-lang.org/",
+          "localValue": "https://quint.sh/",
           "upstreamValue": "https://quint.sh",
           "ownership": "upstream_owned",
           "action": "propose_update"
@@ -248,12 +283,57 @@
   "hygieneWarnings": [],
   "autoProvenance": [
     {
+      "subjectId": "tool:biome",
+      "field": "repositoryUrl",
+      "value": "https://github.com/biomejs/biome",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:biome",
+      "field": "projectUrl",
+      "value": "https://biomejs.dev",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:biome",
+      "field": "spdxLicense",
+      "value": "MIT OR Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:biome",
+      "field": "latestVersion",
+      "value": "2.6.12",
+      "state": "confirmed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:biome",
+      "field": "releaseDate",
+      "value": "2026-12-22",
+      "state": "proposed",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
       "subjectId": "tool:quint",
       "field": "repositoryUrl",
       "value": "https://github.com/quint-co/quint",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -262,7 +342,7 @@
       "value": "0.35.0",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -271,7 +351,7 @@
       "value": "2026-11-27",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -280,7 +360,7 @@
       "value": "https://github.com/LukasNiessen/ArchUnitTS",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -289,7 +369,7 @@
       "value": "https://lukasniessen.github.io/ArchUnitTS/",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -298,7 +378,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -307,7 +387,7 @@
       "value": "2.6.0",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -316,7 +396,7 @@
       "value": "2026-12-21",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -325,7 +405,7 @@
       "value": "https://github.com/arktypeio/arktype",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -334,7 +414,7 @@
       "value": "https://arktype.io",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -343,7 +423,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -352,7 +432,7 @@
       "value": "3.0.11",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -361,7 +441,7 @@
       "value": "2026-12-18",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -370,7 +450,7 @@
       "value": "dependency-cruiser",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -379,7 +459,7 @@
       "value": "https://github.com/sverweij/dependency-cruiser",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -388,7 +468,7 @@
       "value": "https://github.com/sverweij/dependency-cruiser",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -397,7 +477,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -406,7 +486,7 @@
       "value": "18.9.1",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -415,7 +495,7 @@
       "value": "2026-12-08",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -424,7 +504,7 @@
       "value": "eslint-plugin-boundaries",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -433,7 +513,7 @@
       "value": "https://github.com/javierbrea/eslint-plugin-boundaries",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -442,7 +522,7 @@
       "value": "https://www.jsboundaries.dev/",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -451,7 +531,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -460,7 +540,7 @@
       "value": "7.4.5",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -469,7 +549,7 @@
       "value": "2026-11-25",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -478,7 +558,7 @@
       "value": "fast-check",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -487,7 +567,7 @@
       "value": "https://github.com/dubzzz/fast-check",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -496,7 +576,7 @@
       "value": "https://fast-check.dev/",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -505,7 +585,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -514,7 +594,7 @@
       "value": "5.0.1",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -523,7 +603,7 @@
       "value": "2026-12-17",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -532,7 +612,7 @@
       "value": "https://github.com/webpro-nl/knip",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -541,7 +621,7 @@
       "value": "https://knip.dev",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -550,7 +630,7 @@
       "value": "ISC",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -559,7 +639,7 @@
       "value": "6.57.0",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -568,7 +648,7 @@
       "value": "2026-12-19",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -577,7 +657,7 @@
       "value": "https://github.com/likec4/likec4",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -586,7 +666,7 @@
       "value": "https://likec4.dev",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -595,7 +675,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -604,7 +684,7 @@
       "value": "1.62.0",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -613,7 +693,7 @@
       "value": "2026-12-16",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -622,7 +702,7 @@
       "value": "shacl-engine",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -631,7 +711,7 @@
       "value": "https://github.com/rdf-ext/shacl-engine",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -640,7 +720,7 @@
       "value": "https://github.com/rdf-ext/shacl-engine",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -649,7 +729,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -658,7 +738,7 @@
       "value": "1.1.6",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -667,7 +747,7 @@
       "value": "2026-12-06",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -676,7 +756,7 @@
       "value": "ts-prune",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -685,7 +765,7 @@
       "value": "https://github.com/nadeesha/ts-prune",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -694,7 +774,7 @@
       "value": "https://github.com/nadeesha/ts-prune#readme",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -703,7 +783,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -712,7 +792,7 @@
       "value": "0.10.3",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -721,7 +801,7 @@
       "value": "2021-12-12",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -730,7 +810,7 @@
       "value": "unimported",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -739,7 +819,7 @@
       "value": "https://github.com/smeijer/unimported",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -748,7 +828,7 @@
       "value": "https://github.com/smeijer/unimported#readme",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -757,7 +837,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -766,7 +846,7 @@
       "value": "1.31.1",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -775,7 +855,7 @@
       "value": "2023-11-18",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -784,7 +864,7 @@
       "value": "https://github.com/open-circle/valibot",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -793,7 +873,7 @@
       "value": "https://valibot.dev",
       "state": "proposed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -802,7 +882,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -811,7 +891,7 @@
       "value": "1.6.0",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -820,7 +900,7 @@
       "value": "2026-12-04",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -829,7 +909,7 @@
       "value": "https://github.com/vitest-dev/vitest",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -838,7 +918,7 @@
       "value": "https://vitest.dev",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -847,7 +927,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -856,7 +936,7 @@
       "value": "5.1.2",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -865,7 +945,7 @@
       "value": "2026-11-25",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -874,7 +954,7 @@
       "value": "https://github.com/colinhacks/zod",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -883,7 +963,7 @@
       "value": "https://zod.dev",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -892,7 +972,7 @@
       "value": "MIT",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -901,7 +981,7 @@
       "value": "4.6.7",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     },
     {
@@ -910,16 +990,25 @@
       "value": "2026-10-12",
       "state": "confirmed",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "recordedAt": "2026-12-23"
     }
   ],
   "openConflicts": [
     {
+      "subjectId": "tool:biome",
+      "field": "name",
+      "sourceId": "npm",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "localValue": "Biome",
+      "upstreamValue": "@biomejs/biome",
+      "ownership": "upstream_owned"
+    },
+    {
       "subjectId": "tool:quint",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Quint",
       "upstreamValue": "@informalsystems/quint",
       "ownership": "upstream_owned"
@@ -928,8 +1017,8 @@
       "subjectId": "tool:quint",
       "field": "projectUrl",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
-      "localValue": "https://quint-lang.org/",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+      "localValue": "https://quint.sh/",
       "upstreamValue": "https://quint.sh",
       "ownership": "upstream_owned"
     },
@@ -937,7 +1026,7 @@
       "subjectId": "tool:quint",
       "field": "spdxLicense",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Apache-2.0",
       "upstreamValue": "Apache 2.0",
       "ownership": "upstream_owned"
@@ -946,7 +1035,7 @@
       "subjectId": "tool:archunit",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "archunit (ArchUnitTS)",
       "upstreamValue": "archunit",
       "ownership": "upstream_owned"
@@ -955,7 +1044,7 @@
       "subjectId": "tool:arktype",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "ArkType",
       "upstreamValue": "arktype",
       "ownership": "upstream_owned"
@@ -964,7 +1053,7 @@
       "subjectId": "tool:knip",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Knip",
       "upstreamValue": "knip",
       "ownership": "upstream_owned"
@@ -973,7 +1062,7 @@
       "subjectId": "tool:likec4",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "LikeC4",
       "upstreamValue": "likec4",
       "ownership": "upstream_owned"
@@ -982,7 +1071,7 @@
       "subjectId": "tool:valibot",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Valibot",
       "upstreamValue": "valibot",
       "ownership": "upstream_owned"
@@ -991,7 +1080,7 @@
       "subjectId": "tool:vitest",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Vitest",
       "upstreamValue": "vitest",
       "ownership": "upstream_owned"
@@ -1000,7 +1089,7 @@
       "subjectId": "tool:zod",
       "field": "name",
       "sourceId": "npm",
-      "snapshotRef": "npm-registry:2026-12-21:14pkgs",
+      "snapshotRef": "npm-registry:2026-12-22:15pkgs",
       "localValue": "Zod",
       "upstreamValue": "zod",
       "ownership": "upstream_owned"

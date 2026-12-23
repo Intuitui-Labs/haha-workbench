@@ -1,13 +1,23 @@
 {
   "schemaVersion": "0.1.0",
   "sourceId": "npm",
-  "snapshotRef": "npm-registry:2026-12-21:14pkgs",
-  "snapshotSha256": "044da2837c5f864fc9faf10dbda325a02b19a3eac9e8524fb18d5ac19dba5a43",
-  "sourceModifiedAt": "2026-12-21",
+  "snapshotRef": "npm-registry:2026-12-22:15pkgs",
+  "snapshotSha256": "d31fa5f0eb299bad6583eb86106bf71923db637744117ee0e842246214651ba5",
+  "sourceModifiedAt": "2026-12-22",
   "lastPulledAt": "2026-12-23",
-  "totalScanned": 14,
+  "totalScanned": 15,
   "unmappedKeys": [],
   "records": [
+    {
+      "externalId": "@biomejs/biome",
+      "name": "@biomejs/biome",
+      "spdxLicense": "MIT OR Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "2.6.12",
+      "releaseDate": "2026-12-22",
+      "repositoryUrl": "https://github.com/biomejs/biome",
+      "projectUrl": "https://biomejs.dev"
+    },
     {
       "externalId": "@informalsystems/quint",
       "name": "@informalsystems/quint",

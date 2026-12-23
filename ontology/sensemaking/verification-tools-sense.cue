@@ -40,7 +40,18 @@ sensemaking: #SensemakingBundle & {
 			id: "conflict:quint-spdx-license", subjectId: "tool:quint", field: "spdxLicense"
 			positions: [
 				{ sourceId: "npm", snapshotRef: "npm-registry:2026-12-21:14pkgs", value: "Apache 2.0", note: "Space-separated non-SPDX string in npm package.json." },
-				{ sourceId: "local-seed", snapshotRef: "ontology/arenas/verification-tools.cue", value: "Apache-2.0", note: "Canonical SPDX expression." },
+				{ sourceId: "spdx", snapshotRef: "4103e93", value: "Apache-2.0", note: "Canonical ISO/IEC 5962 SPDX license ID ('Apache 2.0' rejected by validator)." },
+			]
+			status:          "resolved_keep_local"
+			resolutionBasis: "SPDX License List 4103e93 validates 'Apache-2.0' (true) and rejects 'Apache 2.0' (false); canonical SPDX ID retained."
+			decidedBy:       "policy_rule"
+			decidedAt:       "2026-12-23"
+		}
+		"conflict:semgrep-lgpl-version": {
+			id: "conflict:semgrep-lgpl-version", subjectId: "tool:semgrep", field: "spdxLicense"
+			positions: [
+				{ sourceId: "local-seed", snapshotRef: "ontology/arenas/verification-tools.cue", value: "LGPL-2.1-only", note: "Local seed prior to PyPI pull." },
+				{ sourceId: "pypi", snapshotRef: "pypi:2026-12-18:7pkgs", value: "LGPL-2.1-or-later", note: "Declared in PyPI 1.190.0 metadata." },
 			]
 			status: "open"
 		}

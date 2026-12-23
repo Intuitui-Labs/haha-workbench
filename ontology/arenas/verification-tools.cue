@@ -182,18 +182,21 @@ arena: {
 		"tool:pyshacl": {
 			id: "tool:pyshacl", name: "pySHACL", summary: "Python SHACL validation CLI and library."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:graph-constraints"], depth: "D5"
+			repositoryUrl: "https://github.com/RDFLib/pySHACL"
 			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "defer"
-			spdxLicense: "Apache-2.0", surfaces: ["cli", "library"], runtimes: ["python"]
+			spdxLicense: "Apache-2.0", latestVersion: "0.40.2", releaseDate: "2026-10-28", surfaces: ["cli", "library"], runtimes: ["python"]
 			inputLanguages: ["RDF/Turtle", "JSON-LD", "SHACL"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "pypi", externalId: "pyshacl", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:linkml": {
 			id: "tool:linkml", name: "LinkML", summary: "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:schema-to-owl"], depth: "D4"
 			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "misfit"
-			spdxLicense: "Apache-2.0", surfaces: ["cli", "library", "file-format"], runtimes: ["python"]
+			spdxLicense: "Apache-2.0", latestVersion: "1.12.2", releaseDate: "2026-12-18", surfaces: ["cli", "library", "file-format"], runtimes: ["python"]
 			inputLanguages: ["YAML"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "pypi", externalId: "linkml", status: "mapped", lastCheckedAt: "2026-12-23" }]
 			nonClaims: "Misfit for ontology/constraint checking per LinkML FAQ; fine as codec fixture format."
 		}
 		"tool:protege-robot": {
@@ -207,11 +210,13 @@ arena: {
 		"tool:oxigraph": {
 			id: "tool:oxigraph", name: "Oxigraph", summary: "Rust/Python SPARQL 1.1/1.2 RDF triple store."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:ontology-stores"], depth: "D4"
+			repositoryUrl: "https://github.com/oxigraph/oxigraph"
 			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "defer"
-			spdxLicense: "MIT OR Apache-2.0", latestVersion: "v0.5.14"
+			spdxLicense: "MIT OR Apache-2.0", latestVersion: "0.5.14", releaseDate: "2026-12-09"
 			surfaces: ["cli", "library", "api"], runtimes: ["rust", "python"]
 			inputLanguages: ["RDF/Turtle", "JSON-LD"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "pypi", externalId: "pyoxigraph", status: "mapped", lastCheckedAt: "2026-12-23" }, { catalog: "crates-io", externalId: "oxigraph-cli", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:turtle-ls": {
 			id: "tool:turtle-ls", name: "turtle-language-server", summary: "LSP for Turtle, SPARQL, JSON-LD, OWL, and SHACL."
@@ -250,10 +255,12 @@ arena: {
 		"tool:nickel": {
 			id: "tool:nickel", name: "Nickel", summary: "Gradually typed functional configuration language written in Rust."
 			d1Arena: "arena:meta-verification", d2Family: "D2.2", d3Paradigms: ["p:unified-config"], depth: "D4"
+			repositoryUrl: "https://github.com/tweag/nickel"
 			pool: "core", maturity: "active", verificationTier: "V2", repoAdoption: "defer"
-			spdxLicense: "MIT", latestVersion: "1.17.0"
+			spdxLicense: "MIT", latestVersion: "1.18.0", releaseDate: "2026-09-19"
 			surfaces: ["cli", "file-format"], runtimes: ["rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "crates-io", externalId: "nickel-lang-cli", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:dhall": {
 			id: "tool:dhall", name: "Dhall", summary: "Programmable, totality-guaranteed typed configuration language."
@@ -411,9 +418,10 @@ arena: {
 			id: "tool:biome", name: "Biome", summary: "Fast Rust-based JS/TS formatter and linter."
 			d1Arena: "arena:meta-verification", d2Family: "D2.3", d3Paradigms: ["p:repo-hygiene"], depth: "D4"
 			pool: "core", maturity: "active", verificationTier: "V1", repoAdoption: "defer"
-			spdxLicense: "MIT OR Apache-2.0", latestVersion: "2.5.x"
+			spdxLicense: "MIT OR Apache-2.0", latestVersion: "2.6.12"
 			surfaces: ["cli", "ci-gate"], runtimes: ["rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "npm", externalId: "@biomejs/biome", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:unimported": {
 			id: "tool:unimported", name: "unimported", summary: "Archived unused-file finder for JS/TS."
@@ -436,17 +444,22 @@ arena: {
 		"tool:ast-grep": {
 			id: "tool:ast-grep", name: "ast-grep", summary: "Rust-based structural AST search, lint, and rewrite CLI."
 			d1Arena: "arena:meta-verification", d2Family: "D2.3", d3Paradigms: ["p:ast-security-lint"], depth: "D4"
+			repositoryUrl: "https://github.com/ast-grep/ast-grep"
 			pool: "core", maturity: "active", verificationTier: "V1", repoAdoption: "defer"
-			spdxLicense: "MIT", latestVersion: "0.51.3"
+			spdxLicense: "MIT", latestVersion: "0.51.4", releaseDate: "2026-12-12"
 			surfaces: ["cli", "ci-gate"], runtimes: ["rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "crates-io", externalId: "ast-grep", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:semgrep": {
 			id: "tool:semgrep", name: "Semgrep", summary: "Pattern-based static analysis and security lint engine."
 			d1Arena: "arena:meta-verification", d2Family: "D2.3", d3Paradigms: ["p:ast-security-lint"], depth: "D4"
+			repositoryUrl: "https://github.com/semgrep/semgrep"
 			pool: "core", maturity: "mature", verificationTier: "V1", repoAdoption: "defer"
-			spdxLicense: "LGPL-2.1-only", surfaces: ["cli", "ci-gate"], runtimes: ["python", "rust"]
+			spdxLicense: "LGPL-2.1-only", latestVersion: "1.190.0", releaseDate: "2026-12-17", surfaces: ["cli", "ci-gate"], runtimes: ["python", "rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			nonClaims: "Open license conflict: local seed says LGPL-2.1-only while PyPI 1.190.0 declares LGPL-2.1-or-later (see conflict:semgrep-lgpl-version)."
+			externalRefs: [{ catalog: "pypi", externalId: "semgrep", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:codeql": {
 			id: "tool:codeql", name: "CodeQL", summary: "Datalog-backed semantic code query and taint-analysis engine."
@@ -486,10 +499,12 @@ arena: {
 		"tool:strictdoc": {
 			id: "tool:strictdoc", name: "StrictDoc", summary: "Python Git-native requirements traceability tool (.sdoc)."
 			d1Arena: "arena:meta-verification", d2Family: "D2.4", d3Paradigms: ["p:req-traceability"], depth: "D4"
+			repositoryUrl: "https://github.com/strictdoc-project/strictdoc"
 			pool: "core", maturity: "maintenance_only", verificationTier: "V2", repoAdoption: "defer"
-			spdxLicense: "Apache-2.0", latestVersion: "0.28.1"
+			spdxLicense: "Apache-2.0", latestVersion: "0.33.1", releaseDate: "2026-12-11"
 			surfaces: ["cli", "gui", "file-format"], runtimes: ["python"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "pypi", externalId: "strictdoc", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:reqif-oslc-doorstop": {
 			id: "tool:reqif-oslc-doorstop", name: "ReqIF / OSLC / Doorstop / Sphinx-Needs", summary: "Regulated and docs-as-code requirements interchange and traceability formats."
@@ -516,10 +531,11 @@ arena: {
 		"tool:cedar": {
 			id: "tool:cedar", name: "Cedar", summary: "Rust authorization policy language (permit/forbid), CNCF Sandbox."
 			d1Arena: "arena:meta-verification", d2Family: "D2.4", d3Paradigms: ["p:policy-as-code"], depth: "D4"
+			repositoryUrl: "https://github.com/cedar-policy/cedar"
 			pool: "core", maturity: "active", verificationTier: "V2", repoAdoption: "defer"
-			spdxLicense: "Apache-2.0", surfaces: ["cli", "library"], runtimes: ["rust"]
+			spdxLicense: "Apache-2.0", latestVersion: "4.16.0", releaseDate: "2026-12-16", surfaces: ["cli", "library"], runtimes: ["rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
-			externalRefs: [{ catalog: "cncf", externalId: "cedar", status: "mapped" }]
+			externalRefs: [{ catalog: "cncf", externalId: "cedar", status: "mapped" }, { catalog: "crates-io", externalId: "cedar-policy", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:kcl": {
 			id: "tool:kcl", name: "KCL", summary: "Configuration and constraint policy language for cloud/K8s."
@@ -540,23 +556,30 @@ arena: {
 		"tool:cozodb": {
 			id: "tool:cozodb", name: "CozoDB", summary: "Embedded Rust graph/Datalog database."
 			d1Arena: "arena:meta-verification", d2Family: "D2.5", d3Paradigms: ["p:datalog"], depth: "D4"
+			repositoryUrl: "https://github.com/cozodb/cozo"
 			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "defer"
-			spdxLicense: "MPL-2.0", surfaces: ["library", "cli"], runtimes: ["rust", "wasm"]
+			spdxLicense: "MPL-2.0", latestVersion: "0.7.6", releaseDate: "2023-12-11", surfaces: ["library", "cli"], runtimes: ["rust", "wasm"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			nonClaims: "Last crates.io release was 2023-12-11 (0.7.6); kept active pending direct GitHub commit/activity check."
+			externalRefs: [{ catalog: "crates-io", externalId: "cozo", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:ascent": {
 			id: "tool:ascent", name: "Ascent", summary: "Embedded Rust Datalog macro DSL."
 			d1Arena: "arena:meta-verification", d2Family: "D2.5", d3Paradigms: ["p:datalog"], depth: "D5"
+			repositoryUrl: "https://github.com/s-arash/ascent"
 			pool: "core", maturity: "active", verificationTier: "V3", repoAdoption: "defer"
-			spdxLicense: "MIT", surfaces: ["library"], runtimes: ["rust"]
+			spdxLicense: "MIT", latestVersion: "0.8.1", releaseDate: "2026-08-29", surfaces: ["library"], runtimes: ["rust"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "crates-io", externalId: "ascent", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:clingo": {
 			id: "tool:clingo", name: "Clingo", summary: "Ground-and-solve Answer Set Programming (ASP) solver."
 			d1Arena: "arena:meta-verification", d2Family: "D2.5", d3Paradigms: ["p:asp"], depth: "D4"
+			repositoryUrl: "https://github.com/potassco/clingo"
 			pool: "core", maturity: "mature", verificationTier: "V3", repoAdoption: "defer"
-			spdxLicense: "MIT", surfaces: ["cli", "library"], runtimes: ["python", "language-agnostic"]
+			spdxLicense: "MIT", latestVersion: "5.8.3", releaseDate: "2026-11-03", surfaces: ["cli", "library"], runtimes: ["python", "language-agnostic"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			externalRefs: [{ catalog: "pypi", externalId: "clingo", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:prolog-family": {
 			id: "tool:prolog-family", name: "XSB / SWI-Prolog / Scryer", summary: "Tabled and ISO Prolog query-driven logic engines."
@@ -592,7 +615,7 @@ arena: {
 		"tool:quint": {
 			id: "tool:quint", name: "Quint", summary: "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT."
 			d1Arena: "arena:meta-verification", d2Family: "D2.6", d3Paradigms: ["p:state-machine-mc", "p:mbt-api-fuzz"], depth: "D4"
-			projectUrl: "https://quint-lang.org/", repositoryUrl: "https://github.com/quint-co/quint"
+			projectUrl: "https://quint.sh/", repositoryUrl: "https://github.com/quint-co/quint"
 			pool: "core", maturity: "active", verificationTier: "V4", repoAdoption: "defer"
 			spdxLicense: "Apache-2.0", latestVersion: "0.35.0", releaseDate: "2026-11-27", surfaces: ["cli", "spec-only"], runtimes: ["ts-node", "jvm"]
 			inputLanguages: ["TLA+"]
@@ -638,7 +661,7 @@ arena: {
 			techniques: ["SMT Solving"]
 			recordedAt: "2026-12-22", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
 			nonClaims: "Even top SMT solvers carry occasional soundness bugs (e.g., PLDI 2026 CAST findings)."
-			externalRefs: [{ catalog: "smt-comp", externalId: "z3", status: "mapped" }]
+			externalRefs: [{ catalog: "smt-comp", externalId: "z3", status: "mapped" }, { catalog: "pypi", externalId: "z3-solver", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
 		"tool:cvc5": {
 			id: "tool:cvc5", name: "cvc5", summary: "Proof-producing SMT solver supporting SMT-LIB and SyGuS-IF."

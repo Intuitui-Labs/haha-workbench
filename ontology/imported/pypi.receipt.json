@@ -1,0 +1,555 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "pypi",
+  "arenaId": "arena:meta-verification",
+  "snapshotRef": "pypi:2026-12-18:7pkgs",
+  "snapshotSha256": "b03f2d4ff9b17528ef37a986a0a490cbbb4b10e29d4bf4e94069fb9ce143c793",
+  "sourceModifiedAt": "2026-12-18",
+  "lastPulledAt": "2026-12-23",
+  "isFixture": false,
+  "totalScanned": 7,
+  "unmappedKeyCount": 0,
+  "unmappedKeys": [],
+  "counts": {
+    "mapped": 7,
+    "candidateNew": 0,
+    "excluded": 0,
+    "needsHumanReview": 0,
+    "conflicts": 0,
+    "proposedUpdates": 19
+  },
+  "mapped": [
+    {
+      "externalId": "clingo",
+      "localId": "tool:clingo",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Clingo",
+          "upstreamValue": "clingo",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/potassco/clingo",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "linkml",
+      "localId": "tool:linkml",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "LinkML",
+          "upstreamValue": "linkml",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "pyoxigraph",
+      "localId": "tool:oxigraph",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Oxigraph",
+          "upstreamValue": "pyoxigraph",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://pyoxigraph.readthedocs.io/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "repositoryUrl",
+          "localValue": "https://github.com/oxigraph/oxigraph",
+          "upstreamValue": "https://github.com/oxigraph/oxigraph/tree/main/python",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "pyshacl",
+      "localId": "tool:pyshacl",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "pySHACL",
+          "upstreamValue": "pyshacl",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/RDFLib/pySHACL",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "Apache-2.0",
+          "upstreamValue": "Apache License",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "semgrep",
+      "localId": "tool:semgrep",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "Semgrep",
+          "upstreamValue": "semgrep",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://semgrep.dev/docs",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "LGPL-2.1-only",
+          "upstreamValue": "LGPL-2.1-or-later",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "strictdoc",
+      "localId": "tool:strictdoc",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "name",
+          "localValue": "StrictDoc",
+          "upstreamValue": "strictdoc",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://strictdoc.readthedocs.io/en/stable/",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    },
+    {
+      "externalId": "z3-solver",
+      "localId": "tool:z3",
+      "matchMethod": "external_ref_id",
+      "diffs": [
+        {
+          "field": "latestVersion",
+          "localValue": null,
+          "upstreamValue": "5.5.0.0",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "name",
+          "localValue": "Z3",
+          "upstreamValue": "z3-solver",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "projectUrl",
+          "localValue": null,
+          "upstreamValue": "https://github.com/Z3Prover/z3",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "releaseDate",
+          "localValue": null,
+          "upstreamValue": "2026-12-05",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        },
+        {
+          "field": "spdxLicense",
+          "localValue": "MIT",
+          "upstreamValue": "MIT License",
+          "ownership": "upstream_owned",
+          "action": "propose_update"
+        }
+      ]
+    }
+  ],
+  "candidateNew": [],
+  "excluded": [],
+  "needsHumanReview": [],
+  "hygieneWarnings": [],
+  "autoProvenance": [
+    {
+      "subjectId": "tool:clingo",
+      "field": "projectUrl",
+      "value": "https://github.com/potassco/clingo",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "spdxLicense",
+      "value": "MIT",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "latestVersion",
+      "value": "5.8.3",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:clingo",
+      "field": "releaseDate",
+      "value": "2026-11-03",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:linkml",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:linkml",
+      "field": "latestVersion",
+      "value": "1.12.2",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:linkml",
+      "field": "releaseDate",
+      "value": "2026-12-18",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "projectUrl",
+      "value": "https://pyoxigraph.readthedocs.io/",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "spdxLicense",
+      "value": "MIT OR Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "latestVersion",
+      "value": "0.5.14",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "releaseDate",
+      "value": "2026-12-09",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "repositoryUrl",
+      "value": "https://github.com/RDFLib/pySHACL",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "projectUrl",
+      "value": "https://github.com/RDFLib/pySHACL",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "latestVersion",
+      "value": "0.40.2",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "releaseDate",
+      "value": "2026-10-28",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "repositoryUrl",
+      "value": "https://github.com/semgrep/semgrep",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "projectUrl",
+      "value": "https://semgrep.dev/docs",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "latestVersion",
+      "value": "1.190.0",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "releaseDate",
+      "value": "2026-12-17",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "repositoryUrl",
+      "value": "https://github.com/strictdoc-project/strictdoc",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "projectUrl",
+      "value": "https://strictdoc.readthedocs.io/en/stable/",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "spdxLicense",
+      "value": "Apache-2.0",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "latestVersion",
+      "value": "0.33.1",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "releaseDate",
+      "value": "2026-12-11",
+      "state": "confirmed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "projectUrl",
+      "value": "https://github.com/Z3Prover/z3",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "latestVersion",
+      "value": "5.5.0.0",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "releaseDate",
+      "value": "2026-12-05",
+      "state": "proposed",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "recordedAt": "2026-12-23"
+    }
+  ],
+  "openConflicts": [
+    {
+      "subjectId": "tool:clingo",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "Clingo",
+      "upstreamValue": "clingo",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:linkml",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "LinkML",
+      "upstreamValue": "linkml",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "Oxigraph",
+      "upstreamValue": "pyoxigraph",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:oxigraph",
+      "field": "repositoryUrl",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "https://github.com/oxigraph/oxigraph",
+      "upstreamValue": "https://github.com/oxigraph/oxigraph/tree/main/python",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "pySHACL",
+      "upstreamValue": "pyshacl",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:pyshacl",
+      "field": "spdxLicense",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "Apache-2.0",
+      "upstreamValue": "Apache License",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "Semgrep",
+      "upstreamValue": "semgrep",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:semgrep",
+      "field": "spdxLicense",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "LGPL-2.1-only",
+      "upstreamValue": "LGPL-2.1-or-later",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:strictdoc",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "StrictDoc",
+      "upstreamValue": "strictdoc",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "name",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "Z3",
+      "upstreamValue": "z3-solver",
+      "ownership": "upstream_owned"
+    },
+    {
+      "subjectId": "tool:z3",
+      "field": "spdxLicense",
+      "sourceId": "pypi",
+      "snapshotRef": "pypi:2026-12-18:7pkgs",
+      "localValue": "MIT",
+      "upstreamValue": "MIT License",
+      "ownership": "upstream_owned"
+    }
+  ]
+}

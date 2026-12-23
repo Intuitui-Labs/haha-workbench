@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "0.1.0",
+  "sourceId": "pypi",
+  "snapshotRef": "pypi:2026-12-18:7pkgs",
+  "snapshotSha256": "b03f2d4ff9b17528ef37a986a0a490cbbb4b10e29d4bf4e94069fb9ce143c793",
+  "sourceModifiedAt": "2026-12-18",
+  "lastPulledAt": "2026-12-23",
+  "totalScanned": 7,
+  "unmappedKeys": [],
+  "records": [
+    {
+      "externalId": "clingo",
+      "name": "clingo",
+      "spdxLicense": "MIT",
+      "inputLanguages": [],
+      "latestVersion": "5.8.3",
+      "releaseDate": "2026-11-03",
+      "projectUrl": "https://github.com/potassco/clingo"
+    },
+    {
+      "externalId": "linkml",
+      "name": "linkml",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "1.12.2",
+      "releaseDate": "2026-12-18"
+    },
+    {
+      "externalId": "pyoxigraph",
+      "name": "pyoxigraph",
+      "spdxLicense": "MIT OR Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "0.5.14",
+      "releaseDate": "2026-12-09",
+      "repositoryUrl": "https://github.com/oxigraph/oxigraph/tree/main/python",
+      "projectUrl": "https://pyoxigraph.readthedocs.io/"
+    },
+    {
+      "externalId": "pyshacl",
+      "name": "pyshacl",
+      "spdxLicense": "Apache License",
+      "inputLanguages": [],
+      "latestVersion": "0.40.2",
+      "releaseDate": "2026-10-28",
+      "repositoryUrl": "https://github.com/RDFLib/pySHACL",
+      "projectUrl": "https://github.com/RDFLib/pySHACL"
+    },
+    {
+      "externalId": "semgrep",
+      "name": "semgrep",
+      "spdxLicense": "LGPL-2.1-or-later",
+      "inputLanguages": [],
+      "latestVersion": "1.190.0",
+      "releaseDate": "2026-12-17",
+      "repositoryUrl": "https://github.com/semgrep/semgrep",
+      "projectUrl": "https://semgrep.dev/docs"
+    },
+    {
+      "externalId": "strictdoc",
+      "name": "strictdoc",
+      "spdxLicense": "Apache-2.0",
+      "inputLanguages": [],
+      "latestVersion": "0.33.1",
+      "releaseDate": "2026-12-11",
+      "repositoryUrl": "https://github.com/strictdoc-project/strictdoc",
+      "projectUrl": "https://strictdoc.readthedocs.io/en/stable/"
+    },
+    {
+      "externalId": "z3-solver",
+      "name": "z3-solver",
+      "spdxLicense": "MIT License",
+      "inputLanguages": [],
+      "latestVersion": "5.5.0.0",
+      "releaseDate": "2026-12-05",
+      "projectUrl": "https://github.com/Z3Prover/z3"
+    }
+  ]
+}

@@ -562,7 +562,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Ascent",
       "summary": "Embedded Rust Datalog macro DSL.",
+      "repositoryUrl": "https://github.com/s-arash/ascent",
       "spdxLicense": "MIT",
+      "latestVersion": "0.8.1",
+      "releaseDate": "2026-08-29",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.5",
@@ -580,6 +583,14 @@
       ],
       "runtimes": [
         "rust"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "ascent",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -587,8 +598,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "ast-grep",
       "summary": "Rust-based structural AST search, lint, and rewrite CLI.",
+      "repositoryUrl": "https://github.com/ast-grep/ast-grep",
       "spdxLicense": "MIT",
-      "latestVersion": "0.51.3",
+      "latestVersion": "0.51.4",
+      "releaseDate": "2026-12-12",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.3",
@@ -607,6 +620,14 @@
       ],
       "runtimes": [
         "rust"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "ast-grep",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -646,7 +667,7 @@
       "name": "Biome",
       "summary": "Fast Rust-based JS/TS formatter and linter.",
       "spdxLicense": "MIT OR Apache-2.0",
-      "latestVersion": "2.5.x",
+      "latestVersion": "2.6.12",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.3",
@@ -665,6 +686,14 @@
       ],
       "runtimes": [
         "rust"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "npm",
+          "externalId": "@biomejs/biome",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -834,7 +863,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Cedar",
       "summary": "Rust authorization policy language (permit/forbid), CNCF Sandbox.",
+      "repositoryUrl": "https://github.com/cedar-policy/cedar",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "4.16.0",
+      "releaseDate": "2026-12-16",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.4",
@@ -859,6 +891,12 @@
           "catalog": "cncf",
           "externalId": "cedar",
           "status": "mapped"
+        },
+        {
+          "catalog": "crates-io",
+          "externalId": "cedar-policy",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ]
     },
@@ -867,7 +905,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Clingo",
       "summary": "Ground-and-solve Answer Set Programming (ASP) solver.",
+      "repositoryUrl": "https://github.com/potassco/clingo",
       "spdxLicense": "MIT",
+      "latestVersion": "5.8.3",
+      "releaseDate": "2026-11-03",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.5",
@@ -887,6 +928,14 @@
       "runtimes": [
         "python",
         "language-agnostic"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "clingo",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -921,7 +970,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "CozoDB",
       "summary": "Embedded Rust graph/Datalog database.",
+      "repositoryUrl": "https://github.com/cozodb/cozo",
       "spdxLicense": "MPL-2.0",
+      "latestVersion": "0.7.6",
+      "releaseDate": "2023-12-11",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.5",
@@ -941,6 +993,15 @@
       "runtimes": [
         "rust",
         "wasm"
+      ],
+      "nonClaims": "Last crates.io release was 2023-12-11 (0.7.6); kept active pending direct GitHub commit/activity check.",
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "cozo",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -1729,6 +1790,8 @@
       "name": "LinkML",
       "summary": "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL.",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "1.12.2",
+      "releaseDate": "2026-12-18",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.1",
@@ -1752,7 +1815,15 @@
       "inputLanguages": [
         "YAML"
       ],
-      "nonClaims": "Misfit for ontology/constraint checking per LinkML FAQ; fine as codec fixture format."
+      "nonClaims": "Misfit for ontology/constraint checking per LinkML FAQ; fine as codec fixture format.",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "linkml",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
+      ]
     },
     {
       "@id": "haha:tool:madr",
@@ -1815,8 +1886,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Nickel",
       "summary": "Gradually typed functional configuration language written in Rust.",
+      "repositoryUrl": "https://github.com/tweag/nickel",
       "spdxLicense": "MIT",
-      "latestVersion": "1.17.0",
+      "latestVersion": "1.18.0",
+      "releaseDate": "2026-09-19",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.2",
@@ -1835,6 +1908,14 @@
       ],
       "runtimes": [
         "rust"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "crates-io",
+          "externalId": "nickel-lang-cli",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -1935,8 +2016,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Oxigraph",
       "summary": "Rust/Python SPARQL 1.1/1.2 RDF triple store.",
+      "repositoryUrl": "https://github.com/oxigraph/oxigraph",
       "spdxLicense": "MIT OR Apache-2.0",
-      "latestVersion": "v0.5.14",
+      "latestVersion": "0.5.14",
+      "releaseDate": "2026-12-09",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.1",
@@ -1961,6 +2044,20 @@
       "inputLanguages": [
         "RDF/Turtle",
         "JSON-LD"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "pyoxigraph",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        },
+        {
+          "catalog": "crates-io",
+          "externalId": "oxigraph-cli",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2126,7 +2223,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "pySHACL",
       "summary": "Python SHACL validation CLI and library.",
+      "repositoryUrl": "https://github.com/RDFLib/pySHACL",
       "spdxLicense": "Apache-2.0",
+      "latestVersion": "0.40.2",
+      "releaseDate": "2026-10-28",
       "recordedAt": "2026-12-22",
       "depth": "D5",
       "d2Family": "haha:D2.1",
@@ -2150,6 +2250,14 @@
         "RDF/Turtle",
         "JSON-LD",
         "SHACL"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "pyshacl",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2197,7 +2305,7 @@
       "@type": "schema:SoftwareApplication",
       "name": "Quint",
       "summary": "Executable TLA+-fragment spec language with npm CLI, simulator, Apalache/TLC backends, and MBT.",
-      "projectUrl": "https://quint-lang.org/",
+      "projectUrl": "https://quint.sh/",
       "repositoryUrl": "https://github.com/quint-co/quint",
       "spdxLicense": "Apache-2.0",
       "latestVersion": "0.35.0",
@@ -2386,7 +2494,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "Semgrep",
       "summary": "Pattern-based static analysis and security lint engine.",
+      "repositoryUrl": "https://github.com/semgrep/semgrep",
       "spdxLicense": "LGPL-2.1-only",
+      "latestVersion": "1.190.0",
+      "releaseDate": "2026-12-17",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.3",
@@ -2406,6 +2517,15 @@
       "runtimes": [
         "python",
         "rust"
+      ],
+      "nonClaims": "Open license conflict: local seed says LGPL-2.1-only while PyPI 1.190.0 declares LGPL-2.1-or-later (see conflict:semgrep-lgpl-version).",
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "semgrep",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -2619,8 +2739,10 @@
       "@type": "schema:SoftwareApplication",
       "name": "StrictDoc",
       "summary": "Python Git-native requirements traceability tool (.sdoc).",
+      "repositoryUrl": "https://github.com/strictdoc-project/strictdoc",
       "spdxLicense": "Apache-2.0",
-      "latestVersion": "0.28.1",
+      "latestVersion": "0.33.1",
+      "releaseDate": "2026-12-11",
       "recordedAt": "2026-12-22",
       "depth": "D4",
       "d2Family": "haha:D2.4",
@@ -2640,6 +2762,14 @@
       ],
       "runtimes": [
         "python"
+      ],
+      "externalRefs": [
+        {
+          "catalog": "pypi",
+          "externalId": "strictdoc",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
+        }
       ]
     },
     {
@@ -3156,6 +3286,12 @@
           "catalog": "smt-comp",
           "externalId": "z3",
           "status": "mapped"
+        },
+        {
+          "catalog": "pypi",
+          "externalId": "z3-solver",
+          "status": "mapped",
+          "lastCheckedAt": "2026-12-23"
         }
       ],
       "haha:backend_of": [

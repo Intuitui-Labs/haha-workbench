@@ -425,14 +425,19 @@ metaregistry: {
 			sourceKind: "vocabulary_registry", authorityLevel: "primary_authority", governance: "foundation_board", status: "active", accessModel: "open_free"
 			homepageUrl: "https://spdx.org/licenses/", machineEndpoint: "https://github.com/spdx/license-list-data"
 			formats: ["json", "jsonld", "rdf", "html"], apiProtocols: ["git-yaml", "static-html"]
-			publicationSchedule: { cadence: "periodic" }
-			recordedAt: "2026-12-22"
+			publicationSchedule: { cadence: "periodic", latestEdition: "4103e93" }
+			sourceModifiedAt: "2026-11-25", lastPulledAt: "2026-12-23"
+			snapshotRef: "spdx-license-list:4103e93:745", recordedAt: "2026-12-23"
 			communityAcceptance: "de_jure_standard"
 			acceptanceBasis: "ISO/IEC 5962 standard license expression vocabulary required across package and verification ecosystems."
 			coversArenas: ["arena:meta-verification"], coversD2Families: []
 			coverageClaims: []
 			doesNotCover: ["Tool capabilities, benchmarks, or taxonomy placement (licenses only)."]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			reconcilerScript: "scripts/pipeline/adapters/spdx.mjs"
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://raw.githubusercontent.com/spdx/license-list-data/main/json/licenses.json", "https://spdx.org/licenses/"]
+			rationale: "Live SPDX licenses.json (745 IDs, version 4103e93) pulled into ontology/imported/spdx.licenses.json and enforced across all tool spdxLicense expressions."
+			nonClaims: "Validates license expression syntax and canonical IDs only; does not verify legal compliance or audit upstream LICENSE files."
 		}
 		"acm-ccs": {
 			id: "acm-ccs", name: "ACM Computing Classification System (2012)", summary: "Poly-hierarchical computing subject ontology with synonym thesaurus and cross-cutting concepts."
@@ -473,8 +478,8 @@ metaregistry: {
 			homepageUrl: "https://www.npmjs.com/", machineEndpoint: "https://registry.npmjs.org/"
 			formats: ["json"], apiProtocols: ["rest-json"]
 			publicationSchedule: { cadence: "continuous" }
-			sourceModifiedAt: "2026-12-21", lastPulledAt: "2026-12-23"
-			snapshotRef: "npm-registry:2026-12-21:14pkgs", recordedAt: "2026-12-23"
+			sourceModifiedAt: "2026-12-22", lastPulledAt: "2026-12-23"
+			snapshotRef: "npm-registry:2026-12-22:15pkgs", recordedAt: "2026-12-23"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Canonical package distribution registry for Node.js/TypeScript ecosystem."
 			coversArenas: ["arena:meta-verification"], coversD2Families: ["D2.2", "D2.3", "D2.8"]
@@ -487,7 +492,7 @@ metaregistry: {
 			evidenceKind: "api_checked", rationaleStatus: "verified"
 			sourceUrls: ["https://registry.npmjs.org/zod", "https://registry.npmjs.org/dependency-cruiser", "https://github.com/npm/registry/blob/main/docs/responses/package-metadata.md"]
 			rationale: "Live packument REST JSON verified directly via registry.npmjs.org and reconciled into ontology/imported/npm.receipt.json."
-			nonClaims: "Covers only the 14 npm-linked packages declared in verification-tools.cue (not the entire npm registry); package metadata does not imply verification soundness."
+			nonClaims: "Covers only the 15 npm-linked packages declared in verification-tools.cue (incl. @biomejs/biome); package metadata does not imply verification soundness."
 		}
 		"pypi": {
 			id: "pypi", name: "PyPI", summary: "Python Package Index supplying package versions, metadata, and SPDX license expressions."
@@ -495,13 +500,18 @@ metaregistry: {
 			homepageUrl: "https://pypi.org/", machineEndpoint: "https://pypi.org/pypi/"
 			formats: ["json"], apiProtocols: ["rest-json"]
 			publicationSchedule: { cadence: "continuous" }
-			recordedAt: "2026-12-22"
+			sourceModifiedAt: "2026-12-18", lastPulledAt: "2026-12-23"
+			snapshotRef: "pypi:2026-12-18:7pkgs", recordedAt: "2026-12-23"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Canonical package registry maintained by the Python Software Foundation."
 			coversArenas: ["arena:meta-verification"], coversD2Families: ["D2.1", "D2.4", "D2.8"]
 			coverageClaims: []
 			doesNotCover: ["Formal verification semantics, benchmarks, non-Python tools"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			reconcilerScript: "scripts/pipeline/run.mjs"
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://pypi.org/pypi/pyshacl/json", "https://warehouse.pypa.io/api-reference/json.html"]
+			rationale: "Live PyPI JSON API pulled for 7 linked Python packages (pyshacl, linkml, pyoxigraph, semgrep, strictdoc, clingo, z3-solver) into ontology/imported/pypi.receipt.json."
+			nonClaims: "Covers only the 7 PyPI-linked packages declared in verification-tools.cue; package metadata does not imply verification soundness."
 		}
 		"crates-io": {
 			id: "crates-io", name: "crates.io", summary: "Rust package registry supplying crate versions, dependencies, and license metadata."
@@ -509,13 +519,18 @@ metaregistry: {
 			homepageUrl: "https://crates.io/", machineEndpoint: "https://crates.io/api/v1/"
 			formats: ["json"], apiProtocols: ["rest-json"]
 			publicationSchedule: { cadence: "continuous" }
-			recordedAt: "2026-12-22"
+			sourceModifiedAt: "2026-12-16", lastPulledAt: "2026-12-23"
+			snapshotRef: "crates-io:2026-12-16:6crates", recordedAt: "2026-12-23"
 			communityAcceptance: "de_facto_anchor"
 			acceptanceBasis: "Official Rust ecosystem crate registry."
 			coversArenas: ["arena:meta-verification"], coversD2Families: ["D2.3", "D2.4", "D2.7"]
 			coverageClaims: []
 			doesNotCover: ["Formal verification semantics, benchmarks, non-Rust tools"]
-			evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			reconcilerScript: "scripts/pipeline/run.mjs"
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://crates.io/api/v1/crates/cedar-policy", "https://crates.io/policies"]
+			rationale: "Live crates.io REST JSON pulled for 6 linked Rust crates (oxigraph-cli, nickel-lang-cli, ast-grep, cedar-policy, cozo, ascent) into ontology/imported/crates-io.receipt.json."
+			nonClaims: "Covers only the 6 crates.io-linked crates declared in verification-tools.cue (kcl-lang/kclvm absent on crates.io); crate release age alone does not prove archival."
 		}
 
 		// ── Source Code Hosts (Primary Ground-Truth Repos) ──
