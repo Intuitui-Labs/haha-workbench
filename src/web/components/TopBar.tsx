@@ -13,7 +13,7 @@ import {
 } from './Icons.js';
 import { Button, Select } from './ui.js';
 
-export type ActiveStageView = WorkbenchViewId | 'settings' | 'oss';
+export type ActiveStageView = WorkbenchViewId | 'settings' | 'oss' | 'atlas' | 'skin';
 
 export function TopBar({
   headerCollapsed,
@@ -116,6 +116,12 @@ export function TopBar({
                 {t.label}
               </Button>
             ))}
+            <Button active={view === 'atlas'} onClick={() => onChangeView(view === 'atlas' ? defaultView : 'atlas')} title="Browse Arena #1, Arena #2 reverse index, Sources, and 4-Function Scorecard">
+              Atlas
+            </Button>
+            <Button active={view === 'skin'} onClick={() => onChangeView(view === 'skin' ? defaultView : 'skin')} title="Preview pluggable Visual Skins & animated stock-flow simulation">
+              Skins
+            </Button>
           </div>
 
           {view === 'graph' && isGraphDoc(doc) && (

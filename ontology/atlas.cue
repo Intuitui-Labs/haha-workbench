@@ -919,6 +919,8 @@ catalog: {
 			"payloads",
 			"registry",
 			"serialize",
+			"timeline",
+			"visualSkin",
 			"workbenches",
 		]
 		ports: [
@@ -943,6 +945,7 @@ catalog: {
 			"oscillators",
 			"placid-sdlc",
 			"qca-sets",
+			"stock-flow",
 		]
 		workbenchIds: [
 			"canvas",
@@ -952,6 +955,7 @@ catalog: {
 			"placid",
 		]
 		webViews: [
+			"AtlasExplorerView",
 			"DrawView",
 			"FieldSimView",
 			"GraphView",
@@ -959,6 +963,7 @@ catalog: {
 			"MatrixTableView",
 			"OssLicensesView",
 			"SettingsView",
+			"SkinnedModelView",
 		]
 		webComponents: [
 			"AccessibilityControls",

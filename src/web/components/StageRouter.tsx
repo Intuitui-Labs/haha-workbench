@@ -8,6 +8,7 @@ import {
   type GraphNode,
 } from '../../core/payloads.js';
 import type { WorkbenchViewId } from '../../core/workbenches.js';
+import { AtlasExplorerView } from '../AtlasExplorerView.js';
 import type { DesignConfig } from '../designTokens.js';
 import { DrawView } from '../DrawView.js';
 import { FieldSimView } from '../FieldSimView.js';
@@ -16,6 +17,7 @@ import { IdpPortalView } from '../IdpPortalView.js';
 import { MatrixTableView } from '../MatrixTableView.js';
 import { OssLicensesView } from '../OssLicensesView.js';
 import { SettingsView } from '../SettingsView.js';
+import { SkinnedModelView } from '../SkinnedModelView.js';
 import { CloseIcon } from './Icons.js';
 import { JsonTreeView } from './JsonTreeView.js';
 import type { ActiveStageView } from './TopBar.js';
@@ -88,7 +90,7 @@ export function StageRouter({
 }) {
   return (
     <section className="haha-stage">
-      {showObserverBanner && view !== 'settings' && view !== 'oss' && doc.envelope.observer && (
+      {showObserverBanner && view !== 'settings' && view !== 'oss' && view !== 'atlas' && view !== 'skin' && doc.envelope.observer && (
         <div className="haha-observer-banner">
           <div className="haha-observer-chip">
             <strong>Observer ({doc.envelope.observer.versionTag ?? 'v1'})</strong>:{' '}
@@ -119,6 +121,17 @@ export function StageRouter({
 
       {view === 'oss' && (
         <OssLicensesView onClose={() => onChangeView(defaultView)} />
+      )}
+
+      {view === 'atlas' && (
+        <AtlasExplorerView onClose={() => onChangeView(defaultView)} />
+      )}
+
+      {view === 'skin' && (
+        <SkinnedModelView
+          onSelect={(ids, t) => onSelect(ids, t)}
+          onClose={() => onChangeView(defaultView)}
+        />
       )}
 
       {view === 'graph' && isGraphDoc(doc) && (
