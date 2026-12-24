@@ -1,5 +1,5 @@
 import ELK from 'elkjs/lib/elk.bundled.js';
-import type { LayoutDoc, LayoutNodeState } from '../../core/envelope.js';
+import type { LayoutDoc, LayoutEdgeState, LayoutNodeState } from '../../core/envelope.js';
 import type { GraphNode, GraphPayload } from '../../core/payloads.js';
 import type { ILayoutPort, LayoutOptions } from '../../ports/ILayoutPort.js';
 
@@ -102,7 +102,10 @@ export class ElkLayoutAdapter implements ILayoutPort {
       },
       children: roots.map((r) => toElkChild(r, 0)),
       edges: validEdges.map((e) => ({ id: e.id, sources: [e.from], targets: [e.to] })),
-    })) as { children?: ElkOutNode[] };
+    })) as {
+      children?: ElkOutNode[];
+      edges?: Array<{ id: string; sections?: LayoutEdgeState['sections'] }>;
+    };
 
     const nextNodes: Record<string, LayoutNodeState> = {};
 
@@ -138,10 +141,18 @@ export class ElkLayoutAdapter implements ILayoutPort {
 
     collectRelative(laidOut.children);
 
+    const nextEdges: Record<string, LayoutEdgeState> = {};
+    for (const edge of laidOut.edges ?? []) {
+      if (edge.sections && edge.sections.length > 0) {
+        nextEdges[edge.id] = { sections: edge.sections };
+      }
+    }
+
     return {
       schemaVersion: '0.1',
       artifactId,
       nodes: nextNodes,
+      ...(Object.keys(nextEdges).length > 0 ? { edges: nextEdges } : {}),
       viewport: current?.viewport ?? { x: 0, y: 0, zoom: 1 },
       updatedAt: now,
     };

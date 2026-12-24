@@ -6,7 +6,15 @@
 import type { ConfidenceLevel, HahaDoc, LayoutDoc, LayoutNodeState } from './envelope.js';
 import type { EdgeSemantic, GraphEdge, GraphNode, GraphPayload, NodeArchetype } from './payloads.js';
 
-export type AtlasGraphScope = 'atlas' | 'verification' | 'modeling' | 'sources' | 'all';
+export type AtlasGraphScope =
+  | 'atlas'
+  | 'workbench'
+  | 'pipeline'
+  | 'skins'
+  | 'verification'
+  | 'modeling'
+  | 'sources'
+  | 'all';
 
 export interface AtlasGraphInput {
   atlas?: {
@@ -18,6 +26,20 @@ export interface AtlasGraphInput {
     workbenches?: Record<string, AtlasEntityLike>;
     entries?: Record<string, AtlasEntityLike>;
     constraints?: Record<string, { label?: string; description?: string; rationaleStatus?: string }>;
+    edges?: AtlasEdgeLike[];
+  };
+  workbench?: {
+    components?: Record<string, { id: string; name: string; kind: string; layer: string; summary?: string; nonClaims?: string; rationaleStatus?: string; verifiedBy?: string[] }>;
+    edges?: AtlasEdgeLike[];
+  };
+  pipeline?: {
+    stages?: Record<string, { id: string; order: number; name: string; summary?: string; owner?: string; failureModes?: string[]; nonClaims?: string }>;
+    adapters?: Record<string, { id: string; name: string; scriptPath: string; sourceId: string; failureModes?: string[]; nonClaims?: string }>;
+    edges?: AtlasEdgeLike[];
+  };
+  skins?: {
+    channels?: Record<string, { id: string; name: string; summary?: string }>;
+    packs?: Record<string, { id: string; name: string; schemaVersion: string; layoutMode: string; channelsUsed?: string[]; rationaleStatus?: string; nonClaims?: string }>;
     edges?: AtlasEdgeLike[];
   };
   verificationTools?: {
@@ -156,6 +178,12 @@ function titleForScope(scope: AtlasGraphScope): string {
   switch (scope) {
     case 'atlas':
       return 'HAHA Core Ontology Atlas';
+    case 'workbench':
+      return 'HAHA Workbench · Functional Self-Ontology';
+    case 'pipeline':
+      return 'Pipeline Stages & Adapters';
+    case 'skins':
+      return 'VisualSkin v0.2 Registry & Channels';
     case 'verification':
       return 'Arena #1 · Verification Tools';
     case 'modeling':
@@ -212,9 +240,130 @@ export function projectAtlasGraph(
   };
 
   const wantAtlas = scope === 'atlas' || scope === 'all';
+  const wantWorkbench = scope === 'workbench' || scope === 'all';
+  const wantPipeline = scope === 'pipeline' || scope === 'all';
+  const wantSkins = scope === 'skins' || scope === 'all';
   const wantVt = scope === 'verification' || scope === 'all';
   const wantMs = scope === 'modeling' || scope === 'all';
   const wantSrc = scope === 'sources' || scope === 'all';
+
+  if (wantWorkbench && input.workbench) {
+    const kindLayer = (k: string): number =>
+      k === 'core_module' ? 0 : k === 'port' ? 1 : k === 'cartridge' || k === 'adapter' ? 2 : k === 'view' ? 3 : 4;
+    const markForKind = (k: string): string =>
+      k === 'cli' || k === 'mcp' || k === 'exporter' ? 'exporter' : k;
+    for (const c of Object.values(input.workbench.components ?? {})) {
+      const cf = confidenceForStatus(c.rationaleStatus);
+      addNode({
+        id: c.id,
+        kind: markForKind(c.kind),
+        archetype: c.kind === 'port' ? 'relator' : 'entity',
+        level: c.layer === 'L0' ? 0 : c.layer === 'L2' ? 1 : 2,
+        label: c.name,
+        subtitle: `${c.layer} · ${c.kind.replace(/_/g, ' ')}`,
+        confidence: cf.confidence,
+        meta: {
+          markKey: markForKind(c.kind),
+          posture: cf.epistemicMark === 'measured' ? 'verified' : 'seed',
+          epistemicMark: cf.epistemicMark,
+          ontologyTermId: c.id,
+          layer: kindLayer(c.kind),
+          ...(c.verifiedBy?.length ? { count: c.verifiedBy.length, countUnit: 'guards' } : {}),
+        },
+      });
+    }
+    for (const e of input.workbench.edges ?? []) {
+      addEdge(e.from, e.to, e.type, e.rationale, 'measured');
+    }
+  }
+
+  if (wantPipeline && input.pipeline) {
+    for (const a of Object.values(input.pipeline.adapters ?? {})) {
+      addNode({
+        id: a.id,
+        kind: 'adapter',
+        archetype: 'entity',
+        level: 1,
+        label: a.name,
+        subtitle: `source:${a.sourceId}`,
+        confidence: 'observed',
+        meta: {
+          markKey: 'adapter',
+          posture: 'pulled',
+          epistemicMark: 'measured',
+          ontologyTermId: a.id,
+          layer: 0,
+          ...(a.failureModes?.length ? { count: a.failureModes.length, countUnit: 'modes' } : {}),
+        },
+      });
+    }
+    for (const s of Object.values(input.pipeline.stages ?? {})) {
+      addNode({
+        id: s.id,
+        kind: 'stage',
+        archetype: s.owner === 'human_review' ? 'rule' : 'stock',
+        level: 0,
+        label: s.name,
+        subtitle: (s.owner ?? 'pipeline').replace(/_/g, ' '),
+        confidence: 'observed',
+        meta: {
+          markKey: 'stage',
+          posture: s.owner === 'human_review' ? 'rule' : 'verified',
+          epistemicMark: 'measured',
+          ontologyTermId: s.id,
+          layer: s.order,
+          ...(s.failureModes?.length ? { count: s.failureModes.length, countUnit: 'modes' } : {}),
+        },
+      });
+    }
+    for (const e of input.pipeline.edges ?? []) {
+      addEdge(e.from, e.to, e.type, e.rationale, 'measured');
+    }
+  }
+
+  if (wantSkins && input.skins) {
+    for (const ch of Object.values(input.skins.channels ?? {})) {
+      addNode({
+        id: ch.id,
+        kind: 'channel',
+        archetype: 'atom',
+        level: 1,
+        label: ch.name,
+        subtitle: ch.summary ?? '',
+        confidence: 'observed',
+        meta: {
+          markKey: 'channel',
+          posture: 'verified',
+          epistemicMark: 'measured',
+          ontologyTermId: ch.id,
+          layer: 1,
+        },
+      });
+    }
+    for (const p of Object.values(input.skins.packs ?? {})) {
+      const cf = confidenceForStatus(p.rationaleStatus);
+      addNode({
+        id: p.id,
+        kind: 'skin',
+        archetype: 'entity',
+        level: 0,
+        label: p.name,
+        subtitle: `v${p.schemaVersion} · ${p.layoutMode}`,
+        confidence: cf.confidence,
+        meta: {
+          markKey: 'skin',
+          posture: cf.epistemicMark === 'measured' ? 'verified' : 'seed',
+          epistemicMark: cf.epistemicMark,
+          ontologyTermId: p.id,
+          layer: 0,
+          ...(p.channelsUsed?.length ? { count: p.channelsUsed.length, countUnit: 'channels' } : {}),
+        },
+      });
+    }
+    for (const e of input.skins.edges ?? []) {
+      addEdge(e.from, e.to, e.type, e.rationale, 'measured');
+    }
+  }
 
   if (wantAtlas && input.atlas) {
     const a = input.atlas;

@@ -966,6 +966,7 @@ catalog: {
 			"payloads",
 			"registry",
 			"serialize",
+			"skinScene",
 			"timeline",
 			"visualSkin",
 			"workbenches",

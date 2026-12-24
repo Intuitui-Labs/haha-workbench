@@ -97,6 +97,22 @@
       "types": "./dist/cartridges/idp-portal/index.d.ts",
       "import": "./dist/cartridges/idp-portal/index.js"
     },
+    "./cartridges/stock-flow": {
+      "types": "./dist/cartridges/stock-flow/index.d.ts",
+      "import": "./dist/cartridges/stock-flow/index.js"
+    },
+    "./atlas-graph": {
+      "types": "./dist/core/atlasGraph.d.ts",
+      "import": "./dist/core/atlasGraph.js"
+    },
+    "./visual-skin": {
+      "types": "./dist/core/visualSkin.d.ts",
+      "import": "./dist/core/visualSkin.js"
+    },
+    "./skin-scene": {
+      "types": "./dist/core/skinScene.d.ts",
+      "import": "./dist/core/skinScene.js"
+    },
     "./idp": {
       "types": "./dist/idp/scanRepo.d.ts",
       "import": "./dist/idp/scanRepo.js"

@@ -90,6 +90,21 @@ export interface LayoutNodeState {
   pinMode: PinMode;
 }
 
+export interface LayoutPoint {
+  x: number;
+  y: number;
+}
+
+export interface LayoutEdgeSection {
+  startPoint: LayoutPoint;
+  endPoint: LayoutPoint;
+  bendPoints?: LayoutPoint[];
+}
+
+export interface LayoutEdgeState {
+  sections?: LayoutEdgeSection[];
+}
+
 export interface LayoutDoc {
   schemaVersion: '0.1';
   artifactId: string;
@@ -98,6 +113,8 @@ export interface LayoutDoc {
    * This prevents nested compound groups from drifting during auto-relayout.
    */
   nodes: Record<string, LayoutNodeState>;
+  /** Optional obstacle-avoiding edge routes emitted by layout adapters (e.g. ELK.js). */
+  edges?: Record<string, LayoutEdgeState>;
   viewport: { x: number; y: number; zoom: number };
   updatedAt: string;
 }

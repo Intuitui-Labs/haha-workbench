@@ -115,7 +115,7 @@ export interface VisualSkin {
   description?: LocalizedText;
   defaultLocale: string;
   availableLocales: string[];
-  layoutMode: 'cascade-tb' | 'flow-lr' | 'stacked-cards';
+  layoutMode: 'cascade-tb' | 'flow-lr' | 'stacked-cards' | 'strip-lr' | 'strip-tb';
   palette: SkinPalette;
   fontDisplay: string;
   fontBody: string;
@@ -158,7 +158,7 @@ export const EPISTEMIC_INK_STYLE: Record<EpistemicMark, EpistemicInkStyle> = {
 };
 
 const VALID_EPISTEMIC_MARKS = new Set<EpistemicMark>(['measured', 'reported', 'estimated', 'modelled', 'gap']);
-const VALID_LAYOUT_MODES = new Set(['cascade-tb', 'flow-lr', 'stacked-cards']);
+const VALID_LAYOUT_MODES = new Set(['cascade-tb', 'flow-lr', 'stacked-cards', 'strip-lr', 'strip-tb']);
 const UNSAFE_SVG_PATTERN = /<\s*script\b|javascript:|on[a-z]+\s*=|<\s*foreignObject\b/i;
 
 export function resolveEpistemicMark(item: {

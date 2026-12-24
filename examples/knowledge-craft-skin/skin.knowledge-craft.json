@@ -132,6 +132,78 @@
       "frame": "flag",
       "legendLabel": { "en": "Constraint / Precaution (Shield)" },
       "svgBody": "<path d=\"M32 10L50 18V33C50 43 42 50 32 54C22 50 14 43 14 33V18Z\" fill=\"#fffaf0\" stroke=\"#b25538\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 21V36\" stroke=\"#1f2933\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"43\" r=\"2.4\" fill=\"#b25538\"/>"
+    },
+    "port": {
+      "viewBox": "0 0 64 64",
+      "color": "#3b5578",
+      "surface": "#dfe8f3",
+      "frame": "medallion",
+      "legendLabel": { "en": "Hexagonal Port (Socket)" },
+      "svgBody": "<polygon points=\"32,12 49,22 49,42 32,52 15,42 15,22\" fill=\"#fffaf0\" stroke=\"#3b5578\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"7\" fill=\"#3b5578\" fill-opacity=\"0.25\" stroke=\"#1f2933\" stroke-width=\"2\"/>"
+    },
+    "cartridge": {
+      "viewBox": "0 0 64 64",
+      "color": "#5d4c86",
+      "surface": "#e8e3f3",
+      "frame": "flag",
+      "legendLabel": { "en": "Cartridge (Module Block)" },
+      "svgBody": "<rect x=\"14\" y=\"16\" width=\"36\" height=\"32\" rx=\"5\" fill=\"#fffaf0\" stroke=\"#5d4c86\" stroke-width=\"2.4\"/><path d=\"M22 16V11M32 16V11M42 16V11\" stroke=\"#1f2933\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M21 28H43M21 37H36\" stroke=\"#5d4c86\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>"
+    },
+    "adapter": {
+      "viewBox": "0 0 64 64",
+      "color": "#2f6f73",
+      "surface": "#d9ece9",
+      "frame": "medallion",
+      "legendLabel": { "en": "Adapter (Bridge Plug)" },
+      "svgBody": "<path d=\"M12 32H22M42 32H52\" stroke=\"#1f2933\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><rect x=\"21\" y=\"21\" width=\"22\" height=\"22\" rx=\"5\" fill=\"#fffaf0\" stroke=\"#2f6f73\" stroke-width=\"2.3\"/><path d=\"M28 28L36 36M36 28L28 36\" stroke=\"#2f6f73\" stroke-width=\"2.1\" stroke-linecap=\"round\"/>"
+    },
+    "core_module": {
+      "viewBox": "0 0 64 64",
+      "color": "#b8862d",
+      "surface": "#f7edd6",
+      "frame": "medallion",
+      "legendLabel": { "en": "Core Module (Crystal)" },
+      "svgBody": "<polygon points=\"32,10 50,24 44,48 20,48 14,24\" fill=\"#fffaf0\" stroke=\"#b8862d\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"6\" fill=\"#b8862d\" fill-opacity=\"0.35\" stroke=\"#1f2933\" stroke-width=\"1.8\"/>"
+    },
+    "view": {
+      "viewBox": "0 0 64 64",
+      "color": "#3f6a58",
+      "surface": "#dceae2",
+      "frame": "flag",
+      "legendLabel": { "en": "UI View (Window Frame)" },
+      "svgBody": "<rect x=\"11\" y=\"15\" width=\"42\" height=\"34\" rx=\"4\" fill=\"#fffaf0\" stroke=\"#3f6a58\" stroke-width=\"2.3\"/><line x1=\"11\" y1=\"25\" x2=\"53\" y2=\"25\" stroke=\"#1f2933\" stroke-width=\"2\"/><circle cx=\"18\" cy=\"20\" r=\"2\" fill=\"#b25538\"/><circle cx=\"25\" cy=\"20\" r=\"2\" fill=\"#b8862d\"/><rect x=\"18\" y=\"31\" width=\"12\" height=\"12\" rx=\"2\" fill=\"#3f6a58\" fill-opacity=\"0.28\"/><path d=\"M35 33H46M35 40H44\" stroke=\"#1f2933\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "exporter": {
+      "viewBox": "0 0 64 64",
+      "color": "#b25538",
+      "surface": "#f4e1db",
+      "frame": "flag",
+      "legendLabel": { "en": "Exporter / CLI / MCP" },
+      "svgBody": "<path d=\"M16 14H40L48 22V50H16Z\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M32 28V43M25 36L32 43L39 36\" fill=\"none\" stroke=\"#b25538\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "stage": {
+      "viewBox": "0 0 64 64",
+      "color": "#3f6a58",
+      "surface": "#ddebe2",
+      "frame": "medallion",
+      "legendLabel": { "en": "Pipeline Stage (Gate)" },
+      "svgBody": "<circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"#fffaf0\" stroke=\"#3f6a58\" stroke-width=\"2.4\"/><path d=\"M23 32H41M34 25L41 32L34 39\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "skin": {
+      "viewBox": "0 0 64 64",
+      "color": "#6b4e71",
+      "surface": "#ede5f0",
+      "frame": "flag",
+      "legendLabel": { "en": "VisualSkin Pack (Palette)" },
+      "svgBody": "<path d=\"M32 12C19 12 11 21 11 32C11 43 20 51 30 51C34 51 37 48 37 45C37 42 35 40 37 38C39 36 42 37 45 37C50 37 53 33 53 28C53 19 44 12 32 12Z\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.2\"/><circle cx=\"23\" cy=\"27\" r=\"3.2\" fill=\"#b25538\"/><circle cx=\"33\" cy=\"22\" r=\"3.2\" fill=\"#b8862d\"/><circle cx=\"42\" cy=\"27\" r=\"3.2\" fill=\"#3f6a58\"/><circle cx=\"23\" cy=\"38\" r=\"3.2\" fill=\"#3b5578\"/>"
+    },
+    "channel": {
+      "viewBox": "0 0 64 64",
+      "color": "#b8862d",
+      "surface": "#f7ebd1",
+      "frame": "medallion",
+      "legendLabel": { "en": "Visual Channel" },
+      "svgBody": "<rect x=\"14\" y=\"14\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#b25538\" stroke=\"#1f2933\" stroke-width=\"1.8\"/><rect x=\"34\" y=\"14\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#3f6a58\" stroke=\"#1f2933\" stroke-width=\"1.8\"/><rect x=\"14\" y=\"34\" width=\"16\" height=\"16\" rx=\"3\" fill=\"#3b5578\" stroke=\"#1f2933\" stroke-width=\"1.8\"/><rect x=\"34\" y=\"34\" width=\"16\" height=\"16\" rx=\"3\" fill=\"url(#kc-hatch)\" stroke=\"#1f2933\" stroke-width=\"1.8\"/>"
     }
   },
   "postures": {
