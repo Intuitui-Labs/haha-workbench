@@ -17,6 +17,21 @@
         "recorded_time",
         "sim_time_delay",
         "time_scale_serial"
+      ],
+      "pairedNotations": [
+        "mod:pysd",
+        "mod:simpy",
+        "mod:ocel-2"
+      ],
+      "pairedVisualChannels": [
+        "motion",
+        "posture"
+      ],
+      "upstreamStandards": [
+        {
+          "name": "ISO 8601 / W3C OWL-Time",
+          "evidenceKind": "unverified_seed"
+        }
       ]
     },
     "dim:space": {
@@ -35,6 +50,15 @@
         "math_manifold",
         "earth_crs",
         "non_spatial"
+      ],
+      "pairedVisualChannels": [
+        "space"
+      ],
+      "upstreamStandards": [
+        {
+          "name": "RFC 7946 GeoJSON / EPSG:4326",
+          "evidenceKind": "unverified_seed"
+        }
       ]
     },
     "dim:observer": {
@@ -48,6 +72,15 @@
       "implementedBy": [
         "src/core/envelope.ts",
         "src/cartridges/cybernetics-frame/index.ts"
+      ],
+      "pairedVisualChannels": [
+        "posture"
+      ],
+      "upstreamStandards": [
+        {
+          "name": "W3C PROV-O / Web Annotation (oa:)",
+          "evidenceKind": "primary_source_read"
+        }
       ]
     },
     "dim:confidence": {
@@ -60,6 +93,12 @@
       "nonClaims": "Does not replace formal statistical reconciliation (e.g. STAN).",
       "implementedBy": [
         "src/core/envelope.ts"
+      ],
+      "pairedNotations": [
+        "mod:stan"
+      ],
+      "pairedVisualChannels": [
+        "ink"
       ]
     },
     "dim:scale": {
@@ -73,6 +112,10 @@
       "implementedBy": [
         "src/core/payloads.ts",
         "src/cartridges/ontology-dag/index.ts"
+      ],
+      "pairedVisualChannels": [
+        "count",
+        "space"
       ]
     }
   },
@@ -93,6 +136,15 @@
         "dim:time",
         "dim:observer",
         "dim:scale"
+      ],
+      "pairedNotations": [
+        "mod:pysd",
+        "mod:vsm"
+      ],
+      "pairedVisualChannels": [
+        "motion",
+        "posture",
+        "ink"
       ]
     },
     "lens:decision-sciences": {
@@ -110,6 +162,14 @@
         "dim:time",
         "dim:confidence",
         "dim:observer"
+      ],
+      "pairedNotations": [
+        "mod:causal-dag"
+      ],
+      "pairedVisualChannels": [
+        "ink",
+        "count",
+        "posture"
       ]
     },
     "lens:knowledge-ontology-logic": {
@@ -126,6 +186,21 @@
       "embedsDimensions": [
         "dim:scale",
         "dim:confidence"
+      ],
+      "pairedVisualChannels": [
+        "colour",
+        "posture",
+        "ink"
+      ],
+      "upstreamStandards": [
+        {
+          "name": "W3C SKOS / SHACL",
+          "evidenceKind": "primary_source_read"
+        },
+        {
+          "name": "ISO/IEC 21838-2 (BFO)",
+          "evidenceKind": "unverified_seed"
+        }
       ]
     },
     "lens:physics-dynamics": {
@@ -142,6 +217,13 @@
       "embedsDimensions": [
         "dim:time",
         "dim:space"
+      ],
+      "pairedNotations": [
+        "mod:modelica"
+      ],
+      "pairedVisualChannels": [
+        "motion",
+        "space"
       ]
     },
     "lens:design-accessibility": {
@@ -158,6 +240,18 @@
       "embedsDimensions": [
         "dim:observer",
         "dim:scale"
+      ],
+      "pairedVisualChannels": [
+        "colour",
+        "posture",
+        "count",
+        "ink"
+      ],
+      "upstreamStandards": [
+        {
+          "name": "W3C DTCG / WCAG 2.2",
+          "evidenceKind": "unverified_seed"
+        }
       ]
     },
     "lens:modeling-simulation": {
@@ -181,6 +275,21 @@
         "dim:scale",
         "dim:confidence",
         "dim:observer"
+      ],
+      "pairedNotations": [
+        "mod:bpmn-2",
+        "mod:ocel-2",
+        "mod:stan",
+        "mod:openlca",
+        "mod:pysd",
+        "mod:simpy"
+      ],
+      "pairedVisualChannels": [
+        "colour",
+        "posture",
+        "count",
+        "ink",
+        "motion"
       ]
     }
   },

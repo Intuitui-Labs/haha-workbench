@@ -948,6 +948,135 @@ async function main() {
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sensemaking.jsonld'), senseJsonLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/sensemaking.yamlld'), senseYamlLdOut);
   writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/sensemaking.md'), senseMdOut);
+
+  // Self-Ontology projections: Workbench, Pipeline Stages/Adapters, and VisualSkins
+  const wbData = JSON.parse(
+    execFileSync(cueBin, ['export', './workbench', '-e', 'workbench'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const plData = JSON.parse(
+    execFileSync(cueBin, ['export', './pipeline', '-e', 'catalog'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const skData = JSON.parse(
+    execFileSync(cueBin, ['export', './skins', '-e', 'registry'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+
+  const selfCtx = {
+    '@vocab': 'https://intuituilabs.dev/haha/vocab#',
+    schema: 'https://schema.org/',
+    skos: 'http://www.w3.org/2004/02/skos/core#',
+    name: 'schema:name',
+    summary: 'schema:description',
+    nonClaims: 'https://intuituilabs.dev/haha/vocab#nonClaims',
+  };
+
+  const wbJsonLd = {
+    '@context': selfCtx,
+    '@graph': Object.values(wbData.components).map((c) => ({
+      '@id': `https://intuituilabs.dev/haha/workbench#${c.id}`,
+      '@type': 'https://intuituilabs.dev/haha/vocab#WorkbenchComponent',
+      'skos:notation': c.id,
+      name: c.name,
+      summary: c.summary,
+      kind: c.kind,
+      layer: c.layer,
+      repoPath: c.repoPath,
+      nonClaims: c.nonClaims,
+    })),
+  };
+  const wbMd = [
+    '# HAHA Workbench Functional Self-Ontology',
+    '',
+    '> AUTO-GENERATED from `ontology/workbench/workbench.cue` — DO NOT HAND-EDIT.',
+    '',
+    '| ID | Layer | Kind | Path | Non-Claims |',
+    '| --- | --- | --- | --- | --- |',
+    ...Object.values(wbData.components)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((c) => `| \`${c.id}\` | ${c.layer} | ${c.kind} | \`${c.repoPath}\` | ${c.nonClaims} |`),
+    '',
+  ].join('\n');
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/workbench.json'), `${JSON.stringify(wbData, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/workbench.jsonld'), `${JSON.stringify(wbJsonLd, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/workbench.yamlld'), `# AUTO-GENERATED from ontology/workbench/workbench.cue\n${stringifyYaml(wbJsonLd, { lineWidth: 120 })}`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/workbench.md'), wbMd);
+
+  const plJsonLd = {
+    '@context': selfCtx,
+    '@graph': [
+      ...Object.values(plData.stages).map((s) => ({
+        '@id': `https://intuituilabs.dev/haha/pipeline#${s.id}`,
+        '@type': 'https://intuituilabs.dev/haha/vocab#PipelineStage',
+        'skos:notation': s.id,
+        name: s.name,
+        summary: s.summary,
+        order: s.order,
+        owner: s.owner,
+        nonClaims: s.nonClaims,
+      })),
+      ...Object.values(plData.adapters).map((a) => ({
+        '@id': `https://intuituilabs.dev/haha/pipeline#${a.id}`,
+        '@type': 'https://intuituilabs.dev/haha/vocab#PipelineAdapter',
+        'skos:notation': a.id,
+        name: a.name,
+        scriptPath: a.scriptPath,
+        nonClaims: a.nonClaims,
+      })),
+    ],
+  };
+  const plMd = [
+    '# Pipeline Stages & Adapters Self-Ontology',
+    '',
+    '> AUTO-GENERATED from `ontology/pipeline/pipeline.cue` — DO NOT HAND-EDIT.',
+    '',
+    '## Stages',
+    '| Order | ID | Name | Owner | Failure Modes |',
+    '| --- | --- | --- | --- | --- |',
+    ...Object.values(plData.stages)
+      .sort((a, b) => a.order - b.order)
+      .map((s) => `| ${s.order} | \`${s.id}\` | ${s.name} | ${s.owner} | ${s.failureModes.join('; ')} |`),
+    '',
+    '## Adapters',
+    '| ID | Script | Source | Failure Modes |',
+    '| --- | --- | --- | --- |',
+    ...Object.values(plData.adapters)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((a) => `| \`${a.id}\` | \`${a.scriptPath}\` | \`${a.sourceId}\` | ${a.failureModes.join('; ')} |`),
+    '',
+  ].join('\n');
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/pipeline.json'), `${JSON.stringify(plData, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/pipeline.jsonld'), `${JSON.stringify(plJsonLd, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/pipeline.yamlld'), `# AUTO-GENERATED from ontology/pipeline/pipeline.cue\n${stringifyYaml(plJsonLd, { lineWidth: 120 })}`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/pipeline.md'), plMd);
+
+  const skJsonLd = {
+    '@context': selfCtx,
+    '@graph': Object.values(skData.packs).map((p) => ({
+      '@id': `https://intuituilabs.dev/haha/skins#${p.id}`,
+      '@type': 'https://intuituilabs.dev/haha/vocab#SkinPack',
+      'skos:notation': p.id,
+      name: p.name,
+      schemaVersion: p.schemaVersion,
+      filePath: p.filePath,
+      license: p.license,
+      nonClaims: p.nonClaims,
+    })),
+  };
+  const skMd = [
+    '# VisualSkin v0.2 Registry',
+    '',
+    '> AUTO-GENERATED from `ontology/skins/skins.cue` — DO NOT HAND-EDIT.',
+    '',
+    '| ID | Schema | Layout | Channels | File | Non-Claims |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...Object.values(skData.packs)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((p) => `| \`${p.id}\` | ${p.schemaVersion} | \`${p.layoutMode}\` | ${p.channelsUsed.join(', ')} | \`${p.filePath}\` | ${p.nonClaims} |`),
+    '',
+  ].join('\n');
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/skins.json'), `${JSON.stringify(skData, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/skins.jsonld'), `${JSON.stringify(skJsonLd, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/skins.yamlld'), `# AUTO-GENERATED from ontology/skins/skins.cue\n${stringifyYaml(skJsonLd, { lineWidth: 120 })}`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/skins.md'), skMd);
 }
 
 await main();

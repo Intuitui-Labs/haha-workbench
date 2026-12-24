@@ -109,3 +109,58 @@ haha:AnnotationShape
         sh:nodeKind sh:IRI ;
         sh:message "oa:Annotation must specify oa:motivatedBy as an IRI." ;
     ] .
+
+haha:WorkbenchComponentShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#WorkbenchComponent> ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "WorkbenchComponent must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path skos:notation ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "WorkbenchComponent must carry skos:notation." ;
+    ] ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#nonClaims> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "WorkbenchComponent must declare nonClaims." ;
+    ] .
+
+haha:PipelineStageShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#PipelineStage> ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "PipelineStage must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#nonClaims> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "PipelineStage must declare nonClaims." ;
+    ] .
+
+haha:SkinPackShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#SkinPack> ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "SkinPack must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#nonClaims> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "SkinPack must declare nonClaims." ;
+    ] .
+

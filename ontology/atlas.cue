@@ -83,18 +83,29 @@ package atlas
 	serialOrder?: int
 }
 
+#VisualChannel: "colour" | "posture" | "count" | "ink" | "space" | "motion"
+
+#UpstreamStandardRef: {
+	name:         string & !=""
+	url?:         string & =~"^https?://"
+	evidenceKind: "primary_source_read" | "secondary_only" | "unverified_seed"
+}
+
 #CrossCuttingDimension: {
-	kind:               "dimension"
-	label:              string & !=""
-	summary:            string & !=""
-	rationaleStatus:    #RationaleStatus
-	rationale?:         string
-	inclusionBasis?:    #InclusionBasis
-	nonClaims?:         string
-	distinguishedFrom?: [...string & !=""]
-	implementedBy?:     [...string & !=""]
-	facets?:            [...string & !=""]
-	spaceKinds?:        [...#SpaceKind]
+	kind:                  "dimension"
+	label:                 string & !=""
+	summary:               string & !=""
+	rationaleStatus:       #RationaleStatus
+	rationale?:            string
+	inclusionBasis?:       #InclusionBasis
+	nonClaims?:            string
+	distinguishedFrom?:    [...string & !=""]
+	implementedBy?:        [...string & !=""]
+	facets?:               [...string & !=""]
+	spaceKinds?:           [...#SpaceKind]
+	pairedNotations?:      [...string & !=""]
+	pairedVisualChannels?: [...#VisualChannel]
+	upstreamStandards?:    [...#UpstreamStandardRef]
 	if rationaleStatus == "verified" {
 		rationale:      string & !=""
 		inclusionBasis: #InclusionBasis
@@ -103,16 +114,19 @@ package atlas
 }
 
 #DisciplineLens: {
-	kind:               "lens"
-	label:              string & !=""
-	summary:            string & !=""
-	rationaleStatus:    #RationaleStatus
-	rationale?:         string
-	inclusionBasis?:    #InclusionBasis
-	nonClaims?:         string
-	distinguishedFrom?: [...string & !=""]
-	implementedBy?:     [...string & !=""]
-	embedsDimensions:   [string & !="", ...string & !=""]
+	kind:                  "lens"
+	label:                 string & !=""
+	summary:               string & !=""
+	rationaleStatus:       #RationaleStatus
+	rationale?:            string
+	inclusionBasis?:       #InclusionBasis
+	nonClaims?:            string
+	distinguishedFrom?:    [...string & !=""]
+	implementedBy?:        [...string & !=""]
+	embedsDimensions:      [string & !="", ...string & !=""]
+	pairedNotations?:      [...string & !=""]
+	pairedVisualChannels?: [...#VisualChannel]
+	upstreamStandards?:    [...#UpstreamStandardRef]
 	if rationaleStatus == "verified" {
 		rationale:      string & !=""
 		inclusionBasis: #InclusionBasis
@@ -285,6 +299,9 @@ catalog: {
 			nonClaims:          "Does not mandate heavy bitemporal databases for static sketches — facets beyond recordedAt remain optional."
 			distinguishedFrom: ["dim:space"]
 			facets: ["valid_time", "recorded_time", "sim_time_delay", "time_scale_serial"]
+			pairedVisualChannels: ["motion", "posture"]
+			pairedNotations: ["mod:pysd", "mod:simpy", "mod:ocel-2"]
+			upstreamStandards: [{ name: "ISO 8601 / W3C OWL-Time", evidenceKind: "unverified_seed" }]
 		}
 		"dim:space": {
 			kind:               "dimension"
@@ -296,6 +313,8 @@ catalog: {
 			nonClaims:          "Does not imply every diagram represents geographic Earth coordinates."
 			distinguishedFrom: ["dim:time"]
 			spaceKinds: ["abstract_canvas", "math_manifold", "earth_crs", "non_spatial"]
+			pairedVisualChannels: ["space"]
+			upstreamStandards: [{ name: "RFC 7946 GeoJSON / EPSG:4326", evidenceKind: "unverified_seed" }]
 		}
 		"dim:observer": {
 			kind:               "dimension"
@@ -306,6 +325,8 @@ catalog: {
 			rationale:          "Core 2nd-order cybernetics requirement distinguishing positioned observations from neutral pretense."
 			nonClaims:          "Does not enforce multi-tenant RBAC/auth while operating solo + agents."
 			implementedBy: ["src/core/envelope.ts", "src/cartridges/cybernetics-frame/index.ts"]
+			pairedVisualChannels: ["posture"]
+			upstreamStandards: [{ name: "W3C PROV-O / Web Annotation (oa:)", evidenceKind: "primary_source_read" }]
 		}
 		"dim:confidence": {
 			kind:               "dimension"
@@ -316,6 +337,8 @@ catalog: {
 			rationale:          "Prevents guesses from sharing visual weight with measured receipts or weighbridge logs."
 			nonClaims:          "Does not replace formal statistical reconciliation (e.g. STAN)."
 			implementedBy: ["src/core/envelope.ts"]
+			pairedVisualChannels: ["ink"]
+			pairedNotations: ["mod:stan"]
 		}
 		"dim:scale": {
 			kind:               "dimension"
@@ -326,6 +349,7 @@ catalog: {
 			rationale:          "Keeps large ontologies and codebases navigable without flattening into a single box wall."
 			nonClaims:          "Higher level is not universally better — E0 sketches and E3 proofs do distinct jobs."
 			implementedBy: ["src/core/payloads.ts", "src/cartridges/ontology-dag/index.ts"]
+			pairedVisualChannels: ["count", "space"]
 		}
 	}
 
@@ -342,6 +366,8 @@ catalog: {
 			nonClaims:          "Qualitative Causal Loop Diagrams do not simulate accumulation without Stock-and-Flow equations."
 			distinguishedFrom: ["dom:waste-mfa", "ctx:anavaratha"]
 			embedsDimensions: ["dim:time", "dim:observer", "dim:scale"]
+			pairedVisualChannels: ["motion", "posture", "ink"]
+			pairedNotations: ["mod:pysd", "mod:vsm"]
 		}
 		"lens:decision-sciences": {
 			kind:               "lens"
@@ -353,6 +379,8 @@ catalog: {
 			nonClaims:          "Weighted scoring matrices do not eliminate value judgments — they expose weights and sensitivity flips."
 			distinguishedFrom: ["evaluation-only rubrics"]
 			embedsDimensions: ["dim:time", "dim:confidence", "dim:observer"]
+			pairedVisualChannels: ["ink", "count", "posture"]
+			pairedNotations: ["mod:causal-dag"]
 		}
 		"lens:knowledge-ontology-logic": {
 			kind:               "lens"
@@ -364,6 +392,11 @@ catalog: {
 			nonClaims:          "Closed-world validation (CUE/SHACL/Zod) is distinct from open-world inference (OWL)."
 			distinguishedFrom: ["flat JSON configs"]
 			embedsDimensions: ["dim:scale", "dim:confidence"]
+			pairedVisualChannels: ["colour", "posture", "ink"]
+			upstreamStandards: [
+				{ name: "W3C SKOS / SHACL", evidenceKind: "primary_source_read" },
+				{ name: "ISO/IEC 21838-2 (BFO)", evidenceKind: "unverified_seed" },
+			]
 		}
 		"lens:physics-dynamics": {
 			kind:               "lens"
@@ -375,6 +408,8 @@ catalog: {
 			nonClaims:          "Visual field analogies do not prove physical conservation laws."
 			distinguishedFrom: ["qualitative systems metaphors"]
 			embedsDimensions: ["dim:time", "dim:space"]
+			pairedVisualChannels: ["motion", "space"]
+			pairedNotations: ["mod:modelica"]
 		}
 		"lens:design-accessibility": {
 			kind:               "lens"
@@ -386,6 +421,8 @@ catalog: {
 			nonClaims:          "Visual polish never compensates for contradictory or missing semantic data."
 			distinguishedFrom: ["subjective styling"]
 			embedsDimensions: ["dim:observer", "dim:scale"]
+			pairedVisualChannels: ["colour", "posture", "count", "ink"]
+			upstreamStandards: [{ name: "W3C DTCG / WCAG 2.2", evidenceKind: "unverified_seed" }]
 		}
 		"lens:modeling-simulation": {
 			kind:               "lens"
@@ -397,6 +434,8 @@ catalog: {
 			nonClaims:          "A model or simulation is an abstraction scoped to assumptions — never empirical proof of real-world validity or physical conservation without calibration."
 			distinguishedFrom: ["lens:systems-cybernetics", "lens:physics-dynamics", "dom:waste-mfa", "dom:business-operations", "dom:software-sdlc"]
 			embedsDimensions: ["dim:time", "dim:space", "dim:scale", "dim:confidence", "dim:observer"]
+			pairedVisualChannels: ["colour", "posture", "count", "ink", "motion"]
+			pairedNotations: ["mod:bpmn-2", "mod:ocel-2", "mod:stan", "mod:openlca", "mod:pysd", "mod:simpy"]
 		}
 	}
 

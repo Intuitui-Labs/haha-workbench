@@ -1,0 +1,590 @@
+# AUTO-GENERATED from ontology/workbench/workbench.cue
+"@context":
+  "@vocab": https://intuituilabs.dev/haha/vocab#
+  schema: https://schema.org/
+  skos: http://www.w3.org/2004/02/skos/core#
+  name: schema:name
+  summary: schema:description
+  nonClaims: https://intuituilabs.dev/haha/vocab#nonClaims
+"@graph":
+  - "@id": https://intuituilabs.dev/haha/workbench#core:atlas
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:atlas
+    name: Atlas Types & Seed Index
+    summary: Pure TypeScript types and seed metadata aligned with ontology/atlas.cue.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/atlas.ts
+    nonClaims: Does not replace CUE as the canonical Layer M validator.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:atlasGraph
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:atlasGraph
+    name: Atlas Graph Projector
+    summary: Projects compiled ontology JSONs into standard HahaDoc<GraphPayload> with cross-arena bridge resolution and
+      layered layout fallback.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/atlasGraph.ts
+    nonClaims: Reflects declared relations in ontology/*.cue, not exhaustive external dependencies.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:capabilityGraph
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:capabilityGraph
+    name: Runtime Capability Graph
+    summary: Builds live hierarchical graph of workbench profiles, active cartridges, views, and codecs.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/capabilityGraph.ts
+    nonClaims: Runtime view only — formal specs and nonClaims live in ontology/workbench/workbench.cue.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:diff
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:diff
+    name: Structural Doc Diff
+    summary: Computes added, modified, and removed elements between baseline and current HahaDoc.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/diff.ts
+    nonClaims: Structural ID diff only; does not determine semantic equivalence.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:envelope
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:envelope
+    name: ArtifactEnvelope & LayoutDoc
+    summary: Canonical envelope carrying id, time, observer, confidence, evidence, and parent-relative LayoutDoc.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/envelope.ts
+    nonClaims: Schema envelope alone does not verify empirical truth of evidence links.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:nudges
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:nudges
+    name: Nudges & oa:Annotation
+    summary: ID-anchored comment/question/proposal queue with CVD-safe pin metadata and W3C Web Annotation JSON-LD export.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/nudges.ts
+    nonClaims: Does not auto-apply edits without a validated patch receipt.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:patch
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:patch
+    name: Deterministic Patch & Undo
+    summary: Applies atomic PatchOp batches emitting inverseOps and PatchReceipt hashes.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/patch.ts
+    nonClaims: No distributed CRDT conflict resolution.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:payloads
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:payloads
+    name: Typed Graph/Table/Field IR
+    summary: Disjoint payload schemas (GraphPayload, TablePayload, FieldPayload), NodeArchetype, EdgeSemantic, and type guards.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/payloads.ts
+    nonClaims: Domain-free IR — contains zero waste, physics, or business nouns.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:registry
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:registry
+    name: Cartridge Registry
+    summary: Registers and runs pluggable cartridges (validation, transforms) against active HahaDoc.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/registry.ts
+    nonClaims: Does not enforce sandbox isolation for arbitrary third-party JS plugins.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:serialize
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:serialize
+    name: Canonical Serializer
+    summary: Deterministic key-sorted JSON serialization for stable diffs and content hashes.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/serialize.ts
+    nonClaims: Does not substitute for cryptographic signing.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:timeline
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:timeline
+    name: Bitemporal Timeline
+    summary: Separates valid-time world_changed events from recorded-time correction entries.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/timeline.ts
+    nonClaims: Optional facet — not a temporal SQL engine.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:visualSkin
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:visualSkin
+    name: VisualSkin v0.2 Contract
+    summary: Domain-free 4-channel dressing schema (mark, posture, count, ink), XSS guard, and ontology term-grounding
+      validator.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/visualSkin.ts
+    nonClaims: Validates markup safety and term links — not aesthetic quality or empirical truth.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:skinScene
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:skinScene
+    name: Pure SVG Scene Builder
+    summary: Single source of truth computing 4-channel node geometry, strip-lr/tb layouts, ELK bend-points, and exact cubic
+      Bezier t=0.5 labels.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/skinScene.ts
+    nonClaims: Does not run interactive event loops or replace ELK obstacle avoidance when LayoutDoc is absent.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:workbenches
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:workbenches
+    name: Workbench Profiles
+    summary: Defines and composes the 5 workbench projections (canvas, math, ontology, idp, placid).
+    kind: core_module
+    layer: L0
+    repoPath: src/core/workbenches.ts
+    nonClaims: Projections share one IR; profiles are not separate apps or repos.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IAgentBridgePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IAgentBridgePort
+    name: IAgentBridgePort
+    summary: Streams bidirectional Human <-> Agent events (AG-UI 1.0 compatible seam).
+    kind: port
+    layer: L0
+    repoPath: src/ports/IAgentBridgePort.ts
+    nonClaims: Interface only; does not embed an LLM client.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IArchRulePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IArchRulePort
+    name: IArchRulePort
+    summary: Vendor-neutral architecture-rule check port enabling dual-port ArchUnitTS vs dependency-cruiser runs.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IArchRulePort.ts
+    nonClaims: Checks static imports/cycles only, not runtime behavior.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ICanvasViewPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ICanvasViewPort
+    name: ICanvasViewPort
+    summary: Canvas rendering seam decoupling core IR from @xyflow/react.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ICanvasViewPort.ts
+    nonClaims: Interface contract only.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ICodecPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ICodecPort
+    name: ICodecPort
+    summary: Bi-directional import/export codec seam for JSON, Canvas, Mermaid, YAML, Table, Placid.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ICodecPort.ts
+    nonClaims: Lossy text formats (e.g. Mermaid) disclose dropped metadata.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ILayoutPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ILayoutPort
+    name: ILayoutPort
+    summary: Pin-preserving layout computation seam with optional edge bend-point sections.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ILayoutPort.ts
+    nonClaims: Deterministic layout depends on the chosen adapter.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:INudgePinPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:INudgePinPort
+    name: INudgePinPort
+    summary: Mounts and syncs ID-anchored audit pins in localStorage or external API.
+    kind: port
+    layer: L0
+    repoPath: src/ports/INudgePinPort.ts
+    nonClaims: Optional sync; offline localStorage is the default.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IPortalDataPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IPortalDataPort
+    name: IPortalDataPort
+    summary: Read-only IDP repo-scan and portal data seam.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IPortalDataPort.ts
+    nonClaims: Read-only portal surface inside the broader IDP.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IRuntimePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IRuntimePort
+    name: IRuntimePort
+    summary: Executable simulation/solver runtime contract for cartridges (QCA, Kuramoto, stock-flow).
+    kind: port
+    layer: L0
+    repoPath: src/ports/IRuntimePort.ts
+    nonClaims: Illustrative runtimes do not replace calibrated scientific solvers.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ISchemaValidator
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ISchemaValidator
+    name: ISchemaValidator
+    summary: Standard Schema v1 validator seam swapping Pure TS vs Zod cleanly.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ISchemaValidator.ts
+    nonClaims: Closed-world runtime checks only.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ISidePanelPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ISidePanelPort
+    name: ISidePanelPort
+    summary: Host contract for opening raw JSON, docs, and Type Lab side panels.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ISidePanelPort.ts
+    nonClaims: Presentation seam only.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IStoragePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IStoragePort
+    name: IStoragePort
+    summary: Persistence seam for memory, browser localStorage, and Node FS/Git storage.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IStoragePort.ts
+    nonClaims: No built-in cloud database or auth.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IWorkbenchProfilePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IWorkbenchProfilePort
+    name: IWorkbenchProfilePort
+    summary: Loads and persists enabled workbench projection IDs.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IWorkbenchProfilePort.ts
+    nonClaims: Local preference storage only.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:cybernetics-frame
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:cybernetics-frame
+    name: cybernetics-frame
+    summary: Checks observer frames, boundary cuts, and feedback-loop framing.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/cybernetics-frame/index.ts
+    nonClaims: Does not verify empirical loop polarity.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:generic
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:generic
+    name: generic
+    summary: Always-on structural validation for Graph, Table, and Field docs.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/generic/index.ts
+    nonClaims: Baseline shape checks only.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:idp-portal
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:idp-portal
+    name: idp-portal
+    summary: IDP repo-topology diagnostics and portal metadata checks.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/idp-portal/index.ts
+    nonClaims: Static metadata only, not live deployment orchestration.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:ontology-dag
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:ontology-dag
+    name: ontology-dag
+    summary: Compound parent/child collapse projection and cycle/DAG validation.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/ontology-dag/index.ts
+    nonClaims: Not an OWL description-logic reasoner.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:oscillators
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:oscillators
+    name: oscillators
+    summary: Browser-native RK4 Kuramoto coupled-oscillator simulation cartridge.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/oscillators/index.ts
+    nonClaims: Educational/exploratory ODE runtime; not a validated multiphysics solver.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:placid-sdlc
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:placid-sdlc
+    name: placid-sdlc
+    summary: Blast-radius traversal and SDLC graph validation.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/placid-sdlc/index.ts
+    nonClaims: Topological reachability only, not semantic regression certainty.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:qca-sets
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:qca-sets
+    name: qca-sets
+    summary: Crisp-set QCA truth table and Quine-McCluskey Boolean minimization.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/qca-sets/index.ts
+    nonClaims: Crisp binary sets only; fuzzy-set fsQCA requires external tooling.
+  - "@id": https://intuituilabs.dev/haha/workbench#cart:stock-flow
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cart:stock-flow
+    name: stock-flow
+    summary: Deterministic mass-conserving Euler stock-and-flow simulator with delays and gate params.
+    kind: cartridge
+    layer: L2
+    repoPath: src/cartridges/stock-flow/index.ts
+    nonClaims: Illustrative discrete-step dynamics unless calibrated with empirical measurements.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:agent/AgUiBridgeAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:agent/AgUiBridgeAdapter
+    name: AgUiBridgeAdapter
+    summary: Zero-dep adapter emitting AG-UI 1.0 lifecycle and state-delta events.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/agent/AgUiBridgeAdapter.ts
+    nonClaims: "Preview protocol bridge; upstream spec remains unverified_seed in Arena #1."
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/HahaJsonCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/HahaJsonCodec
+    name: HahaJsonCodec
+    summary: Lossless canonical HahaDoc JSON codec.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/HahaJsonCodec.ts
+    nonClaims: Canonical format only.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/JsonCanvasCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/JsonCanvasCodec
+    name: JsonCanvasCodec
+    summary: Imports/exports JSON Canvas (.canvas) spatial card graphs.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/JsonCanvasCodec.ts
+    nonClaims: JSON Canvas drops typed ports, equations, and bitemporal fields.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/MermaidCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/MermaidCodec
+    name: MermaidCodec
+    summary: Imports/exports Mermaid flowchart subsets.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/MermaidCodec.ts
+    nonClaims: Subset parser only; not full Mermaid grammar.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/PlacidImportCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/PlacidImportCodec
+    name: PlacidImportCodec
+    summary: Imports Placid SDLC graph exports into GraphPayload IR.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/PlacidImportCodec.ts
+    nonClaims: Read-only import codec.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/TableJsonCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/TableJsonCodec
+    name: TableJsonCodec
+    summary: Lossless TablePayload JSON codec.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/TableJsonCodec.ts
+    nonClaims: Does not emit native .xlsx binaries yet.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/YamlOntologyCodec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:codecs/YamlOntologyCodec
+    name: YamlOntologyCodec
+    summary: Reads/writes YAML ontology projections via yaml package.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/codecs/YamlOntologyCodec.ts
+    nonClaims: Syntactic YAML codec; semantic checks run in CUE/SHACL.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:layout/ElkLayoutAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:layout/ElkLayoutAdapter
+    name: ElkLayoutAdapter
+    summary: Layered compound auto-layout via elkjs (EPL-2.0) honoring parent-relative pins and optional edge bend-points.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/layout/ElkLayoutAdapter.ts
+    nonClaims: Falls back to ManualPinnedLayoutAdapter above ~300 nodes for DOM responsiveness.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:layout/ManualPinnedLayoutAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:layout/ManualPinnedLayoutAdapter
+    name: ManualPinnedLayoutAdapter
+    summary: Zero-overhead manual pin preservation adapter for large graphs and drag-to-pin updates.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/layout/ManualPinnedLayoutAdapter.ts
+    nonClaims: Does not minimize edge crossings on unpinned graphs.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:portal/AuditPinPortAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:portal/AuditPinPortAdapter
+    name: AuditPinPortAdapter
+    summary: Adapts vendored audit-pin notes into offline localStorage or optional Portal API sync.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/portal/AuditPinPortAdapter.ts
+    nonClaims: No multi-user auth/RBAC built in.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:portal/PortalDataAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:portal/PortalDataAdapter
+    name: PortalDataAdapter
+    summary: Fetches local IDP repo-scan summaries into IdpPortalView.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/portal/PortalDataAdapter.ts
+    nonClaims: Read-only portal snapshot.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:portal/SidePanelPortAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:portal/SidePanelPortAdapter
+    name: SidePanelPortAdapter
+    summary: Dispatches open/close side-panel requests for raw JSON, docs, and Type Lab.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/portal/SidePanelPortAdapter.ts
+    nonClaims: UI adapter only.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:schema/PureSchemaAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:schema/PureSchemaAdapter
+    name: PureSchemaAdapter
+    summary: Zero-dep structural schema validator implementing ISchemaValidator.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/schema/PureSchemaAdapter.ts
+    nonClaims: Baseline shape checks; pair with Zod/CUE for deep constraints.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:schema/StandardSchemaAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:schema/StandardSchemaAdapter
+    name: StandardSchemaAdapter
+    summary: Zod 4 Standard Schema v1 adapter implementing ISchemaValidator.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/schema/StandardSchemaAdapter.ts
+    nonClaims: Closed-world JS/TS validation only.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:storage/FsGitStorageAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:storage/FsGitStorageAdapter
+    name: FsGitStorageAdapter
+    summary: Node filesystem storage adapter for CLI/MCP persistence alongside Git.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/storage/FsGitStorageAdapter.ts
+    nonClaims: Does not auto-commit or push Git branches.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:storage/LocalStorageAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:storage/LocalStorageAdapter
+    name: LocalStorageAdapter
+    summary: Browser localStorage persistence adapter for offline sessions.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/storage/LocalStorageAdapter.ts
+    nonClaims: Subject to browser ~5MB localStorage quota.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:storage/MemoryStorageAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:storage/MemoryStorageAdapter
+    name: MemoryStorageAdapter
+    summary: In-memory storage adapter for deterministic tests and ephemeral sessions.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/storage/MemoryStorageAdapter.ts
+    nonClaims: Non-persistent across restarts.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:workbenches/ProfileAdapters
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:workbenches/ProfileAdapters
+    name: ProfileAdapters
+    summary: Stores/reads enabled workbench IDs in browser localStorage or memory.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/workbenches/ProfileAdapters.ts
+    nonClaims: Client-side preferences only.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:AtlasExplorerView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:AtlasExplorerView
+    name: AtlasExplorerView
+    summary: Filterable dashboard for 4-function scorecard, arenas, sources, self-ontologies, and View as Dressed Graph jumps.
+    kind: view
+    layer: Shell
+    repoPath: src/web/AtlasExplorerView.tsx
+    nonClaims: Read-only compiled projection view.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:DrawView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:DrawView
+    name: DrawView
+    summary: Freehand Excalidraw E0 sketching surface.
+    kind: view
+    layer: Shell
+    repoPath: src/web/DrawView.tsx
+    nonClaims: Freehand pixels carry no semantic ontology types.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:FieldSimView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:FieldSimView
+    name: FieldSimView
+    summary: Interactive RK4 Kuramoto coupled-oscillator field canvas.
+    kind: view
+    layer: Shell
+    repoPath: src/web/FieldSimView.tsx
+    nonClaims: Exploratory ODE visualizer.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:GraphView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:GraphView
+    name: GraphView
+    summary: ReactFlow + ELK.js structural graph canvas with diff badges, collapse, pin-drag, and nudge pins.
+    kind: view
+    layer: Shell
+    repoPath: src/web/GraphView.tsx
+    nonClaims: DOM ceiling ~300–500 nodes; switch to MatrixTableView above scale.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:IdpPortalView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:IdpPortalView
+    name: IdpPortalView
+    summary: Read-only IDP Portal view inspecting local repo structure and dependencies.
+    kind: view
+    layer: Shell
+    repoPath: src/web/IdpPortalView.tsx
+    nonClaims: Read-only Portal surface inside the broader IDP.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:MatrixTableView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:MatrixTableView
+    name: MatrixTableView
+    summary: High-scale table, adjacency matrix, and interactive csQCA truth-table view.
+    kind: view
+    layer: Shell
+    repoPath: src/web/MatrixTableView.tsx
+    nonClaims: No .xlsx export directly from UI yet.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:OssLicensesView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:OssLicensesView
+    name: OssLicensesView
+    summary: Displays generated OSS license inventory across runtime, dev, and vendored deps.
+    kind: view
+    layer: Shell
+    repoPath: src/web/OssLicensesView.tsx
+    nonClaims: Informational inventory; not formal legal clearance.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:SettingsView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:SettingsView
+    name: SettingsView
+    summary: Theme, typography, accessibility, observer banner, and Portal sync settings.
+    kind: view
+    layer: Shell
+    repoPath: src/web/SettingsView.tsx
+    nonClaims: Browser-local prefs only.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:SkinnedModelView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:SkinnedModelView
+    name: SkinnedModelView
+    summary: Pluggable 4-channel dressed SVG view powered by skinScene.ts with live source/skin switchers and custom
+      skin.json upload.
+    kind: view
+    layer: Shell
+    repoPath: src/web/SkinnedModelView.tsx
+    nonClaims: Honors VisualSkin limits; never claims empirical validity for unverified_seed marks.
+  - "@id": https://intuituilabs.dev/haha/workbench#exp:htmlExport
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: exp:htmlExport
+    name: htmlExport
+    summary: Zero-dep standalone offline HTML exporter sharing skinScene.ts with full oa:Annotation JSON-LD parity and fixed
+      popover.
+    kind: exporter
+    layer: Spine
+    repoPath: src/export/htmlExport.ts
+    nonClaims: Zero CDN links; client-side state persists only in localStorage.
+  - "@id": https://intuituilabs.dev/haha/workbench#cli:index
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: cli:index
+    name: haha CLI
+    summary: Command-line entrypoint for validating, converting, inspecting, and exporting HahaDocs.
+    kind: cli
+    layer: Spine
+    repoPath: src/cli/index.ts
+    nonClaims: Local execution only.
+  - "@id": https://intuituilabs.dev/haha/workbench#mcp:index
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: mcp:index
+    name: haha-mcp Server
+    summary: Stdio MCP server exposing atomic HahaDoc read/patch/nudge tools to external agents.
+    kind: mcp
+    layer: Spine
+    repoPath: src/mcp/index.ts
+    nonClaims: No remote multi-tenant HTTP auth built in.

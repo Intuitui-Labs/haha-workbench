@@ -1,0 +1,34 @@
+# AUTO-GENERATED from ontology/skins/skins.cue
+"@context":
+  "@vocab": https://intuituilabs.dev/haha/vocab#
+  schema: https://schema.org/
+  skos: http://www.w3.org/2004/02/skos/core#
+  name: schema:name
+  summary: schema:description
+  nonClaims: https://intuituilabs.dev/haha/vocab#nonClaims
+"@graph":
+  - "@id": https://intuituilabs.dev/haha/skins#waste-illustrated
+    "@type": https://intuituilabs.dev/haha/vocab#SkinPack
+    skos:notation: waste-illustrated
+    name: Illustrated Actors Skin
+    schemaVersion: "0.2"
+    filePath: examples/waste-design-demo/skin.illustrated.json
+    license: MIT (project demo asset)
+    nonClaims: Actor icons stand in for categories, not physical footprints or exact island-wide tonnages.
+  - "@id": https://intuituilabs.dev/haha/skins#knowledge-craft
+    "@type": https://intuituilabs.dev/haha/vocab#SkinPack
+    skos:notation: knowledge-craft
+    name: Knowledge Craft Atlas
+    schemaVersion: "0.2"
+    filePath: examples/knowledge-craft-skin/skin.knowledge-craft.json
+    license: MIT
+    nonClaims: Editorial stamps (compass, prism, map, wrench, loom, ledger, port, gear) represent formal kinds — not
+      rankings or empirical proof.
+  - "@id": https://intuituilabs.dev/haha/skins#engineering-blueprint
+    "@type": https://intuituilabs.dev/haha/vocab#SkinPack
+    skos:notation: engineering-blueprint
+    name: Engineering Blueprint Skin
+    schemaVersion: "0.1"
+    filePath: examples/waste-design-demo/skin.blueprint.json
+    license: MIT
+    nonClaims: Box-and-gate schematics hide domain nuance and institutional informalities.

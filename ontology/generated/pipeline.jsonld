@@ -1,0 +1,120 @@
+{
+  "@context": {
+    "@vocab": "https://intuituilabs.dev/haha/vocab#",
+    "schema": "https://schema.org/",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "name": "schema:name",
+    "summary": "schema:description",
+    "nonClaims": "https://intuituilabs.dev/haha/vocab#nonClaims"
+  },
+  "@graph": [
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:fetch",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:fetch",
+      "name": "1. Fetch Snapshot",
+      "summary": "Downloads raw upstream archive or API response (or loads local fixture dir) without mutating curated CUE files.",
+      "order": 1,
+      "owner": "deterministic_code",
+      "nonClaims": "Fetching known externalRefs is distinct from discovering unknown tools in the wild."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:normalize",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:normalize",
+      "name": "2. Normalize Records",
+      "summary": "Maps heterogeneous upstream JSON/YAML fields onto uniform normalized records, capturing unmappedKeys explicitly.",
+      "order": 2,
+      "owner": "deterministic_code",
+      "nonClaims": "Normalization never infers missing domain semantics or maturity claims."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:match",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:match",
+      "name": "3. Three-Way Match",
+      "summary": "Matches normalized records to local arena entries via external_ref_id, canonical_repo_url, or exact_id_or_alias.",
+      "order": 3,
+      "owner": "deterministic_code",
+      "nonClaims": "Ambiguous matches always escalate to needs_human_review rather than guessing."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:diff",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:diff",
+      "name": "4. Field Diff & Ownership",
+      "summary": "Compares matched fields strictly respecting upstream_owned vs local_only ownership guards.",
+      "order": 4,
+      "owner": "deterministic_code",
+      "nonClaims": "Upstream never overwrites local_only fields like rationale or nonClaims."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:emit-4a",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:emit-4a",
+      "name": "5. Emit 4A Receipt",
+      "summary": "Deterministically emits autoProvenance and openConflicts directly onto *.receipt.json (zero human typing).",
+      "order": 5,
+      "owner": "deterministic_code",
+      "nonClaims": "4A reconciliation records disagreements; it never resolves normative trade-offs."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#stage:review-4b",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineStage",
+      "skos:notation": "stage:review-4b",
+      "name": "6. Human 4B Review",
+      "summary": "Sparse human/decision review resolving forks, collisions, newcomer graduation, and trade-off cards.",
+      "order": 6,
+      "owner": "human_review",
+      "nonClaims": "Never auto-executed by pipeline scripts."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:fm-tools",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:fm-tools",
+      "name": "FM-Tools Adapter",
+      "scriptPath": "scripts/pipeline/adapters/fm-tools.mjs",
+      "nonClaims": "Covers SV-COMP/Test-Comp automated C/Java/SAT tools, not ontology/TS/config stacks."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:npm",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:npm",
+      "name": "npm Registry Adapter",
+      "scriptPath": "scripts/pipeline/adapters/npm.mjs",
+      "nonClaims": "npm download metadata is not proof of formal soundness."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:pypi",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:pypi",
+      "name": "PyPI Registry Adapter",
+      "scriptPath": "scripts/pipeline/adapters/pypi.mjs",
+      "nonClaims": "PyPI package classifiers vary in accuracy across releases."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:crates-io",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:crates-io",
+      "name": "crates.io Registry Adapter",
+      "scriptPath": "scripts/pipeline/adapters/crates-io.mjs",
+      "nonClaims": "Covers Rust crates only."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:github",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:github",
+      "name": "GitHub Adapter",
+      "scriptPath": "scripts/pipeline/adapters/github.mjs",
+      "nonClaims": "GitHub star/release activity does not equal mature usability."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/pipeline#padp:spdx",
+      "@type": "https://intuituilabs.dev/haha/vocab#PipelineAdapter",
+      "skos:notation": "padp:spdx",
+      "name": "SPDX License List Adapter",
+      "scriptPath": "scripts/pipeline/adapters/spdx.mjs",
+      "nonClaims": "License ID validation is not legal compatibility advice."
+    }
+  ]
+}

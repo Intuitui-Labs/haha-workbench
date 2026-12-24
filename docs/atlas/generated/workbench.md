@@ -1,0 +1,70 @@
+# HAHA Workbench Functional Self-Ontology
+
+> AUTO-GENERATED from `ontology/workbench/workbench.cue` — DO NOT HAND-EDIT.
+
+| ID | Layer | Kind | Path | Non-Claims |
+| --- | --- | --- | --- | --- |
+| `adp:agent/AgUiBridgeAdapter` | L2 | adapter | `src/adapters/agent/AgUiBridgeAdapter.ts` | Preview protocol bridge; upstream spec remains unverified_seed in Arena #1. |
+| `adp:codecs/HahaJsonCodec` | L2 | adapter | `src/adapters/codecs/HahaJsonCodec.ts` | Canonical format only. |
+| `adp:codecs/JsonCanvasCodec` | L2 | adapter | `src/adapters/codecs/JsonCanvasCodec.ts` | JSON Canvas drops typed ports, equations, and bitemporal fields. |
+| `adp:codecs/MermaidCodec` | L2 | adapter | `src/adapters/codecs/MermaidCodec.ts` | Subset parser only; not full Mermaid grammar. |
+| `adp:codecs/PlacidImportCodec` | L2 | adapter | `src/adapters/codecs/PlacidImportCodec.ts` | Read-only import codec. |
+| `adp:codecs/TableJsonCodec` | L2 | adapter | `src/adapters/codecs/TableJsonCodec.ts` | Does not emit native .xlsx binaries yet. |
+| `adp:codecs/YamlOntologyCodec` | L2 | adapter | `src/adapters/codecs/YamlOntologyCodec.ts` | Syntactic YAML codec; semantic checks run in CUE/SHACL. |
+| `adp:layout/ElkLayoutAdapter` | L2 | adapter | `src/adapters/layout/ElkLayoutAdapter.ts` | Falls back to ManualPinnedLayoutAdapter above ~300 nodes for DOM responsiveness. |
+| `adp:layout/ManualPinnedLayoutAdapter` | L2 | adapter | `src/adapters/layout/ManualPinnedLayoutAdapter.ts` | Does not minimize edge crossings on unpinned graphs. |
+| `adp:portal/AuditPinPortAdapter` | L2 | adapter | `src/adapters/portal/AuditPinPortAdapter.ts` | No multi-user auth/RBAC built in. |
+| `adp:portal/PortalDataAdapter` | L2 | adapter | `src/adapters/portal/PortalDataAdapter.ts` | Read-only portal snapshot. |
+| `adp:portal/SidePanelPortAdapter` | L2 | adapter | `src/adapters/portal/SidePanelPortAdapter.ts` | UI adapter only. |
+| `adp:schema/PureSchemaAdapter` | L2 | adapter | `src/adapters/schema/PureSchemaAdapter.ts` | Baseline shape checks; pair with Zod/CUE for deep constraints. |
+| `adp:schema/StandardSchemaAdapter` | L2 | adapter | `src/adapters/schema/StandardSchemaAdapter.ts` | Closed-world JS/TS validation only. |
+| `adp:storage/FsGitStorageAdapter` | L2 | adapter | `src/adapters/storage/FsGitStorageAdapter.ts` | Does not auto-commit or push Git branches. |
+| `adp:storage/LocalStorageAdapter` | L2 | adapter | `src/adapters/storage/LocalStorageAdapter.ts` | Subject to browser ~5MB localStorage quota. |
+| `adp:storage/MemoryStorageAdapter` | L2 | adapter | `src/adapters/storage/MemoryStorageAdapter.ts` | Non-persistent across restarts. |
+| `adp:workbenches/ProfileAdapters` | L2 | adapter | `src/adapters/workbenches/ProfileAdapters.ts` | Client-side preferences only. |
+| `cart:cybernetics-frame` | L2 | cartridge | `src/cartridges/cybernetics-frame/index.ts` | Does not verify empirical loop polarity. |
+| `cart:generic` | L2 | cartridge | `src/cartridges/generic/index.ts` | Baseline shape checks only. |
+| `cart:idp-portal` | L2 | cartridge | `src/cartridges/idp-portal/index.ts` | Static metadata only, not live deployment orchestration. |
+| `cart:ontology-dag` | L2 | cartridge | `src/cartridges/ontology-dag/index.ts` | Not an OWL description-logic reasoner. |
+| `cart:oscillators` | L2 | cartridge | `src/cartridges/oscillators/index.ts` | Educational/exploratory ODE runtime; not a validated multiphysics solver. |
+| `cart:placid-sdlc` | L2 | cartridge | `src/cartridges/placid-sdlc/index.ts` | Topological reachability only, not semantic regression certainty. |
+| `cart:qca-sets` | L2 | cartridge | `src/cartridges/qca-sets/index.ts` | Crisp binary sets only; fuzzy-set fsQCA requires external tooling. |
+| `cart:stock-flow` | L2 | cartridge | `src/cartridges/stock-flow/index.ts` | Illustrative discrete-step dynamics unless calibrated with empirical measurements. |
+| `cli:index` | Spine | cli | `src/cli/index.ts` | Local execution only. |
+| `core:atlas` | L0 | core_module | `src/core/atlas.ts` | Does not replace CUE as the canonical Layer M validator. |
+| `core:atlasGraph` | L0 | core_module | `src/core/atlasGraph.ts` | Reflects declared relations in ontology/*.cue, not exhaustive external dependencies. |
+| `core:capabilityGraph` | L0 | core_module | `src/core/capabilityGraph.ts` | Runtime view only — formal specs and nonClaims live in ontology/workbench/workbench.cue. |
+| `core:diff` | L0 | core_module | `src/core/diff.ts` | Structural ID diff only; does not determine semantic equivalence. |
+| `core:envelope` | L0 | core_module | `src/core/envelope.ts` | Schema envelope alone does not verify empirical truth of evidence links. |
+| `core:nudges` | L0 | core_module | `src/core/nudges.ts` | Does not auto-apply edits without a validated patch receipt. |
+| `core:patch` | L0 | core_module | `src/core/patch.ts` | No distributed CRDT conflict resolution. |
+| `core:payloads` | L0 | core_module | `src/core/payloads.ts` | Domain-free IR — contains zero waste, physics, or business nouns. |
+| `core:registry` | L0 | core_module | `src/core/registry.ts` | Does not enforce sandbox isolation for arbitrary third-party JS plugins. |
+| `core:serialize` | L0 | core_module | `src/core/serialize.ts` | Does not substitute for cryptographic signing. |
+| `core:skinScene` | L0 | core_module | `src/core/skinScene.ts` | Does not run interactive event loops or replace ELK obstacle avoidance when LayoutDoc is absent. |
+| `core:timeline` | L0 | core_module | `src/core/timeline.ts` | Optional facet — not a temporal SQL engine. |
+| `core:visualSkin` | L0 | core_module | `src/core/visualSkin.ts` | Validates markup safety and term links — not aesthetic quality or empirical truth. |
+| `core:workbenches` | L0 | core_module | `src/core/workbenches.ts` | Projections share one IR; profiles are not separate apps or repos. |
+| `exp:htmlExport` | Spine | exporter | `src/export/htmlExport.ts` | Zero CDN links; client-side state persists only in localStorage. |
+| `mcp:index` | Spine | mcp | `src/mcp/index.ts` | No remote multi-tenant HTTP auth built in. |
+| `port:IAgentBridgePort` | L0 | port | `src/ports/IAgentBridgePort.ts` | Interface only; does not embed an LLM client. |
+| `port:IArchRulePort` | L0 | port | `src/ports/IArchRulePort.ts` | Checks static imports/cycles only, not runtime behavior. |
+| `port:ICanvasViewPort` | L0 | port | `src/ports/ICanvasViewPort.ts` | Interface contract only. |
+| `port:ICodecPort` | L0 | port | `src/ports/ICodecPort.ts` | Lossy text formats (e.g. Mermaid) disclose dropped metadata. |
+| `port:ILayoutPort` | L0 | port | `src/ports/ILayoutPort.ts` | Deterministic layout depends on the chosen adapter. |
+| `port:INudgePinPort` | L0 | port | `src/ports/INudgePinPort.ts` | Optional sync; offline localStorage is the default. |
+| `port:IPortalDataPort` | L0 | port | `src/ports/IPortalDataPort.ts` | Read-only portal surface inside the broader IDP. |
+| `port:IRuntimePort` | L0 | port | `src/ports/IRuntimePort.ts` | Illustrative runtimes do not replace calibrated scientific solvers. |
+| `port:ISchemaValidator` | L0 | port | `src/ports/ISchemaValidator.ts` | Closed-world runtime checks only. |
+| `port:ISidePanelPort` | L0 | port | `src/ports/ISidePanelPort.ts` | Presentation seam only. |
+| `port:IStoragePort` | L0 | port | `src/ports/IStoragePort.ts` | No built-in cloud database or auth. |
+| `port:IWorkbenchProfilePort` | L0 | port | `src/ports/IWorkbenchProfilePort.ts` | Local preference storage only. |
+| `view:AtlasExplorerView` | Shell | view | `src/web/AtlasExplorerView.tsx` | Read-only compiled projection view. |
+| `view:DrawView` | Shell | view | `src/web/DrawView.tsx` | Freehand pixels carry no semantic ontology types. |
+| `view:FieldSimView` | Shell | view | `src/web/FieldSimView.tsx` | Exploratory ODE visualizer. |
+| `view:GraphView` | Shell | view | `src/web/GraphView.tsx` | DOM ceiling ~300–500 nodes; switch to MatrixTableView above scale. |
+| `view:IdpPortalView` | Shell | view | `src/web/IdpPortalView.tsx` | Read-only Portal surface inside the broader IDP. |
+| `view:MatrixTableView` | Shell | view | `src/web/MatrixTableView.tsx` | No .xlsx export directly from UI yet. |
+| `view:OssLicensesView` | Shell | view | `src/web/OssLicensesView.tsx` | Informational inventory; not formal legal clearance. |
+| `view:SettingsView` | Shell | view | `src/web/SettingsView.tsx` | Browser-local prefs only. |
+| `view:SkinnedModelView` | Shell | view | `src/web/SkinnedModelView.tsx` | Honors VisualSkin limits; never claims empirical validity for unverified_seed marks. |
