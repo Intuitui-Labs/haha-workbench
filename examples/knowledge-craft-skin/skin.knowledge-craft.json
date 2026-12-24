@@ -1,0 +1,241 @@
+{
+  "schemaVersion": "0.2",
+  "id": "knowledge-craft",
+  "title": {
+    "en": "Knowledge Craft Atlas"
+  },
+  "description": {
+    "en": "Editorial archival-notebook skin dressing HAHA's own ontology, arenas, and source metaregistry using bespoke drawn icons (compass, prism, field map, folio, drafting table, wrench, loom, ledger, gap frame) and 4-channel ink/posture/count rules."
+  },
+  "defaultLocale": "en",
+  "availableLocales": ["en"],
+  "layoutMode": "flow-lr",
+  "palette": {
+    "paper": "#f5f0e6",
+    "ink": "#1f2933",
+    "soft": "#5c646d",
+    "rule": "#cbbfa8",
+    "primary": "#3b5578",
+    "fill": "#dde4ec",
+    "accent": "#b25538",
+    "highlight": "#3f6a58"
+  },
+  "fontDisplay": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, ui-serif, serif",
+  "fontBody": "ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "layoutHints": {
+    "nodeWidth": 196,
+    "nodeHeight": 132,
+    "rankGap": 96,
+    "nodeGap": 38,
+    "cardless": true,
+    "paperPattern": "radial-gradient(rgba(31,41,51,0.09) 0.85px, transparent 0.85px) 0 0 / 20px 20px, linear-gradient(180deg, #faf6ee 0%, #f2ebdc 100%)"
+  },
+  "defsSvg": "<pattern id=\"kc-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(40)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#b8862d\" stroke-opacity=\"0.32\" stroke-width=\"1.5\"/></pattern><pattern id=\"kc-dot\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"0.9\" fill=\"#3b5578\" fill-opacity=\"0.24\"/></pattern>",
+  "inkPatterns": {
+    "measured": { "fillOpacity": 0.14, "strokeWidth": 2.4 },
+    "reported": { "fillOpacity": 0.08, "strokeWidth": 1.9 },
+    "estimated": { "fill": "url(#kc-hatch)", "fillOpacity": 1, "strokeDasharray": "6 3", "strokeWidth": 2 },
+    "modelled": { "fill": "url(#kc-dot)", "fillOpacity": 1, "strokeDasharray": "2 4", "strokeWidth": 1.9 },
+    "gap": { "fill": "none", "strokeDasharray": "4 5", "strokeWidth": 1.8 }
+  },
+  "countStyle": {
+    "markSize": 5.5,
+    "perRow": 6,
+    "maxMarks": 12,
+    "unitTagLabel": { "en": "links" }
+  },
+  "marks": {
+    "dimension": {
+      "viewBox": "0 0 64 64",
+      "color": "#b8862d",
+      "surface": "#f7ebd1",
+      "frame": "medallion",
+      "legendLabel": { "en": "Dimension (Compass axis)" },
+      "svgBody": "<circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.2\"/><circle cx=\"32\" cy=\"32\" r=\"16\" fill=\"none\" stroke=\"#b8862d\" stroke-width=\"1.2\" stroke-dasharray=\"2 2\"/><polygon points=\"32,12 37,32 32,37 27,32\" fill=\"#b25538\" stroke=\"#1f2933\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><polygon points=\"32,52 27,32 32,27 37,32\" fill=\"#3b5578\" stroke=\"#1f2933\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"3\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"1.5\"/><path d=\"M12 32H17M47 32H52\" stroke=\"#1f2933\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "lens": {
+      "viewBox": "0 0 64 64",
+      "color": "#6b4e71",
+      "surface": "#ede5f0",
+      "frame": "medallion",
+      "legendLabel": { "en": "Discipline Lens (Prism)" },
+      "svgBody": "<path d=\"M8 38L23 32\" stroke=\"#1f2933\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><polygon points=\"32,12 50,46 14,46\" fill=\"#e8dff0\" stroke=\"#1f2933\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"32\" y1=\"13\" x2=\"32\" y2=\"45\" stroke=\"#6b4e71\" stroke-width=\"1.3\" stroke-opacity=\"0.45\"/><path d=\"M42 29L56 23M44 34L57 34M46 39L55 44\" stroke-width=\"2.1\" stroke-linecap=\"round\" stroke=\"#b25538\"/><path d=\"M44 34L57 34\" stroke=\"#3f6a58\" stroke-width=\"2.1\" stroke-linecap=\"round\"/><path d=\"M46 39L55 44\" stroke=\"#3b5578\" stroke-width=\"2.1\" stroke-linecap=\"round\"/>"
+    },
+    "domain": {
+      "viewBox": "0 0 64 64",
+      "color": "#3f6a58",
+      "surface": "#dceae2",
+      "frame": "flag",
+      "legendLabel": { "en": "Application Domain (Field Map)" },
+      "svgBody": "<polygon points=\"9,19 23,13 41,20 55,14 55,46 41,52 23,45 9,51\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"23\" y1=\"13\" x2=\"23\" y2=\"45\" stroke=\"#3f6a58\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/><line x1=\"41\" y1=\"20\" x2=\"41\" y2=\"52\" stroke=\"#3f6a58\" stroke-width=\"1.6\" stroke-dasharray=\"3 2\"/><path d=\"M32 39C32 39 24 30 24 24A8 8 0 0 1 40 24C40 30 32 39 32 39Z\" fill=\"#b25538\" stroke=\"#1f2933\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"24\" r=\"2.8\" fill=\"#fffaf0\"/>"
+    },
+    "research_context": {
+      "viewBox": "0 0 64 64",
+      "color": "#b25538",
+      "surface": "#f3e2dc",
+      "frame": "flag",
+      "legendLabel": { "en": "Research Context (Field Folio)" },
+      "svgBody": "<path d=\"M10 18C18 14 26 15 32 20C38 15 46 14 54 18V47C46 43 38 44 32 49C26 44 18 43 10 47Z\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.3\" stroke-linejoin=\"round\"/><line x1=\"32\" y1=\"20\" x2=\"32\" y2=\"49\" stroke=\"#1f2933\" stroke-width=\"2\"/><path d=\"M15 26H27M15 33H27M37 26H49M37 33H49\" stroke=\"#b25538\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><path d=\"M43 15V26L46.5 23.5L50 26V15\" fill=\"#b8862d\" stroke=\"#1f2933\" stroke-width=\"1.2\"/>"
+    },
+    "workbench": {
+      "viewBox": "0 0 64 64",
+      "color": "#3b5578",
+      "surface": "#dde6f0",
+      "frame": "flag",
+      "legendLabel": { "en": "Workbench (Drafting Board)" },
+      "svgBody": "<rect x=\"10\" y=\"13\" width=\"44\" height=\"30\" rx=\"3\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.3\"/><path d=\"M17 43L12 53M47 43L52 53M20 49H44\" stroke=\"#1f2933\" stroke-width=\"2.3\" stroke-linecap=\"round\"/><rect x=\"16\" y=\"19\" width=\"13\" height=\"10\" rx=\"2\" fill=\"#3b5578\" fill-opacity=\"0.28\" stroke=\"#3b5578\" stroke-width=\"1.6\"/><circle cx=\"42\" cy=\"24\" r=\"5\" fill=\"#b8862d\" fill-opacity=\"0.35\" stroke=\"#b8862d\" stroke-width=\"1.6\"/><path d=\"M29 24H37M18 35H46\" stroke=\"#1f2933\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>"
+    },
+    "tool": {
+      "viewBox": "0 0 64 64",
+      "color": "#2f6f73",
+      "surface": "#d8ecea",
+      "frame": "medallion",
+      "legendLabel": { "en": "Verification Tool (Calibrated Gauge)" },
+      "svgBody": "<path d=\"M14 45L36 23\" stroke=\"#1f2933\" stroke-width=\"5\" stroke-linecap=\"round\"/><path d=\"M14 45L36 23\" stroke=\"#2f6f73\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><path d=\"M38 14A9 9 0 0 0 36 26L40 30A9 9 0 0 0 51 22L45 26L40 21L44 15A9 9 0 0 0 38 14Z\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"44\" cy=\"44\" r=\"9\" fill=\"#3f6a58\" stroke=\"#1f2933\" stroke-width=\"1.8\"/><path d=\"M40 44L43 47L49 41\" fill=\"none\" stroke=\"#fffaf0\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "model": {
+      "viewBox": "0 0 64 64",
+      "color": "#5d4c86",
+      "surface": "#e6e1f2",
+      "frame": "medallion",
+      "legendLabel": { "en": "Modeling System (Layered Loom)" },
+      "svgBody": "<polygon points=\"32,12 52,22 32,32 12,22\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.1\" stroke-linejoin=\"round\"/><path d=\"M12 32L32 42L52 32\" fill=\"none\" stroke=\"#5d4c86\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M12 42L32 52L52 42\" fill=\"none\" stroke=\"#1f2933\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"22\" r=\"3.5\" fill=\"#5d4c86\"/>"
+    },
+    "source": {
+      "viewBox": "0 0 64 64",
+      "color": "#4f644a",
+      "surface": "#e0e8dc",
+      "frame": "flag",
+      "legendLabel": { "en": "Upstream Source (Registry Ledger)" },
+      "svgBody": "<rect x=\"14\" y=\"10\" width=\"36\" height=\"44\" rx=\"3\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.3\"/><rect x=\"14\" y=\"10\" width=\"8\" height=\"44\" rx=\"2\" fill=\"#4f644a\" stroke=\"#1f2933\" stroke-width=\"2\"/><line x1=\"27\" y1=\"21\" x2=\"44\" y2=\"21\" stroke=\"#1f2933\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"27\" y1=\"29\" x2=\"44\" y2=\"29\" stroke=\"#4f644a\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><line x1=\"27\" y1=\"37\" x2=\"39\" y2=\"37\" stroke=\"#b8862d\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><circle cx=\"42\" cy=\"45\" r=\"3.2\" fill=\"#b25538\"/>"
+    },
+    "gap": {
+      "viewBox": "0 0 64 64",
+      "color": "#8b3a2b",
+      "surface": "#f5ebe8",
+      "frame": "medallion",
+      "legendLabel": { "en": "Uncovered Gap (Empty Frame)" },
+      "svgBody": "<rect x=\"13\" y=\"13\" width=\"38\" height=\"38\" rx=\"8\" fill=\"none\" stroke=\"#8b3a2b\" stroke-width=\"2.4\" stroke-dasharray=\"5 4\"/><text x=\"32\" y=\"42\" text-anchor=\"middle\" font-size=\"28\" font-weight=\"800\" fill=\"#8b3a2b\" font-family=\"Georgia, serif\">?</text>"
+    },
+    "entry": {
+      "viewBox": "0 0 64 64",
+      "color": "#2f6f73",
+      "surface": "#dcece9",
+      "frame": "medallion",
+      "legendLabel": { "en": "Capability Entry (Calipers)" },
+      "svgBody": "<circle cx=\"32\" cy=\"16\" r=\"4.5\" fill=\"#fffaf0\" stroke=\"#1f2933\" stroke-width=\"2.2\"/><path d=\"M29 20L17 48M35 20L47 48\" stroke=\"#1f2933\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M22 36Q32 42 42 36\" fill=\"none\" stroke=\"#2f6f73\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"16\" r=\"1.6\" fill=\"#b25538\"/>"
+    },
+    "constraint": {
+      "viewBox": "0 0 64 64",
+      "color": "#b25538",
+      "surface": "#f7e3dc",
+      "frame": "flag",
+      "legendLabel": { "en": "Constraint / Precaution (Shield)" },
+      "svgBody": "<path d=\"M32 10L50 18V33C50 43 42 50 32 54C22 50 14 43 14 33V18Z\" fill=\"#fffaf0\" stroke=\"#b25538\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M32 21V36\" stroke=\"#1f2933\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><circle cx=\"32\" cy=\"43\" r=\"2.4\" fill=\"#b25538\"/>"
+    }
+  },
+  "postures": {
+    "verified": {
+      "legendLabel": { "en": "Verified (wax seal)" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10.5\" fill=\"#3f6a58\" stroke=\"#f5f0e6\" stroke-width=\"1.8\"/><path d=\"M9 14.5L12.5 18L19.5 10.5\" fill=\"none\" stroke=\"#faf6ee\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "rule": {
+      "legendLabel": { "en": "Constraint / gate flag" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffaf0\" stroke=\"#b25538\" stroke-width=\"1.8\"/><path d=\"M10 21V7M10 8H19L16.5 11L19 14H10\" fill=\"#b25538\" stroke=\"#1f2933\" stroke-width=\"1.1\" stroke-linejoin=\"round\"/>"
+    },
+    "seed": {
+      "ringDash": "5 3",
+      "legendLabel": { "en": "Unverified seed (hatched)" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#f7ebd1\" stroke=\"#b8862d\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><path d=\"M14 20V13M14 14C10 13 9 9 13 9C14 9 14 12 14 14ZM14 13C17 12 19 9 16 8C14 8 14 11 14 13Z\" fill=\"#b8862d\"/>"
+    },
+    "newcomer": {
+      "ringDash": "4 3",
+      "legendLabel": { "en": "Newcomer (quarantined)" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#faf6ee\" stroke=\"#b25538\" stroke-width=\"1.8\"/><path d=\"M14 7L15.8 11.6L20.8 12L17 15.2L18.2 20L14 17.4L9.8 20L11 15.2L7.2 12L12.2 11.6Z\" fill=\"#b25538\"/>"
+    },
+    "archived": {
+      "opacity": 0.58,
+      "rotateDeg": -5,
+      "legendLabel": { "en": "Archived (tilted sepia)" },
+      "svgBody": "<rect x=\"4\" y=\"6\" width=\"20\" height=\"16\" rx=\"3\" fill=\"#ede6d8\" stroke=\"#5c646d\" stroke-width=\"1.6\"/><path d=\"M8 14H20\" stroke=\"#5c646d\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "pulled": {
+      "legendLabel": { "en": "Pulled snapshot" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#3f6a58\" stroke=\"#f5f0e6\" stroke-width=\"1.8\"/><path d=\"M14 8V16M10.5 13.5L14 17L17.5 13.5M9 20H19\" fill=\"none\" stroke=\"#faf6ee\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "unpulled": {
+      "ringDash": "3 4",
+      "legendLabel": { "en": "Unpulled source" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#faf6ee\" stroke=\"#b8862d\" stroke-width=\"1.8\" stroke-dasharray=\"3 2\"/><circle cx=\"14\" cy=\"14\" r=\"3.5\" fill=\"none\" stroke=\"#b8862d\" stroke-width=\"1.8\"/>"
+    },
+    "gap": {
+      "ringDash": "4 5",
+      "legendLabel": { "en": "No registry covers" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#f5ebe8\" stroke=\"#8b3a2b\" stroke-width=\"1.8\" stroke-dasharray=\"3 3\"/><text x=\"14\" y=\"18.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#8b3a2b\">!</text>"
+    }
+  },
+  "edgeStyles": {
+    "applies_lens": { "stroke": "#6b4e71", "strokeWidth": 2.2, "markerEnd": "diamond", "legendLabel": { "en": "applies lens" } },
+    "spans_domains": { "stroke": "#b25538", "strokeWidth": 2.4, "double": true, "markerEnd": "arrow", "legendLabel": { "en": "spans domains" } },
+    "embeds_dimension": { "stroke": "#b8862d", "strokeWidth": 2, "dash": "4 3", "markerEnd": "dot", "legendLabel": { "en": "embeds dimension" } },
+    "constrained_by": { "stroke": "#b25538", "strokeWidth": 2.2, "dash": "6 3", "markerEnd": "flag", "legendLabel": { "en": "constrained by" } },
+    "implements_dev_support": { "stroke": "#3b5578", "strokeWidth": 2, "dash": "3 3", "markerEnd": "arrow", "legendLabel": { "en": "dev support" } },
+    "serves_domain": { "stroke": "#3f6a58", "strokeWidth": 2.2, "markerEnd": "arrow", "legendLabel": { "en": "serves domain" } },
+    "complemented_by": { "stroke": "#3f6a58", "strokeWidth": 2.3, "double": true, "markerEnd": "dot", "legendLabel": { "en": "complemented by" } },
+    "distinguished_from": { "stroke": "#b25538", "strokeWidth": 1.8, "dash": "5 4", "markerEnd": "open", "legendLabel": { "en": "distinguished from" } },
+    "implemented_by": { "stroke": "#3b5578", "strokeWidth": 2.2, "markerEnd": "arrow", "legendLabel": { "en": "implemented by" } },
+    "backend_of": { "stroke": "#5d4c86", "strokeWidth": 2, "dash": "3 3", "markerEnd": "arrow", "legendLabel": { "en": "backend of" } },
+    "feeds_metadata_into": { "stroke": "#4f644a", "strokeWidth": 2.4, "markerEnd": "arrow", "animate": true, "legendLabel": { "en": "feeds metadata into" } },
+    "compares_with": { "stroke": "#b8862d", "strokeWidth": 1.9, "dash": "6 3", "markerEnd": "open", "legendLabel": { "en": "compares with" } },
+    "overlaps_with": { "stroke": "#6b4e71", "strokeWidth": 1.8, "dash": "2 4", "markerEnd": "dot", "legendLabel": { "en": "overlaps with" } }
+  },
+  "archetypes": {
+    "container": {
+      "legendLabel": { "en": "Domain / Context" },
+      "svgBody": "<rect x=\"10\" y=\"12\" width=\"160\" height=\"66\" rx=\"10\" fill=\"var(--skin-fill)\" stroke=\"var(--skin-primary)\" stroke-width=\"2\"/>"
+    },
+    "entity": {
+      "legendLabel": { "en": "Workbench / Tool" },
+      "svgBody": "<rect x=\"12\" y=\"14\" width=\"156\" height=\"62\" rx=\"8\" fill=\"var(--skin-paper)\" stroke=\"var(--skin-ink)\" stroke-width=\"1.8\"/>"
+    },
+    "atom": {
+      "legendLabel": { "en": "Dimension" },
+      "svgBody": "<circle cx=\"90\" cy=\"45\" r=\"34\" fill=\"var(--skin-fill)\" stroke=\"var(--skin-highlight)\" stroke-width=\"2\"/>"
+    },
+    "relator": {
+      "legendLabel": { "en": "Lens" },
+      "svgBody": "<polygon points=\"90,10 156,45 90,80 24,45\" fill=\"var(--skin-fill)\" stroke=\"var(--skin-accent)\" stroke-width=\"2\"/>"
+    },
+    "stock": {
+      "legendLabel": { "en": "Source / Model" },
+      "svgBody": "<rect x=\"12\" y=\"14\" width=\"156\" height=\"62\" rx=\"12\" fill=\"var(--skin-fill)\" stroke=\"var(--skin-primary)\" stroke-width=\"2\"/>"
+    }
+  },
+  "epistemicLabels": {
+    "measured": { "en": "Verified / primary" },
+    "reported": { "en": "Secondary / reported" },
+    "estimated": { "en": "Unverified seed (hatched)" },
+    "modelled": { "en": "Derived / modelled" },
+    "gap": { "en": "Uncovered gap" }
+  },
+  "metaphorNonClaims": [
+    {
+      "en": "Illustrated stamps (compass, prism, map, wrench, loom, ledger) represent ontology kinds — not physical objects or rankings."
+    },
+    {
+      "en": "Hatched ink explicitly marks unverified_seed entries so visual polish never disguises missing primary-source verification."
+    }
+  ],
+  "uiStrings": {
+    "dressed": { "en": "Knowledge Craft (Dressed)" },
+    "plain": { "en": "Plain IR" },
+    "json": { "en": "JSON" },
+    "play": { "en": "Play" },
+    "pause": { "en": "Pause" },
+    "step": { "en": "Step" },
+    "reset": { "en": "Reset" },
+    "legend": { "en": "Ink (Confidence)" },
+    "limits": { "en": "Where this skin stops" },
+    "timeline": { "en": "Bitemporal Change Log" }
+  }
+}

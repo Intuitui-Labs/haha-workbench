@@ -5,6 +5,7 @@ import type {
   SensemakingData,
   VerificationToolArena,
 } from '../core/atlas.js';
+import type { AtlasGraphScope } from '../core/atlasGraph.js';
 import modelingJson from './generated/modelingSystems.json' with { type: 'json' };
 import sensemakingJson from './generated/sensemaking.json' with { type: 'json' };
 import sourcesJson from './generated/sources.json' with { type: 'json' };
@@ -18,7 +19,13 @@ const modArena = modelingJson as unknown as ModelingSystemsArena;
 const metaReg = sourcesJson as unknown as MetaregistryData;
 const senseData = sensemakingJson as unknown as SensemakingData;
 
-export function AtlasExplorerView({ onClose }: { onClose: () => void }) {
+export function AtlasExplorerView({
+  onOpenDressedGraph,
+  onClose,
+}: {
+  onOpenDressedGraph?: (scope: AtlasGraphScope) => void;
+  onClose: () => void;
+}) {
   const [tab, setTab] = useState<AtlasTab>('scorecard');
   const [search, setSearch] = useState('');
   const [poolFilter, setPoolFilter] = useState<'all' | 'core' | 'newcomers' | 'archived'>('all');
@@ -59,6 +66,9 @@ export function AtlasExplorerView({ onClose }: { onClose: () => void }) {
   const domainKeys = Object.keys(modArena.reverseIndex?.byDomain ?? {}).sort();
   const lensKeys = Object.keys(modArena.reverseIndex?.byLens ?? {}).sort();
 
+  const currentGraphScope: AtlasGraphScope =
+    tab === 'modeling' ? 'modeling' : tab === 'verification' ? 'verification' : tab === 'sources' ? 'sources' : 'atlas';
+
   return (
     <div className="haha-table-wrap" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center', justifyContent: 'space-between' }}>
@@ -68,7 +78,14 @@ export function AtlasExplorerView({ onClose }: { onClose: () => void }) {
             Live compiled views from <code>ontology/</code> · Arena #1 ({Object.keys(vtArena.tools).length}) · Arena #2 ({Object.keys(modArena.tools).length}) · Sources ({Object.keys(metaReg.sources).length})
           </div>
         </div>
-        <Button onClick={onClose}>Back to Stage</Button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
+          {onOpenDressedGraph && (
+            <Button variant="primary" onClick={() => onOpenDressedGraph(currentGraphScope)}>
+              View as Dressed Graph →
+            </Button>
+          )}
+          <Button onClick={onClose}>Back to Stage</Button>
+        </div>
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>

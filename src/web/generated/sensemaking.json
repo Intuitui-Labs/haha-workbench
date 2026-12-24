@@ -319,11 +319,11 @@
       "note": "Fetching declared externalRefs differs from discovering unknown tools/sources."
     },
     "reconciliation4A": {
-      "receiptsScanned": 4,
-      "autoProvenanceCount": 163,
-      "autoOpenConflictsCount": 29,
-      "toolsWithAutoProvenance": 31,
-      "linkedToolProvenanceRatio": 0.6739
+      "receiptsScanned": 5,
+      "autoProvenanceCount": 303,
+      "autoOpenConflictsCount": 110,
+      "toolsWithAutoProvenance": 37,
+      "linkedToolProvenanceRatio": 0.8043
     },
     "sensemaking4B": {
       "activeTradeoffCards": 3,

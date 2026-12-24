@@ -2,12 +2,16 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { stockFlowRuntime, initStockFlowState, stepStockFlow, totalSystemMass } from '../src/cartridges/stock-flow/index.js';
+import { computeGraphGeometry, projectAtlasGraph, type AtlasGraphInput } from '../src/core/atlasGraph.js';
 import { createEmptyNudges } from '../src/core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../src/core/payloads.js';
 import { extractChangeLog, filterTimelineEvents, partitionBitemporal } from '../src/core/timeline.js';
 import {
   collectDeclaredTermIds,
+  isSimulationDoc,
   resolveEpistemicMark,
+  resolveMarkSpec,
+  resolvePostureSpec,
   resolveText,
   validateVisualDocTerms,
   validateVisualSkin,
@@ -21,16 +25,24 @@ const DEMO_DIR = path.join(REPO_ROOT, 'examples', 'waste-design-demo');
 const wasteDoc = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'model.json'), 'utf8')) as AnyHahaDoc & { payload: GraphPayload };
 const illustratedSkin = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'skin.illustrated.json'), 'utf8')) as VisualSkin;
 const blueprintSkin = JSON.parse(fs.readFileSync(path.join(DEMO_DIR, 'skin.blueprint.json'), 'utf8')) as VisualSkin;
-const modelingArena = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'), 'utf8')) as {
+const knowledgeCraftSkin = JSON.parse(
+  fs.readFileSync(path.join(REPO_ROOT, 'examples/knowledge-craft-skin/skin.knowledge-craft.json'), 'utf8')
+) as VisualSkin;
+const atlasJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/atlas.json'), 'utf8')) as NonNullable<AtlasGraphInput['atlas']>;
+const verificationJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'), 'utf8')) as NonNullable<AtlasGraphInput['verificationTools']>;
+const modelingArena = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'), 'utf8')) as NonNullable<AtlasGraphInput['modelingSystems']> & {
   tools: Record<string, unknown>;
 };
+const sourcesJson = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/sources.json'), 'utf8')) as NonNullable<AtlasGraphInput['sources']>;
 
 describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () => {
-  it('keeps src/core/visualSkin.ts and src/export/htmlExport.ts strictly domain-free', () => {
+  it('keeps src/core/visualSkin.ts, src/core/atlasGraph.ts, and src/export/htmlExport.ts strictly domain-free', () => {
     const coreSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/core/visualSkin.ts'), 'utf8');
+    const projSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/core/atlasGraph.ts'), 'utf8');
     const expSrc = fs.readFileSync(path.join(REPO_ROOT, 'src/export/htmlExport.ts'), 'utf8');
     for (const forbidden of ['waste', 'tank-cascade', 'wewa', 'Sri Lanka']) {
       expect(coreSrc.toLowerCase()).not.toContain(forbidden.toLowerCase());
+      expect(projSrc.toLowerCase()).not.toContain(forbidden.toLowerCase());
       expect(expSrc.toLowerCase()).not.toContain(forbidden.toLowerCase());
     }
   });
@@ -55,19 +67,87 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     expect(resolveText({ en: 'Household' }, 'si', 'en')).toBe('Household');
   });
 
-  it('validates both external skins and rejects executable XSS markup inside svgBody', () => {
+  it('validates v0.1 and v0.2 external skins and rejects executable XSS markup in svgBody/defsSvg/marks/postures', () => {
     expect(validateVisualSkin(illustratedSkin).ok).toBe(true);
     expect(validateVisualSkin(blueprintSkin).ok).toBe(true);
+    expect(validateVisualSkin(knowledgeCraftSkin).ok).toBe(true);
 
     const evilSkin = {
       ...blueprintSkin,
+      schemaVersion: '0.2' as const,
+      defsSvg: '<script>alert(1)</script>',
+      marks: { bad: { legendLabel: { en: 'Bad' }, svgBody: '<rect onload="alert(1)"/>' } },
+      postures: { bad: { legendLabel: { en: 'Bad' }, svgBody: '<foreignObject/>' } },
       archetypes: {
-        stock: { legendLabel: { en: 'Bad' }, svgBody: '<rect onload="alert(1)"/><script>alert(1)</script>' },
+        stock: { legendLabel: { en: 'Bad' }, svgBody: '<rect onclick="alert(1)"/>' },
       },
     };
     const res = validateVisualSkin(evilSkin);
     expect(res.ok).toBe(false);
-    expect(res.errors.some((e) => /disallowed executable markup/i.test(e))).toBe(true);
+    expect(res.errors.length).toBeGreaterThanOrEqual(4);
+    expect(res.errors.every((e) => /disallowed executable markup/i.test(e))).toBe(true);
+  });
+
+  it('resolves v0.2 bespoke marks and postures cleanly across two completely different domains', () => {
+    expect(resolveMarkSpec(illustratedSkin, wasteDoc.payload.nodes[0]!)?.key).toBe('market');
+    expect(resolveMarkSpec(illustratedSkin, wasteDoc.payload.nodes[1]!)?.key).toBe('household');
+    expect(resolvePostureSpec(illustratedSkin, wasteDoc.payload.nodes[2]!)?.key).toBe('rule');
+
+    const atlasDoc = projectAtlasGraph({ atlas: atlasJson }, 'atlas');
+    const dimNode = atlasDoc.payload.nodes.find((n) => n.kind === 'dimension')!;
+    const lensNode = atlasDoc.payload.nodes.find((n) => n.kind === 'lens')!;
+    expect(resolveMarkSpec(knowledgeCraftSkin, dimNode)?.key).toBe('dimension');
+    expect(resolveMarkSpec(knowledgeCraftSkin, lensNode)?.key).toBe('lens');
+    expect(isSimulationDoc(wasteDoc)).toBe(true);
+    expect(isSimulationDoc(atlasDoc)).toBe(false);
+  });
+
+  it('projects real ontology graphs and honors LayoutDoc coordinates over fallback layering', () => {
+    const input: AtlasGraphInput = {
+      atlas: atlasJson,
+      verificationTools: verificationJson,
+      modelingSystems: modelingArena,
+      sources: sourcesJson,
+    };
+    const atlasDoc = projectAtlasGraph(input, 'atlas');
+    const vtDoc = projectAtlasGraph(input, 'verification');
+    const msDoc = projectAtlasGraph(input, 'modeling');
+    const srcDoc = projectAtlasGraph(input, 'sources');
+
+    expect(atlasDoc.payload.edges.length).toBe(atlasJson.edges?.length);
+    expect(vtDoc.payload.edges.length).toBe(verificationJson.edges?.length);
+    expect(msDoc.payload.edges.length).toBe(modelingArena.edges?.length);
+    expect(srcDoc.payload.edges.length).toBe(sourcesJson.sourceEdges?.length);
+
+    const customLayout = {
+      schemaVersion: '0.1' as const,
+      artifactId: atlasDoc.envelope.id,
+      viewport: { x: 0, y: 0, zoom: 1 },
+      updatedAt: '2026-12-24T00:00:00.000Z',
+      nodes: Object.fromEntries(
+        atlasDoc.payload.nodes.map((n, i) => [
+          n.id,
+          { x: 100 + i * 250, y: 200, w: 180, h: 100, pinned: true, pinMode: 'pos' as const },
+        ])
+      ),
+    };
+    const honored = computeGraphGeometry(atlasDoc.payload, customLayout);
+    expect(honored.usedLayoutDoc).toBe(true);
+    const first = atlasDoc.payload.nodes[0]!;
+    const second = atlasDoc.payload.nodes[1]!;
+    expect(honored.pos[second.id]!.x - honored.pos[first.id]!.x).toBe(250);
+
+    const fallback = computeGraphGeometry(atlasDoc.payload, null, { direction: 'LR' });
+    expect(fallback.usedLayoutDoc).toBe(false);
+    expect(fallback.vw).toBeGreaterThan(640);
+
+    const htmlAtlas = exportStandaloneHtml(atlasDoc, null, createEmptyNudges(atlasDoc.envelope.id), {
+      skin: knowledgeCraftSkin,
+    });
+    expect(htmlAtlas).toContain('"hasSim":false');
+    expect(htmlAtlas).toContain('kc-hatch');
+    expect(htmlAtlas).toContain('Knowledge Craft Atlas');
+    expect(htmlAtlas).not.toContain('fonts.googleapis.com');
   });
 
   it('grounds every ontologyTermId and Arena #2 modelingRef on the demo model and rejects drifted terms', () => {
@@ -134,6 +214,7 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     expect(htmlIllustrated).toContain('#e8efe9');
     expect(htmlIllustrated).toContain('චිත්‍රිත පද්ධති සැලසුම');
     expect(htmlIllustrated).toContain('id="langSwitch"');
+    expect(htmlIllustrated).toContain('skin-hatch');
     expect(htmlBlueprint).toContain('#f4f6fa');
     expect(htmlBlueprint).toContain('flow-lr');
     expect(htmlBlueprint).not.toContain('චිත්‍රිත පද්ධති සැලසුම');

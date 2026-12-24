@@ -1,4 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import knowledgeCraftSkinJson from '../../examples/knowledge-craft-skin/skin.knowledge-craft.json' with { type: 'json' };
+import blueprintSkinJson from '../../examples/waste-design-demo/skin.blueprint.json' with { type: 'json' };
+import illustratedSkinJson from '../../examples/waste-design-demo/skin.illustrated.json' with { type: 'json' };
 import { createDefaultCodecs, detectCodec } from '../adapters/codecs/index.js';
 import { MermaidCodec } from '../adapters/codecs/MermaidCodec.js';
 import { ElkLayoutAdapter } from '../adapters/layout/ElkLayoutAdapter.js';
@@ -8,12 +11,14 @@ import { SidePanelPortAdapter } from '../adapters/portal/SidePanelPortAdapter.js
 import { LocalStorageWorkbenchProfileAdapter } from '../adapters/workbenches/ProfileAdapters.js';
 import { queryBlastRadius } from '../cartridges/placid-sdlc/index.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
+import type { AtlasGraphScope } from '../core/atlasGraph.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout, type LayoutDoc } from '../core/envelope.js';
 import { addNudge, buildNudgeBundle, dismissNudge, formatAgentRef, type NudgeAction, type NudgeDoc } from '../core/nudges.js';
 import { applyPatchBatch, type PatchOp, type PatchReceipt } from '../core/patch.js';
 import { isGraphDoc, isTableDoc, recommendedViewForDoc, type AnyHahaDoc } from '../core/payloads.js';
 import { canonicalStringify } from '../core/serialize.js';
+import type { VisualSkin } from '../core/visualSkin.js';
 import {
   BUILTIN_WORKBENCH_PROFILES,
   composeWorkbenches,
@@ -37,6 +42,13 @@ import {
 import type { DocEntry } from './moduleDocs.js';
 import { SAMPLE_WORKSPACES } from './samples.js';
 import { loadShellPrefs, saveShellPrefs, type ShellPrefs } from './shellPrefs.js';
+import type { SkinSourceId } from './SkinnedModelView.js';
+
+const EXPORT_SKINS: Record<string, VisualSkin> = {
+  'knowledge-craft': knowledgeCraftSkinJson as unknown as VisualSkin,
+  'waste-illustrated': illustratedSkinJson as unknown as VisualSkin,
+  'engineering-blueprint': blueprintSkinJson as unknown as VisualSkin,
+};
 
 export function App() {
   const registry = useMemo(() => createDefaultRegistry(), []);
@@ -55,6 +67,8 @@ export function App() {
   const [headerHover, setHeaderHover] = useState(false);
   const [portalSync, setPortalSync] = useState(false);
   const [direction, setDirection] = useState<'RIGHT' | 'DOWN'>('RIGHT');
+  const [skinSourceId, setSkinSourceId] = useState<SkinSourceId>('atlas');
+  const [activeSkinId, setActiveSkinId] = useState<string | null>(null);
 
   const [enabledWorkbenches, setEnabledWorkbenches] = useState<string[]>(['canvas', 'ontology', 'math', 'idp', 'placid']);
   const [activeWorkbenchId, setActiveWorkbenchId] = useState<string>('canvas');
@@ -336,15 +350,16 @@ export function App() {
   };
 
   const handleExportHtml = () => {
-    const html = exportStandaloneHtml(doc, layout, nudges);
+    const selectedSkin = activeSkinId && doc.payload.kind === 'graph' ? EXPORT_SKINS[activeSkinId] : undefined;
+    const html = exportStandaloneHtml(doc, layout, nudges, selectedSkin ? { skin: selectedSkin } : {});
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `${doc.envelope.id}.snapshot.html`;
+    a.download = `${doc.envelope.id}${selectedSkin ? `.${selectedSkin.id}` : '.snapshot'}.html`;
     a.click();
     URL.revokeObjectURL(url);
-    notify(`Exported ${doc.envelope.id}.snapshot.html`);
+    notify(`Exported ${doc.envelope.id}${selectedSkin ? ` (${selectedSkin.id})` : '.snapshot'}.html`);
   };
 
   const openSidePanelRaw = () => {
@@ -526,6 +541,14 @@ export function App() {
             headerCollapsed={shell.headerCollapsed}
             portalSync={portalSync}
             defaultRepoPath={shell.defaultRepoPath}
+            skinSourceId={skinSourceId}
+            activeSkinId={activeSkinId}
+            onOpenDressedGraph={(scope: AtlasGraphScope) => {
+              setSkinSourceId(scope);
+              setActiveSkinId('knowledge-craft');
+              setView('skin');
+            }}
+            onSelectSkin={setActiveSkinId}
             onUpdateDesign={updateDesign}
             onToggleObserverBanner={() => setShell((p) => ({ ...p, showObserverBanner: !p.showObserverBanner }))}
             onToggleHeaderCollapsed={() => setShell((p) => ({ ...p, headerCollapsed: !p.headerCollapsed }))}

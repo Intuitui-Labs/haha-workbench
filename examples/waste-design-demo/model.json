@@ -125,6 +125,10 @@
         "subtitle": "Goods, food, packaging entering (gap: not held)",
         "confidence": "unknown",
         "meta": {
+          "markKey": "market",
+          "posture": "gap",
+          "count": 12,
+          "countUnit": "actor types",
           "epistemicMark": "gap",
           "ontologyTermId": "waste:imports-in",
           "modelingRefs": ["mod:stan"],
@@ -149,6 +153,10 @@
         "subtitle": "1.57 kg/day (Ratnapura town, 1 wk 2017 — not island-wide)",
         "confidence": "estimated",
         "meta": {
+          "markKey": "household",
+          "posture": "waiting",
+          "count": 5,
+          "countUnit": "bin colours",
           "epistemicMark": "estimated",
           "ontologyTermId": "waste:home-stock",
           "modelingRefs": ["mod:stan", "mod:pysd"],
@@ -172,6 +180,10 @@
         "subtitle": "What they put it in, frequency, and rules",
         "confidence": "surveyed",
         "meta": {
+          "markKey": "institutional",
+          "posture": "rule",
+          "count": 6,
+          "countUnit": "steps",
           "epistemicMark": "reported",
           "ontologyTermId": "waste:gate-choice",
           "modelingRefs": ["mod:bpmn-2", "mod:ocel-2"],
@@ -195,6 +207,8 @@
         "subtitle": "Pick up, carry, transfer — 21% homes (all SL, Census 2024)",
         "confidence": "surveyed",
         "meta": {
+          "markKey": "council",
+          "posture": "active",
           "epistemicMark": "reported",
           "ontologyTermId": "waste:council-collection",
           "modelingRefs": ["mod:ocel-2", "mod:simpy"],
@@ -218,6 +232,8 @@
         "subtitle": "Sorting, composting, and material recovery",
         "confidence": "estimated",
         "meta": {
+          "markKey": "compost",
+          "posture": "loop",
           "epistemicMark": "modelled",
           "ontologyTermId": "waste:treatment-strip",
           "modelingRefs": ["mod:openlca", "mod:brightway25"],
@@ -241,6 +257,8 @@
         "subtitle": "Burned, buried, open dump, or drains",
         "confidence": "surveyed",
         "meta": {
+          "markKey": "exit",
+          "posture": "burned",
           "epistemicMark": "reported",
           "ontologyTermId": "waste:disposal-exit",
           "modelingRefs": ["mod:openlca"],
@@ -265,6 +283,7 @@
         "semantic": "relates",
         "confidence": "unknown",
         "meta": {
+          "edgeKey": "material_gap",
           "epistemicMark": "gap",
           "ontologyTermId": "waste:blind-inflow",
           "flowRate": 0.25,
@@ -284,6 +303,7 @@
         "semantic": "constrains",
         "confidence": "estimated",
         "meta": {
+          "edgeKey": "sorted",
           "epistemicMark": "estimated",
           "ontologyTermId": "waste:generation-flow",
           "flowRate": 0.22,
@@ -303,6 +323,7 @@
         "semantic": "governs",
         "confidence": "surveyed",
         "meta": {
+          "edgeKey": "council_haul",
           "epistemicMark": "reported",
           "ontologyTermId": "waste:collection-flow",
           "flowRate": 0.35,
@@ -323,6 +344,7 @@
         "semantic": "relates",
         "confidence": "surveyed",
         "meta": {
+          "edgeKey": "leakage",
           "epistemicMark": "reported",
           "ontologyTermId": "waste:leakage-flow",
           "flowRate": 0.42,
@@ -342,6 +364,7 @@
         "semantic": "derives",
         "confidence": "estimated",
         "meta": {
+          "edgeKey": "recovery",
           "epistemicMark": "modelled",
           "ontologyTermId": "waste:recovery-flow",
           "flowRate": 0.28,
@@ -363,6 +386,7 @@
         "semantic": "relates",
         "confidence": "estimated",
         "meta": {
+          "edgeKey": "leakage",
           "epistemicMark": "estimated",
           "ontologyTermId": "waste:leakage-flow",
           "flowRate": 0.16,
@@ -377,6 +401,7 @@
         "semantic": "derives",
         "confidence": "estimated",
         "meta": {
+          "edgeKey": "recovery",
           "epistemicMark": "modelled",
           "ontologyTermId": "waste:reuse-loop",
           "flowRate": 0.18,
@@ -392,6 +417,7 @@
         "semantic": "governs",
         "confidence": "unknown",
         "meta": {
+          "edgeKey": "signal",
           "epistemicMark": "modelled",
           "ontologyTermId": "waste:money-signal",
           "isSignal": true,

@@ -918,6 +918,7 @@ catalog: {
 	repoInventory: {
 		coreModules: [
 			"atlas",
+			"atlasGraph",
 			"capabilityGraph",
 			"diff",
 			"envelope",

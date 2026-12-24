@@ -1,13 +1,13 @@
 {
-  "schemaVersion": "0.1",
+  "schemaVersion": "0.2",
   "id": "waste-illustrated",
   "title": {
     "en": "Illustrated Actors Skin",
     "si": "චිත්‍රිත පද්ධති සැලසුම"
   },
   "description": {
-    "en": "Domain-pluggable illustrated skin reusing the real actor SVG icons from the current v2 section of Waste_design_plan-k4vcmd.html (#who).",
-    "si": "වත්මන් v2 අපද්‍රව්‍ය සැලසුමේ සැබෑ අයිකන සහිත ආකෘතිමය සැලසුම."
+    "en": "4-channel v0.2 illustrated skin reusing the real v2 actor SVGs, national bin hues, posture glyphs, diagonal hatch ink, and ISOTYPE counts from Waste_design_plan-k4vcmd.html.",
+    "si": "වත්මන් v2 අපද්‍රව්‍ය සැලසුමේ සැබෑ අයිකන, ඉරියව් සලකුණු සහ හරස් රේඛා විශ්වාසනීයතා සටහන් සහිත සැලසුම."
   },
   "defaultLocale": "en",
   "availableLocales": ["en", "si"],
@@ -24,6 +24,112 @@
   },
   "fontDisplay": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
   "fontBody": "\"Noto Sans Sinhala\", \"Yaldevi\", ui-sans-serif, system-ui, -apple-system, sans-serif",
+  "layoutHints": {
+    "nodeWidth": 204,
+    "nodeHeight": 134,
+    "rankGap": 76,
+    "nodeGap": 42,
+    "cardless": true,
+    "paperPattern": "radial-gradient(rgba(18,43,46,0.11) 0.9px, transparent 0.9px) 0 0 / 18px 18px, linear-gradient(180deg, #eff5f0 0%, #e8efe9 100%)"
+  },
+  "inkPatterns": {
+    "measured": { "fillOpacity": 0.16, "strokeWidth": 2.4 },
+    "reported": { "fillOpacity": 0.08, "strokeWidth": 1.9 },
+    "estimated": { "fill": "url(#skin-hatch)", "fillOpacity": 1, "strokeDasharray": "7 3", "strokeWidth": 2 },
+    "modelled": { "fill": "url(#skin-dots)", "fillOpacity": 1, "strokeDasharray": "2 4", "strokeWidth": 1.9 },
+    "gap": { "fill": "none", "strokeDasharray": "4 5", "strokeWidth": 1.8 }
+  },
+  "countStyle": {
+    "markSize": 6.5,
+    "perRow": 6,
+    "maxMarks": 12,
+    "unitTagLabel": { "en": "source types", "si": "ප්‍රභව වර්ග" }
+  },
+  "marks": {
+    "market": {
+      "viewBox": "-60 -60 120 120",
+      "color": "#b03a2b",
+      "surface": "#f7e6c4",
+      "frame": "cardless",
+      "legendLabel": { "en": "Market / Inflow", "si": "වෙළඳපොළ / ඇතුළු වීම" },
+      "svgBody": "<path d=\"M-48 -18L-34 -42H34L48 -18Z\" fill=\"#f0b429\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-38 -18V44M38 -18V44M-44 18H44\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"-20\" cy=\"7\" r=\"10\" fill=\"#b03a2b\" stroke=\"#122b2e\" stroke-width=\"3\"/><circle cx=\"0\" cy=\"7\" r=\"10\" fill=\"#55802f\" stroke=\"#122b2e\" stroke-width=\"3\"/><circle cx=\"20\" cy=\"7\" r=\"10\" fill=\"#e8781e\" stroke=\"#122b2e\" stroke-width=\"3\"/>"
+    },
+    "household": {
+      "viewBox": "-60 -60 120 120",
+      "color": "#8d4a2b",
+      "surface": "#f5e3d8",
+      "frame": "cardless",
+      "legendLabel": { "en": "Household (Who makes it)", "si": "නිවාස (නිෂ්පාදකයා)" },
+      "svgBody": "<path d=\"M-48 -8L0 -46L48 -8\" fill=\"#8d4a2b\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-36 -10V42H36V-10L0 -38Z\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-10 42V14H10V42Z\" fill=\"#2f7f83\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "institutional": {
+      "viewBox": "-60 -60 120 120",
+      "color": "#2f7f83",
+      "surface": "#d5eae7",
+      "frame": "flag",
+      "legendLabel": { "en": "Rules & Keeper", "si": "නීති සහ ආයතන" },
+      "svgBody": "<path d=\"M-46 -6L0 -30L46 -6\" fill=\"#2f7f83\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-40 -6V44H40V-6Z\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M-24 6V34M0 6V34M24 6V34\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M0 -30V-48L20 -42L0 -36\" fill=\"#b03a2b\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    },
+    "council": {
+      "viewBox": "0 0 64 64",
+      "color": "#1e6091",
+      "surface": "#d7e8f5",
+      "frame": "cardless",
+      "legendLabel": { "en": "Council Collection Truck", "si": "සභා එකතු කිරීමේ රථය" },
+      "svgBody": "<rect x=\"6\" y=\"19\" width=\"33\" height=\"23\" rx=\"4\" fill=\"#2f7f83\" stroke=\"#122b2e\" stroke-width=\"2.6\"/><path d=\"M39 24H51L57 33V42H39Z\" fill=\"#f0b429\" stroke=\"#122b2e\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><rect x=\"42\" y=\"27\" width=\"9\" height=\"7\" rx=\"1.5\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"1.6\"/><circle cx=\"19\" cy=\"45\" r=\"6\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"2.8\"/><circle cx=\"47\" cy=\"45\" r=\"6\" fill=\"#fffdf6\" stroke=\"#122b2e\" stroke-width=\"2.8\"/><line x1=\"11\" y1=\"27\" x2=\"34\" y2=\"27\" stroke=\"#fffdf6\" stroke-width=\"2\" stroke-linecap=\"round\"/><line x1=\"11\" y1=\"34\" x2=\"30\" y2=\"34\" stroke=\"#fffdf6\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "compost": {
+      "viewBox": "0 0 64 64",
+      "color": "#55802f",
+      "surface": "#dfebd3",
+      "frame": "cardless",
+      "legendLabel": { "en": "Compost & Recovery", "si": "කොම්පෝස්ට් හා ප්‍රතිචක්‍රීකරණය" },
+      "svgBody": "<path d=\"M16 44C14 24 27 12 48 12C48 32 36 46 16 44Z\" fill=\"#55802f\" stroke=\"#122b2e\" stroke-width=\"2.6\" stroke-linejoin=\"round\"/><path d=\"M16 44C26 34 34 26 43 18\" fill=\"none\" stroke=\"#fffdf6\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><path d=\"M18 50C26 56 42 56 49 48\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><path d=\"M49 48L44 47M49 48L48 53\" fill=\"none\" stroke=\"#122b2e\" stroke-width=\"2.4\" stroke-linecap=\"round\"/>"
+    },
+    "exit": {
+      "viewBox": "0 0 64 64",
+      "color": "#8d4a2b",
+      "surface": "#f3dfd3",
+      "frame": "cardless",
+      "legendLabel": { "en": "Burn / Dump / Exit", "si": "පිළිස්සීම / අවසානය" },
+      "svgBody": "<path d=\"M10 49H54\" stroke=\"#122b2e\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M16 49L26 33L36 43L44 36L50 49Z\" fill=\"#b8a596\" stroke=\"#122b2e\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/><path d=\"M30 33C22 29 25 20 31 14C31 20 40 22 38 29C37 33 34 34 30 33Z\" fill=\"#e8781e\" stroke=\"#122b2e\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M28 11C30 8 36 8 39 5\" fill=\"none\" stroke=\"#47615f\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-dasharray=\"2 3\"/>"
+    }
+  },
+  "postures": {
+    "gap": {
+      "ringDash": "4 5",
+      "legendLabel": { "en": "Unknown / not held", "si": "නොදන්නා / හිස්තැන" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#e8efe9\" stroke=\"#47615f\" stroke-width=\"1.8\" stroke-dasharray=\"3 3\"/><text x=\"14\" y=\"18.5\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#47615f\">?</text>"
+    },
+    "waiting": {
+      "legendLabel": { "en": "Waiting at source", "si": "රැඳී සිටින" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffdf6\" stroke=\"#8d4a2b\" stroke-width=\"1.8\"/><path d=\"M7 18H21M9 18V21M19 18V21M14 9V14H17\" fill=\"none\" stroke=\"#8d4a2b\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>"
+    },
+    "rule": {
+      "legendLabel": { "en": "Rule flag acts here", "si": "නීති ක්‍රියාත්මක වන තැන" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffdf6\" stroke=\"#b03a2b\" stroke-width=\"1.8\"/><path d=\"M10 21V7M10 8H19L16.5 11L19 14H10\" fill=\"#b03a2b\" stroke=\"#122b2e\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>"
+    },
+    "active": {
+      "legendLabel": { "en": "On wheels / hauled", "si": "ප්‍රවාහනය වන" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffdf6\" stroke=\"#1e6091\" stroke-width=\"1.8\"/><circle cx=\"10\" cy=\"16\" r=\"2.4\" fill=\"#1e6091\"/><circle cx=\"18\" cy=\"16\" r=\"2.4\" fill=\"#1e6091\"/><path d=\"M7 12H20\" stroke=\"#1e6091\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "loop": {
+      "legendLabel": { "en": "Back into use (loop)", "si": "නැවත භාවිතයට" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffdf6\" stroke=\"#55802f\" stroke-width=\"1.8\"/><path d=\"M19 11A6 6 0 1 1 9 16M9 16L8 12.5M9 16L12.5 15.5\" fill=\"none\" stroke=\"#55802f\" stroke-width=\"1.8\" stroke-linecap=\"round\"/>"
+    },
+    "burned": {
+      "legendLabel": { "en": "Burned / leaked", "si": "පිළිස්සීම් / කාන්දු" },
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"10\" fill=\"#fffdf6\" stroke=\"#b03a2b\" stroke-width=\"1.8\"/><path d=\"M14 20C10 18 11 12 14 7C14 12 19 13 18 17C17.5 19.5 16 20 14 20Z\" fill=\"#e8781e\" stroke=\"#122b2e\" stroke-width=\"1.1\"/>"
+    }
+  },
+  "edgeStyles": {
+    "material_gap": { "stroke": "#47615f", "strokeWidth": 2, "dash": "4 5", "markerEnd": "open", "legendLabel": { "en": "Unrecorded gap", "si": "නොමැන්න හිස්තැන" } },
+    "sorted": { "stroke": "#2a6f73", "strokeWidth": 2.4, "markerEnd": "arrow", "animate": true, "legendLabel": { "en": "Sorted / handed", "si": "වෙන් කළ ගලායාම" } },
+    "council_haul": { "stroke": "#1e6091", "strokeWidth": 3, "markerEnd": "arrow", "animate": true, "legendLabel": { "en": "Council haul", "si": "සභා ප්‍රවාහනය" } },
+    "recovery": { "stroke": "#55802f", "strokeWidth": 2.6, "dash": "6 4", "markerEnd": "arrow", "double": true, "animate": true, "legendLabel": { "en": "Recovery loop", "si": "ප්‍රතිචක්‍රීකරණ වළල්ල" } },
+    "leakage": { "stroke": "#b03a2b", "strokeWidth": 2.5, "dash": "5 4", "markerEnd": "arrow", "animate": true, "legendLabel": { "en": "Burn / dump / leak", "si": "පිළිස්සීම් / කසළ බිම" } },
+    "signal": { "stroke": "#8d4a2b", "strokeWidth": 2, "dash": "2 5", "markerEnd": "flag", "legendLabel": { "en": "Price / rule signal", "si": "මිල / නීති සංඥාව" } }
+  },
   "archetypes": {
     "stock": {
       "legendLabel": { "en": "Actor / Stage (Household icon)", "si": "ක්‍රියාකාරිකයා / අදියර (නිවාස අයිකනය)" },
@@ -41,7 +147,7 @@
   "epistemicLabels": {
     "measured": { "en": "Measured / weighed", "si": "මැන බැලූ / කිරූ" },
     "reported": { "en": "Reported", "si": "වාර්තා කළ" },
-    "estimated": { "en": "Estimated", "si": "ඇස්තමේන්තු කළ" },
+    "estimated": { "en": "Estimated (hatched)", "si": "ඇස්තමේන්තු කළ (හරස් රේඛා)" },
     "modelled": { "en": "Modelled / assumed", "si": "ආදර්ශිත / උපකල්පිත" },
     "gap": { "en": "Unknown / gap", "si": "නොදන්නා / හිස්තැන" }
   },
@@ -51,8 +157,8 @@
       "si": "චිත්‍රිත අයිකන වර්ග නියෝජනය කරයි — නිශ්චිත ගණන් හෝ භෞතික මිනුම් නොවේ."
     },
     {
-      "en": "This interactive graph view shows the 6-step skeleton; the full 100-homes grid and waste-item drawings live in the uploaded source document.",
-      "si": "මෙය පියවර 6ක සැකිල්ල පෙන්වයි; සම්පූර්ණ නිවාස 100 ජාලය සහ චිත්‍ර මුල් ලේඛනයේ ඇත."
+      "en": "Four-channel rules follow v2 Waste_design_plan-k4vcmd.html: colour=what, posture=state, count=amount, ink=confidence.",
+      "si": "රීති 4: වර්ණය=වර්ගය, ඉරියව්ව=තත්ත්වය, ගණන=ප්‍රමාණය, තීන්ත=විශ්වාසනීයතාව."
     }
   ],
   "uiStrings": {
@@ -63,7 +169,7 @@
     "pause": { "en": "Pause", "si": "නවතන්න" },
     "step": { "en": "Step", "si": "පියවර" },
     "reset": { "en": "Reset", "si": "මුලට" },
-    "legend": { "en": "Epistemic Marks", "si": "විශ්වාසනීයතා සලකුණු" },
+    "legend": { "en": "Ink (Confidence)", "si": "තීන්ත (විශ්වාසනීයතාව)" },
     "limits": { "en": "Where this skin stops", "si": "මෙම සැලසුම නොගැළපෙන තැන්" },
     "timeline": { "en": "World Changed vs. Corrections", "si": "ලෝකය වෙනස් වීම් / නිවැරදි කිරීම්" }
   }

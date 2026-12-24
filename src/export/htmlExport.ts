@@ -1,9 +1,11 @@
+import { computeGraphGeometry } from '../core/atlasGraph.js';
 import type { LayoutDoc } from '../core/envelope.js';
 import { NUDGE_ACTION_META, type NudgeDoc } from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
 import {
   EPISTEMIC_INK_STYLE,
   collectDeclaredTermIds,
+  isSimulationDoc,
   validateVisualDocTerms,
   validateVisualSkin,
   type VisualSkin,
@@ -246,9 +248,22 @@ function renderSkinnedStandaloneHtml(
   const knownTerms = collectDeclaredTermIds(doc, options.knownTermIds ?? []);
   const termCheck = validateVisualDocTerms(doc, knownTerms);
   const p = skin.palette;
+  const hasSim = isSimulationDoc(doc);
+  const geom = computeGraphGeometry(doc.payload, layout, {
+    direction:
+      skin.layoutMode === 'flow-lr' || doc.payload.arrangement === 'dag-lr'
+        ? 'LR'
+        : 'TB',
+    nodeWidth: skin.layoutHints?.nodeWidth ?? 192,
+    nodeHeight: skin.layoutHints?.nodeHeight ?? 116,
+    rankGap: skin.layoutHints?.rankGap ?? 86,
+    nodeGap: skin.layoutHints?.nodeGap ?? 36,
+  });
   const payload = escapeJsonForScript({
     doc,
     layout,
+    geom,
+    hasSim,
     nudges,
     skin,
     inkStyles: EPISTEMIC_INK_STYLE,
@@ -256,6 +271,9 @@ function renderSkinnedStandaloneHtml(
     termCheck,
     initialLocale,
   });
+  const canvasBgCss = skin.layoutHints?.paperPattern
+    ? escapeHtml(skin.layoutHints.paperPattern)
+    : 'color-mix(in srgb,var(--skin-paper) 78%,#ffffff)';
 
   return `<!doctype html>
 <html lang="${escapeHtml(initialLocale)}">
@@ -295,13 +313,13 @@ function renderSkinnedStandaloneHtml(
   main{display:grid;grid-template-columns:1fr 330px;min-height:calc(100vh - 64px)}
   @media(max-width:920px){main{grid-template-columns:1fr}}
   .stage{padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
-  aside{border-left:2px solid var(--skin-rule);background:color-mix(in srgb,var(--skin-paper) 82%,#ffffff);padding:14px;display:flex;flex-direction:column;gap:12px}
-  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--skin-rule);border-radius:10px;background:color-mix(in srgb,var(--skin-fill) 25%,var(--skin-paper))}
+  aside{border-left:2px solid var(--skin-rule);background:color-mix(in srgb,var(--skin-paper) 84%,#ffffff);padding:14px;display:flex;flex-direction:column;gap:12px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--skin-rule);border-radius:10px;background:color-mix(in srgb,var(--skin-fill) 20%,var(--skin-paper))}
   .sliders{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px}
   .sliders label{display:flex;flex-direction:column;gap:2px;min-width:130px;color:var(--skin-soft)}
-  .canvas-box{position:relative;border:1.5px solid var(--skin-rule);border-radius:12px;background:color-mix(in srgb,var(--skin-paper) 65%,#ffffff);padding:12px;overflow:auto}
+  .canvas-box{position:relative;border:1.5px solid var(--skin-rule);border-radius:14px;background:${canvasBgCss};padding:14px;overflow:auto}
   .canvas-box svg{display:block;width:100%;height:auto;min-width:340px}
-  .node-g{cursor:pointer}
+  .node-g{cursor:pointer;transition:opacity .15s}
   .node-g.selected .sel-ring{opacity:1}
   .sel-ring{opacity:0;transition:opacity .15s}
   .pin-g{cursor:pointer}
@@ -488,41 +506,111 @@ function renderSkinnedStandaloneHtml(
     return { t: Number((prev.t + dt).toFixed(2)), stocks: stocks, caps: prev.caps, inflows: prev.inflows, delays: delays, flows: flows };
   }
 
+  var hasSim = !!boot.hasSim;
   var history = [initSim()];
   var cursor = 0;
-  var playing = true;
+  var playing = hasSim;
   function buildAhead(target){
     while (history.length <= target) {
       history.push(stepSim(history[history.length - 1], 0.25));
     }
   }
   buildAhead(40);
-  var simTimer = setInterval(function(){
+  var simTimer = hasSim ? setInterval(function(){
     if (!playing) return;
     if (cursor < 40) cursor += 1; else cursor = 0;
     renderStageOnly();
-  }, 650);
+  }, 650) : null;
 
   function save(){ try { localStorage.setItem(storageKey, JSON.stringify(nudges)); } catch (e) {} }
 
   function nodePositions(){
+    if (boot.geom && boot.geom.pos) return boot.geom;
     var nodes = doc.payload.nodes;
     var pos = {};
-    if (skin.layoutMode === 'flow-lr') {
-      var colW = 225, padX = 24, padY = 42;
-      nodes.forEach(function(n, idx){
-        var col = idx % 3, row = Math.floor(idx / 3);
-        pos[n.id] = { x: padX + col * colW, y: padY + row * 175, w: 180, h: 90 };
-      });
-      return { pos: pos, vw: Math.max(720, padX * 2 + 3 * colW), vh: Math.max(390, padY + Math.ceil(nodes.length / 3) * 185) };
-    }
-    var y = 30;
+    var cols = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(nodes.length))));
     nodes.forEach(function(n, idx){
-      var x = (idx % 2 === 0) ? 38 : 260;
-      pos[n.id] = { x: x, y: y, w: 180, h: 90 };
-      y += 128;
+      var col = idx % cols, row = Math.floor(idx / cols);
+      pos[n.id] = { x: 40 + col * 228, y: 40 + row * 170, w: 192, h: 116 };
     });
-    return { pos: pos, vw: 520, vh: y + 36 };
+    return { pos: pos, vw: Math.max(640, 80 + cols * 228), vh: Math.max(400, 80 + Math.ceil(nodes.length / cols) * 170), usedLayoutDoc: false };
+  }
+
+  function resolveMark(n){
+    if (!skin.marks) return null;
+    var mk = n.meta && typeof n.meta.markKey === 'string' ? n.meta.markKey : null;
+    if (mk && skin.marks[mk]) return skin.marks[mk];
+    if (n.kind && skin.marks[n.kind]) return skin.marks[n.kind];
+    if (n.archetype && skin.marks[n.archetype]) return skin.marks[n.archetype];
+    return null;
+  }
+  function resolvePosture(n){
+    if (!skin.postures) return null;
+    var pk = n.meta && typeof n.meta.posture === 'string' ? n.meta.posture : null;
+    return (pk && skin.postures[pk]) ? skin.postures[pk] : null;
+  }
+  function resolveEdge(e){
+    if (!skin.edgeStyles) return null;
+    var ek = e.meta && typeof e.meta.edgeKey === 'string' ? e.meta.edgeKey : null;
+    if (ek && skin.edgeStyles[ek]) return skin.edgeStyles[ek];
+    if (e.kind && skin.edgeStyles[e.kind]) return skin.edgeStyles[e.kind];
+    if (e.semantic && skin.edgeStyles[e.semantic]) return skin.edgeStyles[e.semantic];
+    return null;
+  }
+  function anchorOnBox(box, tx, ty){
+    var cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+    var dx = tx - cx, dy = ty - cy;
+    if (dx === 0 && dy === 0) return { x: cx, y: cy };
+    var rx = box.w / 2 + 4, ry = box.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / rx, Math.abs(dy) / ry);
+    return { x: cx + dx * scale, y: cy + dy * scale };
+  }
+  function markerUrl(kind){
+    if (!kind || kind === 'none') return '';
+    if (kind === 'open') return ' url(#haha-open)';
+    if (kind === 'diamond') return ' url(#haha-diamond)';
+    if (kind === 'dot') return ' url(#haha-dot)';
+    if (kind === 'flag') return ' url(#haha-flag)';
+    return ' url(#haha-arrow)';
+  }
+  function wrapLines(text, maxLen){
+    var s = String(text || '').trim();
+    if (!s) return [];
+    var words = s.split(/\s+/), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var cand = cur ? cur + ' ' + words[i] : words[i];
+      if (cand.length > maxLen && cur) { lines.push(cur); cur = words[i]; }
+      else { cur = cand; }
+    }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 2).map(function(l, idx){
+      return (idx === 1 && lines.length > 2) ? l.slice(0, Math.max(0, maxLen - 1)) + '…' : l;
+    });
+  }
+  function builtinDefs(){
+    return '<pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">' +
+        '<line x1="0" y1="0" x2="0" y2="8" stroke="var(--skin-ink)" stroke-opacity="0.22" stroke-width="1.6"/>' +
+      '</pattern>' +
+      '<pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse">' +
+        '<circle cx="2" cy="2" r="0.9" fill="var(--skin-ink)" fill-opacity="0.2"/>' +
+      '</pattern>' +
+      '<marker id="haha-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">' +
+        '<path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke"/>' +
+      '</marker>' +
+      '<marker id="haha-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</marker>' +
+      '<marker id="haha-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">' +
+        '<polygon points="1,6 6,1.5 11,6 6,10.5" fill="var(--skin-paper)" stroke="context-stroke" stroke-width="1.5"/>' +
+      '</marker>' +
+      '<marker id="haha-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">' +
+        '<circle cx="5" cy="5" r="3.4" fill="context-stroke"/>' +
+      '</marker>' +
+      '<marker id="haha-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto">' +
+        '<line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" stroke-width="1.5"/>' +
+        '<path d="M3 2.5L11 5L3 7.5Z" fill="var(--skin-accent)"/>' +
+      '</marker>' +
+      (skin.defsSvg || '');
   }
 
   function renderStageOnly(){
@@ -540,7 +628,8 @@ function renderSkinnedStandaloneHtml(
       var nh = doc.payload.nodes.map(function(n){
         var lvl = Math.round(state.stocks[n.id] || 0);
         var mk = markFor(n, false);
-        return '<div class="card' + (selected.id === n.id ? ' sel' : '') + '" data-sel-type="node" data-sel-id="' + esc(n.id) + '"><strong>' + esc(nodeLabel(n)) + '</strong> <span class="badge">' + esc(n.archetype || n.kind) + ' · ' + esc(mk) + ' · ' + lvl + '</span><div class="sub">' + esc(n.id) + ' — ' + esc(nodeSub(n)) + '</div></div>';
+        var qty = hasSim ? (' · ' + lvl) : '';
+        return '<div class="card' + (selected.id === n.id ? ' sel' : '') + '" data-sel-type="node" data-sel-id="' + esc(n.id) + '"><strong>' + esc(nodeLabel(n)) + '</strong> <span class="badge">' + esc(n.kind || n.archetype || 'node') + ' · ' + esc(mk) + qty + '</span><div class="sub">' + esc(n.id) + (nodeSub(n) ? ' — ' + esc(nodeSub(n)) : '') + '</div></div>';
       }).join('');
       var eh = doc.payload.edges.map(function(e){
         var mk = markFor(e, true);
@@ -586,64 +675,181 @@ function renderSkinnedStandaloneHtml(
       return '<g class="pin-g" transform="translate(' + x + ',' + y + ')" data-pin-type="' + esc(tType) + '" data-pin-id="' + esc(tId) + '">' +
         '<title>' + esc(m.label) + ' (' + count + ')</title>' +
         shapeEl +
-        '<text x="0" y="' + (m.shape === 'triangle' ? 4 : 4) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)">' + esc(m.glyph) + '</text>' +
+        '<text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)">' + esc(m.glyph) + '</text>' +
         countBadge + '</g>';
     }
 
     var geom = nodePositions();
+    var pairIdx = {};
     var edgeSvg = doc.payload.edges.map(function(e){
       var a = geom.pos[e.from], b = geom.pos[e.to];
       if (!a || !b) return '';
-      var x1 = a.x + a.w / 2, y1 = a.y + a.h / 2;
-      var x2 = b.x + b.w / 2, y2 = b.y + b.h / 2;
-      var isBack = y2 < y1 || (skin.layoutMode === 'flow-lr' && x2 < x1);
-      var cx = isBack ? (skin.layoutMode === 'flow-lr' ? (x1 + x2) / 2 : Math.max(x1, x2) + 125) : (x1 + x2) / 2;
-      var cy = isBack ? (skin.layoutMode === 'flow-lr' ? Math.max(y1, y2) + 95 : (y1 + y2) / 2) : (y1 + y2) / 2;
+      var es = resolveEdge(e);
       var mk = markFor(e, true);
       var st = inkStyles[mk] || inkStyles.gap;
+      var inkOv = (skin.inkPatterns && skin.inkPatterns[mk]) || {};
       var isSig = e.meta && e.meta.isSignal;
-      var stroke = isSig ? 'var(--skin-accent)' : (mk === 'gap' ? 'var(--skin-soft)' : 'var(--skin-primary)');
-      var dash = st.dash === 'none' ? '' : ' stroke-dasharray="' + esc(st.dash) + '"';
-      var animCls = (!isSig && mk !== 'gap') ? ' class="flow-anim"' : '';
-      var lx = (x1 + 2 * cx + x2) / 4, ly = (y1 + 2 * cy + y2) / 4;
+      var acx = a.x + a.w / 2, acy = a.y + a.h / 2;
+      var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+      var p1 = anchorOnBox(a, bcx, bcy);
+      var p2 = anchorOnBox(b, acx, acy);
+      var key = [e.from, e.to].sort().join('|');
+      var mult = pairIdx[key] || 0; pairIdx[key] = mult + 1;
+      var dx = p2.x - p1.x, dy = p2.y - p1.y;
+      var dist = Math.hypot(dx, dy) || 1;
+      var nx = -dy / dist, ny = dx / dist;
+      var isBack = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr') ? bcx < acx - 10 : bcy < acy - 10;
+      var bow = (isBack ? 1 : (mult % 2 === 0 ? 1 : -1)) * (isBack ? Math.min(95, dist * 0.28 + 30) : (16 + mult * 20));
+      if (es && es.curve === 'smooth' && !isBack && mult === 0) bow = 10;
+      var cx = (p1.x + p2.x) / 2 + nx * bow;
+      var cy = (p1.y + p2.y) / 2 + ny * bow;
+      var stroke = (es && es.stroke) || (isSig ? 'var(--skin-accent)' : (inkOv.stroke || (mk === 'gap' ? 'var(--skin-soft)' : 'var(--skin-primary)')));
+      var sw = (es && es.strokeWidth) || inkOv.strokeWidth || st.width;
+      var dashVal = (es && es.dash) || inkOv.strokeDasharray || (st.dash === 'none' ? '' : st.dash);
+      var dashAttr = dashVal ? ' stroke-dasharray="' + esc(dashVal) + '"' : '';
+      var shouldAnim = ((es && es.animate) || (hasSim && !isSig && mk !== 'gap'));
+      var animCls = shouldAnim ? ' class="flow-anim"' : '';
+      var mEnd = e.directed === false ? '' : markerUrl((es && es.markerEnd) || (isSig ? 'flag' : 'arrow'));
+      var pathD = 'M' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+      var lx = (p1.x + 2 * cx + p2.x) / 4, ly = (p1.y + 2 * cy + p2.y) / 4;
       var edgeGroups = groupByAction(nudgesForTarget(e.id));
       var edgePins = edgeGroups.map(function(g, idx){
         return pinShapeSvg(g.action, g.count, 'edge', e.id, lx + 26 + idx * 26, ly - 10);
       }).join('');
+      var doubleUnder = (es && es.double)
+        ? '<path d="' + pathD + '" fill="none" stroke="' + stroke + '" stroke-width="' + (sw + 3.6) + '" stroke-opacity="0.22" stroke-linecap="round"/>'
+        : '';
+      var lbl = edgeLabel(e);
       return '<g data-sel-type="edge" data-sel-id="' + esc(e.id) + '" style="cursor:pointer">' +
-        '<path d="M' + x1 + ' ' + y1 + ' Q' + cx + ' ' + cy + ' ' + x2 + ' ' + y2 + '" fill="none" stroke="' + stroke + '" stroke-width="' + st.width + '" stroke-linecap="round"' + dash + animCls + '/>' +
-        '<text x="' + lx + '" y="' + (ly - 4) + '" text-anchor="middle" font-size="10.5" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:3">' + esc(edgeLabel(e)) + '</text>' +
+        doubleUnder +
+        '<path d="' + pathD + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round"' + dashAttr + animCls + (mEnd ? ' marker-end="' + mEnd + '"' : '') + '/>' +
+        (lbl ? '<text x="' + lx.toFixed(1) + '" y="' + (ly - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:3.5;stroke-linejoin:round">' + esc(lbl) + '</text>' : '') +
         edgePins + '</g>';
     }).join('');
 
+    var isCardlessSkin = !!(skin.layoutHints && skin.layoutHints.cardless);
+    var countCfg = skin.countStyle || {};
+    var markSz = countCfg.markSize || 6.5;
+    var perRow = countCfg.perRow || 10;
+    var maxMarks = countCfg.maxMarks || 20;
+
     var nodeSvg = doc.payload.nodes.map(function(n){
       var p = geom.pos[n.id];
-      var arch = n.archetype || 'entity';
-      var glyph = (skin.archetypes && skin.archetypes[arch] && skin.archetypes[arch].svgBody) ||
-        '<rect x="16" y="16" width="148" height="58" rx="10" fill="var(--skin-fill)" fill-opacity="0.3" stroke="var(--skin-primary)" stroke-width="2"/>';
-      var lvl = state.stocks[n.id] || 0;
-      var cap = state.caps[n.id] || 100;
-      var ratio = Math.max(0.03, Math.min(1, lvl / cap));
-      var fillW = Math.round(ratio * 136);
+      if (!p) return '';
+      var cx = p.w / 2;
       var mk = markFor(n, false);
       var st = inkStyles[mk] || inkStyles.gap;
+      var inkOv = (skin.inkPatterns && skin.inkPatterns[mk]) || {};
+      var markSpec = resolveMark(n);
+      var posture = resolvePosture(n);
       var selCls = 'node-g' + (selected.id === n.id ? ' selected' : '');
       var nodeGroups = groupByAction(nudgesForTarget(n.id));
       var nodePins = nodeGroups.map(function(g, idx){
-        return pinShapeSvg(g.action, g.count, 'node', n.id, 166 - idx * 26, 12);
+        return pinShapeSvg(g.action, g.count, 'node', n.id, p.w - 14 - idx * 24, 14);
       }).join('');
-      return '<g class="' + selCls + '" transform="translate(' + p.x + ',' + p.y + ')" data-sel-type="node" data-sel-id="' + esc(n.id) + '">' +
-        '<rect class="sel-ring" x="-6" y="-6" width="192" height="106" rx="14" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
-        glyph +
-        '<rect x="22" y="72" width="136" height="6" rx="3" fill="var(--skin-rule)" fill-opacity="0.45"/>' +
-        '<rect x="22" y="72" width="' + fillW + '" height="6" rx="3" fill="var(--skin-primary)" fill-opacity="' + Math.max(0.35, st.fillOpacity) + '"/>' +
-        '<text x="90" y="42" text-anchor="middle" font-size="13" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(nodeLabel(n)) + '</text>' +
-        '<text x="90" y="59" text-anchor="middle" font-size="10" fill="var(--skin-soft)">' + esc(Math.round(lvl)) + ' / ' + esc(cap) + ' · ' + esc(mk) + '</text>' +
-        '<text x="90" y="96" text-anchor="middle" font-size="10" fill="var(--skin-soft)">' + esc(nodeSub(n).slice(0, 48)) + '</text>' +
+
+      var bodyMarkup = '';
+      var opacity = (posture && typeof posture.opacity === 'number') ? posture.opacity : 1;
+      if (markSpec) {
+        var mColor = markSpec.spec.color || 'var(--skin-primary)';
+        var mFill = inkOv.fill || (mk === 'gap' ? 'none' : (markSpec.spec.surface || mColor));
+        var mFillOp = inkOv.fill ? 1 : (typeof inkOv.fillOpacity === 'number' ? inkOv.fillOpacity : (mk === 'measured' ? 0.14 : (mk === 'reported' ? 0.08 : 0.04)));
+        var mDash = inkOv.strokeDasharray || (mk === 'gap' ? '4 4' : (posture && posture.ringDash ? posture.ringDash : ''));
+        var frameStyle = markSpec.spec.frame || (isCardlessSkin ? 'cardless' : 'frame');
+        var haloMarkup = '';
+        if (frameStyle === 'cardless' || frameStyle === 'medallion') {
+          haloMarkup =
+            '<circle cx="' + cx + '" cy="36" r="29" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<circle cx="' + cx + '" cy="36" r="25" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else if (frameStyle === 'flag') {
+          haloMarkup =
+            '<rect x="' + (cx - 32) + '" y="9" width="64" height="52" rx="10" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="' + (cx - 28) + '" y="13" width="56" height="44" rx="7" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else if (frameStyle === 'pill') {
+          haloMarkup =
+            '<rect x="10" y="6" width="' + (p.w - 20) + '" height="' + (p.h - 12) + '" rx="24" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="14" y="10" width="' + (p.w - 28) + '" height="' + (p.h - 20) + '" rx="20" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else {
+          haloMarkup =
+            '<rect x="8" y="6" width="' + (p.w - 16) + '" height="' + (p.h - 12) + '" rx="12" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="12" y="10" width="' + (p.w - 24) + '" height="' + (p.h - 20) + '" rx="9" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        }
+        var vb = markSpec.spec.viewBox || '0 0 64 64';
+        var rot = (posture && posture.rotateDeg) ? ' transform="rotate(' + posture.rotateDeg + ' ' + cx + ' 36)"' : '';
+        var iconSvg = '<g' + rot + '><svg x="' + (cx - 22) + '" y="14" width="44" height="44" viewBox="' + esc(vb) + '" style="color:' + mColor + '">' + markSpec.spec.svgBody + '</svg></g>';
+        var postureSvg = (posture && posture.svgBody)
+          ? '<svg x="' + (cx + 12) + '" y="4" width="26" height="26" viewBox="0 0 28 28">' + posture.svgBody + '</svg>'
+          : '';
+        var titleLines = wrapLines(nodeLabel(n), 24);
+        var labelY = 76;
+        var titleSvg = titleLines.map(function(line, li){
+          return '<text x="' + cx + '" y="' + (labelY + li * 13.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">' + esc(line) + '</text>';
+        }).join('');
+        var subY = labelY + titleLines.length * 13.5 + 1;
+        var subText = nodeSub(n).slice(0, 34);
+        var subSvg = subText
+          ? '<text x="' + cx + '" y="' + subY + '" text-anchor="middle" font-size="9.2" fill="var(--skin-soft)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:2.5">' + esc(subText) + '</text>'
+          : '';
+        // Channel 3: ISOTYPE repeated marks when meta.count > 0
+        var countSvg = '';
+        var rawCnt = n.meta && typeof n.meta.count === 'number' ? Math.floor(n.meta.count) : 0;
+        if (rawCnt > 0) {
+          var drawn = Math.min(rawCnt, maxMarks);
+          var dots = '';
+          var rowWidth = Math.min(drawn, perRow) * (markSz + 2.5);
+          var baseX = cx - rowWidth / 2;
+          var baseY = subY + 8;
+          for (var di = 0; di < drawn; di++) {
+            var rr = Math.floor(di / perRow), cc = di % perRow;
+            dots += '<rect x="' + (baseX + cc * (markSz + 2.5)).toFixed(1) + '" y="' + (baseY + rr * (markSz + 2.5)).toFixed(1) + '" width="' + markSz + '" height="' + markSz + '" rx="1.5" fill="' + mColor + '" fill-opacity="0.78"/>';
+          }
+          var unitTxt = (n.meta && n.meta.countUnit) ? (' ' + n.meta.countUnit) : '';
+          var overflow = rawCnt > maxMarks ? ('+' + (rawCnt - maxMarks)) : '';
+          countSvg = dots + '<text x="' + (baseX + rowWidth + 4).toFixed(1) + '" y="' + (baseY + markSz).toFixed(1) + '" font-size="8.5" fill="var(--skin-soft)">' + esc(String(rawCnt) + overflow + unitTxt) + '</text>';
+        }
+        // Conditional stock-flow bar only for simulation docs
+        var barSvg = '';
+        if (hasSim) {
+          var lvl = state.stocks[n.id] || 0;
+          var cap = state.caps[n.id] || 100;
+          var ratio = Math.max(0.03, Math.min(1, lvl / cap));
+          var fillW = Math.round(ratio * 124);
+          var by = Math.max(subY + (rawCnt > 0 ? 18 : 6), p.h - 14);
+          barSvg = '<rect x="' + (cx - 62) + '" y="' + by + '" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/>' +
+            '<rect x="' + (cx - 62) + '" y="' + by + '" width="' + fillW + '" height="5" rx="2.5" fill="' + mColor + '" fill-opacity="' + Math.max(0.4, st.fillOpacity) + '"/>' +
+            '<text x="' + cx + '" y="' + (by + 13) + '" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">' + esc(Math.round(lvl) + '/' + cap + ' · ' + mk) + '</text>';
+        }
+        bodyMarkup = '<g opacity="' + opacity + '">' + haloMarkup + iconSvg + postureSvg + titleSvg + subSvg + countSvg + barSvg + '</g>';
+      } else {
+        // Legacy v0.1 archetype box fallback (e.g. skin.blueprint.json)
+        var arch = n.archetype || 'entity';
+        var glyph = (skin.archetypes && skin.archetypes[arch] && skin.archetypes[arch].svgBody) ||
+          '<rect x="16" y="16" width="148" height="58" rx="10" fill="var(--skin-fill)" fill-opacity="0.3" stroke="var(--skin-primary)" stroke-width="2"/>';
+        var barLegacy = '';
+        var metaLine = esc(mk);
+        if (hasSim) {
+          var lvlL = state.stocks[n.id] || 0, capL = state.caps[n.id] || 100;
+          var fillWL = Math.round(Math.max(0.03, Math.min(1, lvlL / capL)) * 136);
+          barLegacy = '<rect x="22" y="72" width="136" height="6" rx="3" fill="var(--skin-rule)" fill-opacity="0.45"/>' +
+            '<rect x="22" y="72" width="' + fillWL + '" height="6" rx="3" fill="var(--skin-primary)" fill-opacity="' + Math.max(0.35, st.fillOpacity) + '"/>';
+          metaLine = esc(Math.round(lvlL) + ' / ' + capL + ' · ' + mk);
+        }
+        bodyMarkup = '<svg width="' + p.w + '" height="' + Math.min(p.h, 96) + '" viewBox="0 0 180 90">' + glyph + '</svg>' +
+          barLegacy +
+          '<text x="' + cx + '" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(nodeLabel(n).slice(0, 26)) + '</text>' +
+          '<text x="' + cx + '" y="59" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + metaLine + '</text>' +
+          '<text x="' + cx + '" y="96" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + esc(nodeSub(n).slice(0, 36)) + '</text>';
+      }
+
+      return '<g class="' + selCls + '" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')" data-sel-type="node" data-sel-id="' + esc(n.id) + '">' +
+        '<rect class="sel-ring" x="-6" y="-6" width="' + (p.w + 12) + '" height="' + (p.h + 12) + '" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+        bodyMarkup +
         nodePins + '</g>';
     }).join('');
 
-    stage.innerHTML = '<svg viewBox="0 0 ' + geom.vw + ' ' + geom.vh + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' + edgeSvg + nodeSvg + '</svg>';
+    stage.innerHTML = '<svg viewBox="0 0 ' + geom.vw + ' ' + geom.vh + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' +
+      '<defs>' + builtinDefs() + '</defs>' +
+      edgeSvg + nodeSvg + '</svg>';
     bindSelects();
   }
 
@@ -846,6 +1052,8 @@ function renderSkinnedStandaloneHtml(
       });
     } else { lr.style.display = 'none'; }
 
+    var sb = document.getElementById('simBar');
+    if (sb) sb.style.display = hasSim ? 'flex' : 'none';
     document.getElementById('btnPlay').textContent = playing ? ui('pause', 'Pause') : ui('play', 'Play');
     document.getElementById('btnStep').textContent = ui('step', 'Step');
     document.getElementById('btnReset').textContent = ui('reset', 'Reset');
@@ -861,14 +1069,53 @@ function renderSkinnedStandaloneHtml(
       };
     });
 
-    document.getElementById('legend').innerHTML =
-      '<strong>' + esc(ui('legend', 'Epistemic Marks')) + ':</strong> ' +
+    var markLegend = '';
+    if (skin.marks && Object.keys(skin.marks).length > 0) {
+      markLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Marks:</strong> ' +
+        Object.keys(skin.marks).map(function(k){
+          var ms = skin.marks[k];
+          var mc = ms.color || 'var(--skin-primary)';
+          var vb = ms.viewBox || '0 0 64 64';
+          return '<span class="legend-item"><svg width="20" height="20" viewBox="' + esc(vb) + '" style="color:' + mc + '">' + ms.svgBody + '</svg>' + esc(tLoc(ms.legendLabel)) + '</span>';
+        }).join('') + '</div>';
+    }
+    var postureLegend = '';
+    if (skin.postures && Object.keys(skin.postures).length > 0) {
+      postureLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Postures:</strong> ' +
+        Object.keys(skin.postures).map(function(k){
+          var ps = skin.postures[k];
+          return '<span class="legend-item"><svg width="18" height="18" viewBox="0 0 28 28">' + ps.svgBody + '</svg>' + esc(tLoc(ps.legendLabel)) + '</span>';
+        }).join('') + '</div>';
+    }
+    var inkLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>' + esc(ui('legend', 'Ink (Confidence)')) + ':</strong> ' +
       ['measured', 'reported', 'estimated', 'modelled', 'gap'].map(function(k){
         var st = inkStyles[k];
+        var ov = (skin.inkPatterns && skin.inkPatterns[k]) || {};
         var lbl = (skin.epistemicLabels && skin.epistemicLabels[k] && tLoc(skin.epistemicLabels[k])) || st.defaultLabel;
-        var dash = st.dash === 'none' ? '' : ' stroke-dasharray="' + esc(st.dash) + '"';
-        return '<span class="legend-item"><svg width="36" height="10" viewBox="0 0 36 10"><line x1="1" y1="5" x2="35" y2="5" stroke="var(--skin-ink)" stroke-width="' + st.width + '"' + dash + '/></svg>' + esc(lbl) + '</span>';
-      }).join('');
+        var dash = ov.strokeDasharray || (st.dash === 'none' ? '' : st.dash);
+        var dashAttr = dash ? ' stroke-dasharray="' + esc(dash) + '"' : '';
+        var swFill = ov.fill || (k === 'gap' ? 'none' : 'var(--skin-primary)');
+        var swOp = ov.fill ? 1 : st.fillOpacity;
+        var hatchDef = (ov.fill && ov.fill.indexOf('skin-hatch') !== -1)
+          ? '<defs><pattern id="lg-hatch-' + k + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--skin-ink)" stroke-opacity="0.3" stroke-width="1.4"/></pattern></defs>'
+          : '';
+        var useFill = hatchDef ? 'url(#lg-hatch-' + k + ')' : swFill;
+        return '<span class="legend-item"><svg width="26" height="14" viewBox="0 0 26 14">' + hatchDef + '<rect x="1.5" y="1.5" width="23" height="11" rx="3" fill="' + useFill + '" fill-opacity="' + swOp + '" stroke="var(--skin-ink)" stroke-width="1.5"' + dashAttr + '/></svg>' + esc(lbl) + '</span>';
+      }).join('') + '</div>';
+    var edgeLegend = '';
+    if (skin.edgeStyles && Object.keys(skin.edgeStyles).length > 0) {
+      var labeledEdges = Object.keys(skin.edgeStyles).filter(function(k){ return skin.edgeStyles[k].legendLabel; });
+      if (labeledEdges.length > 0) {
+        edgeLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Edges:</strong> ' +
+          labeledEdges.map(function(k){
+            var es = skin.edgeStyles[k];
+            var da = es.dash ? ' stroke-dasharray="' + esc(es.dash) + '"' : '';
+            var stc = es.stroke || 'var(--skin-primary)';
+            return '<span class="legend-item"><svg width="28" height="10" viewBox="0 0 28 10"><line x1="1" y1="5" x2="27" y2="5" stroke="' + stc + '" stroke-width="' + (es.strokeWidth || 2) + '"' + da + '/></svg>' + esc(tLoc(es.legendLabel)) + '</span>';
+          }).join('') + '</div>';
+      }
+    }
+    document.getElementById('legend').innerHTML = markLegend + postureLegend + inkLegend + edgeLegend;
 
     var chg = Array.isArray(doc.envelope.meta && doc.envelope.meta.changeLog) ? doc.envelope.meta.changeLog : [];
     var tp = document.getElementById('timelinePanel');

@@ -10,7 +10,7 @@
 | **1. What** *(ontology)* | `ontology/arenas/` | 83/83 (100.0%) `D1–D5` + pool/maturity | Schema complete |
 | **2. Where** *(sources)* | `ontology/sources/` | 23/30 verified · 30/30 declare `doesNotCover` | Unverified seeds marked explicitly |
 | **3. How** *(pipeline)* | `scripts/pipeline/` | 6/30 pulled · 46/83 (55.4%) linked | Fetching declared externalRefs differs from discovering unknown tools/sources. |
-| **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 163 auto-provenance · 29 auto-detected conflicts · 31/46 linked tools (67.4%) | Emitted automatically by pipeline code (0 human typing) |
+| **4A. Reconcile** *(mechanical)* | `ontology/imported/*.receipt.json` | 303 auto-provenance · 110 auto-detected conflicts · 37/46 linked tools (80.4%) | Emitted automatically by pipeline code (0 human typing) |
 | **4B. Make Sense** *(decision)* | `ontology/sensemaking/` | 3 trade-offs (2 verified) · 2 traces · 0 open / 5 resolved | Sparse by design — decision-driven records, never scored as X/N catalog entries. |
 
 ## 2. Conflict Resolutions & Open Disagreements (4B)

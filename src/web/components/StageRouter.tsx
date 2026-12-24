@@ -1,3 +1,4 @@
+import type { AtlasGraphScope } from '../../core/atlasGraph.js';
 import type { DocDiff } from '../../core/diff.js';
 import type { LayoutDoc } from '../../core/envelope.js';
 import type { NudgeItem } from '../../core/nudges.js';
@@ -18,7 +19,7 @@ import { IdpPortalView } from '../IdpPortalView.js';
 import { MatrixTableView } from '../MatrixTableView.js';
 import { OssLicensesView } from '../OssLicensesView.js';
 import { SettingsView } from '../SettingsView.js';
-import { SkinnedModelView } from '../SkinnedModelView.js';
+import { SkinnedModelView, type SkinSourceId } from '../SkinnedModelView.js';
 import { CloseIcon } from './Icons.js';
 import { JsonTreeView } from './JsonTreeView.js';
 import type { ActiveStageView } from './TopBar.js';
@@ -45,6 +46,10 @@ export function StageRouter({
   headerCollapsed,
   portalSync,
   defaultRepoPath,
+  skinSourceId,
+  activeSkinId,
+  onOpenDressedGraph,
+  onSelectSkin,
   onUpdateDesign,
   onToggleObserverBanner,
   onToggleHeaderCollapsed,
@@ -78,6 +83,10 @@ export function StageRouter({
   headerCollapsed: boolean;
   portalSync: boolean;
   defaultRepoPath: string;
+  skinSourceId?: SkinSourceId;
+  activeSkinId?: string | null;
+  onOpenDressedGraph?: (scope: AtlasGraphScope) => void;
+  onSelectSkin?: (skinId: string) => void;
   onUpdateDesign: (patch: Partial<DesignConfig>) => void;
   onToggleObserverBanner: () => void;
   onToggleHeaderCollapsed: () => void;
@@ -132,12 +141,20 @@ export function StageRouter({
       )}
 
       {view === 'atlas' && (
-        <AtlasExplorerView onClose={() => onChangeView(defaultView)} />
+        <AtlasExplorerView
+          onOpenDressedGraph={onOpenDressedGraph}
+          onClose={() => onChangeView(defaultView)}
+        />
       )}
 
       {view === 'skin' && (
         <SkinnedModelView
+          doc={doc}
+          layout={layout}
           nudges={nudgeItems}
+          initialSourceId={skinSourceId ?? 'atlas'}
+          activeSkinId={activeSkinId}
+          onSelectSkin={onSelectSkin}
           onSelect={(ids, t) => onSelect(ids, t)}
           onClose={() => onChangeView(defaultView)}
         />
