@@ -197,5 +197,16 @@ describe('Core <-> Offline HTML Export Parity (W3)', () => {
     expect(html).toContain('function cubicPt(');
     expect(html).toContain('"initialViewBox"');
     expect(html).toContain('<div class="canvas-box" id="stage"><svg ');
+
+    // Regression guard: strip-lr boot.geom must stay on a single row matching initialEdgePaths
+    const stripHtml = exportStandaloneHtml(wasteDoc, null, nudges, {
+      skin: { ...illustratedSkin, id: 'strip-parity-test', layoutMode: 'strip-lr' },
+    });
+    const { boot: stripBoot } = extractInlineScript(stripHtml);
+    const stripYs = new Set(
+      Object.values((stripBoot as { geom: { pos: Record<string, { y: number }> } }).geom.pos).map((p) => p.y)
+    );
+    expect(stripYs.size).toBe(1);
+    expect(stripHtml).toContain("isStripLR ? 18 : 24");
   });
 });

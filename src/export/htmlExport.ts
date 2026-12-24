@@ -1,4 +1,3 @@
-import { computeGraphGeometry } from '../core/atlasGraph.js';
 import type { LayoutDoc } from '../core/envelope.js';
 import { NUDGE_ACTION_META, type NudgeDoc } from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
@@ -255,17 +254,16 @@ function renderSkinnedStandaloneHtml(
     markerPrefix: 'haha',
   });
   const ssrInnerSvg = renderSceneSvgInner(initialScene, skin, { selectedId: null });
-  const isStripMode = skin.layoutMode === 'strip-lr' || skin.layoutMode === 'strip-tb';
-  const geom = computeGraphGeometry(doc.payload, layout, {
-    direction:
-      skin.layoutMode === 'flow-lr' || skin.layoutMode === 'strip-lr' || doc.payload.arrangement === 'dag-lr'
-        ? 'LR'
-        : 'TB',
-    nodeWidth: skin.layoutHints?.nodeWidth ?? (skin.layoutMode === 'strip-lr' ? 148 : 192),
-    nodeHeight: skin.layoutHints?.nodeHeight ?? (isStripMode ? 128 : 116),
-    rankGap: skin.layoutHints?.rankGap ?? (skin.layoutMode === 'strip-lr' ? 42 : 86),
-    nodeGap: skin.layoutHints?.nodeGap ?? (skin.layoutMode === 'strip-lr' ? 18 : 36),
-  });
+  const scenePos: Record<string, { x: number; y: number; w: number; h: number }> = {};
+  for (const sn of initialScene.nodes) {
+    scenePos[sn.id] = { x: sn.x, y: sn.y, w: sn.w, h: sn.h };
+  }
+  const geom = {
+    pos: scenePos,
+    vw: initialScene.vbW,
+    vh: initialScene.vbH,
+    usedLayoutDoc: initialScene.usedLayoutDoc,
+  };
   const initialEdgePaths: Record<string, { pathD: string; lx: number; ly: number }> = {};
   for (const se of initialScene.edges) {
     initialEdgePaths[se.id] = { pathD: se.pathD, lx: se.lx, ly: se.ly };
@@ -848,13 +846,14 @@ function renderSkinnedStandaloneHtml(
         var postureSvg = (posture && posture.svgBody)
           ? '<svg x="' + (cx + 12) + '" y="4" width="26" height="26" viewBox="0 0 28 28">' + posture.svgBody + '</svg>'
           : '';
-        var titleLines = wrapLines(nodeLabel(n), 24);
+        var isStripLR = (skin.layoutMode === 'strip-lr');
+        var titleLines = wrapLines(nodeLabel(n), isStripLR ? 18 : 24);
         var labelY = 76;
         var titleSvg = titleLines.map(function(line, li){
           return '<text x="' + cx + '" y="' + (labelY + li * 13.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">' + esc(line) + '</text>';
         }).join('');
         var subY = labelY + titleLines.length * 13.5 + 1;
-        var subText = truncateText(nodeSub(n), 36);
+        var subText = truncateText(nodeSub(n), isStripLR ? 22 : 36);
         var subSvg = subText
           ? '<text x="' + cx + '" y="' + subY + '" text-anchor="middle" font-size="9.2" fill="var(--skin-soft)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:2.5">' + esc(subText) + '</text>'
           : '';
