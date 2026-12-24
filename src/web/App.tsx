@@ -18,7 +18,7 @@ import { addNudge, buildNudgeBundle, dismissNudge, formatAgentRef, type NudgeAct
 import { applyPatchBatch, type PatchOp, type PatchReceipt } from '../core/patch.js';
 import { isGraphDoc, isTableDoc, recommendedViewForDoc, type AnyHahaDoc } from '../core/payloads.js';
 import { canonicalStringify } from '../core/serialize.js';
-import type { VisualSkin } from '../core/visualSkin.js';
+import { validateVisualSkin, type VisualSkin } from '../core/visualSkin.js';
 import {
   BUILTIN_WORKBENCH_PROFILES,
   composeWorkbenches,
@@ -69,6 +69,32 @@ export function App() {
   const [direction, setDirection] = useState<'RIGHT' | 'DOWN'>('RIGHT');
   const [skinSourceId, setSkinSourceId] = useState<SkinSourceId>('atlas');
   const [activeSkinId, setActiveSkinId] = useState<string | null>(null);
+  const [customSkins, setCustomSkins] = useState<VisualSkin[]>(() => {
+    try {
+      const raw = window.localStorage.getItem('haha.customSkins.v1');
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed.filter((s): s is VisualSkin => validateVisualSkin(s).ok) : [];
+    } catch {
+      return [];
+    }
+  });
+  const handleAddCustomSkin = (skin: VisualSkin) => {
+    setCustomSkins((prev) => {
+      const next = [...prev.filter((s) => s.id !== skin.id), skin];
+      try { window.localStorage.setItem('haha.customSkins.v1', JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+    notify(`Loaded custom skin "${skin.id}"`);
+  };
+  const handleRemoveCustomSkin = (skinId: string) => {
+    setCustomSkins((prev) => {
+      const next = prev.filter((s) => s.id !== skinId);
+      try { window.localStorage.setItem('haha.customSkins.v1', JSON.stringify(next)); } catch { /* ignore */ }
+      return next;
+    });
+    if (activeSkinId === skinId) setActiveSkinId(null);
+  };
 
   const [enabledWorkbenches, setEnabledWorkbenches] = useState<string[]>(['canvas', 'ontology', 'math', 'idp', 'placid']);
   const [activeWorkbenchId, setActiveWorkbenchId] = useState<string>('canvas');
@@ -350,7 +376,10 @@ export function App() {
   };
 
   const handleExportHtml = () => {
-    const selectedSkin = activeSkinId && doc.payload.kind === 'graph' ? EXPORT_SKINS[activeSkinId] : undefined;
+    const selectedSkin =
+      activeSkinId && doc.payload.kind === 'graph'
+        ? customSkins.find((s) => s.id === activeSkinId) ?? EXPORT_SKINS[activeSkinId]
+        : undefined;
     const html = exportStandaloneHtml(doc, layout, nudges, selectedSkin ? { skin: selectedSkin } : {});
     const blob = new Blob([html], { type: 'text/html' });
     const url = URL.createObjectURL(blob);
@@ -543,6 +572,9 @@ export function App() {
             defaultRepoPath={shell.defaultRepoPath}
             skinSourceId={skinSourceId}
             activeSkinId={activeSkinId}
+            customSkins={customSkins}
+            onAddCustomSkin={handleAddCustomSkin}
+            onRemoveCustomSkin={handleRemoveCustomSkin}
             onOpenDressedGraph={(scope: AtlasGraphScope) => {
               setSkinSourceId(scope);
               setActiveSkinId('knowledge-craft');

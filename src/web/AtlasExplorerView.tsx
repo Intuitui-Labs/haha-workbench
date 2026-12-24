@@ -7,17 +7,30 @@ import type {
 } from '../core/atlas.js';
 import type { AtlasGraphScope } from '../core/atlasGraph.js';
 import modelingJson from './generated/modelingSystems.json' with { type: 'json' };
+import pipelineJson from './generated/pipeline.json' with { type: 'json' };
 import sensemakingJson from './generated/sensemaking.json' with { type: 'json' };
+import skinsJson from './generated/skins.json' with { type: 'json' };
 import sourcesJson from './generated/sources.json' with { type: 'json' };
 import verificationJson from './generated/verificationTools.json' with { type: 'json' };
+import workbenchJson from './generated/workbench.json' with { type: 'json' };
 import { Button, Card, Pill } from './components/ui.js';
 
-type AtlasTab = 'scorecard' | 'modeling' | 'verification' | 'sources' | 'sensemaking';
+type AtlasTab = 'scorecard' | 'modeling' | 'verification' | 'sources' | 'sensemaking' | 'workbench' | 'pipeline' | 'skins';
 
 const vtArena = verificationJson as unknown as VerificationToolArena;
 const modArena = modelingJson as unknown as ModelingSystemsArena;
 const metaReg = sourcesJson as unknown as MetaregistryData;
 const senseData = sensemakingJson as unknown as SensemakingData;
+const wbData = workbenchJson as unknown as {
+  components?: Record<string, { id: string; name: string; kind: string; path: string; verifiedBy?: string[] }>;
+};
+const pipeData = pipelineJson as unknown as {
+  stages?: Record<string, { id: string; name: string; order: number; owner?: string; script?: string }>;
+  adapters?: Record<string, { id: string; name: string; sourceId: string; status?: string }>;
+};
+const skinsData = skinsJson as unknown as {
+  packs?: Record<string, { id: string; name: string; schemaVersion: string; layoutMode: string; license?: string; rationaleStatus?: string }>;
+};
 
 export function AtlasExplorerView({
   onOpenDressedGraph,
@@ -67,7 +80,24 @@ export function AtlasExplorerView({
   const lensKeys = Object.keys(modArena.reverseIndex?.byLens ?? {}).sort();
 
   const currentGraphScope: AtlasGraphScope =
-    tab === 'modeling' ? 'modeling' : tab === 'verification' ? 'verification' : tab === 'sources' ? 'sources' : 'atlas';
+    tab === 'modeling'
+      ? 'modeling'
+      : tab === 'verification'
+        ? 'verification'
+        : tab === 'sources'
+          ? 'sources'
+          : tab === 'workbench'
+            ? 'workbench'
+            : tab === 'pipeline'
+              ? 'pipeline'
+              : tab === 'skins'
+                ? 'skins'
+                : 'atlas';
+
+  const wbComponents = Object.values(wbData.components ?? {}).sort((a, b) => a.id.localeCompare(b.id));
+  const pipeStages = Object.values(pipeData.stages ?? {}).sort((a, b) => a.order - b.order);
+  const pipeAdapters = Object.values(pipeData.adapters ?? {}).sort((a, b) => a.id.localeCompare(b.id));
+  const skinPacks = Object.values(skinsData.packs ?? {}).sort((a, b) => a.id.localeCompare(b.id));
 
   return (
     <div className="haha-table-wrap" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
@@ -75,7 +105,7 @@ export function AtlasExplorerView({
         <div>
           <h2 style={{ margin: 0, fontSize: 18 }}>Atlas &amp; Epistemic Dashboard</h2>
           <div style={{ fontSize: 12, opacity: 0.75 }}>
-            Live compiled views from <code>ontology/</code> · Arena #1 ({Object.keys(vtArena.tools).length}) · Arena #2 ({Object.keys(modArena.tools).length}) · Sources ({Object.keys(metaReg.sources).length})
+            Live compiled views from <code>ontology/</code> · Arena #1 ({Object.keys(vtArena.tools).length}) · Arena #2 ({Object.keys(modArena.tools).length}) · Sources ({Object.keys(metaReg.sources).length}) · Workbench ({wbComponents.length})
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
@@ -91,6 +121,9 @@ export function AtlasExplorerView({
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
         {([
           ['scorecard', '4-Function Scorecard'],
+          ['workbench', `Workbench (${wbComponents.length})`],
+          ['pipeline', `Pipeline (${pipeStages.length}+${pipeAdapters.length})`],
+          ['skins', `Skins (${skinPacks.length})`],
           ['modeling', `Arena #2: Modeling (${Object.keys(modArena.tools).length})`],
           ['verification', `Arena #1: Verification (${Object.keys(vtArena.tools).length})`],
           ['sources', `Sources (${Object.keys(metaReg.sources).length})`],
@@ -291,6 +324,86 @@ export function AtlasExplorerView({
               <div style={{ fontSize: 12, marginTop: 6 }}>{tc.conclusion}</div>
             </Card>
           ))}
+        </div>
+      )}
+      {tab === 'workbench' && (
+        <div style={{ overflowX: 'auto' }}>
+          <table className="haha-matrix">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Kind</th><th>Path</th><th>Verified By</th></tr>
+            </thead>
+            <tbody>
+              {wbComponents.map((c) => (
+                <tr key={c.id}>
+                  <td><code>{c.id}</code></td>
+                  <td><strong>{c.name}</strong></td>
+                  <td><Pill>{c.kind}</Pill></td>
+                  <td><code>{c.path}</code></td>
+                  <td style={{ fontSize: 11 }}>{(c.verifiedBy ?? []).join(', ')}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'pipeline' && (
+        <div style={{ display: 'grid', gap: 12 }}>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="haha-matrix">
+              <thead>
+                <tr><th>#</th><th>Stage</th><th>Owner</th><th>Script</th></tr>
+              </thead>
+              <tbody>
+                {pipeStages.map((s) => (
+                  <tr key={s.id}>
+                    <td>{s.order}</td>
+                    <td><strong>{s.name}</strong><div style={{ fontSize: 11, opacity: 0.7 }}><code>{s.id}</code></div></td>
+                    <td><Pill>{s.owner ?? 'code'}</Pill></td>
+                    <td><code>{s.script ?? '—'}</code></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div style={{ overflowX: 'auto' }}>
+            <table className="haha-matrix">
+              <thead>
+                <tr><th>Adapter</th><th>Source</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                {pipeAdapters.map((a) => (
+                  <tr key={a.id}>
+                    <td><strong>{a.name}</strong><div style={{ fontSize: 11, opacity: 0.7 }}><code>{a.id}</code></div></td>
+                    <td><code>{a.sourceId}</code></td>
+                    <td><Pill>{a.status ?? 'active'}</Pill></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {tab === 'skins' && (
+        <div style={{ overflowX: 'auto' }}>
+          <table className="haha-matrix">
+            <thead>
+              <tr><th>ID</th><th>Name</th><th>Schema</th><th>Layout</th><th>License</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              {skinPacks.map((p) => (
+                <tr key={p.id}>
+                  <td><code>{p.id}</code></td>
+                  <td><strong>{p.name}</strong></td>
+                  <td><Pill>v{p.schemaVersion}</Pill></td>
+                  <td><code>{p.layoutMode}</code></td>
+                  <td><code>{p.license ?? '—'}</code></td>
+                  <td><Pill>{p.rationaleStatus ?? '—'}</Pill></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         </div>
       )}
     </div>

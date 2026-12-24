@@ -5,6 +5,7 @@ import { stockFlowRuntime, initStockFlowState, stepStockFlow, totalSystemMass } 
 import { computeGraphGeometry, projectAtlasGraph, type AtlasGraphInput } from '../src/core/atlasGraph.js';
 import { createEmptyNudges } from '../src/core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../src/core/payloads.js';
+import { buildSkinScene, cubicPointAt } from '../src/core/skinScene.js';
 import { extractChangeLog, filterTimelineEvents, partitionBitemporal } from '../src/core/timeline.js';
 import {
   collectDeclaredTermIds,
@@ -231,5 +232,51 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     expect(html).toContain('oa:Annotation');
     expect(html).toContain('oa:questioning');
     expect(html).toContain('pinShapeSvg');
+  });
+
+  it('keeps src/core/skinScene.ts domain-free, evaluates exact cubicPointAt(), supports strip-lr, and honors ELK edge bends', () => {
+    const src = fs.readFileSync(path.join(REPO_ROOT, 'src/core/skinScene.ts'), 'utf8');
+    for (const banned of ['waste', 'tank-cascade', 'wewa', 'Sri Lanka']) {
+      expect(src.toLowerCase()).not.toContain(banned.toLowerCase());
+    }
+
+    const mid = cubicPointAt({ x: 0, y: 0 }, { x: 0, y: 100 }, { x: 100, y: 100 }, { x: 100, y: 0 }, 0.5);
+    expect(mid.x).toBeCloseTo(50, 6);
+    expect(mid.y).toBeCloseTo(75, 6);
+
+    const stripSkin: VisualSkin = {
+      ...illustratedSkin,
+      id: 'strip-test',
+      layoutMode: 'strip-lr',
+    };
+    const stripScene = buildSkinScene(wasteDoc, null, stripSkin);
+    expect(stripScene.vbH).toBeLessThanOrEqual(420);
+
+    const allNodes: Record<string, { x: number; y: number; w: number; h: number; pinned: boolean; pinMode: 'none' }> = {};
+    wasteDoc.payload.nodes.forEach((n, idx) => {
+      allNodes[n.id] = { x: 48 + idx * 240, y: 48, w: 180, h: 110, pinned: false, pinMode: 'none' };
+    });
+    const customLayout = {
+      schemaVersion: '0.1' as const,
+      artifactId: wasteDoc.envelope.id,
+      viewport: { x: 0, y: 0, zoom: 1 },
+      updatedAt: '2026-12-24T00:00:00Z',
+      nodes: allNodes,
+      edges: {
+        [wasteDoc.payload.edges[0]!.id]: {
+          sections: [
+            {
+              startPoint: { x: 220, y: 95 },
+              bendPoints: [{ x: 270, y: 10 }],
+              endPoint: { x: 320, y: 95 },
+            },
+          ],
+        },
+      },
+    };
+    const bentScene = buildSkinScene(wasteDoc, customLayout, illustratedSkin);
+    expect(bentScene.usedEdgeBends).toBe(true);
+    const firstEdge = bentScene.edges.find((e) => e.id === wasteDoc.payload.edges[0]!.id);
+    expect(firstEdge?.pathD).toContain('L270.0 10.0');
   });
 });

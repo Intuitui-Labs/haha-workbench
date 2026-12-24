@@ -193,5 +193,9 @@ describe('Core <-> Offline HTML Export Parity (W3)', () => {
     expect(wasteEls.stage?.innerHTML).toContain('5 Compost &amp; Recovery');
     expect(wasteEls.simBar?.style.display).toBe('flex');
     expect(wasteEls.nCount?.textContent).toBe(String(nudges.items.length));
+    expect(html).toContain('position:fixed;bottom:16px;right:348px');
+    expect(html).toContain('function cubicPt(');
+    expect(html).toContain('"initialViewBox"');
+    expect(html).toContain('<div class="canvas-box" id="stage"><svg ');
   });
 });

@@ -2,6 +2,7 @@ import { computeGraphGeometry } from '../core/atlasGraph.js';
 import type { LayoutDoc } from '../core/envelope.js';
 import { NUDGE_ACTION_META, type NudgeDoc } from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
+import { buildSkinScene, renderSceneSvgInner } from '../core/skinScene.js';
 import {
   EPISTEMIC_INK_STYLE,
   collectDeclaredTermIds,
@@ -249,20 +250,32 @@ function renderSkinnedStandaloneHtml(
   const termCheck = validateVisualDocTerms(doc, knownTerms);
   const p = skin.palette;
   const hasSim = isSimulationDoc(doc);
+  const initialScene = buildSkinScene(doc, layout, skin, {
+    locale: initialLocale,
+    markerPrefix: 'haha',
+  });
+  const ssrInnerSvg = renderSceneSvgInner(initialScene, skin, { selectedId: null });
+  const isStripMode = skin.layoutMode === 'strip-lr' || skin.layoutMode === 'strip-tb';
   const geom = computeGraphGeometry(doc.payload, layout, {
     direction:
-      skin.layoutMode === 'flow-lr' || doc.payload.arrangement === 'dag-lr'
+      skin.layoutMode === 'flow-lr' || skin.layoutMode === 'strip-lr' || doc.payload.arrangement === 'dag-lr'
         ? 'LR'
         : 'TB',
-    nodeWidth: skin.layoutHints?.nodeWidth ?? 192,
-    nodeHeight: skin.layoutHints?.nodeHeight ?? 116,
-    rankGap: skin.layoutHints?.rankGap ?? 86,
-    nodeGap: skin.layoutHints?.nodeGap ?? 36,
+    nodeWidth: skin.layoutHints?.nodeWidth ?? (skin.layoutMode === 'strip-lr' ? 148 : 192),
+    nodeHeight: skin.layoutHints?.nodeHeight ?? (isStripMode ? 128 : 116),
+    rankGap: skin.layoutHints?.rankGap ?? (skin.layoutMode === 'strip-lr' ? 42 : 86),
+    nodeGap: skin.layoutHints?.nodeGap ?? (skin.layoutMode === 'strip-lr' ? 18 : 36),
   });
+  const initialEdgePaths: Record<string, { pathD: string; lx: number; ly: number }> = {};
+  for (const se of initialScene.edges) {
+    initialEdgePaths[se.id] = { pathD: se.pathD, lx: se.lx, ly: se.ly };
+  }
   const payload = escapeJsonForScript({
     doc,
     layout,
     geom,
+    initialViewBox: { x: initialScene.vbX, y: initialScene.vbY, w: initialScene.vbW, h: initialScene.vbH },
+    initialEdgePaths,
     hasSim,
     nudges,
     skin,
@@ -325,7 +338,8 @@ function renderSkinnedStandaloneHtml(
   .sel-ring{opacity:0;transition:opacity .15s}
   .pin-g{cursor:pointer}
   .pin-g:hover .pin-shape{stroke-width:2.5}
-  .thread-popover{position:sticky;top:68px;z-index:4;border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:12.5px}
+  .thread-popover{position:fixed;bottom:16px;right:348px;z-index:20;max-width:min(460px,calc(100vw - 380px));max-height:55vh;overflow:auto;border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px}
+  @media(max-width:920px){.thread-popover{right:12px;left:12px;max-width:none}}
   .thread-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
   .thread-item{border:1px solid var(--skin-rule);border-radius:8px;padding:8px 10px;margin-top:6px;background:color-mix(in srgb,var(--skin-fill) 16%,var(--skin-paper))}
   .thread-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11px;color:var(--skin-soft)}
@@ -385,7 +399,7 @@ function renderSkinnedStandaloneHtml(
       <div class="sliders" id="sliders"></div>
     </div>
     <div class="thread-popover" id="threadPopover" style="display:none"></div>
-    <div class="canvas-box" id="stage"></div>
+    <div class="canvas-box" id="stage"><svg viewBox="${initialScene.vbX} ${initialScene.vbY} ${initialScene.vbW} ${initialScene.vbH}" style="width:100%" role="img" aria-label="${safeTitle}">${ssrInnerSvg}</svg></div>
     <div class="legend" id="legend"></div>
     <div class="panel" id="timelinePanel" style="display:none"></div>
     <div class="panel" id="limitsPanel"></div>
@@ -689,10 +703,18 @@ function renderSkinnedStandaloneHtml(
     }
 
     var geom = nodePositions();
-    var isLR = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr');
+    var isLR = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr' || skin.layoutMode === 'strip-lr');
     var pairIdx = {};
     var backCount = 0, skipCount = 0;
     var minXShift = 0, maxXExtra = 0, minYShift = 0, maxYExtra = 0;
+    function cubicPt(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y, t){
+      var u = 1 - t;
+      return {
+        x: u*u*u*p0x + 3*u*u*t*p1x + 3*u*t*t*p2x + t*t*t*p3x,
+        y: u*u*u*p0y + 3*u*u*t*p1y + 3*u*t*t*p2y + t*t*t*p3y
+      };
+    }
+    var prePaths = boot.initialEdgePaths || {};
     var edgeSvg = doc.payload.edges.map(function(e){
       var a = geom.pos[e.from], b = geom.pos[e.to];
       if (!a || !b) return '';
@@ -701,59 +723,48 @@ function renderSkinnedStandaloneHtml(
       var st = inkStyles[mk] || inkStyles.gap;
       var inkOv = (skin.inkPatterns && skin.inkPatterns[mk]) || {};
       var isSig = e.meta && e.meta.isSignal;
-      var acx = a.x + a.w / 2, acy = a.y + a.h / 2;
-      var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
-      var key = [e.from, e.to].sort().join('|');
-      var mult = pairIdx[key] || 0; pairIdx[key] = mult + 1;
-      var isBack = isLR ? (bcx < acx - 10) : (bcy < acy - 10);
-      var span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
-      var isSkip = !isBack && span > (isLR ? 420 : 320);
-
       var pathD = '', lx = 0, ly = 0;
-      if (!isLR && isBack) {
-        // Route return/feedback loops cleanly outside left (or right) margin lane — never through icons!
-        var useRight = (backCount % 2 === 1);
-        var laneIdx = Math.floor(backCount / 2);
-        backCount += 1;
-        var sx = useRight ? (a.x + a.w + 4) : (a.x - 4);
-        var ex = useRight ? (b.x + b.w + 4) : (b.x - 4);
-        var laneX = useRight ? (geom.vw - 16 + laneIdx * 52) : (16 - laneIdx * 52);
-        if (!useRight) minXShift = Math.max(minXShift, 48 + laneIdx * 52);
-        else maxXExtra = Math.max(maxXExtra, 48 + laneIdx * 52);
-        pathD = 'M' + sx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + laneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + laneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + bcy.toFixed(1);
-        lx = laneX + (useRight ? -10 : 10);
-        ly = (acy + bcy) / 2;
-      } else if (!isLR && isSkip) {
-        var sSideRight = (skipCount % 2 === 0);
-        var sLane = Math.floor(skipCount / 2);
-        skipCount += 1;
-        var sSx = sSideRight ? (a.x + a.w + 4) : (a.x - 4);
-        var sEx = sSideRight ? (b.x + b.w + 4) : (b.x - 4);
-        var sLaneX = sSideRight ? (geom.vw - 26 + sLane * 44) : (26 - sLane * 44);
-        if (!sSideRight) minXShift = Math.max(minXShift, 38 + sLane * 44);
-        else maxXExtra = Math.max(maxXExtra, 38 + sLane * 44);
-        pathD = 'M' + sSx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + sLaneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + sLaneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + sEx.toFixed(1) + ' ' + bcy.toFixed(1);
-        lx = sLaneX + (sSideRight ? -8 : 8);
-        ly = (acy + bcy) / 2;
+      if (prePaths[e.id] && prePaths[e.id].pathD) {
+        pathD = prePaths[e.id].pathD;
+        lx = prePaths[e.id].lx;
+        ly = prePaths[e.id].ly;
       } else {
-        var p1 = anchorOnBox(a, bcx, bcy);
-        var p2 = anchorOnBox(b, acx, acy);
-        // Canonical normal vector so reciprocal edges (A->B and B->A) ALWAYS bow to opposite sides!
-        var canon = e.from < e.to ? 1 : -1;
-        var cdx = (p2.x - p1.x) * canon, cdy = (p2.y - p1.y) * canon;
-        var dist = Math.hypot(cdx, cdy) || 1;
-        var nx = -cdy / dist, ny = cdx / dist;
-        var bow = isBack
-          ? (Math.min(110, dist * 0.25 + 42) * (mult % 2 === 0 ? 1 : -1))
-          : ((mult === 0 && !isLR) ? 0 : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon));
-        if (isBack && isLR) {
+        var acx = a.x + a.w / 2, acy = a.y + a.h / 2;
+        var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+        var key = [e.from, e.to].sort().join('|');
+        var mult = pairIdx[key] || 0; pairIdx[key] = mult + 1;
+        var isBack = isLR ? (bcx < acx - 10) : (bcy < acy - 10);
+        var span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
+        var isSkip = !isBack && span > (isLR ? 420 : 320);
+        if (!isLR && (isBack || isSkip)) {
+          var useRight = isBack ? (backCount % 2 === 1) : (skipCount % 2 === 0);
+          var laneIdx = Math.floor((isBack ? backCount : skipCount) / 2);
+          if (isBack) backCount += 1; else skipCount += 1;
+          var sx = useRight ? (a.x + a.w + 4) : (a.x - 4);
+          var ex = useRight ? (b.x + b.w + 4) : (b.x - 4);
+          var laneX = useRight ? (geom.vw - 16 + laneIdx * 52) : (16 - laneIdx * 52);
+          if (!useRight) minXShift = Math.max(minXShift, 48 + laneIdx * 52);
+          else maxXExtra = Math.max(maxXExtra, 48 + laneIdx * 52);
+          pathD = 'M' + sx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + laneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + laneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + bcy.toFixed(1);
+          var mp = cubicPt(sx, acy, laneX, acy, laneX, bcy, ex, bcy, 0.5);
+          lx = mp.x + (useRight ? -6 : 6);
+          ly = mp.y;
+        } else if (isBack && isLR) {
           var laneY = (backCount % 2 === 0) ? (geom.vh - 18 + Math.floor(backCount / 2) * 34) : (18 - Math.floor(backCount / 2) * 34);
           if (backCount % 2 === 1) minYShift = Math.max(minYShift, 36 + Math.floor(backCount / 2) * 34);
           else maxYExtra = Math.max(maxYExtra, 36 + Math.floor(backCount / 2) * 34);
           backCount += 1;
-          pathD = 'M' + acx.toFixed(1) + ' ' + (a.y + a.h / 2).toFixed(1) + ' C' + acx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + (b.y + b.h / 2).toFixed(1);
-          lx = (acx + bcx) / 2; ly = laneY;
+          pathD = 'M' + acx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + acx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + bcy.toFixed(1);
+          var mpy = cubicPt(acx, acy, acx, laneY, bcx, laneY, bcx, bcy, 0.5);
+          lx = mpy.x; ly = mpy.y;
         } else {
+          var p1 = anchorOnBox(a, bcx, bcy);
+          var p2 = anchorOnBox(b, acx, acy);
+          var canon = e.from < e.to ? 1 : -1;
+          var cdx = (p2.x - p1.x) * canon, cdy = (p2.y - p1.y) * canon;
+          var dist = Math.hypot(cdx, cdy) || 1;
+          var nx = -cdy / dist, ny = cdx / dist;
+          var bow = (mult === 0 && !isLR) ? 0 : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon);
           var cx = (p1.x + p2.x) / 2 + nx * bow;
           var cy = (p1.y + p2.y) / 2 + ny * bow;
           pathD = 'M' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
@@ -904,10 +915,10 @@ function renderSkinnedStandaloneHtml(
         nodePins + '</g>';
     }).join('');
 
-    var vbX = -minXShift;
-    var vbY = -minYShift;
-    var vbW = geom.vw + minXShift + maxXExtra;
-    var vbH = geom.vh + minYShift + maxYExtra;
+    var vbX = boot.initialViewBox ? boot.initialViewBox.x : -minXShift;
+    var vbY = boot.initialViewBox ? boot.initialViewBox.y : -minYShift;
+    var vbW = boot.initialViewBox ? boot.initialViewBox.w : (geom.vw + minXShift + maxXExtra);
+    var vbH = boot.initialViewBox ? boot.initialViewBox.h : (geom.vh + minYShift + maxYExtra);
     var svgWStyle = zoomPct > 0 ? ('width:' + Math.round(vbW * zoomPct / 100) + 'px') : 'width:100%';
     var zoomBar = '<div class="zoom-bar">' +
       '<button type="button" class="btn sm' + (zoomPct === 0 ? ' active' : '') + '" data-zoom="0">Fit</button>' +

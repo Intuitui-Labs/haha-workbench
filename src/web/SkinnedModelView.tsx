@@ -2,19 +2,18 @@
  * Live Pluggable 4-Channel Visual-Skin & Animated Time View inside the React Workbench.
  * Domain-free engine: consumes ANY HahaDoc<GraphPayload> + optional LayoutDoc + ANY declarative VisualSkin (v0.1 / v0.2).
  * Built-in sources & skins are loaded purely as external example/ontology plugins.
+ * Users can load custom VisualSkin JSON files at runtime (validated via validateVisualSkin() + persisted in localStorage).
  */
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import knowledgeCraftSkinJson from '../../examples/knowledge-craft-skin/skin.knowledge-craft.json' with { type: 'json' };
 import wasteModelJson from '../../examples/waste-design-demo/model.json' with { type: 'json' };
 import blueprintSkinJson from '../../examples/waste-design-demo/skin.blueprint.json' with { type: 'json' };
 import illustratedSkinJson from '../../examples/waste-design-demo/skin.illustrated.json' with { type: 'json' };
 import { initStockFlowState, stepStockFlow, type StockFlowState } from '../cartridges/stock-flow/index.js';
 import {
-  computeGraphGeometry,
   projectAtlasGraph,
   type AtlasGraphInput,
   type AtlasGraphScope,
-  type ComputedNodeBox,
 } from '../core/atlasGraph.js';
 import type { LayoutDoc } from '../core/envelope.js';
 import {
@@ -24,31 +23,33 @@ import {
   type NudgeItem,
   type NudgePinShape,
 } from '../core/nudges.js';
-import type { AnyHahaDoc, GraphNode, GraphPayload } from '../core/payloads.js';
+import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
+import { BUILTIN_DEFS_SVG, buildSkinScene } from '../core/skinScene.js';
 import { extractChangeLog, partitionBitemporal } from '../core/timeline.js';
 import {
   EPISTEMIC_INK_STYLE,
   collectDeclaredTermIds,
   isSimulationDoc,
-  resolveEdgeStyle,
   resolveEpistemicMark,
-  resolveMarkSpec,
-  resolvePostureSpec,
   resolveText,
   validateVisualDocTerms,
-  type EdgeMarkerKind,
-  type EpistemicMark,
+  validateVisualSkin,
   type LocalizedText,
   type VisualSkin,
 } from '../core/visualSkin.js';
 import { exportStandaloneHtml } from '../export/htmlExport.js';
 import atlasJson from './generated/atlas.json' with { type: 'json' };
 import modelingJson from './generated/modelingSystems.json' with { type: 'json' };
+import pipelineJson from './generated/pipeline.json' with { type: 'json' };
+import skinsJson from './generated/skins.json' with { type: 'json' };
 import sourcesJson from './generated/sources.json' with { type: 'json' };
 import verificationJson from './generated/verificationTools.json' with { type: 'json' };
+import workbenchJson from './generated/workbench.json' with { type: 'json' };
 import { Button, Card, Pill } from './components/ui.js';
 
 export type SkinSourceId = 'active' | 'waste-demo' | AtlasGraphScope;
+
+const CUSTOM_SKINS_STORAGE_KEY = 'haha.customSkins.v1';
 
 const BUILTIN_SKINS: VisualSkin[] = [
   knowledgeCraftSkinJson as unknown as VisualSkin,
@@ -63,6 +64,9 @@ const ATLAS_INPUT = {
   verificationTools: verificationJson,
   modelingSystems: modelingJson,
   sources: sourcesJson,
+  workbench: workbenchJson,
+  pipeline: pipelineJson,
+  skins: skinsJson,
 } as unknown as AtlasGraphInput;
 
 interface LensDef {
@@ -79,6 +83,26 @@ interface SimControlDef {
   defaultValue: number;
 }
 
+function loadStoredCustomSkins(): VisualSkin[] {
+  try {
+    const raw = window.localStorage.getItem(CUSTOM_SKINS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((s): s is VisualSkin => validateVisualSkin(s).ok);
+  } catch {
+    return [];
+  }
+}
+
+function saveStoredCustomSkins(skins: VisualSkin[]): void {
+  try {
+    window.localStorage.setItem(CUSTOM_SKINS_STORAGE_KEY, JSON.stringify(skins));
+  } catch {
+    // Ignore storage quota errors in restricted sandboxes
+  }
+}
+
 function groupByAction(items: NudgeItem[]): Array<{ action: NudgeAction; count: number; shape: NudgePinShape; glyph: string; label: string }> {
   const counts = new Map<NudgeAction, number>();
   for (const i of items) {
@@ -91,66 +115,22 @@ function groupByAction(items: NudgeItem[]): Array<{ action: NudgeAction; count: 
   });
 }
 
-function anchorOnBox(box: ComputedNodeBox, tx: number, ty: number): { x: number; y: number } {
-  const cx = box.x + box.w / 2;
-  const cy = box.y + box.h / 2;
-  const dx = tx - cx;
-  const dy = ty - cy;
-  if (dx === 0 && dy === 0) return { x: cx, y: cy };
-  const rx = box.w / 2 + 4;
-  const ry = box.h / 2 + 4;
-  const scale = 1 / Math.max(Math.abs(dx) / rx, Math.abs(dy) / ry);
-  return { x: cx + dx * scale, y: cy + dy * scale };
-}
-
-function markerUrlFor(kind?: EdgeMarkerKind): string | undefined {
-  if (!kind || kind === 'none') return undefined;
-  switch (kind) {
-    case 'open':
-      return 'url(#sk-open)';
-    case 'diamond':
-      return 'url(#sk-diamond)';
-    case 'dot':
-      return 'url(#sk-dot)';
-    case 'flag':
-      return 'url(#sk-flag)';
-    default:
-      return 'url(#sk-arrow)';
-  }
-}
-
-function wrapLines(text: string, maxLen: number): string[] {
-  const s = text.trim();
-  if (!s) return [];
-  const words = s.split(/\s+/);
-  const lines: string[] = [];
-  let cur = '';
-  for (const w of words) {
-    const cand = cur ? `${cur} ${w}` : w;
-    if (cand.length > maxLen && cur) {
-      lines.push(cur);
-      cur = w;
-    } else {
-      cur = cand;
-    }
-  }
-  if (cur) lines.push(cur);
-  return lines.slice(0, 2).map((l, idx) =>
-    idx === 1 && lines.length > 2 ? `${l.slice(0, Math.max(0, maxLen - 1))}…` : l
-  );
-}
-
-function truncateText(text: string, maxLen: number): string {
-  const s = text.trim();
-  if (s.length <= maxLen) return s;
-  const cut = s.slice(0, maxLen);
-  const lastSp = cut.lastIndexOf(' ');
-  return `${(lastSp > Math.floor(maxLen * 0.55) ? cut.slice(0, lastSp) : cut).replace(/[.,;:—-]+$/, '')}…`;
-}
-
 function defaultSkinForSource(src: SkinSourceId): string {
   if (src === 'waste-demo') return 'waste-illustrated';
   return 'knowledge-craft';
+}
+
+function isAtlasScope(src: SkinSourceId): src is AtlasGraphScope {
+  return (
+    src === 'atlas' ||
+    src === 'verification' ||
+    src === 'modeling' ||
+    src === 'sources' ||
+    src === 'workbench' ||
+    src === 'pipeline' ||
+    src === 'skins' ||
+    src === 'all'
+  );
 }
 
 function ActionPinSvg({
@@ -210,6 +190,9 @@ export function SkinnedModelView({
   nudges = [],
   initialSourceId = 'atlas',
   activeSkinId,
+  customSkins: externalCustomSkins,
+  onAddCustomSkin,
+  onRemoveCustomSkin,
   onSelectSkin,
   onSelect,
   onClose,
@@ -219,6 +202,9 @@ export function SkinnedModelView({
   nudges?: NudgeItem[];
   initialSourceId?: SkinSourceId;
   activeSkinId?: string | null;
+  customSkins?: VisualSkin[];
+  onAddCustomSkin?: (skin: VisualSkin) => void;
+  onRemoveCustomSkin?: (skinId: string) => void;
   onSelectSkin?: (skinId: string) => void;
   onSelect?: (ids: string[], type: 'node' | 'edge') => void;
   onClose: () => void;
@@ -227,6 +213,23 @@ export function SkinnedModelView({
     activeStageDoc && activeStageDoc.payload.kind === 'graph'
       ? (activeStageDoc as AnyHahaDoc & { payload: GraphPayload })
       : null;
+
+  const [localCustomSkins, setLocalCustomSkins] = useState<VisualSkin[]>(() =>
+    externalCustomSkins ? [] : loadStoredCustomSkins()
+  );
+  const customSkins = externalCustomSkins ?? localCustomSkins;
+  const allSkins = useMemo(() => {
+    const merged = [...BUILTIN_SKINS];
+    for (const cs of customSkins) {
+      const idx = merged.findIndex((s) => s.id === cs.id);
+      if (idx >= 0) merged[idx] = cs;
+      else merged.push(cs);
+    }
+    return merged;
+  }, [customSkins]);
+
+  const [skinUploadError, setSkinUploadError] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const [sourceId, setSourceId] = useState<SkinSourceId>(() =>
     initialSourceId === 'active' && !stageGraphDoc ? 'atlas' : initialSourceId
@@ -245,18 +248,57 @@ export function SkinnedModelView({
     onSelectSkin?.(id);
   };
 
+  const handleLoadSkinFile = async (file: File | undefined) => {
+    if (!file) return;
+    setSkinUploadError(null);
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text);
+      const check = validateVisualSkin(parsed);
+      if (!check.ok) {
+        setSkinUploadError(`Invalid VisualSkin "${file.name}": ${check.errors.join(' ')}`);
+        return;
+      }
+      const nextSkin = parsed as VisualSkin;
+      if (onAddCustomSkin) {
+        onAddCustomSkin(nextSkin);
+      } else {
+        setLocalCustomSkins((prev) => {
+          const next = [...prev.filter((s) => s.id !== nextSkin.id), nextSkin];
+          saveStoredCustomSkins(next);
+          return next;
+        });
+      }
+      chooseSkin(nextSkin.id);
+    } catch (err) {
+      setSkinUploadError(`Failed to parse "${file.name}": ${err instanceof Error ? err.message : String(err)}`);
+    } finally {
+      if (fileInputRef.current) fileInputRef.current.value = '';
+    }
+  };
+
+  const handleRemoveSkin = (id: string) => {
+    if (onRemoveCustomSkin) {
+      onRemoveCustomSkin(id);
+    } else {
+      setLocalCustomSkins((prev) => {
+        const next = prev.filter((s) => s.id !== id);
+        saveStoredCustomSkins(next);
+        return next;
+      });
+    }
+    if (skinId === id) chooseSkin(defaultSkinForSource(sourceId));
+  };
+
   const skin = useMemo(
-    () => BUILTIN_SKINS.find((s) => s.id === skinId) ?? BUILTIN_SKINS[0]!,
-    [skinId]
+    () => allSkins.find((s) => s.id === skinId) ?? BUILTIN_SKINS[0]!,
+    [allSkins, skinId]
   );
 
   const activeDoc = useMemo<AnyHahaDoc & { payload: GraphPayload }>(() => {
     if (sourceId === 'active' && stageGraphDoc) return stageGraphDoc;
     if (sourceId === 'waste-demo') return WASTE_DEMO_DOC;
-    const scope: AtlasGraphScope =
-      sourceId === 'atlas' || sourceId === 'verification' || sourceId === 'modeling' || sourceId === 'sources' || sourceId === 'all'
-        ? sourceId
-        : 'atlas';
+    const scope: AtlasGraphScope = isAtlasScope(sourceId) ? sourceId : 'atlas';
     return projectAtlasGraph(ATLAS_INPUT, scope) as unknown as AnyHahaDoc & { payload: GraphPayload };
   }, [sourceId, stageGraphDoc]);
 
@@ -331,19 +373,14 @@ export function SkinnedModelView({
     trajectory[cursor] ?? trajectory[0] ?? { t: 0, stocks: {}, capacities: {} };
   const changeLog = useMemo(() => partitionBitemporal(extractChangeLog(activeDoc.envelope.meta)), [activeDoc]);
 
-  const geom = useMemo(
+  const scene = useMemo(
     () =>
-      computeGraphGeometry(activeDoc.payload, activeLayout, {
-        direction:
-          skin.layoutMode === 'flow-lr' || activeDoc.payload.arrangement === 'dag-lr'
-            ? 'LR'
-            : 'TB',
-        nodeWidth: skin.layoutHints?.nodeWidth ?? 196,
-        nodeHeight: skin.layoutHints?.nodeHeight ?? 132,
-        rankGap: skin.layoutHints?.rankGap ?? 86,
-        nodeGap: skin.layoutHints?.nodeGap ?? 36,
+      buildSkinScene(activeDoc, activeLayout, skin, {
+        locale,
+        activeLens,
+        markerPrefix: 'haha',
       }),
-    [activeDoc, activeLayout, skin.layoutMode, skin.layoutHints]
+    [activeDoc, activeLayout, skin, locale, activeLens]
   );
 
   const handleExportHtml = () => {
@@ -364,7 +401,6 @@ export function SkinnedModelView({
 
   const tLoc = (v: string | LocalizedText | undefined) => resolveText(v, locale, skin.defaultLocale);
   const tUi = (k: string, fb: string) => (skin.uiStrings?.[k] ? tLoc(skin.uiStrings[k]) : fb);
-  const isCardlessSkin = Boolean(skin.layoutHints?.cardless);
   const countCfg = skin.countStyle ?? {};
   const markSz = countCfg.markSize ?? 6;
   const perRow = countCfg.perRow ?? 6;
@@ -373,13 +409,16 @@ export function SkinnedModelView({
   const sourceButtons: Array<{ id: SkinSourceId; label: string }> = [
     ...(stageGraphDoc ? [{ id: 'active' as const, label: 'Active Doc' }] : []),
     { id: 'atlas', label: 'Core Atlas' },
+    { id: 'workbench', label: 'Workbench' },
+    { id: 'pipeline', label: 'Pipeline' },
+    { id: 'skins', label: 'Skins' },
     { id: 'modeling', label: 'Arena #2: Modeling' },
     { id: 'verification', label: 'Arena #1: Verification' },
     { id: 'sources', label: 'Sources & Gaps' },
     { id: 'waste-demo', label: 'Waste v2 Demo' },
   ];
 
-  const pairIdx = new Map<string, number>();
+  const customSkinIds = useMemo(() => new Set(customSkins.map((s) => s.id)), [customSkins]);
 
   return (
     <div
@@ -405,8 +444,8 @@ export function SkinnedModelView({
             {tLoc(skin.title)} — {activeDoc.envelope.title}
           </h2>
           <div style={{ fontSize: 12, color: skin.palette.soft }}>
-            4-channel dressing engine ({activeDoc.payload.nodes.length} nodes · {activeDoc.payload.edges.length} typed edges
-            {geom.usedLayoutDoc ? ' · ELK/pinned layout' : ' · layered DAG layout'})
+            4-channel dressing engine ({scene.nodes.length} nodes · {scene.edges.length} typed edges
+            {scene.usedEdgeBends ? ' · ELK bend-points' : scene.usedLayoutDoc ? ' · ELK/pinned layout' : ' · layered DAG layout'})
           </div>
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
@@ -428,11 +467,42 @@ export function SkinnedModelView({
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center' }}>
             <strong style={{ fontSize: 12 }}>Skin:</strong>
-            {BUILTIN_SKINS.map((s) => (
-              <Button key={s.id} active={skin.id === s.id} onClick={() => chooseSkin(s.id)}>
-                {s.id}
-              </Button>
+            {allSkins.map((s) => (
+              <span key={s.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 2 }}>
+                <Button active={skin.id === s.id} onClick={() => chooseSkin(s.id)}>
+                  {s.id}
+                </Button>
+                {customSkinIds.has(s.id) && (
+                  <button
+                    type="button"
+                    aria-label={`Remove custom skin ${s.id}`}
+                    title={`Remove ${s.id}`}
+                    onClick={() => handleRemoveSkin(s.id)}
+                    style={{
+                      border: `1px solid ${skin.palette.rule}`,
+                      background: 'transparent',
+                      color: skin.palette.soft,
+                      borderRadius: 4,
+                      cursor: 'pointer',
+                      fontSize: 11,
+                      padding: '2px 5px',
+                    }}
+                  >
+                    ×
+                  </button>
+                )}
+              </span>
             ))}
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/json,.json"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                void handleLoadSkinFile(e.target.files?.[0]);
+              }}
+            />
+            <Button onClick={() => fileInputRef.current?.click()}>Load Skin (.json)</Button>
             <span style={{ opacity: 0.4 }}>|</span>
             <Button active={viewMode === 'dressed'} onClick={() => setViewMode('dressed')}>{tUi('dressed', 'Dressed')}</Button>
             <Button active={viewMode === 'plain'} onClick={() => setViewMode('plain')}>{tUi('plain', 'Plain IR')}</Button>
@@ -446,6 +516,11 @@ export function SkinnedModelView({
             )}
           </div>
         </div>
+        {skinUploadError && (
+          <div style={{ marginTop: 8, padding: '6px 10px', borderRadius: 6, background: '#fef3c7', color: '#92400e', fontSize: 12, border: '1px solid #d97706' }}>
+            {skinUploadError}
+          </div>
+        )}
       </Card>
 
       {(lenses.length > 0 || hasSim) && (
@@ -559,90 +634,13 @@ export function SkinnedModelView({
             ))}
           </div>
         ) : (
-          <svg viewBox={`0 0 ${geom.vw} ${geom.vh}`} style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 760 }}>
-            <defs>
-              <pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
-                <line x1="0" y1="0" x2="0" y2="8" stroke={skin.palette.ink} strokeOpacity={0.22} strokeWidth={1.6} />
-              </pattern>
-              <pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse">
-                <circle cx="2" cy="2" r="0.9" fill={skin.palette.ink} fillOpacity={0.2} />
-              </pattern>
-              <marker id="sk-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-                <path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke" />
-              </marker>
-              <marker id="sk-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                <path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-              </marker>
-              <marker id="sk-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">
-                <polygon points="1,6 6,1.5 11,6 6,10.5" fill={skin.palette.paper} stroke="context-stroke" strokeWidth="1.5" />
-              </marker>
-              <marker id="sk-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">
-                <circle cx="5" cy="5" r="3.4" fill="context-stroke" />
-              </marker>
-              <marker id="sk-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto">
-                <line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" strokeWidth="1.5" />
-                <path d="M3 2.5L11 5L3 7.5Z" fill={skin.palette.accent} />
-              </marker>
-              {skin.defsSvg && <g dangerouslySetInnerHTML={{ __html: skin.defsSvg }} />}
-            </defs>
+          <svg
+            viewBox={`${scene.vbX} ${scene.vbY} ${scene.vbW} ${scene.vbH}`}
+            style={{ width: '100%', height: 'auto', display: 'block', maxHeight: 760 }}
+          >
+            <defs dangerouslySetInnerHTML={{ __html: `${BUILTIN_DEFS_SVG}${skin.defsSvg ?? ''}` }} />
 
-            {activeDoc.payload.edges.map((e) => {
-              const a = geom.pos[e.from];
-              const b = geom.pos[e.to];
-              if (!a || !b) return null;
-              const es = resolveEdgeStyle(skin, e);
-              const byLens = (e.meta?.byLens as Record<string, { display?: string; epistemicMark?: EpistemicMark }> | undefined)?.[activeLens];
-              const mk = byLens?.epistemicMark ?? resolveEpistemicMark(e);
-              const st = EPISTEMIC_INK_STYLE[mk];
-              const inkOv = skin.inkPatterns?.[mk];
-              const isSig = Boolean(e.meta?.isSignal);
-              const acx = a.x + a.w / 2;
-              const acy = a.y + a.h / 2;
-              const bcx = b.x + b.w / 2;
-              const bcy = b.y + b.h / 2;
-              const isLR = skin.layoutMode === 'flow-lr' || activeDoc.payload.arrangement === 'dag-lr';
-              const key = [e.from, e.to].sort().join('|');
-              const mult = pairIdx.get(key) ?? 0;
-              pairIdx.set(key, mult + 1);
-              const isBack = isLR ? bcx < acx - 10 : bcy < acy - 10;
-              const span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
-              const isSkip = !isBack && span > (isLR ? 420 : 320);
-
-              let pathD = '';
-              let lx = 0;
-              let ly = 0;
-              if (!isLR && (isBack || isSkip)) {
-                const useRight = isBack ? mult % 2 === 1 : true;
-                const sx = useRight ? a.x + a.w + 4 : a.x - 4;
-                const ex = useRight ? b.x + b.w + 4 : b.x - 4;
-                const laneX = useRight ? geom.vw - 16 : 16;
-                pathD = `M${sx.toFixed(1)} ${acy.toFixed(1)} C${laneX.toFixed(1)} ${acy.toFixed(1)} ${laneX.toFixed(1)} ${bcy.toFixed(1)} ${ex.toFixed(1)} ${bcy.toFixed(1)}`;
-                lx = laneX + (useRight ? -10 : 10);
-                ly = (acy + bcy) / 2;
-              } else {
-                const p1 = anchorOnBox(a, bcx, bcy);
-                const p2 = anchorOnBox(b, acx, acy);
-                const canon = e.from < e.to ? 1 : -1;
-                const cdx = (p2.x - p1.x) * canon;
-                const cdy = (p2.y - p1.y) * canon;
-                const dist = Math.hypot(cdx, cdy) || 1;
-                const nx = -cdy / dist;
-                const ny = cdx / dist;
-                const bow = isBack
-                  ? Math.min(110, dist * 0.25 + 42) * (mult % 2 === 0 ? 1 : -1)
-                  : mult === 0 && !isLR
-                    ? 0
-                    : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon);
-                const cx = (p1.x + p2.x) / 2 + nx * bow;
-                const cy = (p1.y + p2.y) / 2 + ny * bow;
-                pathD = `M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
-                lx = (p1.x + 2 * cx + p2.x) / 4;
-                ly = (p1.y + 2 * cy + p2.y) / 4;
-              }
-              const stroke = es?.stroke ?? (isSig ? skin.palette.accent : inkOv?.stroke ?? (mk === 'gap' ? skin.palette.soft : skin.palette.primary));
-              const sw = es?.strokeWidth ?? inkOv?.strokeWidth ?? st.width;
-              const dashVal = es?.dash ?? inkOv?.strokeDasharray ?? (st.dash === 'none' ? undefined : st.dash);
-              const lbl = byLens?.display ?? (tLoc((e.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || e.label || '');
+            {scene.edges.map((e) => {
               const edgePins = groupByAction(nudgesByTarget.get(e.id) ?? []);
               return (
                 <g
@@ -654,36 +652,36 @@ export function SkinnedModelView({
                   }}
                   style={{ cursor: 'pointer' }}
                 >
-                  {es?.double && (
-                    <path d={pathD} fill="none" stroke={stroke} strokeWidth={sw + 3.6} strokeOpacity={0.22} strokeLinecap="round" />
+                  {e.double && (
+                    <path d={e.pathD} fill="none" stroke={e.stroke} strokeWidth={e.strokeWidth + 3.6} strokeOpacity={0.22} strokeLinecap="round" />
                   )}
                   <path
-                    d={pathD}
+                    d={e.pathD}
                     fill="none"
-                    stroke={stroke}
-                    strokeWidth={sw}
-                    strokeDasharray={dashVal}
+                    stroke={e.stroke}
+                    strokeWidth={e.strokeWidth}
+                    strokeDasharray={e.dash}
                     strokeLinecap="round"
-                    markerEnd={e.directed === false ? undefined : markerUrlFor(es?.markerEnd ?? (isSig ? 'flag' : 'arrow'))}
+                    markerEnd={e.markerEnd}
                   />
-                  {lbl && (
+                  {e.label && (
                     <text
-                      x={lx}
-                      y={ly - 5}
+                      x={e.lx}
+                      y={e.ly - 5}
                       textAnchor="middle"
                       fontSize={10}
                       fontWeight={600}
                       fill={skin.palette.ink}
                       style={{ paintOrder: 'stroke', stroke: skin.palette.paper, strokeWidth: 3.5, strokeLinejoin: 'round' }}
                     >
-                      {lbl}
+                      {e.label}
                     </text>
                   )}
                   {edgePins.map((pin, idx) => (
                     <ActionPinSvg
                       key={pin.action}
-                      x={lx + 26 + idx * 26}
-                      y={ly - 10}
+                      x={e.lx + 26 + idx * 26}
+                      y={e.ly - 10}
                       shape={pin.shape}
                       glyph={pin.glyph}
                       label={pin.label}
@@ -703,42 +701,27 @@ export function SkinnedModelView({
               );
             })}
 
-            {activeDoc.payload.nodes.map((n: GraphNode) => {
-              const p = geom.pos[n.id];
-              if (!p) return null;
-              const cx = p.w / 2;
-              const mk = resolveEpistemicMark(n);
-              const st = EPISTEMIC_INK_STYLE[mk];
-              const inkOv = skin.inkPatterns?.[mk];
-              const markRes = resolveMarkSpec(skin, n);
-              const postureRes = resolvePostureSpec(skin, n);
+            {scene.nodes.map((n) => {
+              const cx = n.w / 2;
               const nodePins = groupByAction(nudgesByTarget.get(n.id) ?? []);
-              const label = tLoc((n.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || n.label;
-              const sub = truncateText(tLoc((n.meta?.i18n as { subtitle?: LocalizedText } | undefined)?.subtitle) || n.subtitle || '', 36);
+              const st = EPISTEMIC_INK_STYLE[n.epistemicMark];
 
-              if (markRes) {
-                const mColor = markRes.spec.color ?? skin.palette.primary;
-                const mFill = inkOv?.fill ?? (mk === 'gap' ? 'none' : markRes.spec.surface ?? mColor);
-                const mFillOp = inkOv?.fill ? 1 : inkOv?.fillOpacity ?? (mk === 'measured' ? 0.14 : mk === 'reported' ? 0.08 : 0.04);
-                const mDash = inkOv?.strokeDasharray ?? (mk === 'gap' ? '4 4' : postureRes?.spec.ringDash);
-                const frameStyle = markRes.spec.frame ?? (isCardlessSkin ? 'cardless' : 'frame');
-                const titleLines = wrapLines(label, 24);
-                const subY = 76 + titleLines.length * 13.5 + 1;
-                const rawCnt = typeof n.meta?.count === 'number' ? Math.floor(n.meta.count) : 0;
-                const drawn = Math.min(rawCnt, maxMarks);
+              if (n.iconSvg) {
+                const subY = 76 + n.labelLines.length * 13.5 + 1;
+                const drawn = Math.min(n.count, maxMarks);
                 const rowWidth = Math.min(drawn, perRow) * (markSz + 2.5);
                 const baseX = cx - rowWidth / 2;
                 const baseY = subY + 8;
                 const lvl = state.stocks[n.id] ?? 0;
                 const cap = state.capacities[n.id] ?? 100;
                 const fillW = Math.round(Math.max(0.03, Math.min(1, lvl / cap)) * 124);
-                const by = Math.max(subY + (rawCnt > 0 ? 18 : 6), p.h - 14);
+                const by = Math.max(subY + (n.count > 0 ? 18 : 6), n.h - 14);
 
                 return (
                   <g
                     key={n.id}
-                    transform={`translate(${p.x},${p.y})`}
-                    opacity={postureRes?.spec.opacity ?? 1}
+                    transform={`translate(${n.x},${n.y})`}
+                    opacity={n.opacity}
                     onClick={() => {
                       setSelectedId(n.id);
                       setPopoverOpen(nodePins.length > 0);
@@ -747,46 +730,46 @@ export function SkinnedModelView({
                     style={{ cursor: 'pointer' }}
                   >
                     {selectedId === n.id && (
-                      <rect x={-6} y={-6} width={p.w + 12} height={p.h + 12} rx={16} fill="none" stroke={skin.palette.accent} strokeWidth={2.5} strokeDasharray="6 4" />
+                      <rect x={-6} y={-6} width={n.w + 12} height={n.h + 12} rx={16} fill="none" stroke={skin.palette.accent} strokeWidth={2.5} strokeDasharray="6 4" />
                     )}
-                    {frameStyle === 'cardless' || frameStyle === 'medallion' ? (
+                    {n.frame === 'cardless' || n.frame === 'medallion' ? (
                       <>
-                        <circle cx={cx} cy={36} r={29} fill={skin.palette.paper} stroke={mColor} strokeWidth={mk === 'measured' ? 2.2 : 1.7} strokeDasharray={mDash} />
-                        <circle cx={cx} cy={36} r={25} fill={mFill} fillOpacity={mFillOp} />
+                        <circle cx={cx} cy={36} r={29} fill={skin.palette.paper} stroke={n.color} strokeWidth={n.strokeWidth} strokeDasharray={n.strokeDash} />
+                        <circle cx={cx} cy={36} r={25} fill={n.fill} fillOpacity={n.fillOpacity} />
                       </>
-                    ) : frameStyle === 'flag' ? (
+                    ) : n.frame === 'flag' ? (
                       <>
-                        <rect x={cx - 32} y={9} width={64} height={52} rx={10} fill={skin.palette.paper} stroke={mColor} strokeWidth={mk === 'measured' ? 2.2 : 1.7} strokeDasharray={mDash} />
-                        <rect x={cx - 28} y={13} width={56} height={44} rx={7} fill={mFill} fillOpacity={mFillOp} />
+                        <rect x={cx - 32} y={9} width={64} height={52} rx={10} fill={skin.palette.paper} stroke={n.color} strokeWidth={n.strokeWidth} strokeDasharray={n.strokeDash} />
+                        <rect x={cx - 28} y={13} width={56} height={44} rx={7} fill={n.fill} fillOpacity={n.fillOpacity} />
                       </>
                     ) : (
                       <>
-                        <rect x={8} y={6} width={p.w - 16} height={p.h - 12} rx={12} fill={skin.palette.paper} stroke={mColor} strokeWidth={mk === 'measured' ? 2.2 : 1.7} strokeDasharray={mDash} />
-                        <rect x={12} y={10} width={p.w - 24} height={p.h - 20} rx={9} fill={mFill} fillOpacity={mFillOp} />
+                        <rect x={8} y={6} width={n.w - 16} height={n.h - 12} rx={12} fill={skin.palette.paper} stroke={n.color} strokeWidth={n.strokeWidth} strokeDasharray={n.strokeDash} />
+                        <rect x={12} y={10} width={n.w - 24} height={n.h - 20} rx={9} fill={n.fill} fillOpacity={n.fillOpacity} />
                       </>
                     )}
-                    <g transform={postureRes?.spec.rotateDeg ? `rotate(${postureRes.spec.rotateDeg} ${cx} 36)` : undefined}>
+                    <g transform={n.rotateDeg ? `rotate(${n.rotateDeg} ${cx} 36)` : undefined}>
                       <svg
                         x={cx - 22}
                         y={14}
                         width={44}
                         height={44}
-                        viewBox={markRes.spec.viewBox ?? '0 0 64 64'}
-                        style={{ color: mColor }}
-                        dangerouslySetInnerHTML={{ __html: markRes.spec.svgBody }}
+                        viewBox={n.iconViewBox}
+                        style={{ color: n.color }}
+                        dangerouslySetInnerHTML={{ __html: n.iconSvg }}
                       />
                     </g>
-                    {postureRes?.spec.svgBody && (
+                    {n.postureSvg && (
                       <svg
                         x={cx + 12}
                         y={4}
                         width={26}
                         height={26}
                         viewBox="0 0 28 28"
-                        dangerouslySetInnerHTML={{ __html: postureRes.spec.svgBody }}
+                        dangerouslySetInnerHTML={{ __html: n.postureSvg }}
                       />
                     )}
-                    {titleLines.map((line, li) => (
+                    {n.labelLines.map((line, li) => (
                       <text
                         key={li}
                         x={cx}
@@ -800,7 +783,7 @@ export function SkinnedModelView({
                         {line}
                       </text>
                     ))}
-                    {sub && (
+                    {n.subtitle && (
                       <text
                         x={cx}
                         y={subY}
@@ -809,7 +792,7 @@ export function SkinnedModelView({
                         fill={skin.palette.soft}
                         style={{ paintOrder: 'stroke', stroke: skin.palette.paper, strokeWidth: 2.5 }}
                       >
-                        {sub}
+                        {n.subtitle}
                       </text>
                     )}
                     {drawn > 0 && (
@@ -825,29 +808,29 @@ export function SkinnedModelView({
                               width={markSz}
                               height={markSz}
                               rx={1.5}
-                              fill={mColor}
+                              fill={n.color}
                               fillOpacity={0.78}
                             />
                           );
                         })}
                         <text x={baseX + rowWidth + 4} y={baseY + markSz} fontSize={8.5} fill={skin.palette.soft}>
-                          {`${rawCnt}${rawCnt > maxMarks ? `+${rawCnt - maxMarks}` : ''}${typeof n.meta?.countUnit === 'string' ? ` ${n.meta.countUnit}` : ''}`}
+                          {`${n.count}${n.count > maxMarks ? `+${n.count - maxMarks}` : ''}${n.countUnit ? ` ${n.countUnit}` : ''}`}
                         </text>
                       </>
                     )}
-                    {hasSim && (
+                    {scene.hasSim && (
                       <>
                         <rect x={cx - 62} y={by} width={124} height={5} rx={2.5} fill={skin.palette.rule} fillOpacity={0.5} />
-                        <rect x={cx - 62} y={by} width={fillW} height={5} rx={2.5} fill={mColor} fillOpacity={Math.max(0.4, st.fillOpacity)} />
+                        <rect x={cx - 62} y={by} width={fillW} height={5} rx={2.5} fill={n.color} fillOpacity={Math.max(0.4, st.fillOpacity)} />
                         <text x={cx} y={by + 13} textAnchor="middle" fontSize={8.5} fill={skin.palette.soft}>
-                          {`${Math.round(lvl)}/${cap} · ${mk}`}
+                          {`${Math.round(lvl)}/${cap} · ${n.epistemicMark}`}
                         </text>
                       </>
                     )}
                     {nodePins.map((pin, idx) => (
                       <ActionPinSvg
                         key={pin.action}
-                        x={p.w - 14 - idx * 24}
+                        x={n.w - 14 - idx * 24}
                         y={14}
                         shape={pin.shape}
                         glyph={pin.glyph}
@@ -868,17 +851,13 @@ export function SkinnedModelView({
                 );
               }
 
-              // Legacy v0.1 archetype box fallback (e.g. skin.blueprint.json)
-              const glyph =
-                skin.archetypes[n.archetype ?? 'entity']?.svgBody ??
-                '<rect x="16" y="16" width="148" height="58" rx="10" fill="var(--skin-fill)" fill-opacity="0.3" stroke="var(--skin-primary)" stroke-width="2"/>';
               const lvl = state.stocks[n.id] ?? 0;
               const cap = state.capacities[n.id] ?? 100;
               const fillW = Math.round(Math.max(0.03, Math.min(1, lvl / cap)) * 136);
               return (
                 <g
                   key={n.id}
-                  transform={`translate(${p.x},${p.y})`}
+                  transform={`translate(${n.x},${n.y})`}
                   onClick={() => {
                     setSelectedId(n.id);
                     setPopoverOpen(nodePins.length > 0);
@@ -887,28 +866,28 @@ export function SkinnedModelView({
                   style={{ cursor: 'pointer' }}
                 >
                   {selectedId === n.id && (
-                    <rect x={-6} y={-6} width={p.w + 12} height={p.h + 12} rx={14} fill="none" stroke={skin.palette.accent} strokeWidth={2.5} strokeDasharray="6 4" />
+                    <rect x={-6} y={-6} width={n.w + 12} height={n.h + 12} rx={14} fill="none" stroke={skin.palette.accent} strokeWidth={2.5} strokeDasharray="6 4" />
                   )}
-                  <svg width={p.w} height={Math.min(p.h, 96)} viewBox="0 0 180 90" dangerouslySetInnerHTML={{ __html: glyph }} />
-                  {hasSim && (
+                  <svg width={n.w} height={Math.min(n.h, 96)} viewBox="0 0 180 90" dangerouslySetInnerHTML={{ __html: n.legacyGlyphSvg ?? '' }} />
+                  {scene.hasSim && (
                     <>
                       <rect x={22} y={72} width={136} height={6} rx={3} fill={skin.palette.rule} fillOpacity={0.45} />
                       <rect x={22} y={72} width={fillW} height={6} rx={3} fill={skin.palette.primary} />
                     </>
                   )}
                   <text x={cx} y={42} textAnchor="middle" fontSize={12} fontWeight={800} fill={skin.palette.ink} style={{ fontFamily: skin.fontDisplay }}>
-                    {label.slice(0, 26)}
+                    {n.labelLines[0] ?? ''}
                   </text>
                   <text x={cx} y={59} textAnchor="middle" fontSize={9.5} fill={skin.palette.soft}>
-                    {hasSim ? `${Math.round(lvl)} / ${cap} · ${mk}` : mk}
+                    {scene.hasSim ? `${Math.round(lvl)} / ${cap} · ${n.epistemicMark}` : n.epistemicMark}
                   </text>
                   <text x={cx} y={96} textAnchor="middle" fontSize={9.5} fill={skin.palette.soft}>
-                    {sub}
+                    {n.subtitle}
                   </text>
                   {nodePins.map((pin, idx) => (
                     <ActionPinSvg
                       key={pin.action}
-                      x={p.w - 14 - idx * 24}
+                      x={n.w - 14 - idx * 24}
                       y={14}
                       shape={pin.shape}
                       glyph={pin.glyph}

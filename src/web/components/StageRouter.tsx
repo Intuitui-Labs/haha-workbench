@@ -10,6 +10,7 @@ import {
   type GraphNode,
 } from '../../core/payloads.js';
 import type { WorkbenchViewId } from '../../core/workbenches.js';
+import type { VisualSkin } from '../../core/visualSkin.js';
 import { AtlasExplorerView } from '../AtlasExplorerView.js';
 import type { DesignConfig } from '../designTokens.js';
 import { DrawView } from '../DrawView.js';
@@ -48,6 +49,9 @@ export function StageRouter({
   defaultRepoPath,
   skinSourceId,
   activeSkinId,
+  customSkins,
+  onAddCustomSkin,
+  onRemoveCustomSkin,
   onOpenDressedGraph,
   onSelectSkin,
   onUpdateDesign,
@@ -85,6 +89,9 @@ export function StageRouter({
   defaultRepoPath: string;
   skinSourceId?: SkinSourceId;
   activeSkinId?: string | null;
+  customSkins?: VisualSkin[];
+  onAddCustomSkin?: (skin: VisualSkin) => void;
+  onRemoveCustomSkin?: (skinId: string) => void;
   onOpenDressedGraph?: (scope: AtlasGraphScope) => void;
   onSelectSkin?: (skinId: string) => void;
   onUpdateDesign: (patch: Partial<DesignConfig>) => void;
@@ -154,6 +161,9 @@ export function StageRouter({
           nudges={nudgeItems}
           initialSourceId={skinSourceId ?? 'atlas'}
           activeSkinId={activeSkinId}
+          customSkins={customSkins}
+          onAddCustomSkin={onAddCustomSkin}
+          onRemoveCustomSkin={onRemoveCustomSkin}
           onSelectSkin={onSelectSkin}
           onSelect={(ids, t) => onSelect(ids, t)}
           onClose={() => onChangeView(defaultView)}
