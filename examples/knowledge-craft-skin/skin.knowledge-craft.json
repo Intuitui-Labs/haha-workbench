@@ -23,10 +23,10 @@
   "fontDisplay": "\"Iowan Old Style\", \"Palatino Linotype\", Georgia, ui-serif, serif",
   "fontBody": "ui-sans-serif, system-ui, -apple-system, sans-serif",
   "layoutHints": {
-    "nodeWidth": 196,
-    "nodeHeight": 132,
-    "rankGap": 96,
-    "nodeGap": 38,
+    "nodeWidth": 184,
+    "nodeHeight": 124,
+    "rankGap": 68,
+    "nodeGap": 24,
     "cardless": true,
     "paperPattern": "radial-gradient(rgba(31,41,51,0.09) 0.85px, transparent 0.85px) 0 0 / 20px 20px, linear-gradient(180deg, #faf6ee 0%, #f2ebdc 100%)"
   },

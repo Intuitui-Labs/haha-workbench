@@ -151,4 +151,47 @@ describe('Core <-> Offline HTML Export Parity (W3)', () => {
     const coreJsonLd = toWebAnnotationJsonLd(nudges);
     expect(clientJsonLd).toEqual(coreJsonLd);
   });
+
+  it('executes the entire inline script in Dressed mode without runtime errors and renders SVG stage', () => {
+    const runExportSmoke = (exportedHtml: string) => {
+      const { script: sc, boot: bt } = extractInlineScript(exportedHtml);
+      const els: Record<string, { innerHTML: string; textContent: string; value: string; className: string; style: Record<string, string>; classList: { toggle: () => void }; querySelectorAll: () => unknown[]; addEventListener: () => void }> = {};
+      const getEl = (id: string) =>
+        (els[id] ??= {
+          innerHTML: '',
+          textContent: '',
+          value: '',
+          className: '',
+          style: {},
+          classList: { toggle: () => {} },
+          querySelectorAll: () => [],
+          addEventListener: () => {},
+        });
+      const mockDoc = { documentElement: { lang: 'en' }, getElementById: getEl };
+      const wrapped = sc.replace("document.getElementById('haha-data').textContent", JSON.stringify(JSON.stringify(bt)));
+      new Function('document', 'window', 'localStorage', 'navigator', 'setInterval', 'alert', 'prompt', wrapped)(
+        mockDoc,
+        {},
+        { getItem: () => null, setItem: () => {} },
+        {},
+        () => 1,
+        () => {},
+        () => {}
+      );
+      return els;
+    };
+
+    const wasteEls = runExportSmoke(html);
+    expect(wasteEls.stage?.innerHTML).toContain('<svg');
+    expect(wasteEls.stage?.innerHTML).toContain('<defs>');
+    expect(wasteEls.stage?.innerHTML).toContain('skin-hatch');
+    expect(wasteEls.stage?.innerHTML).toContain('pin-g');
+    expect(wasteEls.stage?.innerHTML).toContain('zoom-bar');
+    // Regression guard: ensure escaped /\s+/ regex never strips lowercase 's' from node titles
+    expect(wasteEls.stage?.innerHTML).toContain('1 What waste / Markets');
+    expect(wasteEls.stage?.innerHTML).toContain('2 Who makes it (Homes)');
+    expect(wasteEls.stage?.innerHTML).toContain('5 Compost &amp; Recovery');
+    expect(wasteEls.simBar?.style.display).toBe('flex');
+    expect(wasteEls.nCount?.textContent).toBe(String(nudges.items.length));
+  });
 });

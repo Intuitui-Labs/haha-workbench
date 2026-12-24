@@ -140,6 +140,14 @@ function wrapLines(text: string, maxLen: number): string[] {
   );
 }
 
+function truncateText(text: string, maxLen: number): string {
+  const s = text.trim();
+  if (s.length <= maxLen) return s;
+  const cut = s.slice(0, maxLen);
+  const lastSp = cut.lastIndexOf(' ');
+  return `${(lastSp > Math.floor(maxLen * 0.55) ? cut.slice(0, lastSp) : cut).replace(/[.,;:—-]+$/, '')}…`;
+}
+
 function defaultSkinForSource(src: SkinSourceId): string {
   if (src === 'waste-demo') return 'waste-illustrated';
   return 'knowledge-craft';
@@ -592,30 +600,49 @@ export function SkinnedModelView({
               const acy = a.y + a.h / 2;
               const bcx = b.x + b.w / 2;
               const bcy = b.y + b.h / 2;
-              const p1 = anchorOnBox(a, bcx, bcy);
-              const p2 = anchorOnBox(b, acx, acy);
+              const isLR = skin.layoutMode === 'flow-lr' || activeDoc.payload.arrangement === 'dag-lr';
               const key = [e.from, e.to].sort().join('|');
               const mult = pairIdx.get(key) ?? 0;
               pairIdx.set(key, mult + 1);
-              const dx = p2.x - p1.x;
-              const dy = p2.y - p1.y;
-              const dist = Math.hypot(dx, dy) || 1;
-              const nx = -dy / dist;
-              const ny = dx / dist;
-              const isBack =
-                skin.layoutMode === 'flow-lr' || activeDoc.payload.arrangement === 'dag-lr'
-                  ? bcx < acx - 10
-                  : bcy < acy - 10;
-              const bow = (isBack ? 1 : mult % 2 === 0 ? 1 : -1) * (isBack ? Math.min(95, dist * 0.28 + 30) : 16 + mult * 20);
-              const cx = (p1.x + p2.x) / 2 + nx * bow;
-              const cy = (p1.y + p2.y) / 2 + ny * bow;
+              const isBack = isLR ? bcx < acx - 10 : bcy < acy - 10;
+              const span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
+              const isSkip = !isBack && span > (isLR ? 420 : 320);
+
+              let pathD = '';
+              let lx = 0;
+              let ly = 0;
+              if (!isLR && (isBack || isSkip)) {
+                const useRight = isBack ? mult % 2 === 1 : true;
+                const sx = useRight ? a.x + a.w + 4 : a.x - 4;
+                const ex = useRight ? b.x + b.w + 4 : b.x - 4;
+                const laneX = useRight ? geom.vw - 16 : 16;
+                pathD = `M${sx.toFixed(1)} ${acy.toFixed(1)} C${laneX.toFixed(1)} ${acy.toFixed(1)} ${laneX.toFixed(1)} ${bcy.toFixed(1)} ${ex.toFixed(1)} ${bcy.toFixed(1)}`;
+                lx = laneX + (useRight ? -10 : 10);
+                ly = (acy + bcy) / 2;
+              } else {
+                const p1 = anchorOnBox(a, bcx, bcy);
+                const p2 = anchorOnBox(b, acx, acy);
+                const canon = e.from < e.to ? 1 : -1;
+                const cdx = (p2.x - p1.x) * canon;
+                const cdy = (p2.y - p1.y) * canon;
+                const dist = Math.hypot(cdx, cdy) || 1;
+                const nx = -cdy / dist;
+                const ny = cdx / dist;
+                const bow = isBack
+                  ? Math.min(110, dist * 0.25 + 42) * (mult % 2 === 0 ? 1 : -1)
+                  : mult === 0 && !isLR
+                    ? 0
+                    : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon);
+                const cx = (p1.x + p2.x) / 2 + nx * bow;
+                const cy = (p1.y + p2.y) / 2 + ny * bow;
+                pathD = `M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+                lx = (p1.x + 2 * cx + p2.x) / 4;
+                ly = (p1.y + 2 * cy + p2.y) / 4;
+              }
               const stroke = es?.stroke ?? (isSig ? skin.palette.accent : inkOv?.stroke ?? (mk === 'gap' ? skin.palette.soft : skin.palette.primary));
               const sw = es?.strokeWidth ?? inkOv?.strokeWidth ?? st.width;
               const dashVal = es?.dash ?? inkOv?.strokeDasharray ?? (st.dash === 'none' ? undefined : st.dash);
-              const pathD = `M${p1.x.toFixed(1)} ${p1.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
               const lbl = byLens?.display ?? (tLoc((e.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || e.label || '');
-              const lx = (p1.x + 2 * cx + p2.x) / 4;
-              const ly = (p1.y + 2 * cy + p2.y) / 4;
               const edgePins = groupByAction(nudgesByTarget.get(e.id) ?? []);
               return (
                 <g
@@ -687,7 +714,7 @@ export function SkinnedModelView({
               const postureRes = resolvePostureSpec(skin, n);
               const nodePins = groupByAction(nudgesByTarget.get(n.id) ?? []);
               const label = tLoc((n.meta?.i18n as { label?: LocalizedText } | undefined)?.label) || n.label;
-              const sub = (tLoc((n.meta?.i18n as { subtitle?: LocalizedText } | undefined)?.subtitle) || n.subtitle || '').slice(0, 34);
+              const sub = truncateText(tLoc((n.meta?.i18n as { subtitle?: LocalizedText } | undefined)?.subtitle) || n.subtitle || '', 36);
 
               if (markRes) {
                 const mColor = markRes.spec.color ?? skin.palette.primary;

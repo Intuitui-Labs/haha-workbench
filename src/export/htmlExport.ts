@@ -318,13 +318,14 @@ function renderSkinnedStandaloneHtml(
   .sliders{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px}
   .sliders label{display:flex;flex-direction:column;gap:2px;min-width:130px;color:var(--skin-soft)}
   .canvas-box{position:relative;border:1.5px solid var(--skin-rule);border-radius:14px;background:${canvasBgCss};padding:14px;overflow:auto}
-  .canvas-box svg{display:block;width:100%;height:auto;min-width:340px}
+  .canvas-box svg{display:block;height:auto;min-width:340px;transform-origin:top left}
+  .zoom-bar{position:sticky;left:0;display:flex;gap:4px;align-items:center;justify-content:flex-end;margin-bottom:6px;z-index:2}
   .node-g{cursor:pointer;transition:opacity .15s}
   .node-g.selected .sel-ring{opacity:1}
   .sel-ring{opacity:0;transition:opacity .15s}
   .pin-g{cursor:pointer}
   .pin-g:hover .pin-shape{stroke-width:2.5}
-  .thread-popover{border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 6px 20px rgba(0,0,0,.1);font-size:12.5px}
+  .thread-popover{position:sticky;top:68px;z-index:4;border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:12.5px}
   .thread-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
   .thread-item{border:1px solid var(--skin-rule);border-radius:8px;padding:8px 10px;margin-top:6px;background:color-mix(in srgb,var(--skin-fill) 16%,var(--skin-paper))}
   .thread-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11px;color:var(--skin-soft)}
@@ -573,10 +574,11 @@ function renderSkinnedStandaloneHtml(
     if (kind === 'flag') return ' url(#haha-flag)';
     return ' url(#haha-arrow)';
   }
+  var zoomPct = (boot.geom && boot.geom.vw > 1300) ? 100 : 0; // 0 = fit width
   function wrapLines(text, maxLen){
     var s = String(text || '').trim();
     if (!s) return [];
-    var words = s.split(/\s+/), lines = [], cur = '';
+    var words = s.split(/\\s+/), lines = [], cur = '';
     for (var i = 0; i < words.length; i++) {
       var cand = cur ? cur + ' ' + words[i] : words[i];
       if (cand.length > maxLen && cur) { lines.push(cur); cur = words[i]; }
@@ -586,6 +588,13 @@ function renderSkinnedStandaloneHtml(
     return lines.slice(0, 2).map(function(l, idx){
       return (idx === 1 && lines.length > 2) ? l.slice(0, Math.max(0, maxLen - 1)) + '…' : l;
     });
+  }
+  function truncateText(text, maxLen){
+    var s = String(text || '').trim();
+    if (s.length <= maxLen) return s;
+    var cut = s.slice(0, maxLen);
+    var lastSp = cut.lastIndexOf(' ');
+    return (lastSp > Math.floor(maxLen * 0.55) ? cut.slice(0, lastSp) : cut).replace(/[.,;:—-]+$/, '') + '…';
   }
   function builtinDefs(){
     return '<pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">' +
@@ -680,7 +689,10 @@ function renderSkinnedStandaloneHtml(
     }
 
     var geom = nodePositions();
+    var isLR = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr');
     var pairIdx = {};
+    var backCount = 0, skipCount = 0;
+    var minXShift = 0, maxXExtra = 0, minYShift = 0, maxYExtra = 0;
     var edgeSvg = doc.payload.edges.map(function(e){
       var a = geom.pos[e.from], b = geom.pos[e.to];
       if (!a || !b) return '';
@@ -691,18 +703,65 @@ function renderSkinnedStandaloneHtml(
       var isSig = e.meta && e.meta.isSignal;
       var acx = a.x + a.w / 2, acy = a.y + a.h / 2;
       var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
-      var p1 = anchorOnBox(a, bcx, bcy);
-      var p2 = anchorOnBox(b, acx, acy);
       var key = [e.from, e.to].sort().join('|');
       var mult = pairIdx[key] || 0; pairIdx[key] = mult + 1;
-      var dx = p2.x - p1.x, dy = p2.y - p1.y;
-      var dist = Math.hypot(dx, dy) || 1;
-      var nx = -dy / dist, ny = dx / dist;
-      var isBack = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr') ? bcx < acx - 10 : bcy < acy - 10;
-      var bow = (isBack ? 1 : (mult % 2 === 0 ? 1 : -1)) * (isBack ? Math.min(95, dist * 0.28 + 30) : (16 + mult * 20));
-      if (es && es.curve === 'smooth' && !isBack && mult === 0) bow = 10;
-      var cx = (p1.x + p2.x) / 2 + nx * bow;
-      var cy = (p1.y + p2.y) / 2 + ny * bow;
+      var isBack = isLR ? (bcx < acx - 10) : (bcy < acy - 10);
+      var span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
+      var isSkip = !isBack && span > (isLR ? 420 : 320);
+
+      var pathD = '', lx = 0, ly = 0;
+      if (!isLR && isBack) {
+        // Route return/feedback loops cleanly outside left (or right) margin lane — never through icons!
+        var useRight = (backCount % 2 === 1);
+        var laneIdx = Math.floor(backCount / 2);
+        backCount += 1;
+        var sx = useRight ? (a.x + a.w + 4) : (a.x - 4);
+        var ex = useRight ? (b.x + b.w + 4) : (b.x - 4);
+        var laneX = useRight ? (geom.vw - 16 + laneIdx * 52) : (16 - laneIdx * 52);
+        if (!useRight) minXShift = Math.max(minXShift, 48 + laneIdx * 52);
+        else maxXExtra = Math.max(maxXExtra, 48 + laneIdx * 52);
+        pathD = 'M' + sx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + laneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + laneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + bcy.toFixed(1);
+        lx = laneX + (useRight ? -10 : 10);
+        ly = (acy + bcy) / 2;
+      } else if (!isLR && isSkip) {
+        var sSideRight = (skipCount % 2 === 0);
+        var sLane = Math.floor(skipCount / 2);
+        skipCount += 1;
+        var sSx = sSideRight ? (a.x + a.w + 4) : (a.x - 4);
+        var sEx = sSideRight ? (b.x + b.w + 4) : (b.x - 4);
+        var sLaneX = sSideRight ? (geom.vw - 26 + sLane * 44) : (26 - sLane * 44);
+        if (!sSideRight) minXShift = Math.max(minXShift, 38 + sLane * 44);
+        else maxXExtra = Math.max(maxXExtra, 38 + sLane * 44);
+        pathD = 'M' + sSx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + sLaneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + sLaneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + sEx.toFixed(1) + ' ' + bcy.toFixed(1);
+        lx = sLaneX + (sSideRight ? -8 : 8);
+        ly = (acy + bcy) / 2;
+      } else {
+        var p1 = anchorOnBox(a, bcx, bcy);
+        var p2 = anchorOnBox(b, acx, acy);
+        // Canonical normal vector so reciprocal edges (A->B and B->A) ALWAYS bow to opposite sides!
+        var canon = e.from < e.to ? 1 : -1;
+        var cdx = (p2.x - p1.x) * canon, cdy = (p2.y - p1.y) * canon;
+        var dist = Math.hypot(cdx, cdy) || 1;
+        var nx = -cdy / dist, ny = cdx / dist;
+        var bow = isBack
+          ? (Math.min(110, dist * 0.25 + 42) * (mult % 2 === 0 ? 1 : -1))
+          : ((mult === 0 && !isLR) ? 0 : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon));
+        if (isBack && isLR) {
+          var laneY = (backCount % 2 === 0) ? (geom.vh - 18 + Math.floor(backCount / 2) * 34) : (18 - Math.floor(backCount / 2) * 34);
+          if (backCount % 2 === 1) minYShift = Math.max(minYShift, 36 + Math.floor(backCount / 2) * 34);
+          else maxYExtra = Math.max(maxYExtra, 36 + Math.floor(backCount / 2) * 34);
+          backCount += 1;
+          pathD = 'M' + acx.toFixed(1) + ' ' + (a.y + a.h / 2).toFixed(1) + ' C' + acx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + (b.y + b.h / 2).toFixed(1);
+          lx = (acx + bcx) / 2; ly = laneY;
+        } else {
+          var cx = (p1.x + p2.x) / 2 + nx * bow;
+          var cy = (p1.y + p2.y) / 2 + ny * bow;
+          pathD = 'M' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+          lx = (p1.x + 2 * cx + p2.x) / 4;
+          ly = (p1.y + 2 * cy + p2.y) / 4;
+        }
+      }
+
       var stroke = (es && es.stroke) || (isSig ? 'var(--skin-accent)' : (inkOv.stroke || (mk === 'gap' ? 'var(--skin-soft)' : 'var(--skin-primary)')));
       var sw = (es && es.strokeWidth) || inkOv.strokeWidth || st.width;
       var dashVal = (es && es.dash) || inkOv.strokeDasharray || (st.dash === 'none' ? '' : st.dash);
@@ -710,8 +769,6 @@ function renderSkinnedStandaloneHtml(
       var shouldAnim = ((es && es.animate) || (hasSim && !isSig && mk !== 'gap'));
       var animCls = shouldAnim ? ' class="flow-anim"' : '';
       var mEnd = e.directed === false ? '' : markerUrl((es && es.markerEnd) || (isSig ? 'flag' : 'arrow'));
-      var pathD = 'M' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
-      var lx = (p1.x + 2 * cx + p2.x) / 4, ly = (p1.y + 2 * cy + p2.y) / 4;
       var edgeGroups = groupByAction(nudgesForTarget(e.id));
       var edgePins = edgeGroups.map(function(g, idx){
         return pinShapeSvg(g.action, g.count, 'edge', e.id, lx + 26 + idx * 26, ly - 10);
@@ -723,7 +780,7 @@ function renderSkinnedStandaloneHtml(
       return '<g data-sel-type="edge" data-sel-id="' + esc(e.id) + '" style="cursor:pointer">' +
         doubleUnder +
         '<path d="' + pathD + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round"' + dashAttr + animCls + (mEnd ? ' marker-end="' + mEnd + '"' : '') + '/>' +
-        (lbl ? '<text x="' + lx.toFixed(1) + '" y="' + (ly - 5).toFixed(1) + '" text-anchor="middle" font-size="10" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:3.5;stroke-linejoin:round">' + esc(lbl) + '</text>' : '') +
+        (lbl ? '<text x="' + lx.toFixed(1) + '" y="' + (ly - 5).toFixed(1) + '" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">' + esc(lbl) + '</text>' : '') +
         edgePins + '</g>';
     }).join('');
 
@@ -751,11 +808,11 @@ function renderSkinnedStandaloneHtml(
       var bodyMarkup = '';
       var opacity = (posture && typeof posture.opacity === 'number') ? posture.opacity : 1;
       if (markSpec) {
-        var mColor = markSpec.spec.color || 'var(--skin-primary)';
-        var mFill = inkOv.fill || (mk === 'gap' ? 'none' : (markSpec.spec.surface || mColor));
+        var mColor = markSpec.color || 'var(--skin-primary)';
+        var mFill = inkOv.fill || (mk === 'gap' ? 'none' : (markSpec.surface || mColor));
         var mFillOp = inkOv.fill ? 1 : (typeof inkOv.fillOpacity === 'number' ? inkOv.fillOpacity : (mk === 'measured' ? 0.14 : (mk === 'reported' ? 0.08 : 0.04)));
         var mDash = inkOv.strokeDasharray || (mk === 'gap' ? '4 4' : (posture && posture.ringDash ? posture.ringDash : ''));
-        var frameStyle = markSpec.spec.frame || (isCardlessSkin ? 'cardless' : 'frame');
+        var frameStyle = markSpec.frame || (isCardlessSkin ? 'cardless' : 'frame');
         var haloMarkup = '';
         if (frameStyle === 'cardless' || frameStyle === 'medallion') {
           haloMarkup =
@@ -774,9 +831,9 @@ function renderSkinnedStandaloneHtml(
             '<rect x="8" y="6" width="' + (p.w - 16) + '" height="' + (p.h - 12) + '" rx="12" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
             '<rect x="12" y="10" width="' + (p.w - 24) + '" height="' + (p.h - 20) + '" rx="9" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
         }
-        var vb = markSpec.spec.viewBox || '0 0 64 64';
+        var vb = markSpec.viewBox || '0 0 64 64';
         var rot = (posture && posture.rotateDeg) ? ' transform="rotate(' + posture.rotateDeg + ' ' + cx + ' 36)"' : '';
-        var iconSvg = '<g' + rot + '><svg x="' + (cx - 22) + '" y="14" width="44" height="44" viewBox="' + esc(vb) + '" style="color:' + mColor + '">' + markSpec.spec.svgBody + '</svg></g>';
+        var iconSvg = '<g' + rot + '><svg x="' + (cx - 22) + '" y="14" width="44" height="44" viewBox="' + esc(vb) + '" style="color:' + mColor + '">' + markSpec.svgBody + '</svg></g>';
         var postureSvg = (posture && posture.svgBody)
           ? '<svg x="' + (cx + 12) + '" y="4" width="26" height="26" viewBox="0 0 28 28">' + posture.svgBody + '</svg>'
           : '';
@@ -786,7 +843,7 @@ function renderSkinnedStandaloneHtml(
           return '<text x="' + cx + '" y="' + (labelY + li * 13.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">' + esc(line) + '</text>';
         }).join('');
         var subY = labelY + titleLines.length * 13.5 + 1;
-        var subText = nodeSub(n).slice(0, 34);
+        var subText = truncateText(nodeSub(n), 36);
         var subSvg = subText
           ? '<text x="' + cx + '" y="' + subY + '" text-anchor="middle" font-size="9.2" fill="var(--skin-soft)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:2.5">' + esc(subText) + '</text>'
           : '';
@@ -836,9 +893,9 @@ function renderSkinnedStandaloneHtml(
         }
         bodyMarkup = '<svg width="' + p.w + '" height="' + Math.min(p.h, 96) + '" viewBox="0 0 180 90">' + glyph + '</svg>' +
           barLegacy +
-          '<text x="' + cx + '" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(nodeLabel(n).slice(0, 26)) + '</text>' +
+          '<text x="' + cx + '" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(truncateText(nodeLabel(n), 28)) + '</text>' +
           '<text x="' + cx + '" y="59" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + metaLine + '</text>' +
-          '<text x="' + cx + '" y="96" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + esc(nodeSub(n).slice(0, 36)) + '</text>';
+          '<text x="' + cx + '" y="96" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + esc(truncateText(nodeSub(n), 36)) + '</text>';
       }
 
       return '<g class="' + selCls + '" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')" data-sel-type="node" data-sel-id="' + esc(n.id) + '">' +
@@ -847,9 +904,24 @@ function renderSkinnedStandaloneHtml(
         nodePins + '</g>';
     }).join('');
 
-    stage.innerHTML = '<svg viewBox="0 0 ' + geom.vw + ' ' + geom.vh + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' +
+    var vbX = -minXShift;
+    var vbY = -minYShift;
+    var vbW = geom.vw + minXShift + maxXExtra;
+    var vbH = geom.vh + minYShift + maxYExtra;
+    var svgWStyle = zoomPct > 0 ? ('width:' + Math.round(vbW * zoomPct / 100) + 'px') : 'width:100%';
+    var zoomBar = '<div class="zoom-bar">' +
+      '<button type="button" class="btn sm' + (zoomPct === 0 ? ' active' : '') + '" data-zoom="0">Fit</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 75 ? ' active' : '') + '" data-zoom="75">75%</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 100 ? ' active' : '') + '" data-zoom="100">100%</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 130 ? ' active' : '') + '" data-zoom="130">130%</button>' +
+      '</div>';
+
+    stage.innerHTML = zoomBar + '<svg viewBox="' + vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH + '" style="' + svgWStyle + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' +
       '<defs>' + builtinDefs() + '</defs>' +
       edgeSvg + nodeSvg + '</svg>';
+    stage.querySelectorAll('[data-zoom]').forEach(function(b){
+      b.onclick = function(){ zoomPct = Number(b.getAttribute('data-zoom')); renderStageOnly(); };
+    });
     bindSelects();
   }
 
