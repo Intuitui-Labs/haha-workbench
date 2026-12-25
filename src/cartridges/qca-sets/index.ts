@@ -18,6 +18,13 @@ export class QcaSetsRuntime implements IRuntimePort<QcaAnalysisResult> {
     const threshold = params?.threshold ?? 0.8;
     const output = runCsQca(doc.payload, threshold);
     const diagnostics: Diagnostic[] = [];
+    if (output.excludedCaseIds.length > 0) {
+      diagnostics.push({
+        severity: 'warn',
+        code: 'qca:missing_values',
+        message: `Excluded ${output.excludedCaseIds.length} row(s) with missing/unknown values (${output.missingCells.length} cell(s)): ${output.excludedCaseIds.join(', ')}. Missing values are never coerced to 0.`,
+      });
+    }
     const contradictions = output.truthTable.filter((r) => r.classification === 'contradictory');
     if (contradictions.length > 0) {
       diagnostics.push({

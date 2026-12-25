@@ -326,7 +326,10 @@ catalog: {
 			nonClaims:          "Does not enforce multi-tenant RBAC/auth while operating solo + agents."
 			implementedBy: ["src/core/envelope.ts", "src/cartridges/cybernetics-frame/index.ts"]
 			pairedVisualChannels: ["posture"]
-			upstreamStandards: [{ name: "W3C PROV-O / Web Annotation (oa:)", evidenceKind: "primary_source_read" }]
+			upstreamStandards: [
+				{ name: "W3C Web Annotation (oa:)", url: "https://www.w3.org/TR/annotation-model/", evidenceKind: "primary_source_read" },
+				{ name: "W3C PROV-O", url: "https://www.w3.org/TR/prov-o/", evidenceKind: "unverified_seed" },
+			]
 		}
 		"dim:confidence": {
 			kind:               "dimension"
@@ -889,6 +892,7 @@ catalog: {
 		R10: { title: "Universal Arena Onboarding Meta-Rule", statement: "Any finite, slowly moving arena extends ontology/meta/registry.cue: <= D5 poly-hierarchical DAG, practitioner metadata alignment, core/newcomers/archived pool split (existence != mature usability), G4 evidenceKind anti-hallucination gate, 3-way external reconciliation, and compiled projections.", verifiedBy: "ontology/meta/registry.cue + tests/ontology.registry.test.ts" }
 		R11: { title: "Source Metaregistry & Coverage-Gap Accounting", statement: "External upstream catalogs/registries/competitions/standards bodies are modeled as first-class #AuthoritySource records (DCAT 3 / re3data / FAIRsharing / Bioregistry aligned) with recurring schedules, sourceModifiedAt vs lastPulledAt, governance/acceptance basis, pairwise diffs, explicit doesNotCover, and computed D2/D3 uncovered-gap matrix.", verifiedBy: "ontology/sources/sources.cue + tests/ontology.registry.test.ts" }
 		R12: { title: "4-Function Epistemic Completeness & Belnap Conflict Gate", statement: "Separate What (ontology), Where (sources), How (pipeline: fetch vs discover), 4A Epistemic Reconciliation (mechanical field-level provenance + detected open conflicts auto-emitted on pipeline receipts with zero human typing), and 4B Pragmatic Sensemaking (sparse, decision-driven trade-off cards, reasoning traces, and human conflict resolutions — never scored as X/N catalog entries). No claim may be marked supported while an open conflict exists on the same (subjectId, field).", verifiedBy: "ontology/pipeline/pipeline.cue + ontology/sensemaking/sensemaking.cue + scripts/sensemaking/check-sensemaking.mjs + tests/sensemaking.test.ts" }
+		R13: { title: "Provisional Foundations & Disjoint Primitives", statement: "Reusable cross-cutting foundations (order/lattice/bilattice/FCA, PROV-O lineage, relation algebra/mereology, BFO-lite entity kinds, ontogeny vs ontology, 5-layer semantic stack, Morris semiotics/Bertin rules, units/3 rate kinds, query-as-projection, argumentation, morphisms) live in ontology/foundations/ (reusing ontology/meta) and zero-dep src/foundations/ when implemented. Every entry stays provisional/unverified_seed until implemented, dogfooded, and primary-checked.", verifiedBy: "ontology/foundations/*.cue + tests/foundations.ontology.test.ts" }
 	}
 
 	terminologyDisambiguations: [string]: #TerminologyDisambiguation
@@ -958,16 +962,21 @@ catalog: {
 		coreModules: [
 			"atlas",
 			"atlasGraph",
+			"bundle",
 			"capabilityGraph",
 			"diff",
+			"directedTemporalGraph",
 			"envelope",
+			"interactionDynamics",
 			"nudges",
 			"patch",
 			"payloads",
 			"registry",
 			"serialize",
 			"skinScene",
+			"temporalScale",
 			"timeline",
+			"visualCraft",
 			"visualSkin",
 			"workbenches",
 		]
@@ -1029,6 +1038,7 @@ catalog: {
 		]
 		adapters: [
 			"agent/AgUiBridgeAdapter",
+			"codecs/CsvCodec",
 			"codecs/HahaJsonCodec",
 			"codecs/JsonCanvasCodec",
 			"codecs/MermaidCodec",
@@ -1065,7 +1075,9 @@ catalog: {
 		]
 		scripts: [
 			"build-atlas-projections.mjs",
+			"build-classroom-scene.py",
 			"check-adoption-parity.mjs",
+			"check-visual-labels.mjs",
 			"generate-oss-inventory.mjs",
 			"inspect-source-doc.mjs",
 			"pipeline/adapters/crates-io.mjs",
@@ -1079,6 +1091,7 @@ catalog: {
 			"pipeline/run.mjs",
 			"reconcile-fm-tools.mjs",
 			"sensemaking/check-sensemaking.mjs",
+			"snapshot-visuals.py",
 			"verify-ontology-shacl.py",
 		]
 		runtimeDeps: [

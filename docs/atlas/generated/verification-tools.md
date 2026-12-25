@@ -2,8 +2,8 @@
 
 # Ontology, Schema, Formal Reasoning & Meta-Verification *(Generated Registry View)*
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `83` entries (`74` core · `5` newcomers · `4` archived)
-> **Evidence honesty (G4):** `19` verified (`20` primary/API) · `3` secondary_only · `60` unverified_seed
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Total:** `84` entries (`75` core · `5` newcomers · `4` archived)
+> **Evidence honesty (G4):** `19` verified (`20` primary/API) · `3` secondary_only · `61` unverified_seed
 
 ## Newcomers / Innovations Pool *(Quarantined — Existence ≠ Mature Usability)*
 
@@ -15,7 +15,7 @@
 | `tool:rattle` | **Rattle** | `D2.7` | `V4+` | `preview` | `Apache-2.0` | `secondary_only` | `watch` | Research preview, x86-64 Linux only, not maintained; surface syntax lacks formal semantics (proofs start at MIR); shipped binary unverified. |
 | `tool:tla-ts` | **TLA-ts** | `D2.6` | `V4` | `preview` | `—` | `unverified_seed` | `watch` | Early Dec 2026 preview; license and claimed bug counts await primary-source verification. |
 
-## D2.1 — Semantic Web & Upper/Domain Ontologies *(Core Pool · 15)*
+## D2.1 — Semantic Web & Upper/Domain Ontologies *(Core Pool · 16)*
 
 | ID | Name | Depth | Tier | Maturity | SPDX | Evidence | Adoption | Summary |
 | :--- | :--- | :---: | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -25,6 +25,7 @@
 | `tool:owl2` | **OWL 2 (DL / EL / RL)** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `defer` | Open-world description-logic ontology language (Functional, OWL/XML, RDF/XML). |
 | `tool:oxigraph` | **Oxigraph** | `D4` | `V3` | `active` | `MIT OR Apache-2.0` | `unverified_seed` | `defer` | Rust/Python SPARQL 1.1/1.2 RDF triple store. |
 | `tool:protege-robot` | **Protégé / ROBOT** | `D4` | `V3` | `mature` | `BSD-2-Clause` | `unverified_seed` | `defer` | JVM desktop ontology authoring IDE and OBO CLI pipeline. |
+| `tool:prov-o` | **W3C PROV-O (Provenance Ontology)** | `D4` | `V2` | `mature` | `spec-only` | `unverified_seed` | `defer` | W3C ontology for Entity/Activity/Agent provenance graphs (wasDerivedFrom, wasGeneratedBy, used, wasAttributedTo). |
 | `tool:pyshacl` | **pySHACL** | `D5` | `V3` | `active` | `Apache-2.0` | `api_checked` | `dual_port` | Python SHACL validation CLI and library running dual-port against cue vet in scripts/verify-ontology-shacl.py. |
 | `tool:rdf-sparql` | **RDF 1.2 / RDFS / SPARQL 1.2** | `D4` | `V3` | `mature` | `spec-only` | `unverified_seed` | `defer` | W3C open-world triple graph, schema vocabularies, and query standard (Turtle, TriG, JSON-LD, Jelly). |
 | `tool:rdflib` | **RDFLib** | `D5` | `V3` | `mature` | `BSD-3-Clause` | `api_checked` | `adopted` | Python RDF parsing, serialization, and graph library powering JSON-LD expansion and Turtle loading in verify-ontology-shacl.py. |

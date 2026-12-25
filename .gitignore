@@ -6,3 +6,4 @@ dist-web/
 tsc_*.txt
 .DS_Store
 Thumbs.db
+.visual-snapshots/

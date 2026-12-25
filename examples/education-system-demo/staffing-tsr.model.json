@@ -1,0 +1,112 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "edu:staffing-tsr-demo",
+    "title": "Teacher × Class × Subject × Term Allocation & TSR (2026 Synthetic)",
+    "kind": "table",
+    "description": "Synthetic 3-term panel linking teachers, classes, subjects, student enrollments, FTE shares, weekly periods, and qualification flags. Exposes headline-TSR masking, vacancy (0 FTE -> UNSTAFFED/infinity, never 0/NaN), out-of-field visiting teachers, and teacher over-allocation (>1.0 FTE ghost capacity).",
+    "cartridges": ["generic", "cybernetics-frame"],
+    "tags": ["education", "tsr", "ptr", "unesco-uis", "staffing", "synthetic-demo"],
+    "time": { "validFrom": "2026-01-01", "validTo": "2026-12-31", "recordedAt": "2026-12-24T00:00:00.000Z", "timeScale": "month" },
+    "observer": {
+      "observerId": "haha:education-demo",
+      "versionTag": "0.1.0",
+      "lens": "class-subject-tsr",
+      "boundaryNote": "Synthetic 3-term allocation table illustrating why school-wide headline TSR hides subject/class shortages, vacancies, out-of-field coverage, and double-counted FTE."
+    },
+    "confidence": "estimated",
+    "evidence": [
+      {
+        "label": "UNESCO UIS PTR / Trained-teacher concepts",
+        "ref": "https://www.uis.unesco.org/en/methods-and-tools/opri-education",
+        "note": "Distinguishes raw pupil-teacher ratio from qualified/trained staffing."
+      }
+    ],
+    "source": { "codec": "csv", "originPath": "examples/education-system-demo/staffing-tsr.csv" },
+    "meta": {
+      "changeLog": [
+        {
+          "id": "chg:t05-transfer-t2",
+          "kind": "world_changed",
+          "validDate": "2026-05-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-03", "class:10A"],
+          "summary": {
+            "en": "Term 2: teacher:t05 (Science, 1.0 FTE) transferred out of school:demo-03 -> 10A Science vacant (TSR = ∞).",
+            "si": "2 වන වාරය: teacher:t05 මාරු විය -> school:demo-03 හි 10A විද්‍යාව පුරප්පාඩු (TSR = ∞).",
+            "ta": "தவணை 2: teacher:t05 இடமாற்றம் -> school:demo-03 10A அறிவியல் காலியிடம் (TSR = ∞)."
+          }
+        },
+        {
+          "id": "chg:t08-visiting-t3",
+          "kind": "world_changed",
+          "validDate": "2026-09-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-03", "class:10A"],
+          "summary": {
+            "en": "Term 3: out-of-field visiting teacher:t08 (0.5 FTE, qualified=false) covers 10A Science -> raw TSR 1:76, qualified TSR ∞.",
+            "si": "3 වන වාරය: සුදුසුකම් රහිත teacher:t08 (0.5 FTE) -> දළ TSR 1:76, සුදුසුකම් TSR ∞.",
+            "ta": "தவணை 3: தகுதியற்ற teacher:t08 (0.5 FTE) -> மொத்த TSR 1:76, தகுதி TSR ∞."
+          }
+        },
+        {
+          "id": "chg:t04-overallocation-flag",
+          "kind": "correction",
+          "validDate": "2026-05-15",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-02"],
+          "summary": {
+            "en": "Term 2 audit: teacher:t04 logged 0.6 + 0.6 = 1.2 FTE (40/32 periods) — ghost capacity over-allocation flagged.",
+            "si": "2 වන වාර විගණනය: teacher:t04 0.6 + 0.6 = 1.2 FTE ලෙස දෙවරක් ගණන් කර ඇත.",
+            "ta": "தவணை 2 தணிக்கை: teacher:t04 0.6 + 0.6 = 1.2 FTE என அதிகமாகப் பதிவு செய்யப்பட்டுள்ளது."
+          }
+        }
+      ]
+    }
+  },
+  "payload": {
+    "kind": "table",
+    "columns": [
+      { "key": "term", "label": "Term", "type": "string" },
+      { "key": "academicYear", "label": "Year", "type": "number" },
+      { "key": "schoolId", "label": "School", "type": "string" },
+      { "key": "classId", "label": "Class", "type": "string" },
+      { "key": "subject", "label": "Subject", "type": "string" },
+      { "key": "enrolledStudents", "label": "Students", "type": "number", "role": "metric" },
+      { "key": "teacherId", "label": "Teacher", "type": "string" },
+      { "key": "assignedFte", "label": "FTE Share", "type": "number", "role": "metric" },
+      { "key": "periodsAssigned", "label": "Periods", "type": "number", "role": "metric" },
+      { "key": "teacherCapacityPeriods", "label": "Cap. Periods", "type": "number", "role": "metric" },
+      { "key": "isQualified", "label": "Qualified", "type": "boolean" },
+      { "key": "assignmentStatus", "label": "Status", "type": "string" }
+    ],
+    "rows": [
+      { "id": "t1:demo01:10A:sci", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Science", "enrolledStudents": 32, "teacherId": "teacher:t01", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo01:10A:math", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Math", "enrolledStudents": 32, "teacherId": "teacher:t02", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo01:11B:eng", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:11B", "subject": "English", "enrolledStudents": 36, "teacherId": "teacher:t03", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo02:10A:math", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:10A", "subject": "Math", "enrolledStudents": 34, "teacherId": "teacher:t04", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo02:11A:math", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:11A", "subject": "Math", "enrolledStudents": 30, "teacherId": "teacher:t04", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo03:10A:sci", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "Science", "enrolledStudents": 38, "teacherId": "teacher:t05", "assignedFte": 1.0, "periodsAssigned": 28, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo03:10A:eng", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "English", "enrolledStudents": 38, "teacherId": "teacher:t06", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t1:demo03:10B:math", "cells": { "term": "T1", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10B", "subject": "Math", "enrolledStudents": 28, "teacherId": "teacher:t07", "assignedFte": 1.0, "periodsAssigned": 28, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+
+      { "id": "t2:demo01:10A:sci", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Science", "enrolledStudents": 32, "teacherId": "teacher:t01", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo01:10A:math", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Math", "enrolledStudents": 32, "teacherId": "teacher:t02", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo01:11B:eng", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:11B", "subject": "English", "enrolledStudents": 36, "teacherId": "teacher:t03", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo02:10A:math", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:10A", "subject": "Math", "enrolledStudents": 34, "teacherId": "teacher:t04", "assignedFte": 0.6, "periodsAssigned": 20, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo02:11A:math", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:11A", "subject": "Math", "enrolledStudents": 30, "teacherId": "teacher:t04", "assignedFte": 0.6, "periodsAssigned": 20, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo03:10A:sci", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "Science", "enrolledStudents": 38, "teacherId": null, "assignedFte": 0.0, "periodsAssigned": 0, "teacherCapacityPeriods": 0, "isQualified": false, "assignmentStatus": "vacant" } },
+      { "id": "t2:demo03:10A:eng", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "English", "enrolledStudents": 38, "teacherId": "teacher:t06", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t2:demo03:10B:math", "cells": { "term": "T2", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10B", "subject": "Math", "enrolledStudents": 28, "teacherId": "teacher:t07", "assignedFte": 1.0, "periodsAssigned": 28, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+
+      { "id": "t3:demo01:10A:sci", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Science", "enrolledStudents": 32, "teacherId": "teacher:t01", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo01:10A:math", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:10A", "subject": "Math", "enrolledStudents": 32, "teacherId": "teacher:t02", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo01:11B:eng", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-01", "classId": "class:11B", "subject": "English", "enrolledStudents": 36, "teacherId": "teacher:t03", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo02:10A:math", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:10A", "subject": "Math", "enrolledStudents": 34, "teacherId": "teacher:t04", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo02:11A:math", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-02", "classId": "class:11A", "subject": "Math", "enrolledStudents": 30, "teacherId": "teacher:t04", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo03:10A:sci", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "Science", "enrolledStudents": 38, "teacherId": "teacher:t08", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": false, "assignmentStatus": "visiting_out_of_field" } },
+      { "id": "t3:demo03:10A:eng", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10A", "subject": "English", "enrolledStudents": 38, "teacherId": "teacher:t06", "assignedFte": 0.5, "periodsAssigned": 16, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } },
+      { "id": "t3:demo03:10B:math", "cells": { "term": "T3", "academicYear": 2026, "schoolId": "school:demo-03", "classId": "class:10B", "subject": "Math", "enrolledStudents": 28, "teacherId": "teacher:t07", "assignedFte": 1.0, "periodsAssigned": 28, "teacherCapacityPeriods": 32, "isQualified": true, "assignmentStatus": "active" } }
+    ]
+  }
+}

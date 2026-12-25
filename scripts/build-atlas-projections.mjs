@@ -1077,6 +1077,207 @@ async function main() {
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/skins.jsonld'), `${JSON.stringify(skJsonLd, null, 2)}\n`);
   writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/skins.yamlld'), `# AUTO-GENERATED from ontology/skins/skins.cue\n${stringifyYaml(skJsonLd, { lineWidth: 120 })}`);
   writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/skins.md'), skMd);
+
+  // Provisional Foundations Registry projection (Layer M, G1-G19 + legacy audit + morphisms + disjointness)
+  const fdData = JSON.parse(
+    execFileSync(cueBin, ['export', './foundations', '-e', 'catalog'], { cwd: ONTOLOGY_DIR, encoding: 'utf8' })
+  );
+  const fdJsonLd = {
+    '@context': {
+      ...selfCtx,
+      rationale: 'https://intuituilabs.dev/haha/vocab#rationale',
+    },
+    '@graph': [
+      ...Object.values(fdData.gaps).map((g) => ({
+        '@id': `https://intuituilabs.dev/haha/foundations#${g.id}`,
+        '@type': 'https://intuituilabs.dev/haha/vocab#FoundationGap',
+        'skos:notation': g.id,
+        name: g.title,
+        domain: g.domain,
+        phase: g.phase,
+        status: g.status,
+        evidenceKind: g.evidenceKind,
+        rationaleStatus: g.rationaleStatus,
+        layerMSchema: g.layerMSchema,
+        layerITarget: g.layerITarget,
+        nonClaims: g.nonClaims,
+      })),
+      ...Object.values(fdData.morphisms).map((m) => ({
+        '@id': `https://intuituilabs.dev/haha/foundations#${m.id}`,
+        '@type': 'https://intuituilabs.dev/haha/vocab#MorphismSpec',
+        'skos:notation': m.id,
+        name: m.label,
+        strength: m.strength,
+        preserved: m.preserved,
+        dropped: m.dropped,
+        nonClaims: m.nonClaims,
+      })),
+      ...Object.values(fdData.disjointness).map((d) => ({
+        '@id': `https://intuituilabs.dev/haha/foundations#${d.id}`,
+        '@type': 'https://intuituilabs.dev/haha/vocab#DisjointnessRule',
+        'skos:notation': d.id,
+        left: d.left,
+        right: d.right,
+        rationale: d.rationale,
+        enforcedBy: d.enforcedBy,
+      })),
+    ],
+  };
+  const fdMd = [
+    '# Provisional Foundations Registry (`G1–G19`)',
+    '',
+    `> AUTO-GENERATED from \`ontology/foundations/\` (\`${fdData.schemaVersion}\`, status: \`${fdData.status}\`) — DO NOT HAND-EDIT.`,
+    '',
+    '## Gap & Solution Matrix',
+    '| ID | Phase | Domain | Status | Evidence | Title | Layer I Target | Dogfood Target |',
+    '| --- | :-: | --- | --- | --- | --- | --- | --- |',
+    ...Object.values(fdData.gaps)
+      .sort((a, b) => Number(a.id.slice(1)) - Number(b.id.slice(1)))
+      .map(
+        (g) =>
+          `| \`${g.id}\` | P${g.phase} | \`${g.domain}\` | \`${g.status}\` | \`${g.evidenceKind}\` | ${escapeMd(g.title)} | \`${g.layerITarget}\` | ${escapeMd(g.dogfoodTarget)} |`
+      ),
+    '',
+    '## Legacy Meta / Foundation Audit',
+    '| ID | Path | Verdict | Action |',
+    '| --- | --- | --- | --- |',
+    ...Object.values(fdData.legacyAudit)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((a) => `| \`${a.id}\` | \`${a.path}\` | \`${a.verdict}\` | ${escapeMd(a.action)} |`),
+    '',
+    '## Disjointness Rules',
+    '| ID | Left | Right | Enforced By |',
+    '| --- | --- | --- | --- |',
+    ...Object.values(fdData.disjointness)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map((d) => `| \`${d.id}\` | ${escapeMd(d.left)} | ${escapeMd(d.right)} | \`${d.enforcedBy}\` |`),
+    '',
+    '## Seed Morphisms (Preserved vs. Dropped)',
+    '| ID | Strength | Preserved | Dropped |',
+    '| --- | --- | --- | --- |',
+    ...Object.values(fdData.morphisms)
+      .sort((a, b) => a.id.localeCompare(b.id))
+      .map(
+        (m) =>
+          `| \`${m.id}\` | \`${m.strength}\` | ${escapeMd(m.preserved.join('; '))} | ${escapeMd(m.dropped.join('; '))} |`
+      ),
+    '',
+  ].join('\n');
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/foundations.json'), `${JSON.stringify(fdData, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/foundations.jsonld'), `${JSON.stringify(fdJsonLd, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/foundations.yamlld'), `# AUTO-GENERATED from ontology/foundations/\n${stringifyYaml(fdJsonLd, { lineWidth: 120 })}`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/foundations.md'), fdMd);
+
+  // Project decoupled *.visual.json craft manifests + computed Notation-Coverage Matrix
+  const examplesDir = path.join(REPO_ROOT, 'examples');
+  const manifestList = [];
+  if (fs.existsSync(examplesDir)) {
+    for (const entry of fs.readdirSync(examplesDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const sub = path.join(examplesDir, entry.name);
+      for (const file of fs.readdirSync(sub)) {
+        if (/\.visual\.json$/i.test(file)) {
+          const full = path.join(sub, file);
+          const rel = path.relative(REPO_ROOT, full).replace(/\\/g, '/');
+          const parsed = JSON.parse(fs.readFileSync(full, 'utf8'));
+          manifestList.push({ manifestPath: rel, ...parsed });
+        }
+      }
+    }
+  }
+  manifestList.sort((a, b) => a.id.localeCompare(b.id));
+
+  const sourcesPath = path.join(REPO_ROOT, 'src/web/generated/sources.json');
+  const sourcesJson = fs.existsSync(sourcesPath) ? JSON.parse(fs.readFileSync(sourcesPath, 'utf8')) : { sources: {} };
+  const registeredSourceIds = Object.keys(sourcesJson.sources ?? {}).sort();
+
+  const sourceCoverage = registeredSourceIds.map((srcId) => {
+    const token = srcId.toLowerCase();
+    const matchedManifests = manifestList
+      .filter((m) => (m.notationRefs ?? []).some((n) => n.toLowerCase().includes(token)))
+      .map((m) => m.id);
+    return { sourceId: srcId, covered: matchedManifests.length > 0, manifests: matchedManifests };
+  });
+
+  const allNotationRefs = [...new Set(manifestList.flatMap((m) => m.notationRefs ?? []))].sort();
+  const unregisteredRefs = allNotationRefs.filter(
+    (ref) => !registeredSourceIds.some((srcId) => ref.toLowerCase().includes(srcId.toLowerCase()))
+  );
+
+  const visualCraftData = {
+    schemaVersion: '0.1.0',
+    generatedAt: new Date().toISOString().slice(0, 10),
+    manifestCount: manifestList.length,
+    manifests: manifestList,
+    notationCoverage: {
+      registeredSourceCount: registeredSourceIds.length,
+      coveredSourceCount: sourceCoverage.filter((s) => s.covered).length,
+      uncoveredSources: sourceCoverage.filter((s) => !s.covered).map((s) => s.sourceId),
+      sourceMatrix: sourceCoverage,
+      usedNotationRefs: allNotationRefs,
+      unregisteredExternalRefs: unregisteredRefs,
+    },
+  };
+
+  const visualCraftJsonLd = {
+    '@context': {
+      dcterms: 'http://purl.org/dc/terms/',
+      skos: 'http://www.w3.org/2004/02/skos/core#',
+      haha: 'https://intuituilabs.dev/haha/vocab#',
+    },
+    '@graph': [
+      ...manifestList.map((m) => ({
+        '@id': `https://intuituilabs.dev/haha/visual#${m.id}`,
+        '@type': 'haha:VisualCraftManifest',
+        'dcterms:title': m.title,
+        'haha:manifestPath': m.manifestPath,
+        'haha:skeletonRef': m.skeletonRef,
+        'haha:artifactPath': m.dressing?.artifactPath,
+        'haha:notationRefs': m.notationRefs,
+        'haha:spatialArchetype': m.spatial?.archetype,
+        'haha:temporalMode': m.temporality?.mode,
+        'haha:activeTemporalLevels': m.temporality?.activeLevels,
+        'haha:motionMode': m.motion?.mode,
+        'haha:boundTimeLevel': m.motion?.boundTimeLevel ?? null,
+        'haha:reviewStatus': m.review?.status,
+      })),
+      ...sourceCoverage.map((s) => ({
+        '@id': `https://intuituilabs.dev/haha/sources#${s.sourceId}`,
+        '@type': 'haha:NotationCoverageRow',
+        'haha:coveredByVisualManifest': s.covered,
+        'haha:manifestIds': s.manifests,
+      })),
+    ],
+  };
+
+  const vcMd = [
+    '# Visual Craft Manifests & Notation-Coverage Matrix',
+    '',
+    '> AUTO-GENERATED from `examples/*/*.visual.json` and `ontology/sources/` — DO NOT HAND-EDIT.',
+    '',
+    '## Registered Visual Craft Manifests',
+    '| ID | Archetype | Temporal Nesting | Motion | Review | Skeleton | Artifact |',
+    '| --- | --- | --- | --- | --- | --- | --- |',
+    ...manifestList.map(
+      (m) =>
+        `| \`${m.id}\` | \`${m.spatial?.archetype}\` | \`${(m.temporality?.activeLevels ?? []).join(' → ') || 'static'}\` | \`${m.motion?.mode}\` | \`${m.review?.status}\` | \`${m.skeletonRef}\` | \`${m.dressing?.artifactPath}\` |`
+    ),
+    '',
+    '## Notation-Coverage Matrix (Registered Sources vs. Dressed Manifests)',
+    `- Registered upstream sources: **${visualCraftData.notationCoverage.registeredSourceCount}**`,
+    `- Covered by at least one \`*.visual.json\`: **${visualCraftData.notationCoverage.coveredSourceCount}**`,
+    `- Unregistered external notation refs used by manifests: ${unregisteredRefs.length > 0 ? unregisteredRefs.map((r) => `\`${r}\``).join(', ') : '_none_'}`,
+    '',
+    '| Source ID | Covered? | Linked Visual Manifests |',
+    '| --- | :-: | --- |',
+    ...sourceCoverage.map((s) => `| \`${s.sourceId}\` | ${s.covered ? 'yes' : 'no'} | ${s.manifests.length > 0 ? s.manifests.map((id) => `\`${id}\``).join(', ') : '_uncovered_'} |`),
+    '',
+  ].join('\n');
+
+  writeFileEnsureDir(path.join(REPO_ROOT, 'src/web/generated/visualCraft.json'), `${JSON.stringify(visualCraftData, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/visualCraft.jsonld'), `${JSON.stringify(visualCraftJsonLd, null, 2)}\n`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'ontology/generated/visualCraft.yamlld'), `# AUTO-GENERATED from examples/*/*.visual.json\n${stringifyYaml(visualCraftJsonLd, { lineWidth: 120 })}`);
+  writeFileEnsureDir(path.join(REPO_ROOT, 'docs/atlas/generated/visualCraft.md'), vcMd);
 }
 
 await main();

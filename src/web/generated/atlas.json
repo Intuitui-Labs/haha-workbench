@@ -78,8 +78,14 @@
       ],
       "upstreamStandards": [
         {
-          "name": "W3C PROV-O / Web Annotation (oa:)",
+          "name": "W3C Web Annotation (oa:)",
+          "url": "https://www.w3.org/TR/annotation-model/",
           "evidenceKind": "primary_source_read"
+        },
+        {
+          "name": "W3C PROV-O",
+          "url": "https://www.w3.org/TR/prov-o/",
+          "evidenceKind": "unverified_seed"
         }
       ]
     },
@@ -1035,6 +1041,11 @@
       "title": "4-Function Epistemic Completeness & Belnap Conflict Gate",
       "statement": "Separate What (ontology), Where (sources), How (pipeline: fetch vs discover), 4A Epistemic Reconciliation (mechanical field-level provenance + detected open conflicts auto-emitted on pipeline receipts with zero human typing), and 4B Pragmatic Sensemaking (sparse, decision-driven trade-off cards, reasoning traces, and human conflict resolutions — never scored as X/N catalog entries). No claim may be marked supported while an open conflict exists on the same (subjectId, field).",
       "verifiedBy": "ontology/pipeline/pipeline.cue + ontology/sensemaking/sensemaking.cue + scripts/sensemaking/check-sensemaking.mjs + tests/sensemaking.test.ts"
+    },
+    "R13": {
+      "title": "Provisional Foundations & Disjoint Primitives",
+      "statement": "Reusable cross-cutting foundations (order/lattice/bilattice/FCA, PROV-O lineage, relation algebra/mereology, BFO-lite entity kinds, ontogeny vs ontology, 5-layer semantic stack, Morris semiotics/Bertin rules, units/3 rate kinds, query-as-projection, argumentation, morphisms) live in ontology/foundations/ (reusing ontology/meta) and zero-dep src/foundations/ when implemented. Every entry stays provisional/unverified_seed until implemented, dogfooded, and primary-checked.",
+      "verifiedBy": "ontology/foundations/*.cue + tests/foundations.ontology.test.ts"
     }
   },
   "terminologyDisambiguations": {
@@ -1178,16 +1189,21 @@
     "coreModules": [
       "atlas",
       "atlasGraph",
+      "bundle",
       "capabilityGraph",
       "diff",
+      "directedTemporalGraph",
       "envelope",
+      "interactionDynamics",
       "nudges",
       "patch",
       "payloads",
       "registry",
       "serialize",
       "skinScene",
+      "temporalScale",
       "timeline",
+      "visualCraft",
       "visualSkin",
       "workbenches"
     ],
@@ -1249,6 +1265,7 @@
     ],
     "adapters": [
       "agent/AgUiBridgeAdapter",
+      "codecs/CsvCodec",
       "codecs/HahaJsonCodec",
       "codecs/JsonCanvasCodec",
       "codecs/MermaidCodec",
@@ -1285,7 +1302,9 @@
     ],
     "scripts": [
       "build-atlas-projections.mjs",
+      "build-classroom-scene.py",
       "check-adoption-parity.mjs",
+      "check-visual-labels.mjs",
       "generate-oss-inventory.mjs",
       "inspect-source-doc.mjs",
       "pipeline/adapters/crates-io.mjs",
@@ -1299,6 +1318,7 @@
       "pipeline/run.mjs",
       "reconcile-fm-tools.mjs",
       "sensemaking/check-sensemaking.mjs",
+      "snapshot-visuals.py",
       "verify-ontology-shacl.py"
     ],
     "runtimeDeps": [

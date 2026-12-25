@@ -720,6 +720,42 @@
       ],
       "repoAdoption": "adopted"
     },
+    "tool:prov-o": {
+      "id": "tool:prov-o",
+      "name": "W3C PROV-O (Provenance Ontology)",
+      "summary": "W3C ontology for Entity/Activity/Agent provenance graphs (wasDerivedFrom, wasGeneratedBy, used, wasAttributedTo).",
+      "projectUrl": "https://www.w3.org/TR/prov-o/",
+      "d1Arena": "arena:meta-verification",
+      "d2Family": "D2.1",
+      "d3Paradigms": [
+        "p:open-world-kg"
+      ],
+      "depth": "D4",
+      "pool": "core",
+      "maturity": "mature",
+      "recordedAt": "2026-12-24",
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "nonClaims": "Primary W3C PROV-O Recommendation has not been directly audited in this repo yet; Phase 2 will verify exact IRIs and SHACL shapes before upgrading.",
+      "externalRefs": [
+        {
+          "catalog": "w3c",
+          "externalId": "prov-o",
+          "status": "mapped",
+          "url": "https://www.w3.org/TR/prov-o/",
+          "lastCheckedAt": "2026-12-24"
+        }
+      ],
+      "verificationTier": "V2",
+      "surfaces": [
+        "spec-only",
+        "file-format"
+      ],
+      "runtimes": [
+        "language-agnostic"
+      ],
+      "repoAdoption": "defer"
+    },
     "tool:linkml": {
       "id": "tool:linkml",
       "name": "LinkML",

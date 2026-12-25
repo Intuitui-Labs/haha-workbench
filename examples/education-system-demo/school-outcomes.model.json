@@ -1,0 +1,61 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "edu:school-outcomes-demo",
+    "title": "Synthetic School Outcomes (csQCA + Conflict Demo)",
+    "kind": "table",
+    "description": "12 anonymized/synthetic schools using Ed-Fi v6 / CEDS-inspired column names (unverified_seed pending OpenAPI primary check). Includes 1 intentional missing cell (school:demo-07.labAvailable = null) and 1 intentional EMIS-vs-survey conflict (school:demo-03.attendanceRate).",
+    "cartridges": ["generic", "qca-sets", "cybernetics-frame"],
+    "tags": ["education", "csqca", "synthetic-demo"],
+    "time": { "validFrom": "2025-01-01", "validTo": "2025-12-31", "recordedAt": "2026-12-24T00:00:00.000Z", "timeScale": "year" },
+    "observer": {
+      "observerId": "haha:education-demo",
+      "versionTag": "0.1.0",
+      "lens": "comparative-outcomes",
+      "boundaryNote": "Synthetic demonstration table; zero real school or student records."
+    },
+    "confidence": "estimated",
+    "evidence": [],
+    "source": { "codec": "csv", "originPath": "examples/education-system-demo/school-outcomes.csv" },
+    "meta": {}
+  },
+  "payload": {
+    "kind": "table",
+    "columns": [
+      { "key": "schoolId", "label": "School ID", "type": "string", "role": "id" },
+      { "key": "schoolCategory", "label": "Category", "type": "string" },
+      { "key": "difficultyTier", "label": "Difficulty Tier", "type": "string" },
+      { "key": "labAvailable", "label": "Science Lab", "type": "set", "role": "condition" },
+      { "key": "teacherRetention", "label": "Teacher Retention", "type": "set", "role": "condition" },
+      { "key": "adequateStaff", "label": "Adequate Staff", "type": "set", "role": "condition" },
+      { "key": "highOlPass", "label": "High O/L Pass", "type": "set", "role": "outcome" },
+      { "key": "attendanceRate", "label": "Attendance", "type": "string", "role": "metric" },
+      { "key": "noteLocal", "label": "Note", "type": "string", "role": "note" }
+    ],
+    "rows": [
+      { "id": "school:demo-01", "cells": { "schoolId": "school:demo-01", "schoolCategory": "1AB", "difficultyTier": "very_convenient", "labAvailable": 1, "teacherRetention": 1, "adequateStaff": 1, "highOlPass": 1, "attendanceRate": "94%", "noteLocal": "Central hub (සිංහල / தமிழ்)" } },
+      { "id": "school:demo-02", "cells": { "schoolId": "school:demo-02", "schoolCategory": "1C", "difficultyTier": "difficult", "labAvailable": 0, "teacherRetention": 1, "adequateStaff": 1, "highOlPass": 1, "attendanceRate": "86%", "noteLocal": "Strong mentoring" } },
+      {
+        "id": "school:demo-03",
+        "cells": { "schoolId": "school:demo-03", "schoolCategory": "Type 2", "difficultyTier": "convenient", "labAvailable": 1, "teacherRetention": 0, "adequateStaff": 1, "highOlPass": 0, "attendanceRate": "92%", "noteLocal": "EMIS vs survey mismatch" },
+        "meta": {
+          "conflicts": {
+            "attendanceRate": [
+              { "sourceId": "emis", "value": "92%", "note": "Annual census report" },
+              { "sourceId": "zone-survey", "value": "68%", "note": "Term-2 spot check" }
+            ]
+          }
+        }
+      },
+      { "id": "school:demo-04", "cells": { "schoolId": "school:demo-04", "schoolCategory": "Type 3", "difficultyTier": "very_difficult", "labAvailable": 0, "teacherRetention": 0, "adequateStaff": 0, "highOlPass": 0, "attendanceRate": "78%", "noteLocal": "Primary only (feeder)" } },
+      { "id": "school:demo-05", "cells": { "schoolId": "school:demo-05", "schoolCategory": "1AB", "difficultyTier": "convenient", "labAvailable": 1, "teacherRetention": 1, "adequateStaff": 0, "highOlPass": 1, "attendanceRate": "91%", "noteLocal": "Good lab, teacher churn" } },
+      { "id": "school:demo-06", "cells": { "schoolId": "school:demo-06", "schoolCategory": "1C", "difficultyTier": "difficult", "labAvailable": 0, "teacherRetention": 0, "adequateStaff": 0, "highOlPass": 0, "attendanceRate": "74%", "noteLocal": "Remote division" } },
+      { "id": "school:demo-07", "cells": { "schoolId": "school:demo-07", "schoolCategory": "Type 2", "difficultyTier": "very_difficult", "labAvailable": null, "teacherRetention": 1, "adequateStaff": 0, "highOlPass": 0, "attendanceRate": "71%", "noteLocal": "Intentional missing labAvailable" } },
+      { "id": "school:demo-08", "cells": { "schoolId": "school:demo-08", "schoolCategory": "1AB", "difficultyTier": "very_convenient", "labAvailable": 1, "teacherRetention": 1, "adequateStaff": 1, "highOlPass": 1, "attendanceRate": "95%", "noteLocal": "Benchmark school" } },
+      { "id": "school:demo-09", "cells": { "schoolId": "school:demo-09", "schoolCategory": "Type 2", "difficultyTier": "convenient", "labAvailable": 0, "teacherRetention": 1, "adequateStaff": 1, "highOlPass": 1, "attendanceRate": "84%", "noteLocal": "Steady staff" } },
+      { "id": "school:demo-10", "cells": { "schoolId": "school:demo-10", "schoolCategory": "1C", "difficultyTier": "convenient", "labAvailable": 1, "teacherRetention": 0, "adequateStaff": 0, "highOlPass": 0, "attendanceRate": "79%", "noteLocal": "Lab without retention" } },
+      { "id": "school:demo-11", "cells": { "schoolId": "school:demo-11", "schoolCategory": "Type 2", "difficultyTier": "difficult", "labAvailable": 0, "teacherRetention": 0, "adequateStaff": 1, "highOlPass": 0, "attendanceRate": "76%", "noteLocal": "Mixed outcomes" } },
+      { "id": "school:demo-12", "cells": { "schoolId": "school:demo-12", "schoolCategory": "1AB", "difficultyTier": "difficult", "labAvailable": 1, "teacherRetention": 1, "adequateStaff": 1, "highOlPass": 1, "attendanceRate": "89%", "noteLocal": "Rural 1AB hub" } }
+    ]
+  }
+}

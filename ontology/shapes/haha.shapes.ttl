@@ -164,3 +164,50 @@ haha:SkinPackShape
         sh:message "SkinPack must declare nonClaims." ;
     ] .
 
+haha:FoundationGapShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#FoundationGap> ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "FoundationGap must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path skos:notation ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "FoundationGap must carry skos:notation." ;
+    ] ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#nonClaims> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "FoundationGap must declare nonClaims." ;
+    ] .
+
+haha:MorphismSpecShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#MorphismSpec> ;
+    sh:property [
+        sh:path schema:name ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "MorphismSpec must carry schema:name." ;
+    ] ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#nonClaims> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "MorphismSpec must declare nonClaims." ;
+    ] .
+
+haha:DisjointnessRuleShape
+    a sh:NodeShape ;
+    sh:targetClass <https://intuituilabs.dev/haha/vocab#DisjointnessRule> ;
+    sh:property [
+        sh:path <https://intuituilabs.dev/haha/vocab#rationale> ;
+        sh:minCount 1 ;
+        sh:minLength 1 ;
+        sh:message "DisjointnessRule must declare rationale." ;
+    ] .

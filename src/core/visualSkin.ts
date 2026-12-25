@@ -312,6 +312,136 @@ export function validateVisualSkin(skin: unknown): { ok: boolean; errors: string
   return { ok: errors.length === 0, errors };
 }
 
+export interface SemioticsAuditResult {
+  ok: boolean;
+  warnings: string[];
+  missingTranslations: Array<{ path: string; locale: string }>;
+  cvdCollisions: Array<{ keys: [string, string] }>;
+}
+
+/**
+ * Lightweight semiotic check over a VisualSkin:
+ * - every mark/posture carries a legendLabel in defaultLocale
+ * - flags marks sharing identical svgBody (colour-only CVD collision)
+ * - checks metaphorNonClaims in defaultLocale
+ * - reports missing locale translations transparently
+ */
+export function auditVisualSkinSemiotics(skin: VisualSkin): SemioticsAuditResult {
+  const warnings: string[] = [];
+  const missingTranslations: SemioticsAuditResult['missingTranslations'] = [];
+  const cvdCollisions: SemioticsAuditResult['cvdCollisions'] = [];
+  const def = skin.defaultLocale;
+
+  const checkLoc = (path: string, value: LocalizedText | undefined) => {
+    if (!value || !value[def]?.trim()) {
+      warnings.push(`Missing defaultLocale ("${def}") label at ${path}.`);
+      return;
+    }
+    for (const loc of skin.availableLocales) {
+      if (!value[loc]?.trim()) missingTranslations.push({ path, locale: loc });
+    }
+  };
+
+  const seenSvg = new Map<string, string>();
+  for (const [key, spec] of Object.entries(skin.marks ?? {})) {
+    checkLoc(`marks.${key}.legendLabel`, spec.legendLabel);
+    const norm = spec.svgBody.replace(/\s+/g, ' ').trim();
+    const prev = seenSvg.get(norm);
+    if (prev) {
+      cvdCollisions.push({ keys: [prev, key] });
+      warnings.push(`CVD risk: marks "${prev}" and "${key}" share identical silhouette svgBody.`);
+    } else {
+      seenSvg.set(norm, key);
+    }
+  }
+  for (const [key, spec] of Object.entries(skin.postures ?? {})) {
+    checkLoc(`postures.${key}.legendLabel`, spec.legendLabel);
+  }
+  for (const [key, loc] of Object.entries(skin.epistemicLabels ?? {})) {
+    checkLoc(`epistemicLabels.${key}`, loc);
+  }
+  skin.metaphorNonClaims.forEach((nc, i) => checkLoc(`metaphorNonClaims[${i}]`, nc));
+
+  return {
+    ok: warnings.length === 0,
+    warnings,
+    missingTranslations,
+    cvdCollisions,
+  };
+}
+
+export interface HumanLabelIssue {
+  path: string;
+  text: string;
+  reason: 'internal_id' | 'snake_case_token' | 'debug_value' | 'raw_metric_code';
+  match: string;
+}
+
+export interface HumanLabelAuditResult {
+  ok: boolean;
+  checkedCount: number;
+  issues: HumanLabelIssue[];
+}
+
+const HUMAN_LABEL_RULES: Array<{
+  reason: HumanLabelIssue['reason'];
+  pattern: RegExp;
+}> = [
+  // Namespace-prefixed IDs like school:demo-03, teacher:t08, chg:foo, mod:bar (excludes times like 10:30 or ratios like 1:33)
+  { reason: 'internal_id', pattern: /\b[a-z][a-z0-9_-]{1,}:[a-z][a-z0-9._-]+\b/ },
+  // snake_case enum/code tokens like world_changed, out_of_field, part_of
+  { reason: 'snake_case_token', pattern: /\b[a-z][a-z0-9]*_[a-z0-9_]+\b/ },
+  // Unrendered debug literals
+  { reason: 'debug_value', pattern: /\b(?:NaN|undefined|null|\[object Object\])\b/ },
+  // Raw staffing/schema shorthand in plain prose
+  { reason: 'raw_metric_code', pattern: /\b(?:FTE|isPartOf|ontologyTermId|rateKind|epistemicMark)\b/ },
+];
+
+/**
+ * Pure gate rejecting developer/internal labels (namespaced IDs, snake_case tokens,
+ * debug literals, raw schema shorthand) inside human-facing UI strings.
+ */
+export function auditHumanLabels(entries: ReadonlyArray<{ path: string; text: string }>): HumanLabelAuditResult {
+  const issues: HumanLabelIssue[] = [];
+  let checkedCount = 0;
+  for (const entry of entries) {
+    const text = entry.text.trim();
+    if (!text) continue;
+    checkedCount += 1;
+    for (const rule of HUMAN_LABEL_RULES) {
+      const m = text.match(rule.pattern);
+      if (m) {
+        issues.push({ path: entry.path, text, reason: rule.reason, match: m[0] });
+      }
+    }
+  }
+  return { ok: issues.length === 0, checkedCount, issues };
+}
+
+/** Collects all human-facing localized strings declared on a VisualSkin for leak auditing. */
+export function collectSkinHumanLabels(skin: VisualSkin): Array<{ path: string; text: string }> {
+  const out: Array<{ path: string; text: string }> = [];
+  const pushLoc = (path: string, loc: LocalizedText | undefined) => {
+    if (!loc) return;
+    for (const [lang, text] of Object.entries(loc)) {
+      if (typeof text === 'string') out.push({ path: `${path}.${lang}`, text });
+    }
+  };
+  pushLoc('title', skin.title);
+  pushLoc('description', skin.description);
+  for (const [k, v] of Object.entries(skin.archetypes ?? {})) pushLoc(`archetypes.${k}.legendLabel`, v?.legendLabel);
+  for (const [k, v] of Object.entries(skin.marks ?? {})) pushLoc(`marks.${k}.legendLabel`, v?.legendLabel);
+  for (const [k, v] of Object.entries(skin.postures ?? {})) {
+    pushLoc(`postures.${k}.legendLabel`, v?.legendLabel);
+    pushLoc(`postures.${k}.badgeText`, v?.badgeText);
+  }
+  for (const [k, v] of Object.entries(skin.edgeStyles ?? {})) pushLoc(`edgeStyles.${k}.legendLabel`, v?.legendLabel);
+  for (const [k, v] of Object.entries(skin.epistemicLabels ?? {})) pushLoc(`epistemicLabels.${k}`, v);
+  for (const [k, v] of Object.entries(skin.uiStrings ?? {})) pushLoc(`uiStrings.${k}`, v);
+  skin.metaphorNonClaims.forEach((nc, i) => pushLoc(`metaphorNonClaims[${i}]`, nc));
+  return out;
+}
+
 export interface VisualTermCheckResult {
   ok: boolean;
   checkedCount: number;

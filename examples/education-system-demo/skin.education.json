@@ -1,0 +1,189 @@
+{
+  "schemaVersion": "0.2",
+  "id": "education-atlas",
+  "title": {
+    "en": "Education System Atlas",
+    "si": "අධ්‍යාපන පද්ධති සිතියම",
+    "ta": "கல்வி அமைப்பு வரைபடம்"
+  },
+  "description": {
+    "en": "Trilingual 4-channel visual grammar for education institutions, curriculum prerequisite DAGs, and UNESCO UIS student cohort flows. Zero external font CDNs.",
+    "si": "අධ්‍යාපන ආයතන, විෂයමාලා පූර්ව අවශ්‍යතා DAG සහ ශිෂ්‍ය ප්‍රවාහ ආකෘති සඳහා ත්‍රිභාෂා දෘශ්‍ය සම.",
+    "ta": "கல்வி நிறுவனங்கள், பாடத்திட்ட முன்நிபந்தனை DAG மற்றும் மாணவர் ஓட்ட மாதிரிகளுக்கான மும்மொழி காட்சி வடிவம்."
+  },
+  "defaultLocale": "en",
+  "availableLocales": ["en", "si", "ta"],
+  "layoutMode": "flow-lr",
+  "palette": {
+    "paper": "#f6f8f6",
+    "ink": "#18262b",
+    "soft": "#536368",
+    "rule": "#c5d1cc",
+    "primary": "#1f5f6b",
+    "fill": "#d9e9ea",
+    "accent": "#b9602d",
+    "highlight": "#2e7350"
+  },
+  "fontDisplay": "Georgia, \"Iowan Old Style\", ui-serif, serif",
+  "fontBody": "ui-sans-serif, system-ui, -apple-system, \"Noto Sans Sinhala\", \"Noto Sans Tamil\", sans-serif",
+  "layoutHints": {
+    "nodeWidth": 182,
+    "nodeHeight": 116,
+    "rankGap": 66,
+    "nodeGap": 24,
+    "cardless": true,
+    "paperPattern": "radial-gradient(rgba(24,38,43,0.08) 0.85px, transparent 0.85px) 0 0 / 20px 20px, linear-gradient(180deg, #f9fbf9 0%, #eef3ef 100%)"
+  },
+  "defsSvg": "<pattern id=\"edu-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(40)\"><line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#b9602d\" stroke-opacity=\"0.34\" stroke-width=\"1.5\"/></pattern><pattern id=\"edu-dot\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"><circle cx=\"2\" cy=\"2\" r=\"0.95\" fill=\"#1f5f6b\" fill-opacity=\"0.28\"/></pattern>",
+  "inkPatterns": {
+    "measured": { "fillOpacity": 0.16, "strokeWidth": 2.4 },
+    "reported": { "fillOpacity": 0.09, "strokeWidth": 1.9 },
+    "estimated": { "fill": "url(#edu-hatch)", "fillOpacity": 1, "strokeDasharray": "6 3", "strokeWidth": 2.0 },
+    "modelled": { "fill": "url(#edu-dot)", "fillOpacity": 1, "strokeDasharray": "2 4", "strokeWidth": 1.9 },
+    "gap": { "fill": "none", "strokeDasharray": "4 5", "strokeWidth": 1.8 }
+  },
+  "countStyle": {
+    "markSize": 5.5,
+    "perRow": 6,
+    "maxMarks": 12,
+    "unitTagLabel": { "en": "units", "si": "ඒකක", "ta": "அலகுகள்" }
+  },
+  "archetypes": {},
+  "marks": {
+    "ministry": {
+      "viewBox": "0 0 64 64",
+      "color": "#1f5f6b",
+      "surface": "#dcecee",
+      "frame": "medallion",
+      "legendLabel": { "en": "Ministry / National Root", "si": "අමාත්‍යාංශය", "ta": "அமைச்சு" },
+      "svgBody": "<polygon points=\"32,10 52,22 12,22\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><rect x=\"15\" y=\"22\" width=\"34\" height=\"24\" fill=\"#dcecee\" stroke=\"#18262b\" stroke-width=\"2\"/><line x1=\"23\" y1=\"22\" x2=\"23\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/><line x1=\"32\" y1=\"22\" x2=\"32\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/><line x1=\"41\" y1=\"22\" x2=\"41\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/><rect x=\"11\" y=\"46\" width=\"42\" height=\"6\" rx=\"1\" fill=\"#1f5f6b\" stroke=\"#18262b\" stroke-width=\"1.8\"/>"
+    },
+    "zone": {
+      "viewBox": "0 0 64 64",
+      "color": "#3d6b78",
+      "surface": "#e1edf0",
+      "frame": "flag",
+      "legendLabel": { "en": "Province / Zone / Division", "si": "පළාත / කලාපය / කොට්ඨාසය", "ta": "மாகாணம் / வலயம் / பிரிவு" },
+      "svgBody": "<rect x=\"10\" y=\"14\" width=\"44\" height=\"36\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/><rect x=\"17\" y=\"21\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#d9e9ea\" stroke=\"#1f5f6b\" stroke-width=\"1.6\"/><rect x=\"35\" y=\"21\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#d9e9ea\" stroke=\"#1f5f6b\" stroke-width=\"1.6\"/><rect x=\"17\" y=\"35\" width=\"30\" height=\"8\" rx=\"2\" fill=\"#e8efe9\" stroke=\"#2e7350\" stroke-width=\"1.5\"/>"
+    },
+    "school_1ab": {
+      "viewBox": "0 0 64 64",
+      "color": "#2e7350",
+      "surface": "#dceee3",
+      "frame": "medallion",
+      "legendLabel": { "en": "1AB School (A/L Science)", "si": "1AB පාසල (උ/පෙළ විද්‍යා)", "ta": "1AB பாடசாலை (உ/த அறிவியல்)" },
+      "svgBody": "<rect x=\"12\" y=\"24\" width=\"40\" height=\"26\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/><polygon points=\"32,11 54,24 10,24\" fill=\"#2e7350\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"33\" r=\"5\" fill=\"#dceee3\" stroke=\"#2e7350\" stroke-width=\"1.8\"/><path d=\"M28 50V40H36V50\" fill=\"#1f5f6b\" stroke=\"#18262b\" stroke-width=\"1.6\"/>"
+    },
+    "school_1c": {
+      "viewBox": "0 0 64 64",
+      "color": "#3f6e8c",
+      "surface": "#dce7f0",
+      "frame": "medallion",
+      "legendLabel": { "en": "1C School (A/L non-Science)", "si": "1C පාසල (උ/පෙළ අනෙකුත්)", "ta": "1C பாடசாலை (உ/த பிற பிரிவுகள்)" },
+      "svgBody": "<rect x=\"13\" y=\"25\" width=\"38\" height=\"25\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/><polygon points=\"32,14 53,25 11,25\" fill=\"#3f6e8c\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"21\" y=\"32\" width=\"8\" height=\"7\" fill=\"#dce7f0\" stroke=\"#18262b\" stroke-width=\"1.4\"/><rect x=\"35\" y=\"32\" width=\"8\" height=\"7\" fill=\"#dce7f0\" stroke=\"#18262b\" stroke-width=\"1.4\"/>"
+    },
+    "school_type2": {
+      "viewBox": "0 0 64 64",
+      "color": "#7b6738",
+      "surface": "#f3ebd7",
+      "frame": "flag",
+      "legendLabel": { "en": "Type 2 School (up to O/L)", "si": "වර්ගය 2 පාසල (සා/පෙළ දක්වා)", "ta": "வகை 2 பாடசாலை (சா/த வரை)" },
+      "svgBody": "<rect x=\"14\" y=\"26\" width=\"36\" height=\"24\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.1\"/><path d=\"M10 26L32 16L54 26\" fill=\"#c8a24d\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"22\" y1=\"34\" x2=\"42\" y2=\"34\" stroke=\"#7b6738\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><line x1=\"22\" y1=\"41\" x2=\"36\" y2=\"41\" stroke=\"#7b6738\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>"
+    },
+    "school_type3": {
+      "viewBox": "0 0 64 64",
+      "color": "#9a6c40",
+      "surface": "#f4e7da",
+      "frame": "flag",
+      "legendLabel": { "en": "Type 3 School (Primary G1–G5)", "si": "වර්ගය 3 පාසල (ප්‍රාථමික 1–5)", "ta": "வகை 3 பாடசாலை (ஆரம்பம் 1–5)" },
+      "svgBody": "<rect x=\"18\" y=\"29\" width=\"28\" height=\"21\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.1\"/><polygon points=\"32,18 49,29 15,29\" fill=\"#e2b27c\" stroke=\"#18262b\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"40\" r=\"4\" fill=\"#9a6c40\"/>"
+    },
+    "tvet": {
+      "viewBox": "0 0 64 64",
+      "color": "#8a4f2d",
+      "surface": "#f2e1d7",
+      "frame": "pill",
+      "legendLabel": { "en": "TVET / NVQ Route", "si": "TVET / NVQ වෘත්තීය මාර්ගය", "ta": "TVET / NVQ தொழிற்கல்வி பாதை" },
+      "svgBody": "<rect x=\"10\" y=\"18\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/><circle cx=\"26\" cy=\"33\" r=\"7\" fill=\"#f2e1d7\" stroke=\"#8a4f2d\" stroke-width=\"2\"/><path d=\"M26 23V26M26 40V43M16 33H19M33 33H36\" stroke=\"#8a4f2d\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M39 27L47 39M47 27L39 39\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linecap=\"round\"/>"
+    },
+    "concept": {
+      "viewBox": "0 0 64 64",
+      "color": "#1f5f6b",
+      "surface": "#ddecef",
+      "frame": "medallion",
+      "legendLabel": { "en": "CASE 1.1 Competency / Topic", "si": "විෂය සංකල්පය (CASE 1.1)", "ta": "பாடத்திட்டக் கருத்து (CASE 1.1)" },
+      "svgBody": "<path d=\"M12 18C20 14 27 16 32 21C37 16 44 14 52 18V46C44 42 37 44 32 49C27 44 20 42 12 46Z\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><line x1=\"32\" y1=\"21\" x2=\"32\" y2=\"49\" stroke=\"#18262b\" stroke-width=\"1.8\"/><path d=\"M17 26H27M17 33H27M37 26H47M37 33H47\" stroke=\"#1f5f6b\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>"
+    },
+    "exam_gate": {
+      "viewBox": "0 0 64 64",
+      "color": "#b9602d",
+      "surface": "#f7e3d8",
+      "frame": "frame",
+      "legendLabel": { "en": "National Exam Gate", "si": "ජාතික විභාග කඩඉම", "ta": "தேசியத் தேர்வு நிலை" },
+      "svgBody": "<rect x=\"14\" y=\"14\" width=\"8\" height=\"38\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"2\"/><rect x=\"42\" y=\"14\" width=\"8\" height=\"38\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"2\"/><path d=\"M14 20H50M14 30H50\" stroke=\"#18262b\" stroke-width=\"2.2\"/><polygon points=\"32,33 39,42 32,51 25,42\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"1.9\"/>"
+    },
+    "grade_cohort": {
+      "viewBox": "0 0 64 64",
+      "color": "#2f6b5a",
+      "surface": "#d9ece5",
+      "frame": "frame",
+      "legendLabel": { "en": "Student Grade Cohort (Stock)", "si": "ශ්‍රේණි ශිෂ්‍ය කණ්ඩායම", "ta": "தரம் மாணவர் குழு" },
+      "svgBody": "<rect x=\"10\" y=\"16\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/><circle cx=\"22\" cy=\"28\" r=\"4\" fill=\"#2f6b5a\"/><circle cx=\"32\" cy=\"28\" r=\"4\" fill=\"#1f5f6b\"/><circle cx=\"42\" cy=\"28\" r=\"4\" fill=\"#2f6b5a\"/><path d=\"M16 42C16 37 28 37 28 42M26 42C26 37 38 37 38 42M36 42C36 37 48 37 48 42\" fill=\"none\" stroke=\"#18262b\" stroke-width=\"1.9\" stroke-linecap=\"round\"/>"
+    },
+    "dropout_exit": {
+      "viewBox": "0 0 64 64",
+      "color": "#9c3b3b",
+      "surface": "#f5dede",
+      "frame": "pill",
+      "legendLabel": { "en": "Early Exit / Dropout", "si": "අතරමග හැරයාම", "ta": "இடைவிலகல்" },
+      "svgBody": "<circle cx=\"32\" cy=\"32\" r=\"20\" fill=\"#fffdf8\" stroke=\"#9c3b3b\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/><path d=\"M22 32H41M34 25L42 32L34 39\" fill=\"none\" stroke=\"#9c3b3b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"
+    }
+  },
+  "postures": {
+    "reforming": {
+      "svgBody": "<circle cx=\"14\" cy=\"14\" r=\"11\" fill=\"#1f5f6b\" stroke=\"#fffdf8\" stroke-width=\"2\"/><path d=\"M14 7V14L19 16\" fill=\"none\" stroke=\"#fffdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/>",
+      "badgeText": { "en": "26–27", "si": "26–27", "ta": "26–27" },
+      "legendLabel": { "en": "2026–2027 Reform Transition", "si": "2026–2027 ප්‍රතිසංස්කරණ", "ta": "2026–2027 மாற்றம்" }
+    },
+    "disputed": {
+      "svgBody": "<polygon points=\"14,3 25,24 3,24\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"1.8\"/><text x=\"14\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fffdf8\">≠</text>",
+      "ringDash": "4 3",
+      "badgeText": { "en": "≠", "si": "≠", "ta": "≠" },
+      "legendLabel": { "en": "Source Conflict (EMIS ≠ Survey)", "si": "මූලාශ්‍ර ගැටුම", "ta": "மூல முரண்பாடு" }
+    },
+    "difficult": {
+      "svgBody": "<rect x=\"4\" y=\"4\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#9c3b3b\" stroke=\"#fffdf8\" stroke-width=\"1.8\"/><text x=\"14\" y=\"19\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fffdf8\">!</text>",
+      "badgeText": { "en": "Hard", "si": "දුෂ්.", "ta": "கடி." },
+      "legendLabel": { "en": "Difficult / Very Difficult Tier", "si": "දුෂ්කර / අති දුෂ්කර", "ta": "கடினமான / மிகக் கடினமான" }
+    }
+  },
+  "edgeStyles": {
+    "depends_on": { "stroke": "#1f5f6b", "strokeWidth": 2.2, "markerEnd": "arrow", "curve": "smooth", "legendLabel": { "en": "Prerequisite (CASE precedes)", "si": "පූර්ව අවශ්‍යතාවය", "ta": "முன்நிபந்தனை" } },
+    "part_of": { "stroke": "#536368", "strokeWidth": 1.8, "dash": "4 3", "markerEnd": "diamond", "curve": "orthogonal", "legendLabel": { "en": "Part of (Zone/Division)", "si": "කොටසකි", "ta": "பகுதி" } },
+    "governs": { "stroke": "#18262b", "strokeWidth": 2.4, "markerEnd": "flag", "curve": "smooth", "legendLabel": { "en": "Governs / Supervises", "si": "පාලනය කරයි", "ta": "நிர்வகிக்கிறது" } }
+  },
+  "epistemicLabels": {
+    "measured": { "en": "Measured / Verified Census", "si": "මනින ලද / සත්‍යාපිත", "ta": "அளவிடப்பட்ட / சரிபார்க்கப்பட்ட" },
+    "reported": { "en": "Official / Reported", "si": "නිල / වාර්තා කළ", "ta": "அதிகாரப்பூர்வ / அறிக்கையிடப்பட்ட" },
+    "estimated": { "en": "Estimated (Synthetic)", "si": "ඇස්තමේන්තු (ආදර්ශ)", "ta": "மதிப்பிடப்பட்ட (மாதிரி)" },
+    "modelled": { "en": "Modelled / Projected (Uncrystallized)", "si": "ආකෘතිගත / පුරෝකථිත", "ta": "மாதிரி / கணிக்கப்பட்ட" },
+    "gap": { "en": "Unknown / Missing Data", "si": "නොදන්නා / හිස් දත්ත", "ta": "தெரியாத / விடுபட்ட தரவு" }
+  },
+  "metaphorNonClaims": [
+    {
+      "en": "School and cohort icons are synthetic categories for demo verification — zero real student or named-school statistics.",
+      "si": "පාසල් සහ ශිෂ්‍ය කණ්ඩායම් සංකේත ආදර්ශ පරීක්ෂණ සඳහා පමණි — සැබෑ දත්ත නොවේ.",
+      "ta": "பாடசாலை மற்றும் மாணவர் சின்னங்கள் மாதிரி சரிபார்ப்புக்காக மட்டுமே — உண்மையான தரவு அல்ல."
+    },
+    {
+      "en": "Low repetition rates can mask automatic-promotion policy rather than true learning mastery (UNESCO UIS caveat).",
+      "si": "අඩු පුනරාවර්තන අනුපාතය සැබෑ ප්‍රගුණතාවය වෙනුවට ස්වයංක්‍රීය උසස්වීම් ප්‍රතිපත්තියක් විය හැක.",
+      "ta": "குறைந்த மீள்நிகழ்வு விகிதம் உண்மையான தேர்ச்சிக்குப் பதிலாக தானியங்கி பதவி உயர்வுக் கொள்கையைக் காட்டலாம்."
+    }
+  ],
+  "uiStrings": {
+    "legend": { "en": "Ink (Confidence)", "si": "තීන්ත (විශ්වාසය)", "ta": "மை (நம்பகத்தன்மை)" },
+    "timeline": { "en": "World Changed vs. Corrections", "si": "ලෝකය වෙනස් විය vs. නිවැරදි කිරීම්", "ta": "உலக மாற்றம் vs. திருத்தங்கள்" },
+    "limits": { "en": "Where this metaphor stops", "si": "මෙම රූපකයේ සීමා", "ta": "இந்த உருவகத்தின் எல்லைகள்" }
+  }
+}

@@ -2405,6 +2405,43 @@
       ]
     },
     {
+      "@id": "haha:tool:prov-o",
+      "@type": "schema:SoftwareApplication",
+      "skos:notation": "tool:prov-o",
+      "name": "W3C PROV-O (Provenance Ontology)",
+      "summary": "W3C ontology for Entity/Activity/Agent provenance graphs (wasDerivedFrom, wasGeneratedBy, used, wasAttributedTo).",
+      "projectUrl": "https://www.w3.org/TR/prov-o/",
+      "recordedAt": "2026-12-24",
+      "depth": "D4",
+      "d2Family": "haha:D2.1",
+      "d3Paradigms": [
+        "haha:p:open-world-kg"
+      ],
+      "pool": "core",
+      "maturity": "mature",
+      "verificationTier": "V2",
+      "repoAdoption": "defer",
+      "evidenceKind": "unverified_seed",
+      "rationaleStatus": "unverified_seed",
+      "surfaces": [
+        "spec-only",
+        "file-format"
+      ],
+      "runtimes": [
+        "language-agnostic"
+      ],
+      "nonClaims": "Primary W3C PROV-O Recommendation has not been directly audited in this repo yet; Phase 2 will verify exact IRIs and SHACL shapes before upgrading.",
+      "externalRefs": [
+        {
+          "catalog": "w3c",
+          "externalId": "prov-o",
+          "status": "mapped",
+          "url": "https://www.w3.org/TR/prov-o/",
+          "lastCheckedAt": "2026-12-24"
+        }
+      ]
+    },
+    {
       "@id": "haha:tool:pyshacl",
       "@type": "schema:SoftwareApplication",
       "skos:notation": "tool:pyshacl",

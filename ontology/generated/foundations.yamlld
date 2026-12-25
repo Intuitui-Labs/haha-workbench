@@ -1,0 +1,313 @@
+# AUTO-GENERATED from ontology/foundations/
+"@context":
+  "@vocab": https://intuituilabs.dev/haha/vocab#
+  schema: https://schema.org/
+  skos: http://www.w3.org/2004/02/skos/core#
+  name: schema:name
+  summary: schema:description
+  nonClaims: https://intuituilabs.dev/haha/vocab#nonClaims
+  rationale: https://intuituilabs.dev/haha/vocab#rationale
+"@graph":
+  - "@id": https://intuituilabs.dev/haha/foundations#G1
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G1
+    name: Order, Poset, Semilattice & Bounded Lattice (Hasse reduction)
+    domain: order_lattice
+    phase: 1
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: "ontology/foundations/lattice.cue (#PosetSpec, #LatticeSpec)"
+    layerITarget: src/foundations/order.ts, src/foundations/lattice.ts
+    nonClaims: Provisional finite-order helpers; not an infinite lattice CAS or solver.
+  - "@id": https://intuituilabs.dev/haha/foundations#G2
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G2
+    name: Bilattice & Belnap 4-Valued Algebra (<=t truth x <=k knowledge)
+    domain: order_lattice
+    phase: 1
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/lattice.cue (#BilatticeSpec)
+    layerITarget: src/foundations/bilattice.ts
+    nonClaims: Preserves contradiction as first-class state; does not adjudicate empirical truth.
+  - "@id": https://intuituilabs.dev/haha/foundations#G3
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G3
+    name: Formal Concept Analysis (FCA) & Galois Connection
+    domain: order_lattice
+    phase: 1
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/lattice.cue (#FormalContextSpec)
+    layerITarget: src/foundations/fca.ts
+    nonClaims: Small/medium finite contexts only; exponential worst-case not intended for huge matrices.
+  - "@id": https://intuituilabs.dev/haha/foundations#G4
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G4
+    name: Unified Provenance (W3C PROV-O core + lineage traversal)
+    domain: provenance_events
+    phase: 2
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: "ontology/foundations/prov.cue (#ProvNodeSpec, #ProvEdgeSpec) + tool:prov-o"
+    layerITarget: src/foundations/prov.ts
+    nonClaims: Offline inline @context PROV-O-lite subset; W3C PROV-O REC primary read still pending.
+  - "@id": https://intuituilabs.dev/haha/foundations#G5
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G5
+    name: Ground Event vs. Partial Record & (Time, Space, Actor) Tuple
+    domain: provenance_events
+    phase: 2
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: "ontology/foundations/layers.cue (#GroundTupleSpec, #EventRecordSpec)"
+    layerITarget: src/foundations/events.ts
+    nonClaims: Event records model captured traces, never complete physical reality.
+  - "@id": https://intuituilabs.dev/haha/foundations#G6
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G6
+    name: "Directional Time: Forward (Uncrystallized) vs. Rewind (Crystallized)"
+    domain: provenance_events
+    phase: 2
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: "ontology/foundations/layers.cue (#TimeDirection, #EventRecordSpec)"
+    layerITarget: src/foundations/events.ts
+    nonClaims: Epistemic horizon flag only; not a temporal logic model checker.
+  - "@id": https://intuituilabs.dev/haha/foundations#G7
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G7
+    name: Asymmetric Observer Memory (A->B != B->A) & Unknown vs. Zero
+    domain: provenance_events
+    phase: 2
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/prov.cue (#PerspectiveSpec)
+    layerITarget: src/foundations/perspectives.ts
+    nonClaims: Preserves competing views; does not compute consensus truth.
+  - "@id": https://intuituilabs.dev/haha/foundations#G8
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G8
+    name: Formal Relation Algebra & Graph Semantics
+    domain: semantics_mereology
+    phase: 3
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semantics.cue (#RelationAlgebraSpec)
+    layerITarget: src/foundations/semantics.ts
+    nonClaims: Closed-world structural checker; not OWL DL subsumption reasoning.
+  - "@id": https://intuituilabs.dev/haha/foundations#G9
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G9
+    name: "Mereology (Part-Whole Subtypes: component/member/portion/contained/role/coarse_grain)"
+    domain: semantics_mereology
+    phase: 3
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semantics.cue (#MereologySubtype)
+    layerITarget: src/foundations/mereology.ts
+    nonClaims: Pragmatic engineering mereology; not full Classical Extensional Mereology.
+  - "@id": https://intuituilabs.dev/haha/foundations#G10
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G10
+    name: BFO-lite Entity Kinds (continuant / relational_system / occurrent / record / symbolic_carrier)
+    domain: semantics_mereology
+    phase: 3
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semantics.cue (#EntityKind)
+    layerITarget: src/foundations/semantics.ts
+    nonClaims: Lightweight 5-kind split inspired by BFO notes; full ISO/IEC 21838-2 BFO not primary-read yet.
+  - "@id": https://intuituilabs.dev/haha/foundations#G11
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G11
+    name: Ontogeny (Developmental Lifecycle) != Ontology (Structural Types)
+    domain: semantics_mereology
+    phase: 3
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semantics.cue (#OntogenyStage)
+    layerITarget: src/foundations/semantics.ts
+    nonClaims: Lifecycle label only; does not model biological ontogeny.
+  - "@id": https://intuituilabs.dev/haha/foundations#G12
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G12
+    name: 5-Layer Semantic Stack + 4 Diagnostic Metrics + Contextual Predicates
+    domain: semantics_mereology
+    phase: 3
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/layers.cue + semantics.cue (#ContextualPredicateSpec)
+    layerITarget: src/foundations/semanticStack.ts
+    nonClaims: Descriptive stack & predicate contract; cannot recover unrecorded ground facts.
+  - "@id": https://intuituilabs.dev/haha/foundations#G13
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G13
+    name: "Semiotics (Morris: Syntactics/Semantics/Pragmatics) + Peirce + Bertin Channel Rules"
+    domain: semiotics_visual
+    phase: 4
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semiotics.cue
+    layerITarget: src/foundations/semiotics.ts
+    nonClaims: Structural encoding checks; does not replace human visual/cultural comprehension testing.
+  - "@id": https://intuituilabs.dev/haha/foundations#G14
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G14
+    name: Umwelt / Perceptive-Range Framing & Multiscale Coarse-Graining
+    domain: semiotics_visual
+    phase: 4
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semiotics.cue (#UmweltFrameSpec)
+    layerITarget: src/foundations/semiotics.ts
+    nonClaims: UX framing metadata; not a cognitive science model of perception.
+  - "@id": https://intuituilabs.dev/haha/foundations#G15
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G15
+    name: Units & 3 Distinct Rate Kinds (split_share / pass_through_efficiency / velocity_delay)
+    domain: dynamics_units
+    phase: 5
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: "ontology/foundations/dynamics.cue (#UnitSpec, #RateSpec, #ConservationLawSpec)"
+    layerITarget: src/foundations/units.ts
+    nonClaims: Lightweight dimensional checks; not SI unit conversion engine or STAN statistical solver.
+  - "@id": https://intuituilabs.dev/haha/foundations#G16
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G16
+    name: Query-as-Lattice-Projection (DB / API / UI tap share one LatticeQuery)
+    domain: order_lattice
+    phase: 5
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/lattice.cue (#LatticeQuerySpec)
+    layerITarget: src/foundations/query.ts
+    nonClaims: In-memory query coordinate; not a SQL optimizer or OLAP cube engine.
+  - "@id": https://intuituilabs.dev/haha/foundations#G17
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G17
+    name: Defeasible Argumentation & Conditional Causality (Toulmin + Dung + INUS-style context)
+    domain: morphisms_argumentation
+    phase: 5
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semantics.cue (#ArgumentationFrameworkSpec)
+    layerITarget: src/foundations/argumentation.ts
+    nonClaims: Grounded/preferred abstract argumentation only; not Pearl do-calculus identification.
+  - "@id": https://intuituilabs.dev/haha/foundations#G18
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G18
+    name: Morphisms & Preserved-vs-Dropped Strength Contract (Analogy -> Isomorphism)
+    domain: morphisms_argumentation
+    phase: 5
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/morphisms.cue (#MorphismSpec)
+    layerITarget: src/foundations/morphisms.ts
+    nonClaims: Declares & checks stated structure; does not synthesize category-theoretic proofs.
+  - "@id": https://intuituilabs.dev/haha/foundations#G19
+    "@type": https://intuituilabs.dev/haha/vocab#FoundationGap
+    skos:notation: G19
+    name: Pragmatic Contract (purpose, forWhom, nonClaims — Coordination Tool != Master Theory)
+    domain: semiotics_visual
+    phase: 4
+    status: provisional
+    evidenceKind: unverified_seed
+    rationaleStatus: unverified_seed
+    layerMSchema: ontology/foundations/semiotics.cue (#PragmaticContract)
+    layerITarget: src/foundations/semiotics.ts
+    nonClaims: Makes purpose and limits visible; does not eliminate institutional power or bias.
+  - "@id": https://intuituilabs.dev/haha/foundations#morph:expo-haha
+    "@type": https://intuituilabs.dev/haha/vocab#MorphismSpec
+    skos:notation: morph:expo-haha
+    name: Callstack/Expo Loop -> HAHA Workbench
+    strength: homomorphism
+    preserved:
+      - spec -> IR -> live visual surface -> annotate -> patch loop
+      - theme/skin vs state separation
+      - ID-anchored feedback
+    dropped:
+      - pixel fidelity & native OS APIs
+      - touch gestures & frame timing
+      - UI-as-product
+    nonClaims: One-way structure-preserving analogy/homomorphism, NOT an isomorphism.
+  - "@id": https://intuituilabs.dev/haha/foundations#morph:skinscene-ssr-dom
+    "@type": https://intuituilabs.dev/haha/vocab#MorphismSpec
+    skos:notation: morph:skinscene-ssr-dom
+    name: skinScene.ts Pure SVG -> SkinnedModelView / htmlExport
+    strength: homomorphism
+    preserved:
+      - node geometry & cubic edge midpoints
+      - 4-channel marks/postures/counts/ink
+      - layout coordinates
+    dropped:
+      - React interactivity & popover state machine
+      - DOM event listeners
+    nonClaims: Static projection parity; interactive host behavior lives outside skinScene.ts.
+  - "@id": https://intuituilabs.dev/haha/foundations#morph:cue-to-shacl
+    "@type": https://intuituilabs.dev/haha/vocab#MorphismSpec
+    skos:notation: morph:cue-to-shacl
+    name: Closed-World CUE -> Open-World RDF/SHACL Projection
+    strength: homomorphism
+    preserved:
+      - entity IDs & typed IRIs
+      - required properties & nonClaims
+      - D1-D5 SKOS links
+    dropped:
+      - CUE evalv3 conditional unification & closed-world negation
+      - disjunction rules not mirrored in Turtle shapes
+    nonClaims: Lossy dual-port projection — CUE remains source of truth.
+  - "@id": https://intuituilabs.dev/haha/foundations#disjoint:event-vs-record
+    "@type": https://intuituilabs.dev/haha/vocab#DisjointnessRule
+    skos:notation: disjoint:event-vs-record
+    left: ground_event
+    right: captured_record
+    rationale: What happened once at (Time, Space, Actor) is immutable; a record is a partial trace subject to error or omission.
+    enforcedBy: ontology/foundations/layers.cue
+  - "@id": https://intuituilabs.dev/haha/foundations#disjoint:ontology-vs-ontogeny
+    "@type": https://intuituilabs.dev/haha/vocab#DisjointnessRule
+    skos:notation: disjoint:ontology-vs-ontogeny
+    left: Ontology (structural types & invariants)
+    right: Ontogeny (developmental lifecycle over elapsed time)
+    rationale: A type hierarchy does not describe how a system unfolds across elapsed time.
+    enforcedBy: ontology/foundations/semantics.cue
+  - "@id": https://intuituilabs.dev/haha/foundations#disjoint:semantics-vs-semiotics
+    "@type": https://intuituilabs.dev/haha/vocab#DisjointnessRule
+    skos:notation: disjoint:semantics-vs-semiotics
+    left: Semantics (sign <-> referent/meaning)
+    right: Semiotics (syntactics + semantics + pragmatics)
+    rationale: Semantics is one of three branches of semiotics; visual skins & power/purpose sit in syntactics/pragmatics.
+    enforcedBy: ontology/foundations/semiotics.cue
+  - "@id": https://intuituilabs.dev/haha/foundations#disjoint:continuant-vs-system
+    "@type": https://intuituilabs.dev/haha/vocab#DisjointnessRule
+    skos:notation: disjoint:continuant-vs-system
+    left: continuant (persistent entity)
+    right: relational_system (role-stabilized pattern)
+    rationale: Prevents flattening tangible objects and emergent role-stabilized patterns into one undifferentiated box.
+    enforcedBy: ontology/foundations/semantics.cue
+  - "@id": https://intuituilabs.dev/haha/foundations#disjoint:forward-vs-rewind
+    "@type": https://intuituilabs.dev/haha/vocab#DisjointnessRule
+    skos:notation: disjoint:forward-vs-rewind
+    left: forward (uncrystallized horizon)
+    right: rewind (crystallized past trace)
+    rationale: Prevents treating live uncertain futures as scripted retroactive movies.
+    enforcedBy: ontology/foundations/layers.cue

@@ -151,6 +151,46 @@ workbench: {
 			nonClaims: "Projections share one IR; profiles are not separate apps or repos.",
 			verifiedBy: ["tests/haha.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
+		"core:bundle": {
+			id: "core:bundle", name: "WorkspaceBundle Linker", kind: "core_module", layer: "L0",
+			repoPath: "src/core/bundle.ts", inventoryKey: "bundle",
+			summary: "Links multiple HahaDocs (Graph | Table | Field) over shared IDs with dangling-link checks, entity lookup, and bitemporal slicing.",
+			inputs: ["WorkspaceBundle", "entityId", "TimelineFilter"], outputs: ["validation report", "entity matches", "timeline slice"],
+			nonClaims: "In-memory structural linker; not a distributed graph database.",
+			verifiedBy: ["tests/education.pilot.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:directedTemporalGraph": {
+			id: "core:directedTemporalGraph", name: "Directed Temporal Graph Engine", kind: "core_module", layer: "L0",
+			repoPath: "src/core/directedTemporalGraph.ts", inventoryKey: "directedTemporalGraph",
+			summary: "Domain-free engine preserving directed, weighted, asymmetric temporal edges without auto-symmetrizing or hiding bimodal spread behind averages.",
+			inputs: ["DirectedRelationEvent[]", "time window"], outputs: ["asymmetric edge totals", "top-vs-bottom divergence", "cumulative series"],
+			nonClaims: "Distinguishes undirected sensor proximity from directed nominations structurally; does not infer social intent or causality.",
+			verifiedBy: ["tests/directedTemporalGraph.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:interactionDynamics": {
+			id: "core:interactionDynamics", name: "Interaction & Feedback Dynamics", kind: "core_module", layer: "L0",
+			repoPath: "src/core/interactionDynamics.ts", inventoryKey: "interactionDynamics",
+			summary: "Domain-free multi-scale attention budget, spatial mobility/rotation, delayed rapport baseline, and mutual feedback simulation scaffold.",
+			inputs: ["SpatialSeat[]", "InteractionMode", "MobilityCadence", "cycle params"], outputs: ["per-cycle traces", "cumulative attention equity", "emergent patterns"],
+			nonClaims: "Stylized mechanism scaffold for surfacing structural blind spots; not a calibrated predictive forecast.",
+			verifiedBy: ["tests/interactionDynamics.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:temporalScale": {
+			id: "core:temporalScale", name: "Nested Temporal Scale Scaffold", kind: "core_module", layer: "L0",
+			repoPath: "src/core/temporalScale.ts", inventoryKey: "temporalScale",
+			summary: "Default nested calendar/cyclic hierarchy (second -> minute -> hour -> day -> week -> month -> year) with drill-down/drill-up cursor filtering.",
+			inputs: ["TemporalLevel", "DomainCycleSpec?", "NestedTimeCursor"], outputs: ["nesting chain", "cursor window", "filtered items"],
+			nonClaims: "Calendar/cyclic scale only — strictly disjoint from bitemporal record time (timeline.ts) and animation playback clocks.",
+			verifiedBy: ["tests/visualCraft.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:visualCraft": {
+			id: "core:visualCraft", name: "Visual Craft Manifest Contract", kind: "core_module", layer: "L0",
+			repoPath: "src/core/visualCraft.ts", inventoryKey: "visualCraft",
+			summary: "Decoupled, queryable manifest contract linking skeleton notations, spatial composition, dressing/copy, nested temporality, and motion/playback.",
+			inputs: ["VisualCraftManifest JSON"], outputs: ["structural validation report", "linkage/rationale checks"],
+			nonClaims: "Validates separation, linkage, consistency, and non-placeholder rationales — not aesthetic beauty or human meaning.",
+			verifiedBy: ["tests/visualCraft.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
 
 		// ── L0 Ports (zero-dep hexagonal seams) ──
 		"port:IAgentBridgePort": {
@@ -328,6 +368,15 @@ workbench: {
 			portsUsed: ["port:IAgentBridgePort"],
 			nonClaims: "Preview protocol bridge; upstream spec remains unverified_seed in Arena #1.",
 			verifiedBy: ["tests/agui.adapter.test.ts"], rationaleStatus: "verified",
+		}
+		"adp:codecs/CsvCodec": {
+			id: "adp:codecs/CsvCodec", name: "CsvCodec", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/codecs/CsvCodec.ts", inventoryKey: "codecs/CsvCodec",
+			summary: "Zero-dep RFC 4180 CSV/TSV codec preserving UTF-8 (Sinhala/Tamil) and empty cells as null.",
+			inputs: ["CSV/TSV text | HahaDoc<TablePayload>"], outputs: ["HahaDoc<TablePayload> | CSV"],
+			portsUsed: ["port:ICodecPort"],
+			nonClaims: "Text CSV/TSV only — does not emit native binary .xlsx workbooks.",
+			verifiedBy: ["tests/education.pilot.test.ts"], rationaleStatus: "verified",
 		}
 		"adp:codecs/HahaJsonCodec": {
 			id: "adp:codecs/HahaJsonCodec", name: "HahaJsonCodec", kind: "adapter", layer: "L2",

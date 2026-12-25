@@ -86,6 +86,26 @@
       "license": "MIT",
       "nonClaims": "Box-and-gate schematics hide domain nuance and institutional informalities.",
       "rationaleStatus": "verified"
+    },
+    "education-atlas": {
+      "id": "education-atlas",
+      "schemaVersion": "0.2",
+      "name": "Education System Atlas",
+      "filePath": "examples/education-system-demo/skin.education.json",
+      "layoutMode": "flow-lr",
+      "targetDomains": [
+        "dom:education"
+      ],
+      "channelsUsed": [
+        "colour",
+        "posture",
+        "count",
+        "ink"
+      ],
+      "iconProvenance": "Original project inline SVG icons (ministry, zone, 1AB/1C/Type2/Type3 schools, TVET, CASE concept, exam gate, cohort, dropout) with en/si/ta labels.",
+      "license": "MIT",
+      "nonClaims": "Icons represent synthetic demo categories only; zero real school/student statistics or CDN font links.",
+      "rationaleStatus": "verified"
     }
   },
   "edges": [
@@ -136,6 +156,26 @@
     },
     {
       "from": "engineering-blueprint",
+      "to": "ch:ink",
+      "type": "uses_channel"
+    },
+    {
+      "from": "education-atlas",
+      "to": "ch:colour",
+      "type": "uses_channel"
+    },
+    {
+      "from": "education-atlas",
+      "to": "ch:posture",
+      "type": "uses_channel"
+    },
+    {
+      "from": "education-atlas",
+      "to": "ch:count",
+      "type": "uses_channel"
+    },
+    {
+      "from": "education-atlas",
       "to": "ch:ink",
       "type": "uses_channel"
     }

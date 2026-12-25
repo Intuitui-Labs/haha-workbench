@@ -113,6 +113,26 @@
       "types": "./dist/core/skinScene.d.ts",
       "import": "./dist/core/skinScene.js"
     },
+    "./bundle": {
+      "types": "./dist/core/bundle.d.ts",
+      "import": "./dist/core/bundle.js"
+    },
+    "./temporal-scale": {
+      "types": "./dist/core/temporalScale.d.ts",
+      "import": "./dist/core/temporalScale.js"
+    },
+    "./visual-craft": {
+      "types": "./dist/core/visualCraft.d.ts",
+      "import": "./dist/core/visualCraft.js"
+    },
+    "./interaction-dynamics": {
+      "types": "./dist/core/interactionDynamics.d.ts",
+      "import": "./dist/core/interactionDynamics.js"
+    },
+    "./directed-temporal-graph": {
+      "types": "./dist/core/directedTemporalGraph.d.ts",
+      "import": "./dist/core/directedTemporalGraph.js"
+    },
     "./idp": {
       "types": "./dist/idp/scanRepo.d.ts",
       "import": "./dist/idp/scanRepo.js"
@@ -150,6 +170,8 @@
     "pipeline:check": "node ./scripts/pipeline/check-hygiene.mjs",
     "sense:check": "node ./scripts/sensemaking/check-sensemaking.mjs",
     "adoption:check": "node ./scripts/check-adoption-parity.mjs",
+    "visual:check": "node ./scripts/check-visual-labels.mjs",
+    "visual:snapshot": "python3 ./scripts/snapshot-visuals.py",
     "inspect:source": "node ./scripts/inspect-source-doc.mjs",
     "predev": "node ./scripts/generate-oss-inventory.mjs",
     "dev": "vite",
@@ -163,7 +185,7 @@
     "test": "vitest run",
     "test:fast": "vitest run --exclude tests/arch/arch.dual.test.ts --exclude tests/shacl.dual.test.ts",
     "test:watch": "vitest",
-    "verify:gates": "node ./scripts/pipeline/check-hygiene.mjs && node ./scripts/sensemaking/check-sensemaking.mjs && node ./scripts/check-adoption-parity.mjs && uv run --with pyshacl --with rdflib python3 ./scripts/verify-ontology-shacl.py",
+    "verify:gates": "node ./scripts/pipeline/check-hygiene.mjs && node ./scripts/sensemaking/check-sensemaking.mjs && node ./scripts/check-adoption-parity.mjs && node ./scripts/check-visual-labels.mjs && uv run --with pyshacl --with rdflib python3 ./scripts/verify-ontology-shacl.py",
     "verify:all": "pnpm run check-types && pnpm run build && pnpm test && pnpm run verify:gates",
     "haha": "node ./dist/cli/index.js",
     "mcp": "node ./dist/mcp/index.js"

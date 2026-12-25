@@ -232,6 +232,16 @@ arena: {
 			nonClaims: "Offline export uses an inline @context (no runtime fetch of http://www.w3.org/ns/anno.jsonld) and full oa:* RDF property IRIs rather than compact aliases (body/target/motivation); transport protocol is not implemented."
 			externalRefs: [{ catalog: "w3c", externalId: "annotation-model", status: "mapped", url: "https://www.w3.org/TR/annotation-model/", lastCheckedAt: "2026-12-23" }]
 		}
+		"tool:prov-o": {
+			id: "tool:prov-o", name: "W3C PROV-O (Provenance Ontology)", summary: "W3C ontology for Entity/Activity/Agent provenance graphs (wasDerivedFrom, wasGeneratedBy, used, wasAttributedTo)."
+			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:open-world-kg"], depth: "D4"
+			projectUrl: "https://www.w3.org/TR/prov-o/"
+			pool: "core", maturity: "mature", verificationTier: "V2", repoAdoption: "defer"
+			surfaces: ["spec-only", "file-format"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-24", evidenceKind: "unverified_seed", rationaleStatus: "unverified_seed"
+			nonClaims: "Primary W3C PROV-O Recommendation has not been directly audited in this repo yet; Phase 2 will verify exact IRIs and SHACL shapes before upgrading."
+			externalRefs: [{ catalog: "w3c", externalId: "prov-o", status: "mapped", url: "https://www.w3.org/TR/prov-o/", lastCheckedAt: "2026-12-24" }]
+		}
 		"tool:linkml": {
 			id: "tool:linkml", name: "LinkML", summary: "Python data-schema language compiling YAML to JSON Schema, Python dataclasses, and OWL."
 			d1Arena: "arena:meta-verification", d2Family: "D2.1", d3Paradigms: ["p:schema-to-owl"], depth: "D4"

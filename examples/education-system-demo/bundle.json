@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "0.1",
+  "id": "bundle:education-system-demo",
+  "title": "Sri Lanka Education System Pilot (Synthetic, Standards-Aligned)",
+  "description": "Four linked HahaDocs (Institutions Hierarchy, CASE 1.1 Prerequisite DAG, UNESCO UIS Cohort Flow, and csQCA School Outcomes Table) sharing canonical IDs.",
+  "standards": [
+    { "name": "UNESCO ISCED 2011 & ISCED-F 2013", "url": "https://www.uis.unesco.org/en/methods-and-tools/isced", "evidenceKind": "secondary_only", "note": "ISCED 0-8 levels & subject field codes." },
+    { "name": "UNESCO UIS OPRI Pupil-Flow Indicators", "url": "https://uis.unesco.org/sites/default/files/medias/fichiers/2025/07/Repetition_rate_by_grade_final.pdf", "evidenceKind": "secondary_only", "note": "PR + RR + DR = 1 across consecutive years." },
+    { "name": "1EdTech CASE 1.1", "version": "1.1", "url": "https://standards.1edtech.org/case/specifications/standards/v1p1", "evidenceKind": "secondary_only", "note": "CFItem / precedes competency DAG framing." },
+    { "name": "DCMI LRMI / Schema.org", "url": "https://www.dublincore.org/specifications/lrmi/", "evidenceKind": "secondary_only", "note": "EducationalOrganization, Course, educationalLevel." },
+    { "name": "Ed-Fi Data Standard v6 / CEDS", "version": "6", "url": "https://docs.ed-fi.org/reference/data-exchange/data-standard/", "evidenceKind": "unverified_seed", "note": "Inspired table column naming; OpenAPI schema fields not yet primary-read." }
+  ],
+  "docs": [],
+  "meta": {
+    "docFiles": [
+      "institutions.model.json",
+      "curriculum.model.json",
+      "cohort-flow.model.json",
+      "school-outcomes.model.json",
+      "staffing-tsr.model.json"
+    ]
+  },
+  "links": [
+    { "fromDocId": "edu:school-outcomes-demo", "fromId": "school:demo-01", "toDocId": "edu:institutions-demo", "toId": "school:demo-01", "relation": "measures" },
+    { "fromDocId": "edu:school-outcomes-demo", "fromId": "school:demo-02", "toDocId": "edu:institutions-demo", "toId": "school:demo-02", "relation": "measures" },
+    { "fromDocId": "edu:school-outcomes-demo", "fromId": "school:demo-03", "toDocId": "edu:institutions-demo", "toId": "school:demo-03", "relation": "measures" },
+    { "fromDocId": "edu:school-outcomes-demo", "fromId": "school:demo-04", "toDocId": "edu:institutions-demo", "toId": "school:demo-04", "relation": "measures" },
+    { "fromDocId": "edu:curriculum-demo", "fromId": "exam:ol", "toDocId": "edu:cohort-flow-demo", "toId": "exam:ol", "relation": "aligns_to", "note": "Same O/L gate across prerequisite DAG and cohort flow." },
+    { "fromDocId": "edu:institutions-demo", "fromId": "tvet:demo-01", "toDocId": "edu:cohort-flow-demo", "toId": "route:tvet", "relation": "describes", "note": "Parallel TVET/NVQ institution serving post-O/L cohort route." },
+    { "fromDocId": "edu:staffing-tsr-demo", "fromId": "t2:demo03:10A:sci", "toDocId": "edu:institutions-demo", "toId": "school:demo-03", "relation": "measures", "note": "Term 2 Science vacancy at school:demo-03." }
+  ]
+}

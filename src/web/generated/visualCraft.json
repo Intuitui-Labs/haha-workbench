@@ -1,0 +1,350 @@
+{
+  "schemaVersion": "0.1.0",
+  "generatedAt": "2026-12-25",
+  "manifestCount": 1,
+  "manifests": [
+    {
+      "manifestPath": "examples/education-system-demo/classroom.visual.json",
+      "schemaVersion": "0.1",
+      "id": "education-classroom-year-scene",
+      "title": "Grade 10 Science Classroom — Nested Minute-to-Year Dynamics & Staffing Scene",
+      "skeletonRef": "examples/education-system-demo/staffing-tsr.model.json",
+      "notationRefs": [
+        "UNESCO-UIS-PTR-OPRI",
+        "UNESCO-ISCED-2011",
+        "HAHA-Bitemporal-ChangeLog",
+        "Adams-Biddle-1970-ActionZone",
+        "Flanders-FIAC-Interaction",
+        "Beer-VSM-Recursion"
+      ],
+      "spatial": {
+        "metaphor": "Bird's-eye classroom floor plan shifting into two corridor-linked rooms, a week-capacity strip, concentric student life rings, and a live attention/mobility/rapport grid.",
+        "archetype": "floor_plan",
+        "regions": [
+          "window-daylight-wall",
+          "chalkboard-front",
+          "teacher-desk-and-chair",
+          "student-desk-rows",
+          "action-zone-overlay",
+          "corridor-split-footpath",
+          "teacher-week-capacity-frame",
+          "student-six-ring-orbit",
+          "independent-vs-in-class-split",
+          "delayed-rapport-sparkline"
+        ],
+        "rationale": {
+          "whyChosen": "A room floor plan makes front-zone lock-in, seat rotation, empty posts, corridor splitting, and back-row drift visible before reading a single number.",
+          "preserves": [
+            "Spatial reach limits from teacher position to front vs back rows",
+            "Physical impossibility of one teacher occupying two rooms at full strength",
+            "Effect of rotating student seats on breaking chronic exclusion",
+            "Contrast between independent outside-class relations and live in-class ties"
+          ],
+          "doesNotClaim": [
+            "Exact architectural dimensions or real school seating plans",
+            "Measured student test scores, clinical psychology, or exact causal weights"
+          ],
+          "rejectedAlternative": "Rejected a bipartite box-and-text-row table diagram because it hid spatial strain, seat mobility, delayed feedback, and multi-role people."
+        }
+      },
+      "dressing": {
+        "renderer": "html_scene",
+        "artifactPath": "examples/education-system-demo/classroom-scene.html",
+        "skinId": "education-atlas",
+        "humanLabelCheckRequired": true,
+        "rationale": {
+          "whyChosen": "Warm editorial paper tones, drawn props (beaker vs math book, empty chair), and dual-encoded halos/dashed missed rings carry state in plain language.",
+          "preserves": [
+            "Zero internal IDs, schema tokens, or raw metric shorthand in visible copy",
+            "Distinct silhouettes and dashed rings paired with colour for colour-vision safety"
+          ],
+          "doesNotClaim": [
+            "Artistic equivalence to real people or official Ministry visual identity",
+            "Automated proof that the visual is aesthetically optimal without human review"
+          ],
+          "rejectedAlternative": "Rejected generic KPI badges and raw model-dump cards because they look technical and force viewers to decode schema shorthand."
+        }
+      },
+      "temporality": {
+        "mode": "continuous_nested",
+        "activeLevels": [
+          "minute",
+          "day",
+          "week",
+          "month",
+          "year"
+        ],
+        "domainCycles": [
+          {
+            "id": "lesson-period",
+            "label": "Lesson period (40 min)",
+            "parentLevel": "day",
+            "childLevel": "minute",
+            "countPerParent": 6,
+            "exact": false,
+            "note": "Illustrative 6 core 40-minute lesson blocks per school day (excludes intervals/assembly)."
+          },
+          {
+            "id": "school-term",
+            "label": "School term",
+            "parentLevel": "year",
+            "childLevel": "month",
+            "countPerParent": 3,
+            "exact": false,
+            "note": "Approximate 3-term split across 39 teaching weeks per academic year (Jan-Apr, May-Aug, Sep-Dec)."
+          }
+        ],
+        "linkedChangeEventIds": [
+          "chg:t05-transfer-t2",
+          "chg:t08-visiting-t3",
+          "chg:t04-overallocation-flag"
+        ],
+        "rationale": {
+          "whyChosen": "Teacher walking and talk happen across minutes and lesson periods; missed streaks accumulate across days; baseline trust/rapport emerges over weeks; staffing transfers land at term/month boundaries across a year.",
+          "preserves": [
+            "Explicit ordered nesting minute -> lesson-period -> day -> week -> month -> school-term -> year",
+            "Explicit links to bitemporal world-changed and correction events in the skeleton model",
+            "Separation of fast interaction events from slow delayed baseline rapport"
+          ],
+          "doesNotClaim": [
+            "Exact Sri Lankan gazetted holiday dates or school-specific bell timetables",
+            "Conflation of recorded-time audit corrections with real-world transfer dates"
+          ],
+          "rejectedAlternative": "Rejected a single coarse year/term slider alone because it hid daily repetition, period-wise seat moves, and delayed rapport formation."
+        }
+      },
+      "motion": {
+        "mode": "data_driven",
+        "enabled": true,
+        "boundTimeLevel": "minute",
+        "playbackDurationSec": 20,
+        "loop": true,
+        "reducedMotionFallback": "Honors prefers-reduced-motion by starting paused with full manual scrubbing across minute, period, day, week, month, and year levels.",
+        "ambientNotes": "Breathing daylight, rising beaker wisps, and drifting dust motes provide quiet ambient life explicitly decoupled from the data clock.",
+        "rationale": {
+          "whyChosen": "Smooth playback across minutes/periods and days/weeks reveals both the May transfer exit and how repeated micro-interactions accumulate into classroom climate and trust.",
+          "preserves": [
+            "Clear decoupling between calendar/simulation playback and reduced-motion pause control",
+            "Direct visual link between elapsed time, walking path, seat rotation, and delayed rapport curve"
+          ],
+          "doesNotClaim": [
+            "Real-time classroom sensor telemetry or literal 20-second pacing of school days",
+            "That ambient dust motes or bubble drift encode quantitative measurements"
+          ],
+          "rejectedAlternative": "Rejected purely static illustrations and pure decorative CSS loops because neither shows how daily repetition creates emergent patterns over time."
+        }
+      },
+      "review": {
+        "status": "needs_human_review",
+        "openQuestions": [
+          "Should the classroom scene add trilingual en/si/ta labels matching skin.education.json?",
+          "Are the illustrative rapport delay constant (6 days) and attention threshold calibrated meaningfully for local classroom sizes (35-45 students)?"
+        ]
+      }
+    }
+  ],
+  "notationCoverage": {
+    "registeredSourceCount": 30,
+    "coveredSourceCount": 0,
+    "uncoveredSources": [
+      "acm-ccs",
+      "bartoc",
+      "bioregistry",
+      "casc",
+      "chc-comp",
+      "cncf",
+      "crates-io",
+      "fairsharing",
+      "fm-tools",
+      "github",
+      "gitlab",
+      "iso",
+      "modelica-assoc",
+      "npm",
+      "ocel-standard",
+      "omg",
+      "pypi",
+      "qcomp",
+      "re3data",
+      "sat-comp",
+      "smt-comp",
+      "spdx",
+      "sv-comp",
+      "termcomp",
+      "test-comp",
+      "the-open-group",
+      "tuwien-stan",
+      "verifythis",
+      "w3c",
+      "wikidata"
+    ],
+    "sourceMatrix": [
+      {
+        "sourceId": "acm-ccs",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "bartoc",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "bioregistry",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "casc",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "chc-comp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "cncf",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "crates-io",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "fairsharing",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "fm-tools",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "github",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "gitlab",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "iso",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "modelica-assoc",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "npm",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "ocel-standard",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "omg",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "pypi",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "qcomp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "re3data",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "sat-comp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "smt-comp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "spdx",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "sv-comp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "termcomp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "test-comp",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "the-open-group",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "tuwien-stan",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "verifythis",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "w3c",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "wikidata",
+        "covered": false,
+        "manifests": []
+      }
+    ],
+    "usedNotationRefs": [
+      "Adams-Biddle-1970-ActionZone",
+      "Beer-VSM-Recursion",
+      "Flanders-FIAC-Interaction",
+      "HAHA-Bitemporal-ChangeLog",
+      "UNESCO-ISCED-2011",
+      "UNESCO-UIS-PTR-OPRI"
+    ],
+    "unregisteredExternalRefs": [
+      "Adams-Biddle-1970-ActionZone",
+      "Beer-VSM-Recursion",
+      "Flanders-FIAC-Interaction",
+      "HAHA-Bitemporal-ChangeLog",
+      "UNESCO-ISCED-2011",
+      "UNESCO-UIS-PTR-OPRI"
+    ]
+  }
+}

@@ -24,29 +24,35 @@ import {
   type VisualSkin,
 } from './visualSkin.js';
 
-export const BUILTIN_DEFS_SVG =
-  '<pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">' +
-  '<line x1="0" y1="0" x2="0" y2="8" stroke="var(--skin-ink)" stroke-opacity="0.22" stroke-width="1.6"/>' +
-  '</pattern>' +
-  '<pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse">' +
-  '<circle cx="2" cy="2" r="0.9" fill="var(--skin-ink)" fill-opacity="0.2"/>' +
-  '</pattern>' +
-  '<marker id="haha-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">' +
-  '<path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke"/>' +
-  '</marker>' +
-  '<marker id="haha-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
-  '<path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
-  '</marker>' +
-  '<marker id="haha-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">' +
-  '<polygon points="1,6 6,1.5 11,6 6,10.5" fill="var(--skin-paper)" stroke="context-stroke" stroke-width="1.5"/>' +
-  '</marker>' +
-  '<marker id="haha-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">' +
-  '<circle cx="5" cy="5" r="3.4" fill="context-stroke"/>' +
-  '</marker>' +
-  '<marker id="haha-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto">' +
-  '<line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" stroke-width="1.5"/>' +
-  '<path d="M3 2.5L11 5L3 7.5Z" fill="var(--skin-accent)"/>' +
-  '</marker>';
+export function buildBuiltinDefsSvg(markerPrefix = 'haha'): string {
+  const p = escXml(markerPrefix);
+  return (
+    '<pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">' +
+    '<line x1="0" y1="0" x2="0" y2="8" stroke="var(--skin-ink)" stroke-opacity="0.22" stroke-width="1.6"/>' +
+    '</pattern>' +
+    '<pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse">' +
+    '<circle cx="2" cy="2" r="0.9" fill="var(--skin-ink)" fill-opacity="0.2"/>' +
+    '</pattern>' +
+    `<marker id="${p}-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">` +
+    '<path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke"/>' +
+    '</marker>' +
+    `<marker id="${p}-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">` +
+    '<path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '</marker>' +
+    `<marker id="${p}-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">` +
+    '<polygon points="1,6 6,1.5 11,6 6,10.5" fill="var(--skin-paper)" stroke="context-stroke" stroke-width="1.5"/>' +
+    '</marker>' +
+    `<marker id="${p}-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">` +
+    '<circle cx="5" cy="5" r="3.4" fill="context-stroke"/>' +
+    '</marker>' +
+    `<marker id="${p}-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto">` +
+    '<line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" stroke-width="1.5"/>' +
+    '<path d="M3 2.5L11 5L3 7.5Z" fill="var(--skin-accent)"/>' +
+    '</marker>'
+  );
+}
+
+export const BUILTIN_DEFS_SVG = buildBuiltinDefsSvg('haha');
 
 export interface SceneEdge {
   id: string;
@@ -98,6 +104,7 @@ export interface SkinScene {
   hasSim: boolean;
   usedLayoutDoc: boolean;
   usedEdgeBends: boolean;
+  markerPrefix?: string;
   nodes: SceneNode[];
   edges: SceneEdge[];
 }
@@ -309,6 +316,16 @@ export function buildSkinScene(
       const prev = pts[Math.max(0, Math.floor(pts.length / 2) - 1)]!;
       lx = (mid.x + prev.x) / 2;
       ly = (mid.y + prev.y) / 2;
+    } else if (e.from === e.to) {
+      const p0 = { x: acx - 28, y: a.y - 2 };
+      const p1 = { x: acx - 32, y: a.y - 54 };
+      const p2 = { x: acx + 32, y: a.y - 54 };
+      const p3 = { x: acx + 28, y: a.y - 2 };
+      pathD = `M${p0.x.toFixed(1)} ${p0.y.toFixed(1)} C${p1.x.toFixed(1)} ${p1.y.toFixed(1)} ${p2.x.toFixed(1)} ${p2.y.toFixed(1)} ${p3.x.toFixed(1)} ${p3.y.toFixed(1)}`;
+      const mid = cubicPointAt(p0, p1, p2, p3, 0.5);
+      lx = mid.x;
+      ly = mid.y - 4;
+      if (a.y - 56 < -minYShift) minYShift = Math.max(minYShift, 56 - a.y);
     } else {
       const isBack = isLR ? bcx < acx - 10 : bcy < acy - 10;
       const span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
@@ -480,6 +497,7 @@ export function buildSkinScene(
     hasSim,
     usedLayoutDoc,
     usedEdgeBends,
+    markerPrefix,
     nodes,
     edges,
   };
@@ -571,5 +589,5 @@ export function renderSceneSvgInner(
     })
     .join('');
 
-  return `<defs>${BUILTIN_DEFS_SVG}${skin.defsSvg ?? ''}</defs>${edgesMarkup}${nodesMarkup}`;
+  return `<defs>${buildBuiltinDefsSvg(scene.markerPrefix ?? 'haha')}${skin.defsSvg ?? ''}</defs>${edgesMarkup}${nodesMarkup}`;
 }

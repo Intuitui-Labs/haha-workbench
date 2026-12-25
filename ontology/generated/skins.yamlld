@@ -32,3 +32,11 @@
     filePath: examples/waste-design-demo/skin.blueprint.json
     license: MIT
     nonClaims: Box-and-gate schematics hide domain nuance and institutional informalities.
+  - "@id": https://intuituilabs.dev/haha/skins#education-atlas
+    "@type": https://intuituilabs.dev/haha/vocab#SkinPack
+    skos:notation: education-atlas
+    name: Education System Atlas
+    schemaVersion: "0.2"
+    filePath: examples/education-system-demo/skin.education.json
+    license: MIT
+    nonClaims: Icons represent synthetic demo categories only; zero real school/student statistics or CDN font links.

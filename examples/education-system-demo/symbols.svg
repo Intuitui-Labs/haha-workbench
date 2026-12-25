@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <!-- Reusable arrow markers with fixed userSpaceOnUse size -->
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#225852"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 1 L9 5 L0 9 Z" fill="#a85c2d"/>
+    </marker>
+
+    <!-- Chalkboards (viewBox 0 0 180 28) -->
+    <symbol id="sym-chalkboard-science" viewBox="0 0 180 28">
+      <rect x="0" y="0" width="180" height="26" rx="3" fill="#8b6944" stroke="#684c2d" stroke-width="1"/>
+      <rect x="4" y="3" width="172" height="20" rx="2" fill="#2f5349"/>
+      <g transform="translate(46,13)" fill="none" stroke="#dceee9" stroke-width="1">
+        <circle r="4.2"/>
+        <ellipse rx="11" ry="3.2" transform="rotate(-24)"/>
+        <ellipse rx="11" ry="3.2" transform="rotate(24)"/>
+      </g>
+      <line x1="76" y1="9" x2="144" y2="9" stroke="#dceee9" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="76" y1="15.5" x2="122" y2="15.5" stroke="#dceee9" stroke-width="1.1" stroke-linecap="round" opacity="0.72"/>
+      <rect x="138" y="21" width="18" height="3.2" rx="1" fill="#f3efe5"/>
+      <rect x="159" y="20.5" width="9" height="3.8" rx="1" fill="#c79e6a"/>
+    </symbol>
+
+    <symbol id="sym-chalkboard-math" viewBox="0 0 180 28">
+      <rect x="0" y="0" width="180" height="26" rx="3" fill="#8b6944" stroke="#684c2d" stroke-width="1"/>
+      <rect x="4" y="3" width="172" height="20" rx="2" fill="#2d4c52"/>
+      <path d="M36 19 L54 19 L54 7 Z" fill="none" stroke="#dceee9" stroke-width="1.2"/>
+      <text x="68" y="16.5" font-size="10.5" font-weight="600" fill="#dceee9" font-family="Georgia,serif">a² + b² = c²</text>
+      <line x1="138" y1="10" x2="164" y2="10" stroke="#dceee9" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+      <rect x="138" y="21" width="18" height="3.2" rx="1" fill="#f3efe5"/>
+    </symbol>
+
+    <symbol id="sym-chalkboard-empty" viewBox="0 0 180 28">
+      <rect x="0" y="0" width="180" height="26" rx="3" fill="#8b6944" stroke="#684c2d" stroke-width="1"/>
+      <rect x="4" y="3" width="172" height="20" rx="2" fill="#4f5b56"/>
+      <line x1="34" y1="13" x2="146" y2="13" stroke="#dceee9" stroke-width="1" stroke-dasharray="4 5" opacity="0.28"/>
+      <rect x="148" y="21" width="16" height="3" rx="1" fill="#d9d2c5" opacity="0.6"/>
+    </symbol>
+
+    <!-- Teacher desk & empty chair -->
+    <symbol id="sym-teacher-desk" viewBox="0 0 80 24">
+      <rect x="4" y="6" width="74" height="16" rx="3" fill="#cfc3ad" fill-opacity="0.5"/>
+      <rect x="2" y="4" width="74" height="16" rx="3" fill="#c7a577" stroke="#7d5d38" stroke-width="1.3"/>
+      <rect x="12" y="7" width="18" height="10" rx="1.2" fill="#fffaf0" stroke="#b6a58a" stroke-width="0.8"/>
+      <line x1="15" y1="10" x2="27" y2="10" stroke="#a69a86" stroke-width="0.7"/>
+      <line x1="15" y1="13" x2="24" y2="13" stroke="#a69a86" stroke-width="0.7"/>
+      <rect x="52" y="9" width="16" height="4" rx="1" fill="#2c6469" opacity="0.75"/>
+    </symbol>
+
+    <symbol id="sym-empty-chair" viewBox="0 0 36 32">
+      <rect x="8" y="7" width="20" height="18" rx="4" fill="#d6c7ad" stroke="#8a7961" stroke-width="1.3"/>
+      <rect x="10" y="9" width="16" height="4.5" rx="1.5" fill="#c0ae90"/>
+    </symbol>
+
+    <!-- Teachers (viewBox 0 0 56 48) -->
+    <symbol id="sym-teacher-science" viewBox="0 0 56 48">
+      <ellipse cx="24" cy="40" rx="16" ry="5" fill="#b7a991" fill-opacity="0.45"/>
+      <path d="M10 38 C10 21, 38 21, 38 38 Z" fill="#2c6469" stroke="#26221c" stroke-width="1.3"/>
+      <path d="M20 22 L24 27 L28 22" fill="#fffaf0" stroke="#26221c" stroke-width="0.9"/>
+      <circle cx="24" cy="14" r="9" fill="#d9b18f" stroke="#26221c" stroke-width="1.2"/>
+      <path d="M15 13 C15.5 3.5, 32.5 3.5, 33 13 C28 9.2, 20 9.2, 15 13 Z" fill="#2e241d"/>
+      <circle cx="20.8" cy="14.5" r="0.9" fill="#26221c"/>
+      <circle cx="27.2" cy="14.5" r="0.9" fill="#26221c"/>
+      <path d="M21.5 18 Q24 20 26.5 18" fill="none" stroke="#6c4430" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Science beaker prop -->
+      <path d="M40 24 L42.5 35 L49.5 35 L52 24 Z" fill="#8fd0cb" stroke="#23484a" stroke-width="1.1"/>
+      <line x1="41" y1="22" x2="51" y2="22" stroke="#23484a" stroke-width="1.4"/>
+      <circle cx="45" cy="18.5" r="1.7" fill="#9edcd7"/>
+      <circle cx="48.5" cy="15.5" r="1.2" fill="#cfece9"/>
+    </symbol>
+
+    <symbol id="sym-teacher-math" viewBox="0 0 56 48">
+      <ellipse cx="24" cy="40" rx="16" ry="5" fill="#b7a991" fill-opacity="0.45"/>
+      <path d="M10 38 C10 21, 38 21, 38 38 Z" fill="#9c5634" stroke="#26221c" stroke-width="1.3"/>
+      <path d="M20 22 L24 27 L28 22" fill="#fffaf0" stroke="#26221c" stroke-width="0.9"/>
+      <circle cx="24" cy="14" r="9" fill="#c99b76" stroke="#26221c" stroke-width="1.2"/>
+      <path d="M15 13 C15.5 3.5, 32.5 3.5, 33 13 C28 9.2, 20 9.2, 15 13 Z" fill="#2e241d"/>
+      <circle cx="20.8" cy="14.5" r="0.9" fill="#26221c"/>
+      <circle cx="27.2" cy="14.5" r="0.9" fill="#26221c"/>
+      <path d="M21.5 18 Q24 19.6 26.5 18" fill="none" stroke="#6c4430" stroke-width="0.9" stroke-linecap="round"/>
+      <!-- Math book prop -->
+      <rect x="39" y="22" width="13" height="15" rx="1.8" fill="#fffaf0" stroke="#7d4124" stroke-width="1.2"/>
+      <text x="45.5" y="32.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#8c4f1e">×</text>
+    </symbol>
+
+    <!-- Wooden single desk with open notebook (viewBox 0 0 60 22) -->
+    <symbol id="sym-wooden-desk" viewBox="0 0 60 22">
+      <rect x="3" y="5" width="55" height="15" rx="3" fill="#cfc3ad" fill-opacity="0.5"/>
+      <rect x="1" y="3" width="56" height="15" rx="3" fill="#e7cfa8" stroke="#8e6c44" stroke-width="1.3"/>
+      <rect x="12" y="5.5" width="15" height="10" rx="1.2" fill="#fffcf5" stroke="#c8bda7" stroke-width="0.8"/>
+      <line x1="15" y1="8.5" x2="24" y2="8.5" stroke="#b5aa97" stroke-width="0.7"/>
+      <line x1="15" y1="11.5" x2="22" y2="11.5" stroke="#b5aa97" stroke-width="0.7"/>
+      <rect x="35" y="6" width="12" height="9" rx="1" fill="#d9ece7" stroke="#5d8c85" stroke-width="0.7"/>
+    </symbol>
+
+    <symbol id="sym-wooden-desk-dim" viewBox="0 0 60 22">
+      <rect x="3" y="5" width="55" height="15" rx="3" fill="#cfc3ad" fill-opacity="0.35"/>
+      <rect x="1" y="3" width="56" height="15" rx="3" fill="#ddd2be" stroke="#9c8f7a" stroke-width="1.2"/>
+      <rect x="14" y="6" width="13" height="9" rx="1" fill="#f3efe6" stroke="#c6bca9" stroke-width="0.7" opacity="0.6"/>
+    </symbol>
+
+    <!-- 6 distinct warm illustrated student portraits (viewBox 0 0 36 36) -->
+    <symbol id="sym-student-0" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#3d6f73"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#d9b18f" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10.8 14.5 C11 7.2, 25 7.2, 25.2 14.5 C21 11.2, 15 11.2, 10.8 14.5 Z" fill="#2e241d"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+    <symbol id="sym-student-1" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#b86b42"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#c99b76" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10 17 C9.8 6.8, 26.2 6.8, 26 17 L24.8 22 C23.2 17.5, 22 12, 18 11.5 C14 12, 12.8 17.5, 11.2 22 Z" fill="#2b211a"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+    <symbol id="sym-student-2" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#5c8a72"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#dfb999" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10.5 14 C10.5 6.5, 25.5 6.5, 25.5 14 C22 10.5, 14 10.5, 10.5 14 Z" fill="#3a2c22"/>
+      <circle cx="18" cy="6.8" r="3" fill="#3a2c22"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+    <symbol id="sym-student-3" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#7a6f8c"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#bc8d67" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10.6 14.5 C10.8 7.5, 25.2 7.5, 25.4 14.5 C21.5 12, 14.5 12, 10.6 14.5 Z" fill="#231a14"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+    <symbol id="sym-student-4" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#b89448"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#d4a782" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10.2 15.5 C9.8 6.5, 26.2 6.5, 25.8 15.5 C23.5 11.5, 20.5 11, 18 11.5 C14.5 11.5, 11.8 12.5, 10.2 15.5 Z" fill="#32261e"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+    <symbol id="sym-student-5" viewBox="0 0 36 36">
+      <circle cx="18" cy="18" r="16.5" fill="#f6efe2"/>
+      <path d="M7 33 C7 22, 29 22, 29 33 Z" fill="#4c798f"/>
+      <circle cx="18" cy="15.5" r="7.2" fill="#c79570" stroke="#2e241d" stroke-width="0.9"/>
+      <path d="M10.5 15 C10 7.2, 26 7.2, 25.5 15 C22 10.8, 14 10.8, 10.5 15 Z" fill="#281f19"/>
+      <circle cx="15.5" cy="16" r="0.8" fill="#26221c"/><circle cx="20.5" cy="16" r="0.8" fill="#26221c"/>
+    </symbol>
+
+    <!-- Windows & doors -->
+    <symbol id="sym-window" viewBox="0 0 12 52">
+      <rect x="2" y="1" width="8" height="50" rx="2" fill="#e6f2f4" stroke="#7d9aa1" stroke-width="1.2"/>
+      <line x1="2" y1="26" x2="10" y2="26" stroke="#7d9aa1" stroke-width="0.9"/>
+    </symbol>
+    <symbol id="sym-door-right" viewBox="0 0 28 28">
+      <path d="M26 2 Q2 2 2 26" fill="none" stroke="#a69881" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <rect x="23" y="2" width="5" height="24" rx="1" fill="#9c7a52"/>
+    </symbol>
+    <symbol id="sym-door-left" viewBox="0 0 28 28">
+      <path d="M2 2 Q26 2 26 26" fill="none" stroke="#a69881" stroke-width="1.2" stroke-dasharray="3 2"/>
+      <rect x="0" y="2" width="5" height="24" rx="1" fill="#9c7a52"/>
+    </symbol>
+
+    <!-- Tiny teacher-role icons (viewBox 0 0 20 20) -->
+    <symbol id="sym-ico-teach" viewBox="0 0 20 20">
+      <rect x="2" y="3" width="16" height="11" rx="2" fill="none" stroke="#fffaf2" stroke-width="1.6"/>
+      <line x1="5" y1="7" x2="13" y2="7" stroke="#fffaf2" stroke-width="1.4" stroke-linecap="round"/>
+      <line x1="5" y1="10.5" x2="10" y2="10.5" stroke="#fffaf2" stroke-width="1.3" stroke-linecap="round"/>
+      <line x1="7" y1="17" x2="13" y2="17" stroke="#fffaf2" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sym-ico-prep" viewBox="0 0 20 20">
+      <path d="M4 3 h10 a2 2 0 0 1 2 2 v12 h-12 z" fill="none" stroke="#fffaf2" stroke-width="1.5"/>
+      <line x1="7" y1="8" x2="13" y2="8" stroke="#fffaf2" stroke-width="1.3"/>
+      <line x1="7" y1="11.5" x2="12" y2="11.5" stroke="#fffaf2" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="sym-ico-mentor" viewBox="0 0 20 20">
+      <path d="M3 5 a2 2 0 0 1 2 -2 h10 a2 2 0 0 1 2 2 v7 a2 2 0 0 1 -2 2 h-6 l-4 3 v-3 h-0 a2 2 0 0 1 -2 -2 z" fill="none" stroke="#fffaf2" stroke-width="1.5"/>
+    </symbol>
+    <symbol id="sym-ico-admin" viewBox="0 0 20 20">
+      <rect x="4" y="4" width="12" height="14" rx="1.8" fill="none" stroke="#fffaf2" stroke-width="1.5"/>
+      <rect x="7" y="2" width="6" height="3.5" rx="1" fill="#fffaf2"/>
+      <line x1="7" y1="10" x2="13" y2="10" stroke="#fffaf2" stroke-width="1.3"/>
+      <line x1="7" y1="13.5" x2="11.5" y2="13.5" stroke="#fffaf2" stroke-width="1.3"/>
+    </symbol>
+    <symbol id="sym-ico-walk" viewBox="0 0 20 20">
+      <circle cx="10" cy="4.5" r="2.2" fill="#fffaf2"/>
+      <path d="M10 7.5 L8 13 L5 17 M10 7.5 L12.5 12 L15 17" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="sym-ico-gap" viewBox="0 0 20 20">
+      <path d="M10 2 L18 16 H2 Z" fill="none" stroke="#fffaf2" stroke-width="1.6" stroke-linejoin="round"/>
+      <line x1="10" y1="7" x2="10" y2="11.5" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="10" cy="14" r="1" fill="#fffaf2"/>
+    </symbol>
+  </defs>
+</svg>

@@ -300,9 +300,9 @@
     "arenaId": "arena:meta-verification",
     "recordedAt": "2026-12-23",
     "what": {
-      "totalTools": 83,
-      "withD1ToD5": 83,
-      "withPoolAndMaturity": 83,
+      "totalTools": 84,
+      "withD1ToD5": 84,
+      "withPoolAndMaturity": 84,
       "coverageRatio": 1
     },
     "where": {
@@ -314,8 +314,8 @@
     "how": {
       "totalSources": 30,
       "pulledSources": 6,
-      "linkedTools": 46,
-      "linkRatio": 0.5542,
+      "linkedTools": 47,
+      "linkRatio": 0.5595,
       "note": "Fetching declared externalRefs differs from discovering unknown tools/sources."
     },
     "reconciliation4A": {
@@ -323,7 +323,7 @@
       "autoProvenanceCount": 303,
       "autoOpenConflictsCount": 110,
       "toolsWithAutoProvenance": 37,
-      "linkedToolProvenanceRatio": 0.8043
+      "linkedToolProvenanceRatio": 0.7872
     },
     "sensemaking4B": {
       "activeTradeoffCards": 3,

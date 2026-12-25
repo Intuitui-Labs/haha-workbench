@@ -16,4 +16,15 @@
 | `evaluation-decisions` | Evaluation & Decisions | `math`, `canvas`, `ontology` | `.xlsx`/`.csv`, `.json` (`TablePayload`), `.pdf`/`.html` | Surface weight assumptions & sensitivity flips (`openeval`, Pugh/MCDA, AHP/TOPSIS, Pareto). |
 | `design-a11y-publishing` | Design, A11y & Publishing | `canvas`, `idp`, `ontology` | `.css`/`.tokens.json` (DTCG), `.md`/`.txt`/`.json`, `.svg`/`.pdf` | Dual-encode (never color alone); verify APCA/CVD/print (`a11y-gate`, Penpot, `editorial`, `form-builder`, `trube-art`, `intuitui-web`). |
 
-> **Current Export Reality (`v0.1`):** `.json`, `.yaml`, `.canvas`, `.mmd`, and single-file `.html` snapshots are **built** today. `.csv`/`.xlsx` and vector `.svg`/`.pdf` exporters sit as clean context-driven codecs (`ICodecPort`) to add on demand without touching `/core`.
+> **Current Export Reality (`v0.1`):** `.json`, `.yaml`, `.csv`/`.tsv`, `.canvas`, `.mmd`, and single-file `.html` snapshots are **built** today. Native `.xlsx` and vector `.svg`/`.pdf` exporters sit as clean context-driven codecs (`ICodecPort`) to add on demand without touching `/core`.
+
+## Education System Modeling Standards (`examples/education-system-demo/`)
+
+| Standard | Scope Used in Pilot | Evidence Status |
+| :--- | :--- | :--- |
+| **UNESCO ISCED 2011 & ISCED-F 2013** | Levels `0–8` & subject fields (`0533` Physics, `0541` Math, `0542` Stats) | `secondary_only` |
+| **UNESCO UIS OPRI Pupil-Flow** | Consecutive-year identity `PR + RR + DR = 1` + automatic-promotion caveat | `secondary_only` |
+| **1EdTech CASE 1.1** | `CFDocument` / `CFItem` / `CFAssociation` (`precedes` prerequisite DAG) | `secondary_only` |
+| **DCMI LRMI / Schema.org** | `EducationalOrganization`, `School`, `educationalLevel` | `secondary_only` |
+| **Ed-Fi Data Standard v6 / CEDS** | Administrative table column naming inspiration | `unverified_seed` *(OpenAPI fields not primary-read)* |
+| **SL MoE Categories & Circular `01/2024 (1)`** | `1AB`, `1C`, `Type 2`, `Type 3`, `TVET/NVQ`, 4 difficulty tiers (`2025–2028`), `2026–2027` reform timeline | `secondary_only` |

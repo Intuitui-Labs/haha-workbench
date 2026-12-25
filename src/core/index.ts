@@ -12,3 +12,8 @@ export * from './atlasGraph.js';
 export * from './visualSkin.js';
 export * from './skinScene.js';
 export * from './timeline.js';
+export * from './bundle.js';
+export * from './temporalScale.js';
+export * from './visualCraft.js';
+export * from './interactionDynamics.js';
+export * from './directedTemporalGraph.js';

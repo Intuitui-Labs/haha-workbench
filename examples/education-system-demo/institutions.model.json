@@ -1,0 +1,295 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "edu:institutions-demo",
+    "title": "Sri Lanka Education Institutions (Synthetic Zone Demo)",
+    "kind": "graph",
+    "description": "Anonymized/synthetic governance & school-category hierarchy aligned with UNESCO ISCED 2011, Schema.org EducationalOrganization, and Sri Lankan MoE categories (1AB, 1C, Type 2, Type 3) + TVET/NVQ. Zero real school/student PII.",
+    "cartridges": ["generic", "ontology-dag", "cybernetics-frame"],
+    "tags": ["education", "isced-2011", "sri-lanka", "synthetic-demo"],
+    "time": {
+      "validFrom": "2025-09-10",
+      "validTo": "2028-09-09",
+      "recordedAt": "2026-12-24T00:00:00.000Z",
+      "timeScale": "year"
+    },
+    "observer": {
+      "observerId": "haha:education-demo",
+      "versionTag": "0.1.0",
+      "lens": "governance-hierarchy",
+      "boundaryNote": "Includes one synthetic education zone (4 divisions, 8 representative schools + TVET) to test nesting, DSM rollup, standards alignment, and bitemporal circulars without real PII."
+    },
+    "confidence": "estimated",
+    "evidence": [
+      {
+        "label": "UNESCO ISCED 2011",
+        "ref": "https://www.uis.unesco.org/en/methods-and-tools/isced",
+        "note": "ISCED 0-8 level mapping (secondary_only web summary checked 2026-12-24)."
+      },
+      {
+        "label": "SL MoE Circular No. 01/2024 (1) summary",
+        "ref": "https://1teachmore.lk/school-classification-ministry-of-education/",
+        "note": "4 difficulty tiers (very_difficult, difficult, convenient, very_convenient), 3-year window from Sep 2025 (secondary_only)."
+      }
+    ],
+    "meta": {
+      "ontologyTerms": [
+        { "id": "edu:ministry", "label": "Ministry of Education" },
+        { "id": "edu:province", "label": "Provincial Education Department" },
+        { "id": "edu:zone", "label": "Zonal Education Office" },
+        { "id": "edu:division", "label": "Divisional Education Office" },
+        { "id": "edu:school_1ab", "label": "1AB School (A/L Science + other streams)" },
+        { "id": "edu:school_1c", "label": "1C School (A/L non-Science streams)" },
+        { "id": "edu:school_type2", "label": "Type 2 School (up to Grade 11 / O/L)" },
+        { "id": "edu:school_type3", "label": "Type 3 School (Primary, Grades 1-5)" },
+        { "id": "edu:tvet", "label": "TVET / NVQ Centre (Parallel skills route)" }
+      ],
+      "changeLog": [
+        {
+          "id": "chg:circular-01-2024-1",
+          "kind": "world_changed",
+          "validDate": "2025-09-10",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-02", "school:demo-04", "school:demo-07"],
+          "summary": {
+            "en": "School difficulty classification (Circular 01/2024(1)) active for 3-year teacher-placement window.",
+            "si": "පාසල් දුෂ්කරතා වර්ගීකරණය (චක්‍රලේඛ 01/2024(1)) වසර 3ක කාලයක් සඳහා ක්‍රියාත්මක වේ.",
+            "ta": "பாடசாலை கடினத்தன்மை வகைப்பாடு (சுற்றறிக்கை 01/2024(1)) 3 ஆண்டு காலத்திற்கு நடைமுறையில் உள்ளது."
+          },
+          "evidenceRef": "https://1teachmore.lk/school-classification-ministry-of-education/"
+        },
+        {
+          "id": "chg:census-correction-demo03",
+          "kind": "correction",
+          "validDate": "2025-12-31",
+          "recordedDate": "2026-06-15",
+          "targetIds": ["school:demo-03"],
+          "summary": {
+            "en": "Retrospective correction: attendance estimate revised after zone survey (world did not change — record differed).",
+            "si": "පෙර දත්ත නිවැරදි කිරීම: කලාප සමීක්ෂණයෙන් පසු පැමිණීමේ ඇස්තමේන්තුව සංශෝධනය කරන ලදී.",
+            "ta": "முந்தைய தரவு திருத்தம்: வலய ஆய்வின் பின்னர் வருகை மதிப்பீடு திருத்தப்பட்டது."
+          },
+          "evidenceRef": "synthetic:zone-audit-2026"
+        },
+        {
+          "id": "chg:reform-2026-g1",
+          "kind": "world_changed",
+          "validDate": "2026-01-15",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-04", "school:demo-08"],
+          "summary": {
+            "en": "2026 curriculum transition: Grade 1 rollout begins in primary routes (ISCED 1).",
+            "si": "2026 විෂයමාලා ප්‍රතිසංස්කරණය: 1 ශ්‍රේණිය ප්‍රාථමික අංශයේ ආරම්භ වේ.",
+            "ta": "2026 பாடத்திட்ட மாற்றம்: தரம் 1 ஆரம்ப வகுப்புகளில் தொடங்குகிறது."
+          },
+          "evidenceRef": "https://educationbenchmark.com/education-systems/sri-lanka-education-system/"
+        },
+        {
+          "id": "chg:reform-2027-g2g6",
+          "kind": "world_changed",
+          "validDate": "2027-01-15",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["school:demo-01", "school:demo-02", "school:demo-03"],
+          "summary": {
+            "en": "Planned 2027 rollout (uncrystallized/modelled): Grades 2 and 6 transition to reformed syllabus.",
+            "si": "2027 සැලසුම් කළ ක්‍රියාත්මක කිරීම (ආකෘතිගත): 2 සහ 6 ශ්‍රේණි නව විෂයමාලාවට මාරු වේ.",
+            "ta": "2027 திட்டமிடப்பட்ட நடைமுறைப்படுத்தல் (மாதிரி): தரம் 2 மற்றும் 6 புதிய பாடத்திட்டத்திற்கு மாறுகின்றன."
+          },
+          "evidenceRef": "https://educationbenchmark.com/education-systems/sri-lanka-education-system/"
+        }
+      ]
+    }
+  },
+  "payload": {
+    "kind": "graph",
+    "arrangement": "dag-tb",
+    "nodes": [
+      {
+        "id": "org:moe",
+        "kind": "ministry",
+        "archetype": "container",
+        "level": 0,
+        "label": "Ministry of Education (Synthetic Root)",
+        "confidence": "surveyed",
+        "meta": {
+          "markKey": "ministry",
+          "epistemicMark": "reported",
+          "ontologyTermId": "edu:ministry",
+          "schemaOrgType": "GovernmentOrganization",
+          "iscedRange": "ISCED 0-8"
+        }
+      },
+      {
+        "id": "prov:demo",
+        "kind": "zone",
+        "archetype": "container",
+        "level": 0,
+        "parentId": "org:moe",
+        "label": "Demo Province",
+        "confidence": "surveyed",
+        "meta": {
+          "markKey": "zone",
+          "epistemicMark": "reported",
+          "ontologyTermId": "edu:province",
+          "schemaOrgType": "AdministrativeArea"
+        }
+      },
+      {
+        "id": "zone:demo-01",
+        "kind": "zone",
+        "archetype": "container",
+        "level": 1,
+        "parentId": "prov:demo",
+        "label": "Demo Education Zone 01",
+        "confidence": "estimated",
+        "meta": {
+          "markKey": "zone",
+          "epistemicMark": "estimated",
+          "ontologyTermId": "edu:zone",
+          "schemaOrgType": "AdministrativeArea"
+        }
+      },
+      {
+        "id": "div:north",
+        "kind": "zone",
+        "archetype": "container",
+        "level": 1,
+        "parentId": "zone:demo-01",
+        "label": "North Division (Synthetic)",
+        "confidence": "estimated",
+        "meta": { "markKey": "zone", "epistemicMark": "estimated", "ontologyTermId": "edu:division" }
+      },
+      {
+        "id": "div:south",
+        "kind": "zone",
+        "archetype": "container",
+        "level": 1,
+        "parentId": "zone:demo-01",
+        "label": "South Division (Synthetic)",
+        "confidence": "estimated",
+        "meta": { "markKey": "zone", "epistemicMark": "estimated", "ontologyTermId": "edu:division" }
+      },
+      {
+        "id": "school:demo-01",
+        "kind": "school_1ab",
+        "archetype": "entity",
+        "level": 2,
+        "parentId": "div:north",
+        "label": "Demo 1AB Central College",
+        "confidence": "estimated",
+        "meta": {
+          "markKey": "school_1ab",
+          "epistemicMark": "estimated",
+          "posture": "reforming",
+          "ontologyTermId": "edu:school_1ab",
+          "schemaOrgType": "School",
+          "schoolCategory": "1AB",
+          "iscedLevels": ["ISCED 1", "ISCED 2", "ISCED 3"],
+          "difficultyTier": "very_convenient",
+          "count": 12,
+          "countUnit": "classes"
+        }
+      },
+      {
+        "id": "school:demo-02",
+        "kind": "school_1c",
+        "archetype": "entity",
+        "level": 2,
+        "parentId": "div:north",
+        "label": "Demo 1C Maha Vidyalaya",
+        "confidence": "estimated",
+        "meta": {
+          "markKey": "school_1c",
+          "epistemicMark": "estimated",
+          "posture": "difficult",
+          "ontologyTermId": "edu:school_1c",
+          "schemaOrgType": "School",
+          "schoolCategory": "1C",
+          "iscedLevels": ["ISCED 1", "ISCED 2", "ISCED 3"],
+          "difficultyTier": "difficult",
+          "count": 8,
+          "countUnit": "classes"
+        }
+      },
+      {
+        "id": "school:demo-03",
+        "kind": "school_type2",
+        "archetype": "entity",
+        "level": 2,
+        "parentId": "div:south",
+        "label": "Demo Type 2 Vidyalaya",
+        "confidence": "estimated",
+        "meta": {
+          "markKey": "school_type2",
+          "epistemicMark": "estimated",
+          "posture": "disputed",
+          "ontologyTermId": "edu:school_type2",
+          "schemaOrgType": "School",
+          "schoolCategory": "Type 2",
+          "iscedLevels": ["ISCED 1", "ISCED 2"],
+          "difficultyTier": "convenient",
+          "conflicts": {
+            "attendanceRate": [
+              { "sourceId": "emis", "value": "92%" },
+              { "sourceId": "zone-survey", "value": "68%" }
+            ]
+          },
+          "count": 6,
+          "countUnit": "classes"
+        }
+      },
+      {
+        "id": "school:demo-04",
+        "kind": "school_type3",
+        "archetype": "entity",
+        "level": 2,
+        "parentId": "div:south",
+        "label": "Demo Type 3 Primary",
+        "confidence": "unknown",
+        "meta": {
+          "markKey": "school_type3",
+          "epistemicMark": "gap",
+          "posture": "difficult",
+          "ontologyTermId": "edu:school_type3",
+          "schemaOrgType": "School",
+          "schoolCategory": "Type 3",
+          "iscedLevels": ["ISCED 1"],
+          "difficultyTier": "very_difficult",
+          "count": 5,
+          "countUnit": "classes"
+        }
+      },
+      {
+        "id": "tvet:demo-01",
+        "kind": "tvet",
+        "archetype": "entity",
+        "level": 2,
+        "parentId": "zone:demo-01",
+        "label": "Demo TVET / NVQ Centre",
+        "confidence": "surveyed",
+        "meta": {
+          "markKey": "tvet",
+          "epistemicMark": "reported",
+          "ontologyTermId": "edu:tvet",
+          "schemaOrgType": "EducationalOrganization",
+          "iscedLevels": ["ISCED 3", "ISCED 4", "ISCED 5"],
+          "count": 4,
+          "countUnit": "tracks"
+        }
+      }
+    ],
+    "edges": [
+      { "id": "e:moe-prov", "from": "org:moe", "to": "prov:demo", "semantic": "governs", "label": "policy" },
+      { "id": "e:prov-zone", "from": "prov:demo", "to": "zone:demo-01", "semantic": "governs", "label": "supervises" },
+      { "id": "e:zone-divn", "from": "div:north", "to": "zone:demo-01", "semantic": "part_of", "label": "part of" },
+      { "id": "e:zone-divs", "from": "div:south", "to": "zone:demo-01", "semantic": "part_of", "label": "part of" },
+      { "id": "e:s1-divn", "from": "school:demo-01", "to": "div:north", "semantic": "part_of", "label": "in division" },
+      { "id": "e:s2-divn", "from": "school:demo-02", "to": "div:north", "semantic": "part_of", "label": "in division" },
+      { "id": "e:s3-divs", "from": "school:demo-03", "to": "div:south", "semantic": "part_of", "label": "in division" },
+      { "id": "e:s4-divs", "from": "school:demo-04", "to": "div:south", "semantic": "part_of", "label": "in division" },
+      { "id": "e:s4-s3-feed", "from": "school:demo-04", "to": "school:demo-03", "semantic": "relates", "label": "feeder (G5→G6)" },
+      { "id": "e:s3-s1-feed", "from": "school:demo-03", "to": "school:demo-01", "semantic": "relates", "label": "feeder (O/L→A/L)" },
+      { "id": "e:s3-tvet", "from": "school:demo-03", "to": "tvet:demo-01", "semantic": "relates", "label": "parallel NVQ route" }
+    ]
+  }
+}

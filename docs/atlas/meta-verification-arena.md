@@ -20,7 +20,7 @@
 | **V0 — Concrete Code & Ground** | Live source files, runtime deps, real executions | Ground truth on disk; *not* intent | `src/`, `package.json`, `vitest` |
 | **V1 — Architecture & Hygiene (TS)** | Real AST/import boundaries, cycles, dead code | Enforces layer purity & detects drift; *not* business/world meaning | **Dual-port:** `archunit 2.6.0` + `dependency-cruiser 18.9.1` *(behind `IArchRulePort`)* |
 | **V2 — Closed-World Schema & Rationale** | Disjoint closed structs, conditional rationale rubric, `repoInventory` | Proves catalog completeness & type soundness; *not* open-world OWL inference | **`CUE v0.18.1`** (`cue vet`, `cue export` + `tests/ontology.completeness.test.ts`) |
-| **V3 — Open-World Ontology / Traceability** | RDF/OWL inference, SPARQL, DO-178C requirement matrices | Needed for semantic-web inference or regulated traceability | **Deferred** (study only; avoid polyglot bloat) |
+| **V3 — Open-World Ontology / Traceability** | RDF/SHACL shape validation, OWL inference, SPARQL, DO-178C matrices | Catches IRI/shape bugs over open-world RDF; *not* full OWL DL reasoning | **Partial (active):** `pySHACL + rdflib` via `uv` (`verify-ontology-shacl.py`); OWL/SPARQL deferred |
 | **V4 — Temporal / Relational Model Checking** | Bounded counterexamples over mutable state, delays, or relational axioms | Proves invariants up to a bound; *not* unbounded theorem proving | **Deferred** (`Quint` / `Alloy 6.2.0` / watch `TLA-ts`) |
 
 *(Full theorem proving — e.g., **Lean 4.36.0** — sits above `V4` as `V4+` when bounded checking isn't enough.)*
@@ -66,4 +66,4 @@
 > - Closed-world `CUE` validation does **not** perform open-world OWL subsumption inference.
 > - `V1` import-boundary checks do **not** verify runtime semantics, dynamic `import()`, or temporal state correctness.
 > - `TLA-ts` license/bug-count claims remain marked `unverified` pending independent audit.
-> - `.github/workflows/ci.yml` does not yet install `cue` — add it so `tests/ontology.completeness.test.ts` runs unconditionally on CI.
+> - `.github/workflows/ci.yml` installs `cue v0.18.1` on Linux and Windows so `tests/ontology.completeness.test.ts` runs in CI.

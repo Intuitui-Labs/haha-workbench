@@ -1203,11 +1203,24 @@ function renderSkinnedStandaloneHtml(
     var tp = document.getElementById('timelinePanel');
     if (chg.length > 0) {
       tp.style.display = 'block';
-      var wc = chg.filter(function(x){ return x.kind === 'world_changed'; });
-      var cr = chg.filter(function(x){ return x.kind === 'correction'; });
-      tp.innerHTML = '<h3>' + esc(ui('timeline', 'World Changed vs. Corrections')) + '</h3><div class="chg-grid">' +
+      var asOf = window.__hahaAsOfValid || '';
+      var vis = asOf ? chg.filter(function(x){ return x.validDate <= asOf; }) : chg;
+      var fut = asOf ? chg.filter(function(x){ return x.validDate > asOf; }) : [];
+      var wc = vis.filter(function(x){ return x.kind === 'world_changed'; });
+      var cr = vis.filter(function(x){ return x.kind === 'correction'; });
+      tp.innerHTML = '<h3>' + esc(ui('timeline', 'World Changed vs. Corrections')) + '</h3>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:12px">' +
+        '<label>valid ≤ <input id="hahaAsOfInput" type="date" value="' + esc(asOf) + '" style="font-size:11px;padding:2px 4px;border:1px solid var(--skin-rule);border-radius:4px"/></label>' +
+        (asOf ? '<button id="hahaAsOfClear" type="button" style="font-size:11px;padding:2px 8px;border:1px solid var(--skin-rule);border-radius:4px;background:transparent;cursor:pointer">Reset</button>' : '') +
+        (fut.length > 0 ? '<span style="color:var(--skin-soft);border:1px dashed var(--skin-rule);padding:2px 6px;border-radius:4px">forward (uncrystallized): ' + fut.length + '</span>' : '') +
+        '</div>' +
+        '<div class="chg-grid">' +
         '<div class="chg-box"><strong>world_changed (' + wc.length + ')</strong>' + wc.map(function(x){ return '<div class="sub">' + esc(x.validDate) + ' — ' + esc(tLoc(x.summary)) + '</div>'; }).join('') + '</div>' +
-        '<div class="chg-box corr"><strong>correction (' + cr.length + ')</strong>' + cr.map(function(x){ return '<div class="sub">' + esc(x.validDate) + ' — ' + esc(tLoc(x.summary)) + '</div>'; }).join('') + '</div></div>';
+        '<div class="chg-box corr"><strong>correction (' + cr.length + ')</strong>' + cr.map(function(x){ return '<div class="sub">' + esc(x.validDate) + ' (rec ' + esc(x.recordedDate || '') + ') — ' + esc(tLoc(x.summary)) + '</div>'; }).join('') + '</div></div>';
+      var ai = document.getElementById('hahaAsOfInput');
+      if (ai) ai.onchange = function(ev){ window.__hahaAsOfValid = ev.target.value || ''; renderAll(); };
+      var ac = document.getElementById('hahaAsOfClear');
+      if (ac) ac.onclick = function(){ window.__hahaAsOfValid = ''; renderAll(); };
     } else { tp.style.display = 'none'; }
 
     var docNC = doc.envelope.meta && doc.envelope.meta.nonClaims;

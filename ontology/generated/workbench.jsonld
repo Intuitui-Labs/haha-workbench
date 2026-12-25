@@ -163,6 +163,61 @@
       "nonClaims": "Projections share one IR; profiles are not separate apps or repos."
     },
     {
+      "@id": "https://intuituilabs.dev/haha/workbench#core:bundle",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "core:bundle",
+      "name": "WorkspaceBundle Linker",
+      "summary": "Links multiple HahaDocs (Graph | Table | Field) over shared IDs with dangling-link checks, entity lookup, and bitemporal slicing.",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/bundle.ts",
+      "nonClaims": "In-memory structural linker; not a distributed graph database."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/workbench#core:directedTemporalGraph",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "core:directedTemporalGraph",
+      "name": "Directed Temporal Graph Engine",
+      "summary": "Domain-free engine preserving directed, weighted, asymmetric temporal edges without auto-symmetrizing or hiding bimodal spread behind averages.",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/directedTemporalGraph.ts",
+      "nonClaims": "Distinguishes undirected sensor proximity from directed nominations structurally; does not infer social intent or causality."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/workbench#core:interactionDynamics",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "core:interactionDynamics",
+      "name": "Interaction & Feedback Dynamics",
+      "summary": "Domain-free multi-scale attention budget, spatial mobility/rotation, delayed rapport baseline, and mutual feedback simulation scaffold.",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/interactionDynamics.ts",
+      "nonClaims": "Stylized mechanism scaffold for surfacing structural blind spots; not a calibrated predictive forecast."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/workbench#core:temporalScale",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "core:temporalScale",
+      "name": "Nested Temporal Scale Scaffold",
+      "summary": "Default nested calendar/cyclic hierarchy (second -> minute -> hour -> day -> week -> month -> year) with drill-down/drill-up cursor filtering.",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/temporalScale.ts",
+      "nonClaims": "Calendar/cyclic scale only — strictly disjoint from bitemporal record time (timeline.ts) and animation playback clocks."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/workbench#core:visualCraft",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "core:visualCraft",
+      "name": "Visual Craft Manifest Contract",
+      "summary": "Decoupled, queryable manifest contract linking skeleton notations, spatial composition, dressing/copy, nested temporality, and motion/playback.",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/visualCraft.ts",
+      "nonClaims": "Validates separation, linkage, consistency, and non-placeholder rationales — not aesthetic beauty or human meaning."
+    },
+    {
       "@id": "https://intuituilabs.dev/haha/workbench#port:IAgentBridgePort",
       "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
       "skos:notation": "port:IAgentBridgePort",
@@ -392,6 +447,17 @@
       "layer": "L2",
       "repoPath": "src/adapters/agent/AgUiBridgeAdapter.ts",
       "nonClaims": "Preview protocol bridge; upstream spec remains unverified_seed in Arena #1."
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/workbench#adp:codecs/CsvCodec",
+      "@type": "https://intuituilabs.dev/haha/vocab#WorkbenchComponent",
+      "skos:notation": "adp:codecs/CsvCodec",
+      "name": "CsvCodec",
+      "summary": "Zero-dep RFC 4180 CSV/TSV codec preserving UTF-8 (Sinhala/Tamil) and empty cells as null.",
+      "kind": "adapter",
+      "layer": "L2",
+      "repoPath": "src/adapters/codecs/CsvCodec.ts",
+      "nonClaims": "Text CSV/TSV only — does not emit native binary .xlsx workbooks."
     },
     {
       "@id": "https://intuituilabs.dev/haha/workbench#adp:codecs/HahaJsonCodec",

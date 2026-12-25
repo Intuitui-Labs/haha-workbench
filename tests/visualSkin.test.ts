@@ -8,7 +8,9 @@ import type { AnyHahaDoc, GraphPayload } from '../src/core/payloads.js';
 import { buildSkinScene, cubicPointAt } from '../src/core/skinScene.js';
 import { extractChangeLog, filterTimelineEvents, partitionBitemporal } from '../src/core/timeline.js';
 import {
+  auditHumanLabels,
   collectDeclaredTermIds,
+  collectSkinHumanLabels,
   isSimulationDoc,
   resolveEpistemicMark,
   resolveMarkSpec,
@@ -278,5 +280,27 @@ describe('Domain-free VisualSkin, Bitemporal Timeline & Stock-Flow Runtime', () 
     expect(bentScene.usedEdgeBends).toBe(true);
     const firstEdge = bentScene.edges.find((e) => e.id === wasteDoc.payload.edges[0]!.id);
     expect(firstEdge?.pathD).toContain('L270.0 10.0');
+  });
+
+  it('flags leaked internal IDs, snake_case tokens, debug literals, and raw codes in human labels without false-positiving ratios or times', () => {
+    const clean = auditHumanLabels([
+      { path: 'caption', text: 'Grade 10 · Science — 10:30 class, ratio 1:33 across 38 students' },
+      ...collectSkinHumanLabels(knowledgeCraftSkin),
+    ]);
+    expect(clean.ok).toBe(true);
+
+    const leaky = auditHumanLabels([
+      { path: 'a', text: 'school:demo-03 attendance' },
+      { path: 'b', text: 'world_changed in May' },
+      { path: 'c', text: '0.5 FTE visiting' },
+      { path: 'd', text: 'value is null' },
+    ]);
+    expect(leaky.ok).toBe(false);
+    expect(leaky.issues.map((i) => i.reason)).toEqual([
+      'internal_id',
+      'snake_case_token',
+      'raw_metric_code',
+      'debug_value',
+    ]);
   });
 });

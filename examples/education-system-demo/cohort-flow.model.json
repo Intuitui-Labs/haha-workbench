@@ -1,0 +1,95 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "edu:cohort-flow-demo",
+    "title": "Pupil Cohort Progression & Dropout Flow (UNESCO UIS Modelled)",
+    "kind": "graph",
+    "description": "Synthetic student-flow stock-and-flow model enforcing UNESCO UIS identity PR + RR + DR = 1.0 per grade step (promotion + repetition + dropout = 1), explicit student units, and parallel TVET/NVQ exit. Rates are illustrative (modelled), NOT official Sri Lankan census rates.",
+    "cartridges": ["generic", "stock-flow", "cybernetics-frame"],
+    "tags": ["education", "unesco-uis", "stock-flow", "synthetic-demo"],
+    "time": {
+      "validFrom": "2026-01-01",
+      "recordedAt": "2026-12-24T00:00:00.000Z",
+      "timeScale": "year"
+    },
+    "observer": {
+      "observerId": "haha:education-demo",
+      "versionTag": "0.1.0",
+      "lens": "pupil-flow-efficiency",
+      "boundaryNote": "Caveat (UNESCO UIS): low repetition rates can mask automatic-promotion policy rather than mastery. Values are modelled synthetic defaults."
+    },
+    "confidence": "estimated",
+    "evidence": [
+      {
+        "label": "UNESCO UIS pupil-flow definitions",
+        "ref": "https://uis.unesco.org/sites/default/files/medias/fichiers/2025/07/Repetition_rate_by_grade_final.pdf",
+        "note": "PR + RR + DR = 100% across consecutive school years t -> t+1 (secondary_only summary checked 2026-12-24)."
+      }
+    ],
+    "meta": {
+      "hasSim": true,
+      "ontologyTerms": [
+        { "id": "uis:promotion", "label": "Promotion Rate (PR)" },
+        { "id": "uis:repetition", "label": "Repetition Rate (RR)" },
+        { "id": "uis:dropout", "label": "Dropout Rate (DR)" },
+        { "id": "edu:tvet", "label": "TVET / NVQ parallel route" }
+      ],
+      "simControls": [
+        { "param": "olSupport", "label": { "en": "O/L Progression Support", "si": "O/L සමත්වීමේ සහාය", "ta": "O/L தேர்ச்சி ஆதரவு" }, "min": 0.5, "max": 1.4, "step": 0.05, "defaultValue": 1 },
+        { "param": "tvetAccess", "label": { "en": "TVET / NVQ Access", "si": "TVET / NVQ ප්‍රවේශය", "ta": "TVET / NVQ அணுகல்" }, "min": 0.5, "max": 1.5, "step": 0.05, "defaultValue": 1 },
+        { "param": "inflowScale", "label": { "en": "Grade 6 Intake Scale", "si": "6 ශ්‍රේණියේ ඇතුළත්වීම", "ta": "தரம் 6 சேர்க்கை அளவு" }, "min": 0.5, "max": 1.5, "step": 0.1, "defaultValue": 1 }
+      ],
+      "changeLog": [
+        {
+          "id": "chg:cohort-model-2026",
+          "kind": "world_changed",
+          "validDate": "2026-01-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["grade:g6"],
+          "summary": {
+            "en": "Synthetic baseline cohort (1,000 students/yr intake) enters Grade 6.",
+            "si": "ආදර්ශ මූලික කණ්ඩායම (වසරකට සිසුන් 1,000) 6 ශ්‍රේණියට ඇතුළු වේ.",
+            "ta": "மாதிரி அடிப்படை குழு (ஆண்டுக்கு 1,000 மாணவர்கள்) தரம் 6 இல் சேருகிறது."
+          }
+        },
+        {
+          "id": "chg:cohort-2030-proj",
+          "kind": "world_changed",
+          "validDate": "2030-08-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["exam:ol", "grade:al"],
+          "summary": {
+            "en": "Forward projection (modelled/uncrystallized): reformed cohort reaches O/L gate.",
+            "si": "අනාගත පුරෝකථනය (ආකෘතිගත): නව කණ්ඩායම O/L කඩඉමට ළඟා වේ.",
+            "ta": "எதிர்கால கணிப்பு (மாதிரி): புதிய குழு O/L நிலையை அடைகிறது."
+          }
+        }
+      ]
+    }
+  },
+  "payload": {
+    "kind": "graph",
+    "arrangement": "dag-lr",
+    "nodes": [
+      { "id": "grade:g6", "kind": "grade_cohort", "archetype": "stock", "level": 1, "label": "Grade 6–9 (Lower Sec.)", "confidence": "estimated", "meta": { "markKey": "grade_cohort", "epistemicMark": "modelled", "initialStock": 1000, "inflowRate": 250, "capacity": 1600, "unit": "students", "isced": "ISCED 2" } },
+      { "id": "grade:g11", "kind": "grade_cohort", "archetype": "stock", "level": 1, "label": "Grade 10–11 (O/L Cycle)", "confidence": "estimated", "meta": { "markKey": "grade_cohort", "epistemicMark": "modelled", "initialStock": 800, "capacity": 1400, "unit": "students", "isced": "ISCED 2" } },
+      { "id": "exam:ol", "kind": "exam_gate", "archetype": "rule", "level": 1, "label": "O/L Gate (Exit/Route)", "confidence": "estimated", "meta": { "markKey": "exam_gate", "epistemicMark": "modelled", "initialStock": 400, "capacity": 1000, "unit": "students" } },
+      { "id": "grade:al", "kind": "grade_cohort", "archetype": "stock", "level": 1, "label": "Grade 12–13 (A/L)", "confidence": "estimated", "meta": { "markKey": "grade_cohort", "epistemicMark": "modelled", "initialStock": 350, "capacity": 900, "unit": "students", "isced": "ISCED 3" } },
+      { "id": "route:tvet", "kind": "tvet", "archetype": "stock", "level": 1, "label": "TVET / NVQ Route", "confidence": "estimated", "meta": { "markKey": "tvet", "epistemicMark": "modelled", "initialStock": 120, "capacity": 800, "unit": "students", "isced": "ISCED 3-5" } },
+      { "id": "exit:dropout", "kind": "dropout_exit", "archetype": "flow", "level": 2, "label": "Early Exit / Dropout", "confidence": "estimated", "meta": { "markKey": "dropout_exit", "epistemicMark": "modelled", "initialStock": 0, "capacity": 800, "unit": "students" } }
+    ],
+    "edges": [
+      { "id": "f:g6-g11", "from": "grade:g6", "to": "grade:g11", "value": 0.88, "unit": "students", "label": "PR 0.88", "meta": { "flowRate": 0.88, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:promotion" } },
+      { "id": "f:g6-rep", "from": "grade:g6", "to": "grade:g6", "value": 0.06, "unit": "students", "label": "RR 0.06", "meta": { "flowRate": 0.06, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:repetition" } },
+      { "id": "f:g6-drop", "from": "grade:g6", "to": "exit:dropout", "value": 0.06, "unit": "students", "label": "DR 0.06", "meta": { "flowRate": 0.06, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:dropout" } },
+
+      { "id": "f:g11-ol", "from": "grade:g11", "to": "exam:ol", "value": 0.82, "unit": "students", "label": "PR 0.82", "meta": { "flowRate": 0.82, "rateKind": "split_share", "toleranceEpsilon": 0.01, "gateParam": "olSupport", "ontologyTermId": "uis:promotion" } },
+      { "id": "f:g11-rep", "from": "grade:g11", "to": "grade:g11", "value": 0.08, "unit": "students", "label": "RR 0.08", "meta": { "flowRate": 0.08, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:repetition" } },
+      { "id": "f:g11-drop", "from": "grade:g11", "to": "exit:dropout", "value": 0.1, "unit": "students", "label": "DR 0.10", "meta": { "flowRate": 0.1, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:dropout" } },
+
+      { "id": "f:ol-al", "from": "exam:ol", "to": "grade:al", "value": 0.56, "unit": "students", "label": "A/L 0.56", "meta": { "flowRate": 0.56, "rateKind": "split_share", "toleranceEpsilon": 0.01 } },
+      { "id": "f:ol-tvet", "from": "exam:ol", "to": "route:tvet", "value": 0.24, "unit": "students", "label": "NVQ 0.24", "meta": { "flowRate": 0.24, "rateKind": "split_share", "toleranceEpsilon": 0.01, "gateParam": "tvetAccess", "ontologyTermId": "edu:tvet" } },
+      { "id": "f:ol-drop", "from": "exam:ol", "to": "exit:dropout", "value": 0.2, "unit": "students", "label": "Exit 0.20", "meta": { "flowRate": 0.2, "rateKind": "split_share", "toleranceEpsilon": 0.01, "ontologyTermId": "uis:dropout" } }
+    ]
+  }
+}

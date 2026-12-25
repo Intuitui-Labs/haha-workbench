@@ -16,11 +16,20 @@ export interface QcaNecessityStat {
   coverage: number;
 }
 
+export interface QcaMissingCell {
+  caseId: string;
+  column: string;
+  rawValue: unknown;
+}
+
 export interface QcaAnalysisResult {
   conditions: string[];
   outcome: string;
   threshold: number;
+  totalInputRows: number;
   caseCount: number;
+  excludedCaseIds: string[];
+  missingCells: QcaMissingCell[];
   positiveCases: number;
   truthTable: QcaTruthRow[];
   necessity: QcaNecessityStat[];
@@ -30,9 +39,18 @@ export interface QcaAnalysisResult {
   solutionCoverage: number;
 }
 
-function toBit(val: unknown): 0 | 1 {
-  if (val === 1 || val === true || val === '1' || val === 'true') return 1;
-  return 0;
+const MISSING_TOKENS = new Set(['', 'unknown', 'na', 'n/a', 'null', 'undefined', '?', '-']);
+
+function toBit(val: unknown): 0 | 1 | null {
+  if (val === 1 || val === true || val === '1') return 1;
+  if (val === 0 || val === false || val === '0') return 0;
+  if (typeof val === 'string') {
+    const norm = val.trim().toLowerCase();
+    if (norm === 'true' || norm === 'yes') return 1;
+    if (norm === 'false' || norm === 'no') return 0;
+    if (MISSING_TOKENS.has(norm)) return null;
+  }
+  return null;
 }
 
 /** Combine two ternary implicant strings (chars: '0' | '1' | '-') if they differ in exactly one position. */
@@ -159,7 +177,10 @@ export function runCsQca(table: TablePayload, threshold = 0.8): QcaAnalysisResul
       conditions,
       outcome,
       threshold,
-      caseCount: table.rows.length,
+      totalInputRows: table.rows.length,
+      caseCount: 0,
+      excludedCaseIds: [],
+      missingCells: [],
       positiveCases: 0,
       truthTable: [],
       necessity: [],
@@ -172,15 +193,37 @@ export function runCsQca(table: TablePayload, threshold = 0.8): QcaAnalysisResul
 
   const groups = new Map<string, QcaTruthRow>();
   let totalY = 0;
-  const parsedCases = table.rows.map((row) => {
+  const excludedCaseIds: string[] = [];
+  const missingCells: QcaMissingCell[] = [];
+  const parsedCases: Array<{ id: string; pattern: string; values: Record<string, 0 | 1>; y: 0 | 1 }> = [];
+
+  for (const row of table.rows) {
     const values: Record<string, 0 | 1> = {};
     let pattern = '';
+    let rowHasMissing = false;
+
     for (const cond of conditions) {
       const bit = toBit(row.cells[cond]);
-      values[cond] = bit;
-      pattern += String(bit);
+      if (bit === null) {
+        missingCells.push({ caseId: row.id, column: cond, rawValue: row.cells[cond] });
+        rowHasMissing = true;
+      } else {
+        values[cond] = bit;
+        pattern += String(bit);
+      }
     }
+
     const y = toBit(row.cells[outcome]);
+    if (y === null) {
+      missingCells.push({ caseId: row.id, column: outcome, rawValue: row.cells[outcome] });
+      rowHasMissing = true;
+    }
+
+    if (rowHasMissing || y === null) {
+      excludedCaseIds.push(row.id);
+      continue;
+    }
+
     totalY += y;
 
     const existing = groups.get(pattern);
@@ -199,8 +242,8 @@ export function runCsQca(table: TablePayload, threshold = 0.8): QcaAnalysisResul
       existing.n += 1;
       existing.outcomeOnes += y;
     }
-    return { id: row.id, pattern, values, y };
-  });
+    parsedCases.push({ id: row.id, pattern, values, y });
+  }
 
   const truthTable = [...groups.values()]
     .map((g) => {
@@ -250,7 +293,10 @@ export function runCsQca(table: TablePayload, threshold = 0.8): QcaAnalysisResul
     conditions,
     outcome,
     threshold,
+    totalInputRows: table.rows.length,
     caseCount: parsedCases.length,
+    excludedCaseIds,
+    missingCells,
     positiveCases: totalY,
     truthTable,
     necessity,

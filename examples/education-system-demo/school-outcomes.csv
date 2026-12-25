@@ -1,0 +1,13 @@
+schoolId,academicYear,schoolCategory,difficultyTier,labAvailable,teacherRetention,adequateStaff,highOlPass,attendanceRate,noteLocal
+school:demo-01,2025,1AB,very_convenient,1,1,1,1,94%,"Central hub (සිංහල / தமிழ்)"
+school:demo-02,2025,1C,difficult,0,1,1,1,86%,"Strong mentoring"
+school:demo-03,2025,Type 2,convenient,1,0,1,0,92%,"EMIS vs survey mismatch"
+school:demo-04,2025,Type 3,very_difficult,0,0,0,0,78%,"Primary only (feeder)"
+school:demo-05,2025,1AB,convenient,1,1,0,1,91%,"Good lab, teacher churn"
+school:demo-06,2025,1C,difficult,0,0,0,0,74%,"Remote division"
+school:demo-07,2025,Type 2,very_difficult,,1,0,0,71%,"Intentional missing labAvailable"
+school:demo-08,2025,1AB,very_convenient,1,1,1,1,95%,"Benchmark school"
+school:demo-09,2025,Type 2,convenient,0,1,1,1,84%,"Steady staff"
+school:demo-10,2025,1C,convenient,1,0,0,0,79%,"Lab without retention"
+school:demo-11,2025,Type 2,difficult,0,0,1,0,76%,"Mixed outcomes"
+school:demo-12,2025,1AB,difficult,1,1,1,1,89%,"Rural 1AB hub"

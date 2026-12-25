@@ -1,0 +1,114 @@
+{
+  "envelope": {
+    "schemaVersion": "0.1",
+    "id": "edu:curriculum-demo",
+    "title": "Grade 6–11 Math & Science Prerequisite DAG (CASE 1.1-aligned)",
+    "kind": "graph",
+    "description": "Illustrative prerequisite DAG aligned with 1EdTech CASE 1.1 (CFItem / CFAssociation precedes), DCMI LRMI (educationalLevel), and UNESCO ISCED-F 2013 fields (0533 Physics, 0541 Math). Synthetic topic IDs (NIE syllabus IDs unverified_seed).",
+    "cartridges": ["generic", "ontology-dag", "cybernetics-frame"],
+    "tags": ["education", "case-1.1", "lrmi", "curriculum-dag", "synthetic-demo"],
+    "time": {
+      "validFrom": "2026-01-01",
+      "recordedAt": "2026-12-24T00:00:00.000Z",
+      "timeScale": "year"
+    },
+    "observer": {
+      "observerId": "haha:education-demo",
+      "versionTag": "0.1.0",
+      "lens": "curriculum-prerequisites",
+      "boundaryNote": "Selected Math & Science concepts spanning ISCED 2 (Grades 6-9) to ISCED 3 O/L (Grades 10-11); not an official NIE syllabus export."
+    },
+    "confidence": "estimated",
+    "evidence": [
+      {
+        "label": "1EdTech CASE 1.1 specification",
+        "ref": "https://standards.1edtech.org/case/specifications/standards/v1p1",
+        "note": "JSON CFDocument/CFItem/CFAssociation framing (secondary_only web summary checked 2026-12-24)."
+      }
+    ],
+    "meta": {
+      "caseDocument": {
+        "CFDocument": "synthetic:sl-demo-math-sci-g6-11",
+        "version": "0.1-demo",
+        "iscedF": ["0541 Mathematics", "0533 Physics"]
+      },
+      "ontologyTerms": [
+        { "id": "case:CFItem", "label": "CASE 1.1 Competency / Concept Item" },
+        { "id": "case:precedes", "label": "CASE 1.1 precedes association (depends_on)" },
+        { "id": "edu:exam_gate", "label": "National examination assessment gate" }
+      ],
+      "changeLog": [
+        {
+          "id": "chg:g6-2027-syllabus",
+          "kind": "world_changed",
+          "validDate": "2027-01-15",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["topic:fractions", "topic:ratios", "topic:data-basics"],
+          "summary": {
+            "en": "Planned 2027 Grade 6 reformed curriculum cohort enters ISCED 2 (modelled/uncrystallized).",
+            "si": "2027 සැලසුම් කළ 6 ශ්‍රේණියේ නව විෂයමාලාව ISCED 2 මට්ටමට ඇතුළත් වේ.",
+            "ta": "2027 திட்டமிடப்பட்ட தரம் 6 புதிய பாடத்திட்டம் ISCED 2 இல் இணைகிறது."
+          }
+        },
+        {
+          "id": "chg:ol-2030-proposed",
+          "kind": "world_changed",
+          "validDate": "2030-08-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["exam:ol"],
+          "summary": {
+            "en": "Proposed 2030 O/L examination for reformed cohort (uncrystallized future horizon).",
+            "si": "නව විෂයමාලාව සඳහා යෝජිත 2030 සාමාන්‍ය පෙළ (O/L) විභාගය.",
+            "ta": "புதிய பாடத்திட்டத்திற்கான முன்மொழியப்பட்ட 2030 சா/த (O/L) தேர்வு."
+          }
+        },
+        {
+          "id": "chg:al-2033-proposed",
+          "kind": "world_changed",
+          "validDate": "2033-08-01",
+          "recordedDate": "2026-12-24",
+          "targetIds": ["exam:al"],
+          "summary": {
+            "en": "Proposed 2033 A/L examination for reformed cohort (uncrystallized future horizon).",
+            "si": "නව විෂයමාලාව සඳහා යෝජිත 2033 උසස් පෙළ (A/L) විභාගය.",
+            "ta": "புதிய பாடத்திட்டத்திற்கான முன்மொழியப்பட்ட 2033 உ/த (A/L) தேர்வு."
+          }
+        }
+      ]
+    }
+  },
+  "payload": {
+    "kind": "graph",
+    "arrangement": "dag-lr",
+    "nodes": [
+      { "id": "topic:fractions", "kind": "concept", "archetype": "atom", "level": 2, "label": "G6 Fractions & Decimals", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "posture": "reforming", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 6 (ISCED 2)", "bloomLevel": "Understand", "iscedF": "0541" } },
+      { "id": "topic:ratios", "kind": "concept", "archetype": "atom", "level": 2, "label": "G7 Ratios & Proportions", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 7 (ISCED 2)", "bloomLevel": "Apply", "iscedF": "0541" } },
+      { "id": "topic:data-basics", "kind": "concept", "archetype": "atom", "level": 2, "label": "G6 Tables & Bar Charts", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "posture": "reforming", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 6 (ISCED 2)", "bloomLevel": "Understand", "iscedF": "0542" } },
+      { "id": "topic:integers", "kind": "concept", "archetype": "atom", "level": 2, "label": "G7 Signed Numbers", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 7 (ISCED 2)", "bloomLevel": "Apply", "iscedF": "0541" } },
+      { "id": "topic:algebra-lin", "kind": "concept", "archetype": "entity", "level": 1, "label": "G8 Linear Expressions", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 8 (ISCED 2)", "bloomLevel": "Apply", "iscedF": "0541" } },
+      { "id": "topic:equations", "kind": "concept", "archetype": "entity", "level": 1, "label": "G9 Simultaneous Equations", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 9 (ISCED 2)", "bloomLevel": "Analyze", "iscedF": "0541" } },
+      { "id": "topic:prob-stats", "kind": "concept", "archetype": "entity", "level": 1, "label": "G10 Probability & Statistics", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 10 (ISCED 2)", "bloomLevel": "Analyze", "iscedF": "0542" } },
+      { "id": "topic:functions", "kind": "concept", "archetype": "entity", "level": 1, "label": "G10 Graphs & Functions", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 10 (ISCED 2)", "bloomLevel": "Analyze", "iscedF": "0541" } },
+      { "id": "topic:motion", "kind": "concept", "archetype": "entity", "level": 1, "label": "G10 Kinematics & Motion", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 10 (ISCED 2)", "bloomLevel": "Apply", "iscedF": "0533" } },
+      { "id": "topic:forces", "kind": "concept", "archetype": "entity", "level": 1, "label": "G11 Forces & Energy", "confidence": "estimated", "meta": { "markKey": "concept", "epistemicMark": "estimated", "ontologyTermId": "case:CFItem", "educationalLevel": "Grade 11 (ISCED 2)", "bloomLevel": "Evaluate", "iscedF": "0533" } },
+      { "id": "exam:ol", "kind": "exam_gate", "archetype": "rule", "level": 0, "label": "G.C.E. O/L Gate (G11)", "confidence": "surveyed", "meta": { "markKey": "exam_gate", "epistemicMark": "reported", "ontologyTermId": "edu:exam_gate", "educationalLevel": "ISCED 2 completion" } },
+      { "id": "exam:al", "kind": "exam_gate", "archetype": "rule", "level": 0, "label": "G.C.E. A/L Gate (G13)", "confidence": "surveyed", "meta": { "markKey": "exam_gate", "epistemicMark": "reported", "ontologyTermId": "edu:exam_gate", "educationalLevel": "ISCED 3 completion" } }
+    ],
+    "edges": [
+      { "id": "c1", "from": "topic:fractions", "to": "topic:ratios", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c2", "from": "topic:fractions", "to": "topic:prob-stats", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c3", "from": "topic:data-basics", "to": "topic:prob-stats", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c4", "from": "topic:integers", "to": "topic:algebra-lin", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c5", "from": "topic:ratios", "to": "topic:algebra-lin", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c6", "from": "topic:algebra-lin", "to": "topic:equations", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c7", "from": "topic:equations", "to": "topic:functions", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c8", "from": "topic:ratios", "to": "topic:motion", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c9", "from": "topic:functions", "to": "topic:motion", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c10", "from": "topic:motion", "to": "topic:forces", "semantic": "depends_on", "label": "precedes", "meta": { "caseAssocType": "precedes" } },
+      { "id": "c11", "from": "topic:prob-stats", "to": "exam:ol", "semantic": "depends_on", "label": "assessed by" },
+      { "id": "c12", "from": "topic:equations", "to": "exam:ol", "semantic": "depends_on", "label": "assessed by" },
+      { "id": "c13", "from": "topic:forces", "to": "exam:ol", "semantic": "depends_on", "label": "assessed by" },
+      { "id": "c14", "from": "exam:ol", "to": "exam:al", "semantic": "depends_on", "label": "prerequisite gate" }
+    ]
+  }
+}

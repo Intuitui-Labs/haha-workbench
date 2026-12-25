@@ -5,6 +5,10 @@
  * Users can load custom VisualSkin JSON files at runtime (validated via validateVisualSkin() + persisted in localStorage).
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import eduCohortJson from '../../examples/education-system-demo/cohort-flow.model.json' with { type: 'json' };
+import eduCurriculumJson from '../../examples/education-system-demo/curriculum.model.json' with { type: 'json' };
+import eduInstitutionsJson from '../../examples/education-system-demo/institutions.model.json' with { type: 'json' };
+import eduSkinJson from '../../examples/education-system-demo/skin.education.json' with { type: 'json' };
 import knowledgeCraftSkinJson from '../../examples/knowledge-craft-skin/skin.knowledge-craft.json' with { type: 'json' };
 import wasteModelJson from '../../examples/waste-design-demo/model.json' with { type: 'json' };
 import blueprintSkinJson from '../../examples/waste-design-demo/skin.blueprint.json' with { type: 'json' };
@@ -25,7 +29,7 @@ import {
 } from '../core/nudges.js';
 import type { AnyHahaDoc, GraphPayload } from '../core/payloads.js';
 import { BUILTIN_DEFS_SVG, buildSkinScene } from '../core/skinScene.js';
-import { extractChangeLog, partitionBitemporal } from '../core/timeline.js';
+import { extractChangeLog, filterTimelineEvents, partitionBitemporal } from '../core/timeline.js';
 import {
   EPISTEMIC_INK_STYLE,
   collectDeclaredTermIds,
@@ -47,7 +51,7 @@ import verificationJson from './generated/verificationTools.json' with { type: '
 import workbenchJson from './generated/workbench.json' with { type: 'json' };
 import { Button, Card, Pill } from './components/ui.js';
 
-export type SkinSourceId = 'active' | 'waste-demo' | AtlasGraphScope;
+export type SkinSourceId = 'active' | 'waste-demo' | 'edu-inst' | 'edu-curr' | 'edu-flow' | AtlasGraphScope;
 
 const CUSTOM_SKINS_STORAGE_KEY = 'haha.customSkins.v1';
 
@@ -55,9 +59,13 @@ const BUILTIN_SKINS: VisualSkin[] = [
   knowledgeCraftSkinJson as unknown as VisualSkin,
   illustratedSkinJson as unknown as VisualSkin,
   blueprintSkinJson as unknown as VisualSkin,
+  eduSkinJson as unknown as VisualSkin,
 ];
 
 const WASTE_DEMO_DOC = wasteModelJson as unknown as AnyHahaDoc & { payload: GraphPayload };
+const EDU_INST_DOC = eduInstitutionsJson as unknown as AnyHahaDoc & { payload: GraphPayload };
+const EDU_CURR_DOC = eduCurriculumJson as unknown as AnyHahaDoc & { payload: GraphPayload };
+const EDU_FLOW_DOC = eduCohortJson as unknown as AnyHahaDoc & { payload: GraphPayload };
 const ARENA2_IDS = Object.keys((modelingJson as unknown as { tools: Record<string, unknown> }).tools);
 const ATLAS_INPUT = {
   atlas: atlasJson,
@@ -117,6 +125,7 @@ function groupByAction(items: NudgeItem[]): Array<{ action: NudgeAction; count: 
 
 function defaultSkinForSource(src: SkinSourceId): string {
   if (src === 'waste-demo') return 'waste-illustrated';
+  if (src === 'edu-inst' || src === 'edu-curr' || src === 'edu-flow') return 'education-atlas';
   return 'knowledge-craft';
 }
 
@@ -298,6 +307,9 @@ export function SkinnedModelView({
   const activeDoc = useMemo<AnyHahaDoc & { payload: GraphPayload }>(() => {
     if (sourceId === 'active' && stageGraphDoc) return stageGraphDoc;
     if (sourceId === 'waste-demo') return WASTE_DEMO_DOC;
+    if (sourceId === 'edu-inst') return EDU_INST_DOC;
+    if (sourceId === 'edu-curr') return EDU_CURR_DOC;
+    if (sourceId === 'edu-flow') return EDU_FLOW_DOC;
     const scope: AtlasGraphScope = isAtlasScope(sourceId) ? sourceId : 'atlas';
     return projectAtlasGraph(ATLAS_INPUT, scope) as unknown as AnyHahaDoc & { payload: GraphPayload };
   }, [sourceId, stageGraphDoc]);
@@ -306,6 +318,11 @@ export function SkinnedModelView({
   const hasSim = useMemo(() => isSimulationDoc(activeDoc), [activeDoc]);
 
   const [locale, setLocale] = useState<string>(skin.defaultLocale);
+  useEffect(() => {
+    if (!skin.availableLocales.includes(locale)) setLocale(skin.defaultLocale);
+  }, [skin, locale]);
+  const [asOfValid, setAsOfValid] = useState<string>('');
+  const [asOfRecorded, setAsOfRecorded] = useState<string>('');
   const [viewMode, setViewMode] = useState<'dressed' | 'plain'>('dressed');
   const lenses = useMemo(
     () => (Array.isArray(activeDoc.envelope.meta?.lenses) ? (activeDoc.envelope.meta.lenses as LensDef[]) : []),
@@ -371,7 +388,24 @@ export function SkinnedModelView({
 
   const state: { t: number; stocks: Record<string, number>; capacities: Record<string, number> } =
     trajectory[cursor] ?? trajectory[0] ?? { t: 0, stocks: {}, capacities: {} };
-  const changeLog = useMemo(() => partitionBitemporal(extractChangeLog(activeDoc.envelope.meta)), [activeDoc]);
+  const allChangeEvents = useMemo(() => extractChangeLog(activeDoc.envelope.meta), [activeDoc]);
+  const changeLog = useMemo(
+    () =>
+      partitionBitemporal(
+        filterTimelineEvents(allChangeEvents, {
+          ...(asOfValid ? { asOfValid } : {}),
+          ...(asOfRecorded ? { asOfRecorded } : {}),
+        })
+      ),
+    [allChangeEvents, asOfValid, asOfRecorded]
+  );
+  const futureProjected = useMemo(
+    () =>
+      asOfValid
+        ? allChangeEvents.filter((e) => e.validDate > asOfValid)
+        : [],
+    [allChangeEvents, asOfValid]
+  );
 
   const scene = useMemo(
     () =>
@@ -416,6 +450,9 @@ export function SkinnedModelView({
     { id: 'verification', label: 'Arena #1: Verification' },
     { id: 'sources', label: 'Sources & Gaps' },
     { id: 'waste-demo', label: 'Waste v2 Demo' },
+    { id: 'edu-inst', label: 'Edu: Institutions' },
+    { id: 'edu-curr', label: 'Edu: Curriculum' },
+    { id: 'edu-flow', label: 'Edu: Cohort Flow' },
   ];
 
   const customSkinIds = useMemo(() => new Set(customSkins.map((s) => s.id)), [customSkins]);
@@ -975,16 +1012,65 @@ export function SkinnedModelView({
       )}
 
       <Card>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 10, fontSize: 12 }}>
-          {(changeLog.worldChanged.length > 0 || changeLog.corrections.length > 0) && (
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12, fontSize: 12 }}>
+          {allChangeEvents.length > 0 && (
             <div>
-              <strong>{tUi('timeline', 'World Changed vs. Corrections')}</strong>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 }}>
+                <strong>{tUi('timeline', 'World Changed vs. Corrections')}</strong>
+                <Pill tone={futureProjected.length > 0 ? 'warning' : 'neutral'}>
+                  {asOfValid ? `asOf ${asOfValid}` : 'All dates'}
+                </Pill>
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 8 }}>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <span>valid ≤</span>
+                  <input
+                    type="date"
+                    value={asOfValid}
+                    onChange={(e) => setAsOfValid(e.target.value)}
+                    aria-label="Filter valid time as of"
+                    style={{ fontSize: 11, padding: '2px 4px', borderRadius: 4, border: `1px solid ${skin.palette.rule}` }}
+                  />
+                </label>
+                <label style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                  <span>recorded ≤</span>
+                  <input
+                    type="date"
+                    value={asOfRecorded}
+                    onChange={(e) => setAsOfRecorded(e.target.value)}
+                    aria-label="Filter recorded time as of"
+                    style={{ fontSize: 11, padding: '2px 4px', borderRadius: 4, border: `1px solid ${skin.palette.rule}` }}
+                  />
+                </label>
+                {(asOfValid || asOfRecorded) && (
+                  <Button
+                    onClick={() => {
+                      setAsOfValid('');
+                      setAsOfRecorded('');
+                    }}
+                  >
+                    Reset
+                  </Button>
+                )}
+              </div>
               {changeLog.worldChanged.map((c) => (
-                <div key={c.id} style={{ marginTop: 4 }}><strong>world_changed:</strong> {c.validDate} — {tLoc(c.summary)}</div>
+                <div key={c.id} style={{ marginTop: 4 }}>
+                  <strong>world_changed:</strong> {c.validDate} — {tLoc(c.summary)}
+                </div>
               ))}
               {changeLog.corrections.map((c) => (
-                <div key={c.id} style={{ marginTop: 4 }}><strong>correction:</strong> {c.validDate} — {tLoc(c.summary)}</div>
+                <div key={c.id} style={{ marginTop: 4, color: skin.palette.accent }}>
+                  <strong>correction:</strong> {c.validDate} (rec {c.recordedDate}) — {tLoc(c.summary)}
+                </div>
               ))}
+              {futureProjected.length > 0 && (
+                <div style={{ marginTop: 6, padding: '4px 8px', borderRadius: 4, border: `1px dashed ${skin.palette.rule}`, color: skin.palette.soft }}>
+                  <strong>forward (uncrystallized / modelled):</strong> {futureProjected.length} event(s) after {asOfValid} ({futureProjected.map((f) => f.validDate).join(', ')}).
+                </div>
+              )}
+              {changeLog.worldChanged.length === 0 && changeLog.corrections.length === 0 && (
+                <div style={{ marginTop: 4, color: skin.palette.soft }}>No recorded events at this bitemporal slice.</div>
+              )}
             </div>
           )}
           <div>

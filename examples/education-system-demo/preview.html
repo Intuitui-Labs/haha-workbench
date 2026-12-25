@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pupil Cohort Progression &amp; Dropout Flow (UNESCO UIS Modelled) — HAHA (education-atlas)</title>
+<style>
+  :root{
+    --skin-paper:#f6f8f6;
+    --skin-ink:#18262b;
+    --skin-soft:#536368;
+    --skin-rule:#c5d1cc;
+    --skin-primary:#1f5f6b;
+    --skin-fill:#d9e9ea;
+    --skin-accent:#b9602d;
+    --skin-highlight:#2e7350;
+    --skin-font-display:Georgia, &quot;Iowan Old Style&quot;, ui-serif, serif;
+    --skin-font-body:ui-sans-serif, system-ui, -apple-system, &quot;Noto Sans Sinhala&quot;, &quot;Noto Sans Tamil&quot;, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--skin-paper);color:var(--skin-ink);font:15px/1.45 var(--skin-font-body)}
+  header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--skin-paper);border-bottom:2px solid var(--skin-accent)}
+  h1{margin:0;font:800 1.2rem/1.15 var(--skin-font-display)}
+  .sub{font-size:12px;color:var(--skin-soft)}
+  .controls{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .btn{border:1.5px solid var(--skin-rule);background:transparent;color:var(--skin-ink);padding:5px 10px;border-radius:6px;font:600 12px var(--skin-font-body);cursor:pointer}
+  .btn.active,.btn.primary{background:var(--skin-ink);color:var(--skin-paper);border-color:var(--skin-ink)}
+  .btn.accent{background:var(--skin-accent);color:#fff;border-color:var(--skin-accent)}
+  .btn.sm{padding:2px 7px;font-size:11px}
+  .seg{display:inline-flex;border:1.5px solid var(--skin-rule);border-radius:7px;overflow:hidden}
+  .seg button{border:0;border-right:1px solid var(--skin-rule);background:transparent;color:var(--skin-soft);padding:5px 10px;font:600 12px var(--skin-font-body);cursor:pointer}
+  .seg button:last-child{border-right:0}
+  .seg button[aria-pressed="true"]{background:var(--skin-ink);color:var(--skin-paper)}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:99px;border:1.5px solid var(--skin-primary);color:var(--skin-ink)}
+  .badge.warn{border-color:#b45309;color:#92400e;background:#fef3c7}
+  main{display:grid;grid-template-columns:1fr 330px;min-height:calc(100vh - 64px)}
+  @media(max-width:920px){main{grid-template-columns:1fr}}
+  .stage{padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:14px}
+  aside{border-left:2px solid var(--skin-rule);background:color-mix(in srgb,var(--skin-paper) 84%,#ffffff);padding:14px;display:flex;flex-direction:column;gap:12px}
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border:1.5px solid var(--skin-rule);border-radius:10px;background:color-mix(in srgb,var(--skin-fill) 20%,var(--skin-paper))}
+  .sliders{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:12px}
+  .sliders label{display:flex;flex-direction:column;gap:2px;min-width:130px;color:var(--skin-soft)}
+  .canvas-box{position:relative;border:1.5px solid var(--skin-rule);border-radius:14px;background:radial-gradient(rgba(24,38,43,0.08) 0.85px, transparent 0.85px) 0 0 / 20px 20px, linear-gradient(180deg, #f9fbf9 0%, #eef3ef 100%);padding:14px;overflow:auto}
+  .canvas-box svg{display:block;height:auto;min-width:340px;transform-origin:top left}
+  .zoom-bar{position:sticky;left:0;display:flex;gap:4px;align-items:center;justify-content:flex-end;margin-bottom:6px;z-index:2}
+  .node-g{cursor:pointer;transition:opacity .15s}
+  .node-g.selected .sel-ring{opacity:1}
+  .sel-ring{opacity:0;transition:opacity .15s}
+  .pin-g{cursor:pointer}
+  .pin-g:hover .pin-shape{stroke-width:2.5}
+  .thread-popover{position:fixed;bottom:16px;right:348px;z-index:20;max-width:min(460px,calc(100vw - 380px));max-height:55vh;overflow:auto;border:2px solid var(--skin-accent);border-radius:10px;background:var(--skin-paper);padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:12.5px}
+  @media(max-width:920px){.thread-popover{right:12px;left:12px;max-width:none}}
+  .thread-head{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;margin-bottom:8px}
+  .thread-item{border:1px solid var(--skin-rule);border-radius:8px;padding:8px 10px;margin-top:6px;background:color-mix(in srgb,var(--skin-fill) 16%,var(--skin-paper))}
+  .thread-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;font-size:11px;color:var(--skin-soft)}
+  .pin-glyph-chip{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border:1.5px solid var(--skin-ink);font-size:11px;font-weight:800;line-height:1;background:var(--skin-paper);color:var(--skin-ink)}
+  .pin-glyph-chip.circle{border-radius:99px}
+  .pin-glyph-chip.rounded{border-radius:5px}
+  .pin-glyph-chip.square{border-radius:2px}
+  .pin-glyph-chip.diamond{border-radius:2px;transform:rotate(45deg)}
+  .pin-glyph-chip.diamond span{transform:rotate(-45deg);display:inline-block}
+  .pin-glyph-chip.triangle{border-radius:2px;border-style:dashed}
+  .filter-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+  @keyframes flowDash{to{stroke-dashoffset:-36}}
+  .flow-anim{animation:flowDash 1.8s linear infinite}
+  .paused .flow-anim{animation-play-state:paused}
+  .legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:10px 12px;border:1.5px solid var(--skin-rule);border-radius:10px;font-size:12px;color:var(--skin-soft)}
+  .legend-item{display:flex;align-items:center;gap:7px}
+  .panel{border:1.5px solid var(--skin-rule);border-radius:10px;padding:10px 12px;font-size:12.5px}
+  .panel h3{margin:0 0 6px;font:700 13px var(--skin-font-display);color:var(--skin-ink)}
+  .chg-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:640px){.chg-grid{grid-template-columns:1fr}}
+  .chg-box{border-left:4px solid var(--skin-primary);padding:4px 0 4px 10px}
+  .chg-box.corr{border-left-color:var(--skin-accent)}
+  .card{border:1.5px solid var(--skin-rule);border-radius:8px;padding:9px 10px;margin-bottom:8px;cursor:pointer;background:var(--skin-paper)}
+  .card.sel{outline:2px solid var(--skin-accent)}
+  textarea,select,input[type=text]{width:100%;padding:6px 8px;border:1.5px solid var(--skin-rule);border-radius:6px;background:var(--skin-paper);color:var(--skin-ink);font:inherit;font-size:12.5px}
+  pre{font-size:11px;overflow:auto;background:color-mix(in srgb,var(--skin-ink) 6%,var(--skin-paper));padding:10px;border-radius:8px;border:1px solid var(--skin-rule);max-height:460px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="hdrTitle">Pupil Cohort Progression &amp; Dropout Flow (UNESCO UIS Modelled)</h1>
+    <div class="sub" id="hdrMeta"></div>
+  </div>
+  <div class="controls">
+    <span class="badge" id="termBadge"></span>
+    <div class="seg" id="viewSwitch"></div>
+    <div class="seg" id="langSwitch"></div>
+    <button class="btn" id="btnCopyOa">Copy oa:Annotation JSON-LD</button>
+    <button class="btn accent" id="btnCopy">Copy Nudge Bundle</button>
+  </div>
+</header>
+<main>
+  <section class="stage">
+    <div class="toolbar" id="lensRow" style="display:none">
+      <div class="seg" id="lensSwitch"></div>
+      <div class="sub" id="lensNote"></div>
+    </div>
+    <div class="toolbar" id="simBar">
+      <div class="controls">
+        <button class="btn primary" id="btnPlay"></button>
+        <button class="btn" id="btnStep"></button>
+        <button class="btn" id="btnReset"></button>
+        <span class="badge" id="clockBadge">t = 0.0</span>
+        <input type="range" id="scrub" min="0" max="40" value="0" style="width:120px" aria-label="Simulation timeline scrubber" />
+      </div>
+      <div class="sliders" id="sliders"></div>
+    </div>
+    <div class="thread-popover" id="threadPopover" style="display:none"></div>
+    <div class="canvas-box" id="stage"><svg viewBox="0 0 1022 492" style="width:100%" role="img" aria-label="Pupil Cohort Progression &amp; Dropout Flow (UNESCO UIS Modelled)"><defs><pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="8" stroke="var(--skin-ink)" stroke-opacity="0.22" stroke-width="1.6"/></pattern><pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.9" fill="var(--skin-ink)" fill-opacity="0.2"/></pattern><marker id="haha-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke"/></marker><marker id="haha-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker><marker id="haha-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse"><polygon points="1,6 6,1.5 11,6 6,10.5" fill="var(--skin-paper)" stroke="context-stroke" stroke-width="1.5"/></marker><marker id="haha-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><circle cx="5" cy="5" r="3.4" fill="context-stroke"/></marker><marker id="haha-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto"><line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" stroke-width="1.5"/><path d="M3 2.5L11 5L3 7.5Z" fill="var(--skin-accent)"/></marker><pattern id="edu-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="#b9602d" stroke-opacity="0.34" stroke-width="1.5"/></pattern><pattern id="edu-dot" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="0.95" fill="#1f5f6b" fill-opacity="0.28"/></pattern></defs><g data-sel-type="edge" data-sel-id="f:g6-g11" style="cursor:pointer"><path d="M234.0 246.0 Q263.0 264.0 292.0 246.0" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="263.0" y="250.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">PR 0.88</text></g><g data-sel-type="edge" data-sel-id="f:g6-rep" style="cursor:pointer"><path d="M111.0 186.0 C107.0 134.0 171.0 134.0 167.0 186.0" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="139.0" y="138.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">RR 0.06</text></g><g data-sel-type="edge" data-sel-id="f:g6-drop" style="cursor:pointer"><path d="M234.0 263.9 Q507.7 333.7 788.0 368.1" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="509.3" y="319.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">DR 0.06</text></g><g data-sel-type="edge" data-sel-id="f:g11-ol" style="cursor:pointer"><path d="M482.0 246.0 Q511.0 264.0 540.0 246.0" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="511.0" y="250.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">PR 0.82</text></g><g data-sel-type="edge" data-sel-id="f:g11-rep" style="cursor:pointer"><path d="M359.0 186.0 C355.0 134.0 419.0 134.0 415.0 186.0" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="387.0" y="138.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">RR 0.08</text></g><g data-sel-type="edge" data-sel-id="f:g11-drop" style="cursor:pointer"><path d="M482.0 272.8 Q630.1 333.3 788.0 359.2" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="632.6" y="319.7" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">DR 0.10</text></g><g data-sel-type="edge" data-sel-id="f:ol-al" style="cursor:pointer"><path d="M730.0 192.4 Q767.8 191.7 788.0 159.6" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="763.4" y="178.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">A/L 0.56</text></g><g data-sel-type="edge" data-sel-id="f:ol-tvet" style="cursor:pointer"><path d="M730.0 246.0 Q759.0 264.0 788.0 246.0" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="759.0" y="250.0" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">NVQ 0.24</text></g><g data-sel-type="edge" data-sel-id="f:ol-drop" style="cursor:pointer"><path d="M730.0 299.6 Q750.2 331.7 788.0 332.4" fill="none" stroke="#536368" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="4 5" marker-end="url(#haha-arrow)"/><text x="754.6" y="318.8" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">Exit 0.20</text></g><g class="node-g" transform="translate(48.0,188.0)" data-sel-type="node" data-sel-id="grade:g6"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#2f6b5a" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#2f6b5a"><rect x="10" y="16" width="44" height="34" rx="4" fill="#fffdf8" stroke="#18262b" stroke-width="2.2"/><circle cx="22" cy="28" r="4" fill="#2f6b5a"/><circle cx="32" cy="28" r="4" fill="#1f5f6b"/><circle cx="42" cy="28" r="4" fill="#2f6b5a"/><path d="M16 42C16 37 28 37 28 42M26 42C26 37 38 37 38 42M36 42C36 37 48 37 48 42" fill="none" stroke="#18262b" stroke-width="1.9" stroke-linecap="round"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">Grade 6–9 (Lower Sec.)</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#2f6b5a" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g><g class="node-g" transform="translate(296.0,188.0)" data-sel-type="node" data-sel-id="grade:g11"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#2f6b5a" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#2f6b5a"><rect x="10" y="16" width="44" height="34" rx="4" fill="#fffdf8" stroke="#18262b" stroke-width="2.2"/><circle cx="22" cy="28" r="4" fill="#2f6b5a"/><circle cx="32" cy="28" r="4" fill="#1f5f6b"/><circle cx="42" cy="28" r="4" fill="#2f6b5a"/><path d="M16 42C16 37 28 37 28 42M26 42C26 37 38 37 38 42M36 42C36 37 48 37 48 42" fill="none" stroke="#18262b" stroke-width="1.9" stroke-linecap="round"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">Grade 10–11 (O/L Cycle)</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#2f6b5a" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g><g class="node-g" transform="translate(544.0,188.0)" data-sel-type="node" data-sel-id="exam:ol"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#b9602d" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#b9602d"><rect x="14" y="14" width="8" height="38" fill="#b9602d" stroke="#18262b" stroke-width="2"/><rect x="42" y="14" width="8" height="38" fill="#b9602d" stroke="#18262b" stroke-width="2"/><path d="M14 20H50M14 30H50" stroke="#18262b" stroke-width="2.2"/><polygon points="32,33 39,42 32,51 25,42" fill="#fffdf8" stroke="#18262b" stroke-width="1.9"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">O/L Gate (Exit/Route)</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#b9602d" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g><g class="node-g" transform="translate(792.0,48.0)" data-sel-type="node" data-sel-id="grade:al"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#2f6b5a" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#2f6b5a"><rect x="10" y="16" width="44" height="34" rx="4" fill="#fffdf8" stroke="#18262b" stroke-width="2.2"/><circle cx="22" cy="28" r="4" fill="#2f6b5a"/><circle cx="32" cy="28" r="4" fill="#1f5f6b"/><circle cx="42" cy="28" r="4" fill="#2f6b5a"/><path d="M16 42C16 37 28 37 28 42M26 42C26 37 38 37 38 42M36 42C36 37 48 37 48 42" fill="none" stroke="#18262b" stroke-width="1.9" stroke-linecap="round"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">Grade 12–13 (A/L)</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#2f6b5a" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g><g class="node-g" transform="translate(792.0,188.0)" data-sel-type="node" data-sel-id="route:tvet"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#8a4f2d" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#8a4f2d"><rect x="10" y="18" width="44" height="30" rx="6" fill="#fffdf8" stroke="#18262b" stroke-width="2.2"/><circle cx="26" cy="33" r="7" fill="#f2e1d7" stroke="#8a4f2d" stroke-width="2"/><path d="M26 23V26M26 40V43M16 33H19M33 33H36" stroke="#8a4f2d" stroke-width="2" stroke-linecap="round"/><path d="M39 27L47 39M47 27L39 39" stroke="#18262b" stroke-width="2" stroke-linecap="round"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">TVET / NVQ Route</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#8a4f2d" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g><g class="node-g" transform="translate(792.0,328.0)" data-sel-type="node" data-sel-id="exit:dropout"><rect class="sel-ring" x="-6" y="-6" width="194" height="128" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/><g opacity="1"><rect x="8" y="6" width="166" height="104" rx="12" fill="var(--skin-paper)" stroke="#9c3b3b" stroke-width="1.7" stroke-dasharray="2 4"/><rect x="12" y="10" width="158" height="96" rx="9" fill="url(#edu-dot)" fill-opacity="1"/><g><svg x="69" y="14" width="44" height="44" viewBox="0 0 64 64" style="color:#9c3b3b"><circle cx="32" cy="32" r="20" fill="#fffdf8" stroke="#9c3b3b" stroke-width="2.4" stroke-dasharray="5 3"/><path d="M22 32H41M34 25L42 32L34 39" fill="none" stroke="#9c3b3b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></g><text x="91" y="76" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">Early Exit / Dropout</text><rect x="29" y="102" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/><rect x="29" y="102" width="4" height="5" rx="2.5" fill="#9c3b3b" fill-opacity="0.85"/><text x="91" y="115" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">0/100 · modelled</text></g></g></svg></div>
+    <div class="legend" id="legend"></div>
+    <div class="panel" id="timelinePanel" style="display:none"></div>
+    <div class="panel" id="limitsPanel"></div>
+  </section>
+  <aside>
+    <div>
+      <strong style="font-size:13px">Selected Target</strong>
+      <div class="sub" id="selLabel" style="margin-top:4px"></div>
+    </div>
+    <div style="display:grid;gap:6px">
+      <select id="action">
+        <option value="comment">comment</option>
+        <option value="question">question</option>
+        <option value="edit_proposal">edit_proposal</option>
+        <option value="move_nudge">move_nudge</option>
+        <option value="approve">approve</option>
+        <option value="reject">reject</option>
+      </select>
+      <textarea id="nudgeText" rows="3" placeholder="Leave an ID-anchored note for the agent..."></textarea>
+      <button class="btn primary" id="btnAdd">Add Nudge</button>
+    </div>
+    <div>
+      <strong style="font-size:13px">Nudges (<span id="nCount">0</span>)</strong>
+      <div id="nudgeList" style="margin-top:8px"></div>
+    </div>
+  </aside>
+</main>
+<script id="haha-data" type="application/json">{"doc":{"envelope":{"schemaVersion":"0.1","id":"edu:cohort-flow-demo","title":"Pupil Cohort Progression \u0026 Dropout Flow (UNESCO UIS Modelled)","kind":"graph","description":"Synthetic student-flow stock-and-flow model enforcing UNESCO UIS identity PR + RR + DR = 1.0 per grade step (promotion + repetition + dropout = 1), explicit student units, and parallel TVET/NVQ exit. Rates are illustrative (modelled), NOT official Sri Lankan census rates.","cartridges":["generic","stock-flow","cybernetics-frame"],"tags":["education","unesco-uis","stock-flow","synthetic-demo"],"time":{"validFrom":"2026-01-01","recordedAt":"2026-12-24T00:00:00.000Z","timeScale":"year"},"observer":{"observerId":"haha:education-demo","versionTag":"0.1.0","lens":"pupil-flow-efficiency","boundaryNote":"Caveat (UNESCO UIS): low repetition rates can mask automatic-promotion policy rather than mastery. Values are modelled synthetic defaults."},"confidence":"estimated","evidence":[{"label":"UNESCO UIS pupil-flow definitions","ref":"https://uis.unesco.org/sites/default/files/medias/fichiers/2025/07/Repetition_rate_by_grade_final.pdf","note":"PR + RR + DR = 100% across consecutive school years t -\u003e t+1 (secondary_only summary checked 2026-12-24)."}],"meta":{"hasSim":true,"ontologyTerms":[{"id":"uis:promotion","label":"Promotion Rate (PR)"},{"id":"uis:repetition","label":"Repetition Rate (RR)"},{"id":"uis:dropout","label":"Dropout Rate (DR)"},{"id":"edu:tvet","label":"TVET / NVQ parallel route"}],"simControls":[{"param":"olSupport","label":{"en":"O/L Progression Support","si":"O/L සමත්වීමේ සහාය","ta":"O/L தேர்ச்சி ஆதரவு"},"min":0.5,"max":1.4,"step":0.05,"defaultValue":1},{"param":"tvetAccess","label":{"en":"TVET / NVQ Access","si":"TVET / NVQ ප්‍රවේශය","ta":"TVET / NVQ அணுகல்"},"min":0.5,"max":1.5,"step":0.05,"defaultValue":1},{"param":"inflowScale","label":{"en":"Grade 6 Intake Scale","si":"6 ශ්‍රේණියේ ඇතුළත්වීම","ta":"தரம் 6 சேர்க்கை அளவு"},"min":0.5,"max":1.5,"step":0.1,"defaultValue":1}],"changeLog":[{"id":"chg:cohort-model-2026","kind":"world_changed","validDate":"2026-01-01","recordedDate":"2026-12-24","targetIds":["grade:g6"],"summary":{"en":"Synthetic baseline cohort (1,000 students/yr intake) enters Grade 6.","si":"ආදර්ශ මූලික කණ්ඩායම (වසරකට සිසුන් 1,000) 6 ශ්‍රේණියට ඇතුළු වේ.","ta":"மாதிரி அடிப்படை குழு (ஆண்டுக்கு 1,000 மாணவர்கள்) தரம் 6 இல் சேருகிறது."}},{"id":"chg:cohort-2030-proj","kind":"world_changed","validDate":"2030-08-01","recordedDate":"2026-12-24","targetIds":["exam:ol","grade:al"],"summary":{"en":"Forward projection (modelled/uncrystallized): reformed cohort reaches O/L gate.","si":"අනාගත පුරෝකථනය (ආකෘතිගත): නව කණ්ඩායම O/L කඩඉමට ළඟා වේ.","ta":"எதிர்கால கணிப்பு (மாதிரி): புதிய குழு O/L நிலையை அடைகிறது."}}]}},"payload":{"kind":"graph","arrangement":"dag-lr","nodes":[{"id":"grade:g6","kind":"grade_cohort","archetype":"stock","level":1,"label":"Grade 6–9 (Lower Sec.)","confidence":"estimated","meta":{"markKey":"grade_cohort","epistemicMark":"modelled","initialStock":1000,"inflowRate":250,"capacity":1600,"unit":"students","isced":"ISCED 2"}},{"id":"grade:g11","kind":"grade_cohort","archetype":"stock","level":1,"label":"Grade 10–11 (O/L Cycle)","confidence":"estimated","meta":{"markKey":"grade_cohort","epistemicMark":"modelled","initialStock":800,"capacity":1400,"unit":"students","isced":"ISCED 2"}},{"id":"exam:ol","kind":"exam_gate","archetype":"rule","level":1,"label":"O/L Gate (Exit/Route)","confidence":"estimated","meta":{"markKey":"exam_gate","epistemicMark":"modelled","initialStock":400,"capacity":1000,"unit":"students"}},{"id":"grade:al","kind":"grade_cohort","archetype":"stock","level":1,"label":"Grade 12–13 (A/L)","confidence":"estimated","meta":{"markKey":"grade_cohort","epistemicMark":"modelled","initialStock":350,"capacity":900,"unit":"students","isced":"ISCED 3"}},{"id":"route:tvet","kind":"tvet","archetype":"stock","level":1,"label":"TVET / NVQ Route","confidence":"estimated","meta":{"markKey":"tvet","epistemicMark":"modelled","initialStock":120,"capacity":800,"unit":"students","isced":"ISCED 3-5"}},{"id":"exit:dropout","kind":"dropout_exit","archetype":"flow","level":2,"label":"Early Exit / Dropout","confidence":"estimated","meta":{"markKey":"dropout_exit","epistemicMark":"modelled","initialStock":0,"capacity":800,"unit":"students"}}],"edges":[{"id":"f:g6-g11","from":"grade:g6","to":"grade:g11","value":0.88,"unit":"students","label":"PR 0.88","meta":{"flowRate":0.88,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:promotion"}},{"id":"f:g6-rep","from":"grade:g6","to":"grade:g6","value":0.06,"unit":"students","label":"RR 0.06","meta":{"flowRate":0.06,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:repetition"}},{"id":"f:g6-drop","from":"grade:g6","to":"exit:dropout","value":0.06,"unit":"students","label":"DR 0.06","meta":{"flowRate":0.06,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:dropout"}},{"id":"f:g11-ol","from":"grade:g11","to":"exam:ol","value":0.82,"unit":"students","label":"PR 0.82","meta":{"flowRate":0.82,"rateKind":"split_share","toleranceEpsilon":0.01,"gateParam":"olSupport","ontologyTermId":"uis:promotion"}},{"id":"f:g11-rep","from":"grade:g11","to":"grade:g11","value":0.08,"unit":"students","label":"RR 0.08","meta":{"flowRate":0.08,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:repetition"}},{"id":"f:g11-drop","from":"grade:g11","to":"exit:dropout","value":0.1,"unit":"students","label":"DR 0.10","meta":{"flowRate":0.1,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:dropout"}},{"id":"f:ol-al","from":"exam:ol","to":"grade:al","value":0.56,"unit":"students","label":"A/L 0.56","meta":{"flowRate":0.56,"rateKind":"split_share","toleranceEpsilon":0.01}},{"id":"f:ol-tvet","from":"exam:ol","to":"route:tvet","value":0.24,"unit":"students","label":"NVQ 0.24","meta":{"flowRate":0.24,"rateKind":"split_share","toleranceEpsilon":0.01,"gateParam":"tvetAccess","ontologyTermId":"edu:tvet"}},{"id":"f:ol-drop","from":"exam:ol","to":"exit:dropout","value":0.2,"unit":"students","label":"Exit 0.20","meta":{"flowRate":0.2,"rateKind":"split_share","toleranceEpsilon":0.01,"ontologyTermId":"uis:dropout"}}]}},"layout":null,"geom":{"pos":{"grade:g6":{"x":48,"y":188,"w":182,"h":116},"grade:g11":{"x":296,"y":188,"w":182,"h":116},"exam:ol":{"x":544,"y":188,"w":182,"h":116},"grade:al":{"x":792,"y":48,"w":182,"h":116},"route:tvet":{"x":792,"y":188,"w":182,"h":116},"exit:dropout":{"x":792,"y":328,"w":182,"h":116}},"vw":1022,"vh":492,"usedLayoutDoc":false},"initialViewBox":{"x":0,"y":0,"w":1022,"h":492},"initialEdgePaths":{"f:g6-g11":{"pathD":"M234.0 246.0 Q263.0 264.0 292.0 246.0","lx":263,"ly":255},"f:g6-rep":{"pathD":"M111.0 186.0 C107.0 134.0 171.0 134.0 167.0 186.0","lx":139,"ly":143},"f:g6-drop":{"pathD":"M234.0 263.9 Q507.7 333.7 788.0 368.1","lx":509.3356613413233,"ly":324.844771157539},"f:g11-ol":{"pathD":"M482.0 246.0 Q511.0 264.0 540.0 246.0","lx":511,"ly":255},"f:g11-rep":{"pathD":"M359.0 186.0 C355.0 134.0 419.0 134.0 415.0 186.0","lx":387,"ly":143},"f:g11-drop":{"pathD":"M482.0 272.8 Q630.1 333.3 788.0 359.2","lx":632.5551994814859,"ly":324.6615789798785},"f:ol-al":{"pathD":"M730.0 192.4 Q767.8 191.7 788.0 159.6","lx":763.4243493123442,"ly":183.83741878186686},"f:ol-tvet":{"pathD":"M730.0 246.0 Q759.0 264.0 788.0 246.0","lx":759,"ly":255},"f:ol-drop":{"pathD":"M730.0 299.6 Q750.2 331.7 788.0 332.4","lx":754.5756506876558,"ly":323.83741878186686}},"hasSim":true,"nudges":{"schemaVersion":"0.1","artifactId":"edu:cohort-flow-demo","items":[]},"skin":{"schemaVersion":"0.2","id":"education-atlas","title":{"en":"Education System Atlas","si":"අධ්‍යාපන පද්ධති සිතියම","ta":"கல்வி அமைப்பு வரைபடம்"},"description":{"en":"Trilingual 4-channel visual grammar for education institutions, curriculum prerequisite DAGs, and UNESCO UIS student cohort flows. Zero external font CDNs.","si":"අධ්‍යාපන ආයතන, විෂයමාලා පූර්ව අවශ්‍යතා DAG සහ ශිෂ්‍ය ප්‍රවාහ ආකෘති සඳහා ත්‍රිභාෂා දෘශ්‍ය සම.","ta":"கல்வி நிறுவனங்கள், பாடத்திட்ட முன்நிபந்தனை DAG மற்றும் மாணவர் ஓட்ட மாதிரிகளுக்கான மும்மொழி காட்சி வடிவம்."},"defaultLocale":"en","availableLocales":["en","si","ta"],"layoutMode":"flow-lr","palette":{"paper":"#f6f8f6","ink":"#18262b","soft":"#536368","rule":"#c5d1cc","primary":"#1f5f6b","fill":"#d9e9ea","accent":"#b9602d","highlight":"#2e7350"},"fontDisplay":"Georgia, \"Iowan Old Style\", ui-serif, serif","fontBody":"ui-sans-serif, system-ui, -apple-system, \"Noto Sans Sinhala\", \"Noto Sans Tamil\", sans-serif","layoutHints":{"nodeWidth":182,"nodeHeight":116,"rankGap":66,"nodeGap":24,"cardless":true,"paperPattern":"radial-gradient(rgba(24,38,43,0.08) 0.85px, transparent 0.85px) 0 0 / 20px 20px, linear-gradient(180deg, #f9fbf9 0%, #eef3ef 100%)"},"defsSvg":"\u003cpattern id=\"edu-hatch\" width=\"7\" height=\"7\" patternUnits=\"userSpaceOnUse\" patternTransform=\"rotate(40)\"\u003e\u003cline x1=\"0\" y1=\"0\" x2=\"0\" y2=\"7\" stroke=\"#b9602d\" stroke-opacity=\"0.34\" stroke-width=\"1.5\"/\u003e\u003c/pattern\u003e\u003cpattern id=\"edu-dot\" width=\"6\" height=\"6\" patternUnits=\"userSpaceOnUse\"\u003e\u003ccircle cx=\"2\" cy=\"2\" r=\"0.95\" fill=\"#1f5f6b\" fill-opacity=\"0.28\"/\u003e\u003c/pattern\u003e","inkPatterns":{"measured":{"fillOpacity":0.16,"strokeWidth":2.4},"reported":{"fillOpacity":0.09,"strokeWidth":1.9},"estimated":{"fill":"url(#edu-hatch)","fillOpacity":1,"strokeDasharray":"6 3","strokeWidth":2},"modelled":{"fill":"url(#edu-dot)","fillOpacity":1,"strokeDasharray":"2 4","strokeWidth":1.9},"gap":{"fill":"none","strokeDasharray":"4 5","strokeWidth":1.8}},"countStyle":{"markSize":5.5,"perRow":6,"maxMarks":12,"unitTagLabel":{"en":"units","si":"ඒකක","ta":"அலகுகள்"}},"archetypes":{},"marks":{"ministry":{"viewBox":"0 0 64 64","color":"#1f5f6b","surface":"#dcecee","frame":"medallion","legendLabel":{"en":"Ministry / National Root","si":"අමාත්‍යාංශය","ta":"அமைச்சு"},"svgBody":"\u003cpolygon points=\"32,10 52,22 12,22\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/\u003e\u003crect x=\"15\" y=\"22\" width=\"34\" height=\"24\" fill=\"#dcecee\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003cline x1=\"23\" y1=\"22\" x2=\"23\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003cline x1=\"32\" y1=\"22\" x2=\"32\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003cline x1=\"41\" y1=\"22\" x2=\"41\" y2=\"46\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003crect x=\"11\" y=\"46\" width=\"42\" height=\"6\" rx=\"1\" fill=\"#1f5f6b\" stroke=\"#18262b\" stroke-width=\"1.8\"/\u003e"},"zone":{"viewBox":"0 0 64 64","color":"#3d6b78","surface":"#e1edf0","frame":"flag","legendLabel":{"en":"Province / Zone / Division","si":"පළාත / කලාපය / කොට්ඨාසය","ta":"மாகாணம் / வலயம் / பிரிவு"},"svgBody":"\u003crect x=\"10\" y=\"14\" width=\"44\" height=\"36\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-dasharray=\"5 3\"/\u003e\u003crect x=\"17\" y=\"21\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#d9e9ea\" stroke=\"#1f5f6b\" stroke-width=\"1.6\"/\u003e\u003crect x=\"35\" y=\"21\" width=\"12\" height=\"10\" rx=\"2\" fill=\"#d9e9ea\" stroke=\"#1f5f6b\" stroke-width=\"1.6\"/\u003e\u003crect x=\"17\" y=\"35\" width=\"30\" height=\"8\" rx=\"2\" fill=\"#e8efe9\" stroke=\"#2e7350\" stroke-width=\"1.5\"/\u003e"},"school_1ab":{"viewBox":"0 0 64 64","color":"#2e7350","surface":"#dceee3","frame":"medallion","legendLabel":{"en":"1AB School (A/L Science)","si":"1AB පාසල (උ/පෙළ විද්‍යා)","ta":"1AB பாடசாலை (உ/த அறிவியல்)"},"svgBody":"\u003crect x=\"12\" y=\"24\" width=\"40\" height=\"26\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/\u003e\u003cpolygon points=\"32,11 54,24 10,24\" fill=\"#2e7350\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/\u003e\u003ccircle cx=\"32\" cy=\"33\" r=\"5\" fill=\"#dceee3\" stroke=\"#2e7350\" stroke-width=\"1.8\"/\u003e\u003cpath d=\"M28 50V40H36V50\" fill=\"#1f5f6b\" stroke=\"#18262b\" stroke-width=\"1.6\"/\u003e"},"school_1c":{"viewBox":"0 0 64 64","color":"#3f6e8c","surface":"#dce7f0","frame":"medallion","legendLabel":{"en":"1C School (A/L non-Science)","si":"1C පාසල (උ/පෙළ අනෙකුත්)","ta":"1C பாடசாலை (உ/த பிற பிரிவுகள்)"},"svgBody":"\u003crect x=\"13\" y=\"25\" width=\"38\" height=\"25\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/\u003e\u003cpolygon points=\"32,14 53,25 11,25\" fill=\"#3f6e8c\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/\u003e\u003crect x=\"21\" y=\"32\" width=\"8\" height=\"7\" fill=\"#dce7f0\" stroke=\"#18262b\" stroke-width=\"1.4\"/\u003e\u003crect x=\"35\" y=\"32\" width=\"8\" height=\"7\" fill=\"#dce7f0\" stroke=\"#18262b\" stroke-width=\"1.4\"/\u003e"},"school_type2":{"viewBox":"0 0 64 64","color":"#7b6738","surface":"#f3ebd7","frame":"flag","legendLabel":{"en":"Type 2 School (up to O/L)","si":"වර්ගය 2 පාසල (සා/පෙළ දක්වා)","ta":"வகை 2 பாடசாலை (சா/த வரை)"},"svgBody":"\u003crect x=\"14\" y=\"26\" width=\"36\" height=\"24\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.1\"/\u003e\u003cpath d=\"M10 26L32 16L54 26\" fill=\"#c8a24d\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linejoin=\"round\"/\u003e\u003cline x1=\"22\" y1=\"34\" x2=\"42\" y2=\"34\" stroke=\"#7b6738\" stroke-width=\"2.2\" stroke-linecap=\"round\"/\u003e\u003cline x1=\"22\" y1=\"41\" x2=\"36\" y2=\"41\" stroke=\"#7b6738\" stroke-width=\"2.2\" stroke-linecap=\"round\"/\u003e"},"school_type3":{"viewBox":"0 0 64 64","color":"#9a6c40","surface":"#f4e7da","frame":"flag","legendLabel":{"en":"Type 3 School (Primary G1–G5)","si":"වර්ගය 3 පාසල (ප්‍රාථමික 1–5)","ta":"வகை 3 பாடசாலை (ஆரம்பம் 1–5)"},"svgBody":"\u003crect x=\"18\" y=\"29\" width=\"28\" height=\"21\" rx=\"2\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.1\"/\u003e\u003cpolygon points=\"32,18 49,29 15,29\" fill=\"#e2b27c\" stroke=\"#18262b\" stroke-width=\"1.9\" stroke-linejoin=\"round\"/\u003e\u003ccircle cx=\"32\" cy=\"40\" r=\"4\" fill=\"#9a6c40\"/\u003e"},"tvet":{"viewBox":"0 0 64 64","color":"#8a4f2d","surface":"#f2e1d7","frame":"pill","legendLabel":{"en":"TVET / NVQ Route","si":"TVET / NVQ වෘත්තීය මාර්ගය","ta":"TVET / NVQ தொழிற்கல்வி பாதை"},"svgBody":"\u003crect x=\"10\" y=\"18\" width=\"44\" height=\"30\" rx=\"6\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/\u003e\u003ccircle cx=\"26\" cy=\"33\" r=\"7\" fill=\"#f2e1d7\" stroke=\"#8a4f2d\" stroke-width=\"2\"/\u003e\u003cpath d=\"M26 23V26M26 40V43M16 33H19M33 33H36\" stroke=\"#8a4f2d\" stroke-width=\"2\" stroke-linecap=\"round\"/\u003e\u003cpath d=\"M39 27L47 39M47 27L39 39\" stroke=\"#18262b\" stroke-width=\"2\" stroke-linecap=\"round\"/\u003e"},"concept":{"viewBox":"0 0 64 64","color":"#1f5f6b","surface":"#ddecef","frame":"medallion","legendLabel":{"en":"CASE 1.1 Competency / Topic","si":"විෂය සංකල්පය (CASE 1.1)","ta":"பாடத்திட்டக் கருத்து (CASE 1.1)"},"svgBody":"\u003cpath d=\"M12 18C20 14 27 16 32 21C37 16 44 14 52 18V46C44 42 37 44 32 49C27 44 20 42 12 46Z\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/\u003e\u003cline x1=\"32\" y1=\"21\" x2=\"32\" y2=\"49\" stroke=\"#18262b\" stroke-width=\"1.8\"/\u003e\u003cpath d=\"M17 26H27M17 33H27M37 26H47M37 33H47\" stroke=\"#1f5f6b\" stroke-width=\"1.9\" stroke-linecap=\"round\"/\u003e"},"exam_gate":{"viewBox":"0 0 64 64","color":"#b9602d","surface":"#f7e3d8","frame":"frame","legendLabel":{"en":"National Exam Gate","si":"ජාතික විභාග කඩඉම","ta":"தேசியத் தேர்வு நிலை"},"svgBody":"\u003crect x=\"14\" y=\"14\" width=\"8\" height=\"38\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003crect x=\"42\" y=\"14\" width=\"8\" height=\"38\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"2\"/\u003e\u003cpath d=\"M14 20H50M14 30H50\" stroke=\"#18262b\" stroke-width=\"2.2\"/\u003e\u003cpolygon points=\"32,33 39,42 32,51 25,42\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"1.9\"/\u003e"},"grade_cohort":{"viewBox":"0 0 64 64","color":"#2f6b5a","surface":"#d9ece5","frame":"frame","legendLabel":{"en":"Student Grade Cohort (Stock)","si":"ශ්‍රේණි ශිෂ්‍ය කණ්ඩායම","ta":"தரம் மாணவர் குழு"},"svgBody":"\u003crect x=\"10\" y=\"16\" width=\"44\" height=\"34\" rx=\"4\" fill=\"#fffdf8\" stroke=\"#18262b\" stroke-width=\"2.2\"/\u003e\u003ccircle cx=\"22\" cy=\"28\" r=\"4\" fill=\"#2f6b5a\"/\u003e\u003ccircle cx=\"32\" cy=\"28\" r=\"4\" fill=\"#1f5f6b\"/\u003e\u003ccircle cx=\"42\" cy=\"28\" r=\"4\" fill=\"#2f6b5a\"/\u003e\u003cpath d=\"M16 42C16 37 28 37 28 42M26 42C26 37 38 37 38 42M36 42C36 37 48 37 48 42\" fill=\"none\" stroke=\"#18262b\" stroke-width=\"1.9\" stroke-linecap=\"round\"/\u003e"},"dropout_exit":{"viewBox":"0 0 64 64","color":"#9c3b3b","surface":"#f5dede","frame":"pill","legendLabel":{"en":"Early Exit / Dropout","si":"අතරමග හැරයාම","ta":"இடைவிலகல்"},"svgBody":"\u003ccircle cx=\"32\" cy=\"32\" r=\"20\" fill=\"#fffdf8\" stroke=\"#9c3b3b\" stroke-width=\"2.4\" stroke-dasharray=\"5 3\"/\u003e\u003cpath d=\"M22 32H41M34 25L42 32L34 39\" fill=\"none\" stroke=\"#9c3b3b\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/\u003e"}},"postures":{"reforming":{"svgBody":"\u003ccircle cx=\"14\" cy=\"14\" r=\"11\" fill=\"#1f5f6b\" stroke=\"#fffdf8\" stroke-width=\"2\"/\u003e\u003cpath d=\"M14 7V14L19 16\" fill=\"none\" stroke=\"#fffdf8\" stroke-width=\"2.2\" stroke-linecap=\"round\"/\u003e","badgeText":{"en":"26–27","si":"26–27","ta":"26–27"},"legendLabel":{"en":"2026–2027 Reform Transition","si":"2026–2027 ප්‍රතිසංස්කරණ","ta":"2026–2027 மாற்றம்"}},"disputed":{"svgBody":"\u003cpolygon points=\"14,3 25,24 3,24\" fill=\"#b9602d\" stroke=\"#18262b\" stroke-width=\"1.8\"/\u003e\u003ctext x=\"14\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fffdf8\"\u003e≠\u003c/text\u003e","ringDash":"4 3","badgeText":{"en":"≠","si":"≠","ta":"≠"},"legendLabel":{"en":"Source Conflict (EMIS ≠ Survey)","si":"මූලාශ්‍ර ගැටුම","ta":"மூல முரண்பாடு"}},"difficult":{"svgBody":"\u003crect x=\"4\" y=\"4\" width=\"20\" height=\"20\" rx=\"4\" fill=\"#9c3b3b\" stroke=\"#fffdf8\" stroke-width=\"1.8\"/\u003e\u003ctext x=\"14\" y=\"19\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"800\" fill=\"#fffdf8\"\u003e!\u003c/text\u003e","badgeText":{"en":"Hard","si":"දුෂ්.","ta":"கடி."},"legendLabel":{"en":"Difficult / Very Difficult Tier","si":"දුෂ්කර / අති දුෂ්කර","ta":"கடினமான / மிகக் கடினமான"}}},"edgeStyles":{"depends_on":{"stroke":"#1f5f6b","strokeWidth":2.2,"markerEnd":"arrow","curve":"smooth","legendLabel":{"en":"Prerequisite (CASE precedes)","si":"පූර්ව අවශ්‍යතාවය","ta":"முன்நிபந்தனை"}},"part_of":{"stroke":"#536368","strokeWidth":1.8,"dash":"4 3","markerEnd":"diamond","curve":"orthogonal","legendLabel":{"en":"Part of (Zone/Division)","si":"කොටසකි","ta":"பகுதி"}},"governs":{"stroke":"#18262b","strokeWidth":2.4,"markerEnd":"flag","curve":"smooth","legendLabel":{"en":"Governs / Supervises","si":"පාලනය කරයි","ta":"நிர்வகிக்கிறது"}}},"epistemicLabels":{"measured":{"en":"Measured / Verified Census","si":"මනින ලද / සත්‍යාපිත","ta":"அளவிடப்பட்ட / சரிபார்க்கப்பட்ட"},"reported":{"en":"Official / Reported","si":"නිල / වාර්තා කළ","ta":"அதிகாரப்பூர்வ / அறிக்கையிடப்பட்ட"},"estimated":{"en":"Estimated (Synthetic)","si":"ඇස්තමේන්තු (ආදර්ශ)","ta":"மதிப்பிடப்பட்ட (மாதிரி)"},"modelled":{"en":"Modelled / Projected (Uncrystallized)","si":"ආකෘතිගත / පුරෝකථිත","ta":"மாதிரி / கணிக்கப்பட்ட"},"gap":{"en":"Unknown / Missing Data","si":"නොදන්නා / හිස් දත්ත","ta":"தெரியாத / விடுபட்ட தரவு"}},"metaphorNonClaims":[{"en":"School and cohort icons are synthetic categories for demo verification — zero real student or named-school statistics.","si":"පාසල් සහ ශිෂ්‍ය කණ්ඩායම් සංකේත ආදර්ශ පරීක්ෂණ සඳහා පමණි — සැබෑ දත්ත නොවේ.","ta":"பாடசாலை மற்றும் மாணவர் சின்னங்கள் மாதிரி சரிபார்ப்புக்காக மட்டுமே — உண்மையான தரவு அல்ல."},{"en":"Low repetition rates can mask automatic-promotion policy rather than true learning mastery (UNESCO UIS caveat).","si":"අඩු පුනරාවර්තන අනුපාතය සැබෑ ප්‍රගුණතාවය වෙනුවට ස්වයංක්‍රීය උසස්වීම් ප්‍රතිපත්තියක් විය හැක.","ta":"குறைந்த மீள்நிகழ்வு விகிதம் உண்மையான தேர்ச்சிக்குப் பதிலாக தானியங்கி பதவி உயர்வுக் கொள்கையைக் காட்டலாம்."}],"uiStrings":{"legend":{"en":"Ink (Confidence)","si":"තීන්ත (විශ්වාසය)","ta":"மை (நம்பகத்தன்மை)"},"timeline":{"en":"World Changed vs. Corrections","si":"ලෝකය වෙනස් විය vs. නිවැරදි කිරීම්","ta":"உலக மாற்றம் vs. திருத்தங்கள்"},"limits":{"en":"Where this metaphor stops","si":"මෙම රූපකයේ සීමා","ta":"இந்த உருவகத்தின் எல்லைகள்"}}},"inkStyles":{"measured":{"mark":"measured","defaultLabel":"Measured","dash":"none","width":3.2,"fillOpacity":0.94},"reported":{"mark":"reported","defaultLabel":"Reported","dash":"none","width":1.9,"fillOpacity":0.5},"estimated":{"mark":"estimated","defaultLabel":"Estimated","dash":"7 4","width":2.1,"fillOpacity":0.34},"modelled":{"mark":"modelled","defaultLabel":"Modelled / Assumed","dash":"2 5","width":2.1,"fillOpacity":0.2},"gap":{"mark":"gap","defaultLabel":"Unknown / Gap","dash":"3 6","width":1.7,"fillOpacity":0.06}},"nudgeActionMeta":{"comment":{"glyph":"≡","label":"Comment","motivation":"oa:commenting","shape":"rounded"},"question":{"glyph":"?","label":"Question","motivation":"oa:questioning","shape":"circle"},"edit_proposal":{"glyph":"±","label":"Edit proposal","motivation":"oa:editing","shape":"diamond"},"move_nudge":{"glyph":"↔","label":"Move","motivation":"oa:editing","shape":"triangle"},"approve":{"glyph":"✓","label":"Approve","motivation":"oa:assessing","shape":"square"},"reject":{"glyph":"×","label":"Reject","motivation":"oa:assessing","shape":"square"}},"termCheck":{"ok":true,"checkedCount":8,"unknownTerms":[],"ungroundedNodes":[]},"initialLocale":"en"}</script>
+<script>
+(function(){
+  var boot = JSON.parse(document.getElementById('haha-data').textContent);
+  var doc = boot.doc, skin = boot.skin, inkStyles = boot.inkStyles, termCheck = boot.termCheck;
+  var nudgeActionMeta = boot.nudgeActionMeta || {};
+  var locale = boot.initialLocale || skin.defaultLocale || 'en';
+  var view = 'dressed';
+  var lenses = Array.isArray(doc.envelope.meta && doc.envelope.meta.lenses) ? doc.envelope.meta.lenses : [];
+  var activeLens = (doc.envelope.observer && doc.envelope.observer.lens) || (lenses[0] && lenses[0].id) || 'all';
+  var selected = { type: 'doc', id: doc.envelope.id };
+  var popoverOpen = false;
+  var threadFilter = 'all';
+  var storageKey = 'haha.snapshot.nudges.' + doc.envelope.id;
+  var nudges = boot.nudges || { schemaVersion: '0.1', artifactId: doc.envelope.id, items: [] };
+  try { var saved = localStorage.getItem(storageKey); if (saved) nudges = JSON.parse(saved); } catch (e) {}
+
+  function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+  function tLoc(val){
+    if (val == null) return '';
+    if (typeof val === 'string') return val;
+    return val[locale] || val[skin.defaultLocale] || val.en || Object.values(val)[0] || '';
+  }
+  function ui(key, fallback){ return (skin.uiStrings && skin.uiStrings[key] && tLoc(skin.uiStrings[key])) || fallback; }
+  function nodeLabel(n){ return (n.meta && n.meta.i18n && tLoc(n.meta.i18n.label)) || n.label; }
+  function nodeSub(n){ return (n.meta && n.meta.i18n && tLoc(n.meta.i18n.subtitle)) || n.subtitle || ''; }
+  function edgeLabel(e){
+    var byL = e.meta && e.meta.byLens && e.meta.byLens[activeLens];
+    if (byL && byL.display) return byL.display;
+    return (e.meta && e.meta.i18n && tLoc(e.meta.i18n.label)) || e.label || '';
+  }
+  function markFor(item, isEdge){
+    if (isEdge && item.meta && item.meta.byLens && item.meta.byLens[activeLens] && item.meta.byLens[activeLens].epistemicMark) {
+      return item.meta.byLens[activeLens].epistemicMark;
+    }
+    if (item.meta && item.meta.epistemicMark) return item.meta.epistemicMark;
+    var c = item.confidence;
+    if (c === 'observed') return 'measured';
+    if (c === 'surveyed') return 'reported';
+    if (c === 'estimated') return 'estimated';
+    return 'gap';
+  }
+
+  // Minimal deterministic stock-and-flow simulator matching src/cartridges/stock-flow/index.ts
+  var simControls = Array.isArray(doc.envelope.meta && doc.envelope.meta.simControls) ? doc.envelope.meta.simControls : [];
+  var simParams = {};
+  simControls.forEach(function(c){ simParams[c.param] = Number(c.defaultValue != null ? c.defaultValue : 1); });
+
+  function initSim(){
+    var stocks = {}, caps = {}, inflows = {}, delays = {};
+    doc.payload.nodes.forEach(function(n){
+      stocks[n.id] = (n.meta && typeof n.meta.initialStock === 'number') ? n.meta.initialStock : 0;
+      caps[n.id] = (n.meta && typeof n.meta.capacity === 'number' && n.meta.capacity > 0) ? n.meta.capacity : 100;
+      if (n.meta && typeof n.meta.inflowRate === 'number' && n.meta.inflowRate > 0) inflows[n.id] = n.meta.inflowRate;
+    });
+    doc.payload.edges.forEach(function(e){
+      var d = e.meta && typeof e.meta.delaySteps === 'number' ? Math.floor(e.meta.delaySteps) : 0;
+      if (d > 0) { delays[e.id] = []; for (var i=0;i<d;i++) delays[e.id].push(0); }
+    });
+    return { t: 0, stocks: stocks, caps: caps, inflows: inflows, delays: delays, flows: {} };
+  }
+  function stepSim(prev, dt){
+    var stocks = Object.assign({}, prev.stocks), delays = {}, flows = {};
+    Object.keys(prev.delays).forEach(function(k){ delays[k] = prev.delays[k].slice(); });
+    Object.keys(prev.inflows).forEach(function(id){
+      var sc = typeof simParams.inflowScale === 'number' ? simParams.inflowScale : 1;
+      stocks[id] = (stocks[id] || 0) + prev.inflows[id] * sc * dt;
+    });
+    var des = {}, tot = {};
+    doc.payload.edges.forEach(function(e){
+      if (e.meta && e.meta.isSignal) { flows[e.id] = 0; return; }
+      var byL = e.meta && e.meta.byLens && e.meta.byLens[activeLens];
+      var rate = (byL && typeof byL.flowRate === 'number') ? byL.flowRate : ((e.meta && typeof e.meta.flowRate === 'number') ? e.meta.flowRate : 0.12);
+      var gp = e.meta && e.meta.gateParam;
+      var gm = gp && typeof simParams[gp] === 'number' ? simParams[gp] : 1;
+      var d = Math.max(0, (stocks[e.from] || 0) * rate * gm * dt);
+      des[e.id] = d; tot[e.from] = (tot[e.from] || 0) + d;
+    });
+    var delta = {};
+    doc.payload.edges.forEach(function(e){
+      if (e.meta && e.meta.isSignal) return;
+      var avail = Math.max(0, stocks[e.from] || 0);
+      var s = (tot[e.from] > avail && tot[e.from] > 0) ? (avail / tot[e.from]) : 1;
+      var leaving = (des[e.id] || 0) * s;
+      delta[e.from] = (delta[e.from] || 0) - leaving;
+      var arr = leaving;
+      if (delays[e.id] && delays[e.id].length > 0) { delays[e.id].push(leaving); arr = delays[e.id].shift() || 0; }
+      if (Object.prototype.hasOwnProperty.call(stocks, e.to)) delta[e.to] = (delta[e.to] || 0) + arr;
+      flows[e.id] = dt > 0 ? arr / dt : 0;
+    });
+    Object.keys(delta).forEach(function(id){ stocks[id] = Math.max(0, Math.min(prev.caps[id] * 1.15, (stocks[id] || 0) + delta[id])); });
+    return { t: Number((prev.t + dt).toFixed(2)), stocks: stocks, caps: prev.caps, inflows: prev.inflows, delays: delays, flows: flows };
+  }
+
+  var hasSim = !!boot.hasSim;
+  var history = [initSim()];
+  var cursor = 0;
+  var playing = hasSim;
+  function buildAhead(target){
+    while (history.length <= target) {
+      history.push(stepSim(history[history.length - 1], 0.25));
+    }
+  }
+  buildAhead(40);
+  var simTimer = hasSim ? setInterval(function(){
+    if (!playing) return;
+    if (cursor < 40) cursor += 1; else cursor = 0;
+    renderStageOnly();
+  }, 650) : null;
+
+  function save(){ try { localStorage.setItem(storageKey, JSON.stringify(nudges)); } catch (e) {} }
+
+  function nodePositions(){
+    if (boot.geom && boot.geom.pos) return boot.geom;
+    var nodes = doc.payload.nodes;
+    var pos = {};
+    var cols = Math.min(4, Math.max(1, Math.ceil(Math.sqrt(nodes.length))));
+    nodes.forEach(function(n, idx){
+      var col = idx % cols, row = Math.floor(idx / cols);
+      pos[n.id] = { x: 40 + col * 228, y: 40 + row * 170, w: 192, h: 116 };
+    });
+    return { pos: pos, vw: Math.max(640, 80 + cols * 228), vh: Math.max(400, 80 + Math.ceil(nodes.length / cols) * 170), usedLayoutDoc: false };
+  }
+
+  function resolveMark(n){
+    if (!skin.marks) return null;
+    var mk = n.meta && typeof n.meta.markKey === 'string' ? n.meta.markKey : null;
+    if (mk && skin.marks[mk]) return skin.marks[mk];
+    if (n.kind && skin.marks[n.kind]) return skin.marks[n.kind];
+    if (n.archetype && skin.marks[n.archetype]) return skin.marks[n.archetype];
+    return null;
+  }
+  function resolvePosture(n){
+    if (!skin.postures) return null;
+    var pk = n.meta && typeof n.meta.posture === 'string' ? n.meta.posture : null;
+    return (pk && skin.postures[pk]) ? skin.postures[pk] : null;
+  }
+  function resolveEdge(e){
+    if (!skin.edgeStyles) return null;
+    var ek = e.meta && typeof e.meta.edgeKey === 'string' ? e.meta.edgeKey : null;
+    if (ek && skin.edgeStyles[ek]) return skin.edgeStyles[ek];
+    if (e.kind && skin.edgeStyles[e.kind]) return skin.edgeStyles[e.kind];
+    if (e.semantic && skin.edgeStyles[e.semantic]) return skin.edgeStyles[e.semantic];
+    return null;
+  }
+  function anchorOnBox(box, tx, ty){
+    var cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+    var dx = tx - cx, dy = ty - cy;
+    if (dx === 0 && dy === 0) return { x: cx, y: cy };
+    var rx = box.w / 2 + 4, ry = box.h / 2 + 4;
+    var scale = 1 / Math.max(Math.abs(dx) / rx, Math.abs(dy) / ry);
+    return { x: cx + dx * scale, y: cy + dy * scale };
+  }
+  function markerUrl(kind){
+    if (!kind || kind === 'none') return '';
+    if (kind === 'open') return ' url(#haha-open)';
+    if (kind === 'diamond') return ' url(#haha-diamond)';
+    if (kind === 'dot') return ' url(#haha-dot)';
+    if (kind === 'flag') return ' url(#haha-flag)';
+    return ' url(#haha-arrow)';
+  }
+  var zoomPct = (boot.geom && boot.geom.vw > 1300) ? 100 : 0; // 0 = fit width
+  function wrapLines(text, maxLen){
+    var s = String(text || '').trim();
+    if (!s) return [];
+    var words = s.split(/\s+/), lines = [], cur = '';
+    for (var i = 0; i < words.length; i++) {
+      var cand = cur ? cur + ' ' + words[i] : words[i];
+      if (cand.length > maxLen && cur) { lines.push(cur); cur = words[i]; }
+      else { cur = cand; }
+    }
+    if (cur) lines.push(cur);
+    return lines.slice(0, 2).map(function(l, idx){
+      return (idx === 1 && lines.length > 2) ? l.slice(0, Math.max(0, maxLen - 1)) + '…' : l;
+    });
+  }
+  function truncateText(text, maxLen){
+    var s = String(text || '').trim();
+    if (s.length <= maxLen) return s;
+    var cut = s.slice(0, maxLen);
+    var lastSp = cut.lastIndexOf(' ');
+    return (lastSp > Math.floor(maxLen * 0.55) ? cut.slice(0, lastSp) : cut).replace(/[.,;:—-]+$/, '') + '…';
+  }
+  function builtinDefs(){
+    return '<pattern id="skin-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">' +
+        '<line x1="0" y1="0" x2="0" y2="8" stroke="var(--skin-ink)" stroke-opacity="0.22" stroke-width="1.6"/>' +
+      '</pattern>' +
+      '<pattern id="skin-dots" width="7" height="7" patternUnits="userSpaceOnUse">' +
+        '<circle cx="2" cy="2" r="0.9" fill="var(--skin-ink)" fill-opacity="0.2"/>' +
+      '</pattern>' +
+      '<marker id="haha-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">' +
+        '<path d="M1 1.5L9 5L1 8.5Z" fill="context-stroke"/>' +
+      '</marker>' +
+      '<marker id="haha-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">' +
+        '<path d="M1.5 1.5L8.5 5L1.5 8.5" fill="none" stroke="context-stroke" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</marker>' +
+      '<marker id="haha-diamond" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="7.5" markerHeight="7.5" orient="auto-start-reverse">' +
+        '<polygon points="1,6 6,1.5 11,6 6,10.5" fill="var(--skin-paper)" stroke="context-stroke" stroke-width="1.5"/>' +
+      '</marker>' +
+      '<marker id="haha-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto">' +
+        '<circle cx="5" cy="5" r="3.4" fill="context-stroke"/>' +
+      '</marker>' +
+      '<marker id="haha-flag" viewBox="0 0 14 14" refX="10" refY="7" markerWidth="8" markerHeight="8" orient="auto">' +
+        '<line x1="3" y1="2" x2="3" y2="12" stroke="context-stroke" stroke-width="1.5"/>' +
+        '<path d="M3 2.5L11 5L3 7.5Z" fill="var(--skin-accent)"/>' +
+      '</marker>' +
+      (skin.defsSvg || '');
+  }
+
+  function renderStageOnly(){
+    var state = history[cursor] || history[0];
+    document.getElementById('clockBadge').textContent = 't = ' + state.t.toFixed(2);
+    document.getElementById('scrub').value = String(cursor);
+    var stage = document.getElementById('stage');
+    stage.classList.toggle('paused', !playing);
+
+    if (view === 'json') {
+      stage.innerHTML = '<pre>' + esc(JSON.stringify(doc, null, 2)) + '</pre>';
+      return;
+    }
+    if (view === 'plain') {
+      var nh = doc.payload.nodes.map(function(n){
+        var lvl = Math.round(state.stocks[n.id] || 0);
+        var mk = markFor(n, false);
+        var qty = hasSim ? (' · ' + lvl) : '';
+        return '<div class="card' + (selected.id === n.id ? ' sel' : '') + '" data-sel-type="node" data-sel-id="' + esc(n.id) + '"><strong>' + esc(nodeLabel(n)) + '</strong> <span class="badge">' + esc(n.kind || n.archetype || 'node') + ' · ' + esc(mk) + qty + '</span><div class="sub">' + esc(n.id) + (nodeSub(n) ? ' — ' + esc(nodeSub(n)) : '') + '</div></div>';
+      }).join('');
+      var eh = doc.payload.edges.map(function(e){
+        var mk = markFor(e, true);
+        return '<div class="sub" style="padding:4px 0;border-bottom:1px dashed var(--skin-rule)" data-sel-type="edge" data-sel-id="' + esc(e.id) + '"><strong>' + esc(e.from) + ' → ' + esc(e.to) + '</strong> · ' + esc(edgeLabel(e)) + ' <span class="badge">' + esc(mk) + '</span></div>';
+      }).join('');
+      stage.innerHTML = nh + '<div style="margin-top:12px">' + eh + '</div>';
+      bindSelects();
+      return;
+    }
+
+    function actionMeta(a){
+      return nudgeActionMeta[a] || { glyph: '≡', label: a || 'Comment', motivation: 'oa:commenting', shape: 'rounded' };
+    }
+    function nudgesForTarget(id){
+      return (nudges.items || []).filter(function(i){ return i.target && i.target.id === id && i.status !== 'dismissed'; });
+    }
+    function groupByAction(items){
+      var map = {}, order = [];
+      items.forEach(function(i){
+        var k = i.action || 'comment';
+        if (!map[k]) { map[k] = 0; order.push(k); }
+        map[k] += 1;
+      });
+      return order.map(function(k){ return { action: k, count: map[k] }; });
+    }
+    function pinShapeSvg(action, count, tType, tId, x, y){
+      var m = actionMeta(action);
+      var shapeEl = '';
+      if (m.shape === 'circle') {
+        shapeEl = '<circle class="pin-shape" r="11" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else if (m.shape === 'diamond') {
+        shapeEl = '<polygon class="pin-shape" points="0,-12 12,0 0,12 -12,0" fill="var(--skin-paper)" stroke="var(--skin-accent)" stroke-width="1.8"/>';
+      } else if (m.shape === 'triangle') {
+        shapeEl = '<polygon class="pin-shape" points="0,-12 12,9 -12,9" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else if (m.shape === 'square') {
+        shapeEl = '<rect class="pin-shape" x="-10" y="-10" width="20" height="20" rx="2" fill="var(--skin-paper)" stroke="var(--skin-ink)" stroke-width="1.8"/>';
+      } else {
+        shapeEl = '<rect class="pin-shape" x="-11" y="-10" width="22" height="20" rx="6" fill="var(--skin-paper)" stroke="var(--skin-primary)" stroke-width="1.8"/>';
+      }
+      var countBadge = count > 1
+        ? '<circle cx="10" cy="-10" r="6.5" fill="var(--skin-ink)"/><text x="10" y="-7" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--skin-paper)">' + count + '</text>'
+        : '';
+      return '<g class="pin-g" transform="translate(' + x + ',' + y + ')" data-pin-type="' + esc(tType) + '" data-pin-id="' + esc(tId) + '">' +
+        '<title>' + esc(m.label) + ' (' + count + ')</title>' +
+        shapeEl +
+        '<text x="0" y="4" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)">' + esc(m.glyph) + '</text>' +
+        countBadge + '</g>';
+    }
+
+    var geom = nodePositions();
+    var isLR = (doc.payload.arrangement === 'dag-lr' || skin.layoutMode === 'flow-lr' || skin.layoutMode === 'strip-lr');
+    var pairIdx = {};
+    var backCount = 0, skipCount = 0;
+    var minXShift = 0, maxXExtra = 0, minYShift = 0, maxYExtra = 0;
+    function cubicPt(p0x, p0y, p1x, p1y, p2x, p2y, p3x, p3y, t){
+      var u = 1 - t;
+      return {
+        x: u*u*u*p0x + 3*u*u*t*p1x + 3*u*t*t*p2x + t*t*t*p3x,
+        y: u*u*u*p0y + 3*u*u*t*p1y + 3*u*t*t*p2y + t*t*t*p3y
+      };
+    }
+    var prePaths = boot.initialEdgePaths || {};
+    var edgeSvg = doc.payload.edges.map(function(e){
+      var a = geom.pos[e.from], b = geom.pos[e.to];
+      if (!a || !b) return '';
+      var es = resolveEdge(e);
+      var mk = markFor(e, true);
+      var st = inkStyles[mk] || inkStyles.gap;
+      var inkOv = (skin.inkPatterns && skin.inkPatterns[mk]) || {};
+      var isSig = e.meta && e.meta.isSignal;
+      var pathD = '', lx = 0, ly = 0;
+      if (prePaths[e.id] && prePaths[e.id].pathD) {
+        pathD = prePaths[e.id].pathD;
+        lx = prePaths[e.id].lx;
+        ly = prePaths[e.id].ly;
+      } else {
+        var acx = a.x + a.w / 2, acy = a.y + a.h / 2;
+        var bcx = b.x + b.w / 2, bcy = b.y + b.h / 2;
+        var key = [e.from, e.to].sort().join('|');
+        var mult = pairIdx[key] || 0; pairIdx[key] = mult + 1;
+        var isBack = isLR ? (bcx < acx - 10) : (bcy < acy - 10);
+        var span = isLR ? Math.abs(bcx - acx) : Math.abs(bcy - acy);
+        var isSkip = !isBack && span > (isLR ? 420 : 320);
+        if (!isLR && (isBack || isSkip)) {
+          var useRight = isBack ? (backCount % 2 === 1) : (skipCount % 2 === 0);
+          var laneIdx = Math.floor((isBack ? backCount : skipCount) / 2);
+          if (isBack) backCount += 1; else skipCount += 1;
+          var sx = useRight ? (a.x + a.w + 4) : (a.x - 4);
+          var ex = useRight ? (b.x + b.w + 4) : (b.x - 4);
+          var laneX = useRight ? (geom.vw - 16 + laneIdx * 52) : (16 - laneIdx * 52);
+          if (!useRight) minXShift = Math.max(minXShift, 48 + laneIdx * 52);
+          else maxXExtra = Math.max(maxXExtra, 48 + laneIdx * 52);
+          pathD = 'M' + sx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + laneX.toFixed(1) + ' ' + acy.toFixed(1) + ' ' + laneX.toFixed(1) + ' ' + bcy.toFixed(1) + ' ' + ex.toFixed(1) + ' ' + bcy.toFixed(1);
+          var mp = cubicPt(sx, acy, laneX, acy, laneX, bcy, ex, bcy, 0.5);
+          lx = mp.x + (useRight ? -6 : 6);
+          ly = mp.y;
+        } else if (isBack && isLR) {
+          var laneY = (backCount % 2 === 0) ? (geom.vh - 18 + Math.floor(backCount / 2) * 34) : (18 - Math.floor(backCount / 2) * 34);
+          if (backCount % 2 === 1) minYShift = Math.max(minYShift, 36 + Math.floor(backCount / 2) * 34);
+          else maxYExtra = Math.max(maxYExtra, 36 + Math.floor(backCount / 2) * 34);
+          backCount += 1;
+          pathD = 'M' + acx.toFixed(1) + ' ' + acy.toFixed(1) + ' C' + acx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + laneY.toFixed(1) + ' ' + bcx.toFixed(1) + ' ' + bcy.toFixed(1);
+          var mpy = cubicPt(acx, acy, acx, laneY, bcx, laneY, bcx, bcy, 0.5);
+          lx = mpy.x; ly = mpy.y;
+        } else {
+          var p1 = anchorOnBox(a, bcx, bcy);
+          var p2 = anchorOnBox(b, acx, acy);
+          var canon = e.from < e.to ? 1 : -1;
+          var cdx = (p2.x - p1.x) * canon, cdy = (p2.y - p1.y) * canon;
+          var dist = Math.hypot(cdx, cdy) || 1;
+          var nx = -cdy / dist, ny = cdx / dist;
+          var bow = (mult === 0 && !isLR) ? 0 : (18 + mult * 18) * (mult % 2 === 0 ? canon : -canon);
+          var cx = (p1.x + p2.x) / 2 + nx * bow;
+          var cy = (p1.y + p2.y) / 2 + ny * bow;
+          pathD = 'M' + p1.x.toFixed(1) + ' ' + p1.y.toFixed(1) + ' Q' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ' ' + p2.x.toFixed(1) + ' ' + p2.y.toFixed(1);
+          lx = (p1.x + 2 * cx + p2.x) / 4;
+          ly = (p1.y + 2 * cy + p2.y) / 4;
+        }
+      }
+
+      var stroke = (es && es.stroke) || (isSig ? 'var(--skin-accent)' : (inkOv.stroke || (mk === 'gap' ? 'var(--skin-soft)' : 'var(--skin-primary)')));
+      var sw = (es && es.strokeWidth) || inkOv.strokeWidth || st.width;
+      var dashVal = (es && es.dash) || inkOv.strokeDasharray || (st.dash === 'none' ? '' : st.dash);
+      var dashAttr = dashVal ? ' stroke-dasharray="' + esc(dashVal) + '"' : '';
+      var shouldAnim = ((es && es.animate) || (hasSim && !isSig && mk !== 'gap'));
+      var animCls = shouldAnim ? ' class="flow-anim"' : '';
+      var mEnd = e.directed === false ? '' : markerUrl((es && es.markerEnd) || (isSig ? 'flag' : 'arrow'));
+      var edgeGroups = groupByAction(nudgesForTarget(e.id));
+      var edgePins = edgeGroups.map(function(g, idx){
+        return pinShapeSvg(g.action, g.count, 'edge', e.id, lx + 26 + idx * 26, ly - 10);
+      }).join('');
+      var doubleUnder = (es && es.double)
+        ? '<path d="' + pathD + '" fill="none" stroke="' + stroke + '" stroke-width="' + (sw + 3.6) + '" stroke-opacity="0.22" stroke-linecap="round"/>'
+        : '';
+      var lbl = edgeLabel(e);
+      return '<g data-sel-type="edge" data-sel-id="' + esc(e.id) + '" style="cursor:pointer">' +
+        doubleUnder +
+        '<path d="' + pathD + '" fill="none" stroke="' + stroke + '" stroke-width="' + sw + '" stroke-linecap="round"' + dashAttr + animCls + (mEnd ? ' marker-end="' + mEnd + '"' : '') + '/>' +
+        (lbl ? '<text x="' + lx.toFixed(1) + '" y="' + (ly - 5).toFixed(1) + '" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--skin-ink)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:4;stroke-linejoin:round">' + esc(lbl) + '</text>' : '') +
+        edgePins + '</g>';
+    }).join('');
+
+    var isCardlessSkin = !!(skin.layoutHints && skin.layoutHints.cardless);
+    var countCfg = skin.countStyle || {};
+    var markSz = countCfg.markSize || 6.5;
+    var perRow = countCfg.perRow || 10;
+    var maxMarks = countCfg.maxMarks || 20;
+
+    var nodeSvg = doc.payload.nodes.map(function(n){
+      var p = geom.pos[n.id];
+      if (!p) return '';
+      var cx = p.w / 2;
+      var mk = markFor(n, false);
+      var st = inkStyles[mk] || inkStyles.gap;
+      var inkOv = (skin.inkPatterns && skin.inkPatterns[mk]) || {};
+      var markSpec = resolveMark(n);
+      var posture = resolvePosture(n);
+      var selCls = 'node-g' + (selected.id === n.id ? ' selected' : '');
+      var nodeGroups = groupByAction(nudgesForTarget(n.id));
+      var nodePins = nodeGroups.map(function(g, idx){
+        return pinShapeSvg(g.action, g.count, 'node', n.id, p.w - 14 - idx * 24, 14);
+      }).join('');
+
+      var bodyMarkup = '';
+      var opacity = (posture && typeof posture.opacity === 'number') ? posture.opacity : 1;
+      if (markSpec) {
+        var mColor = markSpec.color || 'var(--skin-primary)';
+        var mFill = inkOv.fill || (mk === 'gap' ? 'none' : (markSpec.surface || mColor));
+        var mFillOp = inkOv.fill ? 1 : (typeof inkOv.fillOpacity === 'number' ? inkOv.fillOpacity : (mk === 'measured' ? 0.14 : (mk === 'reported' ? 0.08 : 0.04)));
+        var mDash = inkOv.strokeDasharray || (mk === 'gap' ? '4 4' : (posture && posture.ringDash ? posture.ringDash : ''));
+        var frameStyle = markSpec.frame || (isCardlessSkin ? 'cardless' : 'frame');
+        var haloMarkup = '';
+        if (frameStyle === 'cardless' || frameStyle === 'medallion') {
+          haloMarkup =
+            '<circle cx="' + cx + '" cy="36" r="29" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<circle cx="' + cx + '" cy="36" r="25" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else if (frameStyle === 'flag') {
+          haloMarkup =
+            '<rect x="' + (cx - 32) + '" y="9" width="64" height="52" rx="10" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="' + (cx - 28) + '" y="13" width="56" height="44" rx="7" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else if (frameStyle === 'pill') {
+          haloMarkup =
+            '<rect x="10" y="6" width="' + (p.w - 20) + '" height="' + (p.h - 12) + '" rx="24" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="14" y="10" width="' + (p.w - 28) + '" height="' + (p.h - 20) + '" rx="20" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        } else {
+          haloMarkup =
+            '<rect x="8" y="6" width="' + (p.w - 16) + '" height="' + (p.h - 12) + '" rx="12" fill="var(--skin-paper)" stroke="' + mColor + '" stroke-width="' + (mk === 'measured' ? 2.2 : 1.7) + '"' + (mDash ? ' stroke-dasharray="' + esc(mDash) + '"' : '') + '/>' +
+            '<rect x="12" y="10" width="' + (p.w - 24) + '" height="' + (p.h - 20) + '" rx="9" fill="' + mFill + '" fill-opacity="' + mFillOp + '"/>';
+        }
+        var vb = markSpec.viewBox || '0 0 64 64';
+        var rot = (posture && posture.rotateDeg) ? ' transform="rotate(' + posture.rotateDeg + ' ' + cx + ' 36)"' : '';
+        var iconSvg = '<g' + rot + '><svg x="' + (cx - 22) + '" y="14" width="44" height="44" viewBox="' + esc(vb) + '" style="color:' + mColor + '">' + markSpec.svgBody + '</svg></g>';
+        var postureSvg = (posture && posture.svgBody)
+          ? '<svg x="' + (cx + 12) + '" y="4" width="26" height="26" viewBox="0 0 28 28">' + posture.svgBody + '</svg>'
+          : '';
+        var isStripLR = (skin.layoutMode === 'strip-lr');
+        var titleLines = wrapLines(nodeLabel(n), isStripLR ? 18 : 24);
+        var labelY = 76;
+        var titleSvg = titleLines.map(function(line, li){
+          return '<text x="' + cx + '" y="' + (labelY + li * 13.5) + '" text-anchor="middle" font-size="11.5" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display);paint-order:stroke;stroke:var(--skin-paper);stroke-width:3;stroke-linejoin:round">' + esc(line) + '</text>';
+        }).join('');
+        var subY = labelY + titleLines.length * 13.5 + 1;
+        var subText = truncateText(nodeSub(n), isStripLR ? 22 : 36);
+        var subSvg = subText
+          ? '<text x="' + cx + '" y="' + subY + '" text-anchor="middle" font-size="9.2" fill="var(--skin-soft)" style="paint-order:stroke;stroke:var(--skin-paper);stroke-width:2.5">' + esc(subText) + '</text>'
+          : '';
+        // Channel 3: ISOTYPE repeated marks when meta.count > 0
+        var countSvg = '';
+        var rawCnt = n.meta && typeof n.meta.count === 'number' ? Math.floor(n.meta.count) : 0;
+        if (rawCnt > 0) {
+          var drawn = Math.min(rawCnt, maxMarks);
+          var dots = '';
+          var rowWidth = Math.min(drawn, perRow) * (markSz + 2.5);
+          var baseX = cx - rowWidth / 2;
+          var baseY = subY + 8;
+          for (var di = 0; di < drawn; di++) {
+            var rr = Math.floor(di / perRow), cc = di % perRow;
+            dots += '<rect x="' + (baseX + cc * (markSz + 2.5)).toFixed(1) + '" y="' + (baseY + rr * (markSz + 2.5)).toFixed(1) + '" width="' + markSz + '" height="' + markSz + '" rx="1.5" fill="' + mColor + '" fill-opacity="0.78"/>';
+          }
+          var unitTxt = (n.meta && n.meta.countUnit) ? (' ' + n.meta.countUnit) : '';
+          var overflow = rawCnt > maxMarks ? ('+' + (rawCnt - maxMarks)) : '';
+          countSvg = dots + '<text x="' + (baseX + rowWidth + 4).toFixed(1) + '" y="' + (baseY + markSz).toFixed(1) + '" font-size="8.5" fill="var(--skin-soft)">' + esc(String(rawCnt) + overflow + unitTxt) + '</text>';
+        }
+        // Conditional stock-flow bar only for simulation docs
+        var barSvg = '';
+        if (hasSim) {
+          var lvl = state.stocks[n.id] || 0;
+          var cap = state.caps[n.id] || 100;
+          var ratio = Math.max(0.03, Math.min(1, lvl / cap));
+          var fillW = Math.round(ratio * 124);
+          var by = Math.max(subY + (rawCnt > 0 ? 18 : 6), p.h - 14);
+          barSvg = '<rect x="' + (cx - 62) + '" y="' + by + '" width="124" height="5" rx="2.5" fill="var(--skin-rule)" fill-opacity="0.5"/>' +
+            '<rect x="' + (cx - 62) + '" y="' + by + '" width="' + fillW + '" height="5" rx="2.5" fill="' + mColor + '" fill-opacity="' + Math.max(0.4, st.fillOpacity) + '"/>' +
+            '<text x="' + cx + '" y="' + (by + 13) + '" text-anchor="middle" font-size="8.5" fill="var(--skin-soft)">' + esc(Math.round(lvl) + '/' + cap + ' · ' + mk) + '</text>';
+        }
+        bodyMarkup = '<g opacity="' + opacity + '">' + haloMarkup + iconSvg + postureSvg + titleSvg + subSvg + countSvg + barSvg + '</g>';
+      } else {
+        // Legacy v0.1 archetype box fallback (e.g. skin.blueprint.json)
+        var arch = n.archetype || 'entity';
+        var glyph = (skin.archetypes && skin.archetypes[arch] && skin.archetypes[arch].svgBody) ||
+          '<rect x="16" y="16" width="148" height="58" rx="10" fill="var(--skin-fill)" fill-opacity="0.3" stroke="var(--skin-primary)" stroke-width="2"/>';
+        var barLegacy = '';
+        var metaLine = esc(mk);
+        if (hasSim) {
+          var lvlL = state.stocks[n.id] || 0, capL = state.caps[n.id] || 100;
+          var fillWL = Math.round(Math.max(0.03, Math.min(1, lvlL / capL)) * 136);
+          barLegacy = '<rect x="22" y="72" width="136" height="6" rx="3" fill="var(--skin-rule)" fill-opacity="0.45"/>' +
+            '<rect x="22" y="72" width="' + fillWL + '" height="6" rx="3" fill="var(--skin-primary)" fill-opacity="' + Math.max(0.35, st.fillOpacity) + '"/>';
+          metaLine = esc(Math.round(lvlL) + ' / ' + capL + ' · ' + mk);
+        }
+        bodyMarkup = '<svg width="' + p.w + '" height="' + Math.min(p.h, 96) + '" viewBox="0 0 180 90">' + glyph + '</svg>' +
+          barLegacy +
+          '<text x="' + cx + '" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="var(--skin-ink)" style="font-family:var(--skin-font-display)">' + esc(truncateText(nodeLabel(n), 28)) + '</text>' +
+          '<text x="' + cx + '" y="59" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + metaLine + '</text>' +
+          '<text x="' + cx + '" y="96" text-anchor="middle" font-size="9.5" fill="var(--skin-soft)">' + esc(truncateText(nodeSub(n), 36)) + '</text>';
+      }
+
+      return '<g class="' + selCls + '" transform="translate(' + p.x.toFixed(1) + ',' + p.y.toFixed(1) + ')" data-sel-type="node" data-sel-id="' + esc(n.id) + '">' +
+        '<rect class="sel-ring" x="-6" y="-6" width="' + (p.w + 12) + '" height="' + (p.h + 12) + '" rx="16" fill="none" stroke="var(--skin-accent)" stroke-width="2.5" stroke-dasharray="6 4"/>' +
+        bodyMarkup +
+        nodePins + '</g>';
+    }).join('');
+
+    var vbX = boot.initialViewBox ? boot.initialViewBox.x : -minXShift;
+    var vbY = boot.initialViewBox ? boot.initialViewBox.y : -minYShift;
+    var vbW = boot.initialViewBox ? boot.initialViewBox.w : (geom.vw + minXShift + maxXExtra);
+    var vbH = boot.initialViewBox ? boot.initialViewBox.h : (geom.vh + minYShift + maxYExtra);
+    var svgWStyle = zoomPct > 0 ? ('width:' + Math.round(vbW * zoomPct / 100) + 'px') : 'width:100%';
+    var zoomBar = '<div class="zoom-bar">' +
+      '<button type="button" class="btn sm' + (zoomPct === 0 ? ' active' : '') + '" data-zoom="0">Fit</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 75 ? ' active' : '') + '" data-zoom="75">75%</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 100 ? ' active' : '') + '" data-zoom="100">100%</button>' +
+      '<button type="button" class="btn sm' + (zoomPct === 130 ? ' active' : '') + '" data-zoom="130">130%</button>' +
+      '</div>';
+
+    stage.innerHTML = zoomBar + '<svg viewBox="' + vbX + ' ' + vbY + ' ' + vbW + ' ' + vbH + '" style="' + svgWStyle + '" role="img" aria-label="' + esc(tLoc(skin.title)) + '">' +
+      '<defs>' + builtinDefs() + '</defs>' +
+      edgeSvg + nodeSvg + '</svg>';
+    stage.querySelectorAll('[data-zoom]').forEach(function(b){
+      b.onclick = function(){ zoomPct = Number(b.getAttribute('data-zoom')); renderStageOnly(); };
+    });
+    bindSelects();
+  }
+
+  function renderThreadPopover(){
+    var pop = document.getElementById('threadPopover');
+    var targetItems = (nudges.items || []).filter(function(i){ return i.target && i.target.id === selected.id; });
+    if (!popoverOpen || targetItems.length === 0) {
+      pop.style.display = 'none';
+      return;
+    }
+    var filtered = targetItems.filter(function(i){
+      if (threadFilter === 'open') return i.status === 'open';
+      if (threadFilter === 'questions') return i.action === 'question';
+      if (threadFilter === 'proposals') return i.action === 'edit_proposal' || i.action === 'move_nudge';
+      return true;
+    });
+    var chips = [
+      { id: 'all', label: 'All (' + targetItems.length + ')' },
+      { id: 'open', label: 'Open (' + targetItems.filter(function(i){ return i.status === 'open'; }).length + ')' },
+      { id: 'questions', label: 'Questions' },
+      { id: 'proposals', label: 'Proposals' }
+    ];
+    pop.style.display = 'block';
+    pop.innerHTML =
+      '<div class="thread-head">' +
+        '<div><strong>@' + esc(selected.id) + '</strong> <span class="sub">(' + esc(selected.type) + ' thread)</span></div>' +
+        '<button type="button" class="btn sm" id="btnClosePop">Close</button>' +
+      '</div>' +
+      '<div class="filter-row">' + chips.map(function(c){
+        return '<button type="button" class="btn sm' + (threadFilter === c.id ? ' active' : '') + '" data-tf="' + c.id + '">' + esc(c.label) + '</button>';
+      }).join('') + '</div>' +
+      (filtered.map(function(i){
+        var m = nudgeActionMeta[i.action] || { glyph: '≡', label: i.action, shape: 'rounded' };
+        var rc = i.receipt ? (' · receipt:' + esc(i.receipt.patchId)) : '';
+        var dismissBtn = i.status === 'open' ? '<button type="button" class="btn sm" data-dismiss-id="' + esc(i.id) + '">Dismiss</button>' : '';
+        return '<div class="thread-item">' +
+          '<div class="thread-meta">' +
+            '<span style="display:inline-flex;align-items:center;gap:6px">' +
+              '<span class="pin-glyph-chip ' + esc(m.shape) + '"><span>' + esc(m.glyph) + '</span></span>' +
+              '<strong>' + esc(m.label) + '</strong> · ' + esc(i.author || 'human') + ' · ' + esc(String(i.createdAt || '').slice(0, 19).replace('T', ' ')) +
+            '</span>' +
+            '<span>' + esc(i.status) + rc + ' ' + dismissBtn + '</span>' +
+          '</div>' +
+          '<div style="margin-top:5px">' + esc(i.text) + '</div>' +
+        '</div>';
+      }).join('') || '<div class="sub" style="margin-top:8px">No annotations match this filter.</div>');
+    document.getElementById('btnClosePop').onclick = function(){ popoverOpen = false; renderThreadPopover(); };
+    pop.querySelectorAll('[data-tf]').forEach(function(b){
+      b.onclick = function(){ threadFilter = b.getAttribute('data-tf'); renderThreadPopover(); };
+    });
+    pop.querySelectorAll('[data-dismiss-id]').forEach(function(b){
+      b.onclick = function(){
+        var id = b.getAttribute('data-dismiss-id');
+        nudges.items = nudges.items.map(function(x){
+          return x.id === id ? Object.assign({}, x, { status: 'dismissed', receipt: { patchId: 'dismissed', resolvedBy: 'human:snapshot', resolvedAt: new Date().toISOString() } }) : x;
+        });
+        save(); renderStageOnly(); renderNudges(); renderThreadPopover();
+      };
+    });
+  }
+
+  function bindSelects(){
+    document.getElementById('stage').querySelectorAll('[data-pin-id]').forEach(function(el){
+      el.addEventListener('click', function(ev){
+        ev.stopPropagation();
+        selected = { type: el.getAttribute('data-pin-type'), id: el.getAttribute('data-pin-id') };
+        popoverOpen = true;
+        document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+        renderStageOnly();
+        renderThreadPopover();
+      });
+    });
+    document.getElementById('stage').querySelectorAll('[data-sel-id]').forEach(function(el){
+      el.addEventListener('click', function(){
+        selected = { type: el.getAttribute('data-sel-type'), id: el.getAttribute('data-sel-id') };
+        popoverOpen = nudges.items.some(function(i){ return i.target && i.target.id === selected.id && i.status !== 'dismissed'; });
+        document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+        renderStageOnly();
+        renderThreadPopover();
+      });
+    });
+  }
+
+  function renderNudges(){
+    document.getElementById('nCount').textContent = String(nudges.items.length);
+    document.getElementById('nudgeList').innerHTML = nudges.items.map(function(i){
+      var m = nudgeActionMeta[i.action] || { glyph: '≡', label: i.action, shape: 'rounded' };
+      return '<div class="card' + (selected.id === i.target.id ? ' sel' : '') + '" data-jump-type="' + esc(i.target.type) + '" data-jump-id="' + esc(i.target.id) + '">' +
+        '<div class="sub" style="display:flex;justify-content:space-between;align-items:center">' +
+          '<span style="display:inline-flex;align-items:center;gap:5px"><span class="pin-glyph-chip ' + esc(m.shape) + '" style="width:16px;height:16px;font-size:10px"><span>' + esc(m.glyph) + '</span></span>@' + esc(i.target.id) + ' · ' + esc(i.action) + '</span>' +
+          '<span>' + esc(i.status) + '</span>' +
+        '</div>' +
+        '<div style="margin-top:4px">' + esc(i.text) + '</div></div>';
+    }).join('') || '<div class="sub">No nudges yet.</div>';
+    document.getElementById('nudgeList').querySelectorAll('[data-jump-id]').forEach(function(el){
+      el.onclick = function(){
+        selected = { type: el.getAttribute('data-jump-type'), id: el.getAttribute('data-jump-id') };
+        popoverOpen = true;
+        document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+        renderStageOnly();
+        renderThreadPopover();
+      };
+    });
+  }
+
+  function toOaJsonLd(){
+    var baseIri = 'https://intuituilabs.dev/haha/annotations#';
+    var artifactBase = baseIri.replace(/#$/, '') + '/artifact/' + encodeURIComponent(doc.envelope.id);
+    return {
+      '@context': {
+        oa: 'http://www.w3.org/ns/oa#',
+        dcterms: 'http://purl.org/dc/terms/',
+        rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#',
+        haha: 'https://intuituilabs.dev/haha/annotations#',
+        'oa:motivatedBy': { '@type': '@id' },
+        'oa:hasSource': { '@type': '@id' }
+      },
+      '@graph': (nudges.items || []).map(function(item){
+        var m = nudgeActionMeta[item.action] || { motivation: 'oa:commenting' };
+        var tIri = artifactBase + '#' + encodeURIComponent(item.target.type) + ':' + encodeURIComponent(item.target.id) + (item.target.field ? ':' + encodeURIComponent(item.target.field) : '');
+        var targetObj = {
+          '@id': tIri,
+          '@type': 'oa:SpecificResource',
+          'oa:hasSource': artifactBase,
+          'haha:targetType': item.target.type,
+          'haha:targetId': item.target.id
+        };
+        if (item.target.field) targetObj['haha:targetField'] = item.target.field;
+        var bodyObj = {
+          '@type': 'oa:TextualBody',
+          'rdf:value': item.text,
+          'dcterms:format': 'text/plain'
+        };
+        if (item.proposedValue !== undefined) bodyObj['haha:proposedValueJson'] = JSON.stringify(item.proposedValue);
+        var node = {
+          '@id': baseIri + encodeURIComponent(item.id),
+          '@type': 'oa:Annotation',
+          'oa:motivatedBy': m.motivation,
+          'oa:hasTarget': targetObj,
+          'oa:hasBody': bodyObj,
+          'dcterms:creator': item.author,
+          'dcterms:created': item.createdAt,
+          'haha:action': item.action,
+          'haha:status': item.status,
+          'haha:artifactId': doc.envelope.id
+        };
+        if (item.receipt) {
+          node['haha:receiptPatchId'] = item.receipt.patchId;
+          node['haha:resolvedBy'] = item.receipt.resolvedBy;
+          node['haha:resolvedAt'] = item.receipt.resolvedAt;
+          if (item.receipt.note) node['haha:receiptNote'] = item.receipt.note;
+        }
+        return node;
+      })
+    };
+  }
+
+  function renderAll(){
+    document.documentElement.lang = locale;
+    document.getElementById('hdrTitle').textContent = tLoc(skin.title) + ' — ' + doc.envelope.title;
+    document.getElementById('hdrMeta').textContent = 'skin:' + skin.id + ' · ' + doc.envelope.id + ' · locale:' + locale;
+    document.getElementById('selLabel').textContent = '@' + selected.id + ' (' + selected.type + ')';
+
+    var tb = document.getElementById('termBadge');
+    tb.textContent = termCheck.ok ? (termCheck.checkedCount + '/' + termCheck.checkedCount + ' terms grounded') : (termCheck.unknownTerms.length + ' unknown term(s)');
+    tb.className = termCheck.ok ? 'badge' : 'badge warn';
+
+    document.getElementById('viewSwitch').innerHTML =
+      ['dressed', 'plain', 'json'].map(function(v){
+        return '<button type="button" data-v="' + v + '" aria-pressed="' + (view === v) + '">' + esc(ui(v, v)) + '</button>';
+      }).join('');
+    document.getElementById('viewSwitch').querySelectorAll('button').forEach(function(b){
+      b.onclick = function(){ view = b.getAttribute('data-v'); renderAll(); };
+    });
+
+    var ls = document.getElementById('langSwitch');
+    if (skin.availableLocales.length > 1) {
+      ls.style.display = 'inline-flex';
+      ls.innerHTML = skin.availableLocales.map(function(l){
+        return '<button type="button" data-l="' + esc(l) + '" aria-pressed="' + (locale === l) + '">' + esc(l.toUpperCase()) + '</button>';
+      }).join('');
+      ls.querySelectorAll('button').forEach(function(b){
+        b.onclick = function(){ locale = b.getAttribute('data-l'); renderAll(); };
+      });
+    } else { ls.style.display = 'none'; }
+
+    var lr = document.getElementById('lensRow');
+    if (lenses.length > 0) {
+      lr.style.display = 'flex';
+      document.getElementById('lensSwitch').innerHTML = lenses.map(function(l){
+        return '<button type="button" data-lens="' + esc(l.id) + '" aria-pressed="' + (activeLens === l.id) + '">' + esc(tLoc(l.label)) + '</button>';
+      }).join('');
+      document.getElementById('lensNote').textContent = 'lens: ' + activeLens + ' (single underlying model)';
+      document.getElementById('lensSwitch').querySelectorAll('button').forEach(function(b){
+        b.onclick = function(){
+          activeLens = b.getAttribute('data-lens');
+          history = [initSim()]; cursor = 0; buildAhead(40);
+          renderAll();
+        };
+      });
+    } else { lr.style.display = 'none'; }
+
+    var sb = document.getElementById('simBar');
+    if (sb) sb.style.display = hasSim ? 'flex' : 'none';
+    document.getElementById('btnPlay').textContent = playing ? ui('pause', 'Pause') : ui('play', 'Play');
+    document.getElementById('btnStep').textContent = ui('step', 'Step');
+    document.getElementById('btnReset').textContent = ui('reset', 'Reset');
+
+    document.getElementById('sliders').innerHTML = simControls.map(function(c){
+      return '<label>' + esc(tLoc(c.label)) + ' (' + simParams[c.param] + ')<input type="range" data-param="' + esc(c.param) + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + simParams[c.param] + '"/></label>';
+    }).join('');
+    document.getElementById('sliders').querySelectorAll('input').forEach(function(inp){
+      inp.oninput = function(){
+        simParams[inp.getAttribute('data-param')] = Number(inp.value);
+        history = [initSim()]; cursor = 0; buildAhead(40);
+        renderAll();
+      };
+    });
+
+    var markLegend = '';
+    if (skin.marks && Object.keys(skin.marks).length > 0) {
+      markLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Marks:</strong> ' +
+        Object.keys(skin.marks).map(function(k){
+          var ms = skin.marks[k];
+          var mc = ms.color || 'var(--skin-primary)';
+          var vb = ms.viewBox || '0 0 64 64';
+          return '<span class="legend-item"><svg width="20" height="20" viewBox="' + esc(vb) + '" style="color:' + mc + '">' + ms.svgBody + '</svg>' + esc(tLoc(ms.legendLabel)) + '</span>';
+        }).join('') + '</div>';
+    }
+    var postureLegend = '';
+    if (skin.postures && Object.keys(skin.postures).length > 0) {
+      postureLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Postures:</strong> ' +
+        Object.keys(skin.postures).map(function(k){
+          var ps = skin.postures[k];
+          return '<span class="legend-item"><svg width="18" height="18" viewBox="0 0 28 28">' + ps.svgBody + '</svg>' + esc(tLoc(ps.legendLabel)) + '</span>';
+        }).join('') + '</div>';
+    }
+    var inkLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>' + esc(ui('legend', 'Ink (Confidence)')) + ':</strong> ' +
+      ['measured', 'reported', 'estimated', 'modelled', 'gap'].map(function(k){
+        var st = inkStyles[k];
+        var ov = (skin.inkPatterns && skin.inkPatterns[k]) || {};
+        var lbl = (skin.epistemicLabels && skin.epistemicLabels[k] && tLoc(skin.epistemicLabels[k])) || st.defaultLabel;
+        var dash = ov.strokeDasharray || (st.dash === 'none' ? '' : st.dash);
+        var dashAttr = dash ? ' stroke-dasharray="' + esc(dash) + '"' : '';
+        var swFill = ov.fill || (k === 'gap' ? 'none' : 'var(--skin-primary)');
+        var swOp = ov.fill ? 1 : st.fillOpacity;
+        var hatchDef = (ov.fill && ov.fill.indexOf('skin-hatch') !== -1)
+          ? '<defs><pattern id="lg-hatch-' + k + '" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(42)"><line x1="0" y1="0" x2="0" y2="6" stroke="var(--skin-ink)" stroke-opacity="0.3" stroke-width="1.4"/></pattern></defs>'
+          : '';
+        var useFill = hatchDef ? 'url(#lg-hatch-' + k + ')' : swFill;
+        return '<span class="legend-item"><svg width="26" height="14" viewBox="0 0 26 14">' + hatchDef + '<rect x="1.5" y="1.5" width="23" height="11" rx="3" fill="' + useFill + '" fill-opacity="' + swOp + '" stroke="var(--skin-ink)" stroke-width="1.5"' + dashAttr + '/></svg>' + esc(lbl) + '</span>';
+      }).join('') + '</div>';
+    var edgeLegend = '';
+    if (skin.edgeStyles && Object.keys(skin.edgeStyles).length > 0) {
+      var labeledEdges = Object.keys(skin.edgeStyles).filter(function(k){ return skin.edgeStyles[k].legendLabel; });
+      if (labeledEdges.length > 0) {
+        edgeLegend = '<div style="display:flex;flex-wrap:wrap;gap:6px 14px;width:100%;align-items:center"><strong>Edges:</strong> ' +
+          labeledEdges.map(function(k){
+            var es = skin.edgeStyles[k];
+            var da = es.dash ? ' stroke-dasharray="' + esc(es.dash) + '"' : '';
+            var stc = es.stroke || 'var(--skin-primary)';
+            return '<span class="legend-item"><svg width="28" height="10" viewBox="0 0 28 10"><line x1="1" y1="5" x2="27" y2="5" stroke="' + stc + '" stroke-width="' + (es.strokeWidth || 2) + '"' + da + '/></svg>' + esc(tLoc(es.legendLabel)) + '</span>';
+          }).join('') + '</div>';
+      }
+    }
+    document.getElementById('legend').innerHTML = markLegend + postureLegend + inkLegend + edgeLegend;
+
+    var chg = Array.isArray(doc.envelope.meta && doc.envelope.meta.changeLog) ? doc.envelope.meta.changeLog : [];
+    var tp = document.getElementById('timelinePanel');
+    if (chg.length > 0) {
+      tp.style.display = 'block';
+      var asOf = window.__hahaAsOfValid || '';
+      var vis = asOf ? chg.filter(function(x){ return x.validDate <= asOf; }) : chg;
+      var fut = asOf ? chg.filter(function(x){ return x.validDate > asOf; }) : [];
+      var wc = vis.filter(function(x){ return x.kind === 'world_changed'; });
+      var cr = vis.filter(function(x){ return x.kind === 'correction'; });
+      tp.innerHTML = '<h3>' + esc(ui('timeline', 'World Changed vs. Corrections')) + '</h3>' +
+        '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px;font-size:12px">' +
+        '<label>valid ≤ <input id="hahaAsOfInput" type="date" value="' + esc(asOf) + '" style="font-size:11px;padding:2px 4px;border:1px solid var(--skin-rule);border-radius:4px"/></label>' +
+        (asOf ? '<button id="hahaAsOfClear" type="button" style="font-size:11px;padding:2px 8px;border:1px solid var(--skin-rule);border-radius:4px;background:transparent;cursor:pointer">Reset</button>' : '') +
+        (fut.length > 0 ? '<span style="color:var(--skin-soft);border:1px dashed var(--skin-rule);padding:2px 6px;border-radius:4px">forward (uncrystallized): ' + fut.length + '</span>' : '') +
+        '</div>' +
+        '<div class="chg-grid">' +
+        '<div class="chg-box"><strong>world_changed (' + wc.length + ')</strong>' + wc.map(function(x){ return '<div class="sub">' + esc(x.validDate) + ' — ' + esc(tLoc(x.summary)) + '</div>'; }).join('') + '</div>' +
+        '<div class="chg-box corr"><strong>correction (' + cr.length + ')</strong>' + cr.map(function(x){ return '<div class="sub">' + esc(x.validDate) + ' (rec ' + esc(x.recordedDate || '') + ') — ' + esc(tLoc(x.summary)) + '</div>'; }).join('') + '</div></div>';
+      var ai = document.getElementById('hahaAsOfInput');
+      if (ai) ai.onchange = function(ev){ window.__hahaAsOfValid = ev.target.value || ''; renderAll(); };
+      var ac = document.getElementById('hahaAsOfClear');
+      if (ac) ac.onclick = function(){ window.__hahaAsOfValid = ''; renderAll(); };
+    } else { tp.style.display = 'none'; }
+
+    var docNC = doc.envelope.meta && doc.envelope.meta.nonClaims;
+    var docNcList = Array.isArray(docNC) ? docNC : (docNC && (docNC[locale] || docNC[skin.defaultLocale] || docNC.en)) || [];
+    document.getElementById('limitsPanel').innerHTML =
+      '<h3>' + esc(ui('limits', 'Limits & Non-Claims')) + '</h3>' +
+      '<ul style="margin:4px 0 0;padding-left:18px;font-size:12px;color:var(--skin-soft)">' +
+      skin.metaphorNonClaims.map(function(m){ return '<li>' + esc(tLoc(m)) + '</li>'; }).join('') +
+      docNcList.map(function(m){ return '<li>' + esc(tLoc(m)) + '</li>'; }).join('') + '</ul>';
+
+    renderStageOnly();
+    renderNudges();
+    renderThreadPopover();
+  }
+
+  document.getElementById('btnPlay').onclick = function(){ playing = !playing; renderAll(); };
+  document.getElementById('btnStep').onclick = function(){ playing = false; cursor = Math.min(40, cursor + 1); renderAll(); };
+  document.getElementById('btnReset').onclick = function(){ cursor = 0; renderStageOnly(); };
+  document.getElementById('scrub').oninput = function(ev){ playing = false; cursor = Number(ev.target.value); renderStageOnly(); };
+  document.getElementById('btnAdd').onclick = function(){
+    var txt = document.getElementById('nudgeText').value.trim();
+    if (!txt) return;
+    nudges.items.push({ id: 'ndg_' + Date.now().toString(36), target: { type: selected.type, id: selected.id }, action: document.getElementById('action').value, text: txt, author: 'human:snapshot', createdAt: new Date().toISOString(), status: 'open' });
+    document.getElementById('nudgeText').value = '';
+    popoverOpen = true;
+    save(); renderStageOnly(); renderNudges(); renderThreadPopover();
+  };
+  document.getElementById('btnCopyOa').onclick = function(){
+    var jsonld = toOaJsonLd();
+    var text = JSON.stringify(jsonld, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ alert('Copied oa:Annotation JSON-LD (' + jsonld['@graph'].length + ' annotations)'); });
+    } else { prompt('Copy oa:Annotation JSON-LD:', text); }
+  };
+  document.getElementById('btnCopy').onclick = function(){
+    var bundle = { artifactId: doc.envelope.id, skinId: skin.id, locale: locale, lens: activeLens, simTime: (history[cursor] || history[0]).t, selectionRef: '@' + selected.id, items: nudges.items.filter(function(i){ return i.status === 'open'; }) };
+    var text = JSON.stringify(bundle, null, 2);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ alert('Copied Nudge Bundle (' + bundle.items.length + ' open)'); });
+    } else { prompt('Copy Nudge Bundle:', text); }
+  };
+
+  renderAll();
+})();
+</script>
+</body>
+</html>

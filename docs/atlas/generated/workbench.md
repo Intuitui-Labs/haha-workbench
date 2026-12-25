@@ -5,6 +5,7 @@
 | ID | Layer | Kind | Path | Non-Claims |
 | --- | --- | --- | --- | --- |
 | `adp:agent/AgUiBridgeAdapter` | L2 | adapter | `src/adapters/agent/AgUiBridgeAdapter.ts` | Preview protocol bridge; upstream spec remains unverified_seed in Arena #1. |
+| `adp:codecs/CsvCodec` | L2 | adapter | `src/adapters/codecs/CsvCodec.ts` | Text CSV/TSV only — does not emit native binary .xlsx workbooks. |
 | `adp:codecs/HahaJsonCodec` | L2 | adapter | `src/adapters/codecs/HahaJsonCodec.ts` | Canonical format only. |
 | `adp:codecs/JsonCanvasCodec` | L2 | adapter | `src/adapters/codecs/JsonCanvasCodec.ts` | JSON Canvas drops typed ports, equations, and bitemporal fields. |
 | `adp:codecs/MermaidCodec` | L2 | adapter | `src/adapters/codecs/MermaidCodec.ts` | Subset parser only; not full Mermaid grammar. |
@@ -33,16 +34,21 @@
 | `cli:index` | Spine | cli | `src/cli/index.ts` | Local execution only. |
 | `core:atlas` | L0 | core_module | `src/core/atlas.ts` | Does not replace CUE as the canonical Layer M validator. |
 | `core:atlasGraph` | L0 | core_module | `src/core/atlasGraph.ts` | Reflects declared relations in ontology/*.cue, not exhaustive external dependencies. |
+| `core:bundle` | L0 | core_module | `src/core/bundle.ts` | In-memory structural linker; not a distributed graph database. |
 | `core:capabilityGraph` | L0 | core_module | `src/core/capabilityGraph.ts` | Runtime view only — formal specs and nonClaims live in ontology/workbench/workbench.cue. |
 | `core:diff` | L0 | core_module | `src/core/diff.ts` | Structural ID diff only; does not determine semantic equivalence. |
+| `core:directedTemporalGraph` | L0 | core_module | `src/core/directedTemporalGraph.ts` | Distinguishes undirected sensor proximity from directed nominations structurally; does not infer social intent or causality. |
 | `core:envelope` | L0 | core_module | `src/core/envelope.ts` | Schema envelope alone does not verify empirical truth of evidence links. |
+| `core:interactionDynamics` | L0 | core_module | `src/core/interactionDynamics.ts` | Stylized mechanism scaffold for surfacing structural blind spots; not a calibrated predictive forecast. |
 | `core:nudges` | L0 | core_module | `src/core/nudges.ts` | Does not auto-apply edits without a validated patch receipt. |
 | `core:patch` | L0 | core_module | `src/core/patch.ts` | No distributed CRDT conflict resolution. |
 | `core:payloads` | L0 | core_module | `src/core/payloads.ts` | Domain-free IR — contains zero waste, physics, or business nouns. |
 | `core:registry` | L0 | core_module | `src/core/registry.ts` | Does not enforce sandbox isolation for arbitrary third-party JS plugins. |
 | `core:serialize` | L0 | core_module | `src/core/serialize.ts` | Does not substitute for cryptographic signing. |
 | `core:skinScene` | L0 | core_module | `src/core/skinScene.ts` | Does not run interactive event loops or replace ELK obstacle avoidance when LayoutDoc is absent. |
+| `core:temporalScale` | L0 | core_module | `src/core/temporalScale.ts` | Calendar/cyclic scale only — strictly disjoint from bitemporal record time (timeline.ts) and animation playback clocks. |
 | `core:timeline` | L0 | core_module | `src/core/timeline.ts` | Optional facet — not a temporal SQL engine. |
+| `core:visualCraft` | L0 | core_module | `src/core/visualCraft.ts` | Validates separation, linkage, consistency, and non-placeholder rationales — not aesthetic beauty or human meaning. |
 | `core:visualSkin` | L0 | core_module | `src/core/visualSkin.ts` | Validates markup safety and term links — not aesthetic quality or empirical truth. |
 | `core:workbenches` | L0 | core_module | `src/core/workbenches.ts` | Projections share one IR; profiles are not separate apps or repos. |
 | `exp:htmlExport` | Spine | exporter | `src/export/htmlExport.ts` | Zero CDN links; client-side state persists only in localStorage. |

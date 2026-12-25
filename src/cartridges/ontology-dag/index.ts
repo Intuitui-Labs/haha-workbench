@@ -95,13 +95,54 @@ export function projectCollapsedGraph(
   return { nodes: visibleNodes, edges: visibleEdges, hiddenCounts };
 }
 
-export function validateOntologyGraph(doc: AnyHahaDoc): Diagnostic[] {
-  if (!isGraphDoc(doc)) return [];
-  const diagnostics: Diagnostic[] = [];
-  const inheritEdges = doc.payload.edges.filter((e) => e.semantic === 'inherits');
-  // Detect inheritance cycles (invalid in clean DAG ontologies)
+export const ACYCLIC_ONTOLOGY_SEMANTICS = ['inherits', 'part_of', 'depends_on'] as const;
+
+/**
+ * Pure upstream/downstream reachability traversal (safe on cyclic graphs).
+ * Useful for curriculum prerequisite blocking queries and SDLC blast radius.
+ */
+export function findReachableNodes(
+  graph: GraphPayload,
+  startId: string,
+  direction: 'upstream' | 'downstream',
+  semantics?: readonly string[]
+): { visited: string[]; edges: string[]; depthByNode: Record<string, number> } {
+  const allowed = semantics ? new Set(semantics) : null;
+  const adj = new Map<string, Array<{ next: string; edgeId: string }>>();
+  for (const e of graph.edges) {
+    if (allowed && (!e.semantic || !allowed.has(e.semantic))) continue;
+    const src = direction === 'downstream' ? e.from : e.to;
+    const dst = direction === 'downstream' ? e.to : e.from;
+    const list = adj.get(src) ?? [];
+    list.push({ next: dst, edgeId: e.id });
+    adj.set(src, list);
+  }
+
+  const visited: string[] = [];
+  const edgeIds = new Set<string>();
+  const depthByNode: Record<string, number> = { [startId]: 0 };
+  const queue: Array<{ id: string; depth: number }> = [{ id: startId, depth: 0 }];
+  const seen = new Set<string>([startId]);
+
+  while (queue.length > 0) {
+    const cur = queue.shift()!;
+    for (const step of adj.get(cur.id) ?? []) {
+      edgeIds.add(step.edgeId);
+      if (!seen.has(step.next)) {
+        seen.add(step.next);
+        visited.push(step.next);
+        depthByNode[step.next] = cur.depth + 1;
+        queue.push({ id: step.next, depth: cur.depth + 1 });
+      }
+    }
+  }
+
+  return { visited, edges: [...edgeIds], depthByNode };
+}
+
+function findCycleNode(edges: GraphEdge[]): string | null {
   const adj = new Map<string, string[]>();
-  for (const e of inheritEdges) {
+  for (const e of edges) {
     const list = adj.get(e.from) ?? [];
     list.push(e.to);
     adj.set(e.from, list);
@@ -120,16 +161,29 @@ export function validateOntologyGraph(doc: AnyHahaDoc): Diagnostic[] {
     return false;
   };
   for (const id of adj.keys()) {
-    if (hasCycle(id)) {
+    if (hasCycle(id)) return id;
+  }
+  return null;
+}
+
+export function validateOntologyGraph(doc: AnyHahaDoc): Diagnostic[] {
+  if (!isGraphDoc(doc)) return [];
+  const diagnostics: Diagnostic[] = [];
+
+  for (const sem of ACYCLIC_ONTOLOGY_SEMANTICS) {
+    const subset = doc.payload.edges.filter((e) => e.semantic === sem);
+    const cycleNode = findCycleNode(subset);
+    if (cycleNode) {
       diagnostics.push({
         severity: 'error',
-        code: 'ontology:inheritance_cycle',
-        message: `Cycle detected in "inherits" edges involving "${id}".`,
-        targetId: id,
+        code: sem === 'inherits' ? 'ontology:inheritance_cycle' : 'ontology:cycle',
+        message: `Cycle detected in "${sem}" edges involving "${cycleNode}".`,
+        targetId: cycleNode,
+        cartridgeId: 'ontology-dag',
       });
-      break;
     }
   }
+
   const typedCount = doc.payload.edges.filter((e) => Boolean(e.semantic)).length;
   if (doc.payload.edges.length > 0 && typedCount === 0) {
     diagnostics.push({
@@ -145,7 +199,7 @@ export const ontologyDagCartridge: HahaCartridge = {
   id: 'ontology-dag',
   label: 'Ontology & Hierarchical DAG',
   version: '0.1.0',
-  description: 'Variable level sizing, container encapsulation/collapse with rolled-up edges, asymmetric typed edge grammar & inheritance cycle check.',
+  description: 'Variable level sizing, container encapsulation/collapse with rolled-up edges, asymmetric typed edge grammar, acyclic checks (inherits/part_of/depends_on), and reachability.',
   handlesKinds: ['graph'],
   validate: validateOntologyGraph,
 };

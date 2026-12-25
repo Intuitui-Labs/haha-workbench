@@ -1,0 +1,344 @@
+{
+  "dataset": "SocioPatterns High School 2013 (Marseilles, France) \u2014 Class MP subset (10 students)",
+  "license": "CC-BY-NC-SA (separate from MIT workbench code)",
+  "citation": "Mastrandrea, Fournet, Barrat (2015) PLoS ONE 10(9):e0136497. https://sociopatterns.org/datasets/high-school-contact-and-friendship-networks/",
+  "caveat": "Real self-reported directed edges. Diary weights reflect reported contact duration tier (1-4). Friendships are unweighted directed nominations. High asymmetry is real, not synthetic noise.",
+  "nodeIds": [
+    "201",
+    "151",
+    "502",
+    "866",
+    "869",
+    "642",
+    "691",
+    "634",
+    "694",
+    "159"
+  ],
+  "diaryDirectedEdges": [
+    {
+      "from": "151",
+      "to": "502",
+      "weight": 2
+    },
+    {
+      "from": "151",
+      "to": "694",
+      "weight": 4
+    },
+    {
+      "from": "151",
+      "to": "866",
+      "weight": 4
+    },
+    {
+      "from": "159",
+      "to": "201",
+      "weight": 4
+    },
+    {
+      "from": "159",
+      "to": "642",
+      "weight": 4
+    },
+    {
+      "from": "502",
+      "to": "151",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "201",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "866",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "634",
+      "to": "691",
+      "weight": 4
+    },
+    {
+      "from": "634",
+      "to": "869",
+      "weight": 4
+    },
+    {
+      "from": "642",
+      "to": "159",
+      "weight": 4
+    },
+    {
+      "from": "642",
+      "to": "201",
+      "weight": 2
+    },
+    {
+      "from": "642",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "691",
+      "to": "502",
+      "weight": 3
+    },
+    {
+      "from": "691",
+      "to": "634",
+      "weight": 4
+    },
+    {
+      "from": "691",
+      "to": "869",
+      "weight": 4
+    },
+    {
+      "from": "866",
+      "to": "151",
+      "weight": 3
+    },
+    {
+      "from": "866",
+      "to": "159",
+      "weight": 3
+    },
+    {
+      "from": "866",
+      "to": "502",
+      "weight": 2
+    },
+    {
+      "from": "866",
+      "to": "694",
+      "weight": 4
+    },
+    {
+      "from": "869",
+      "to": "502",
+      "weight": 2
+    },
+    {
+      "from": "869",
+      "to": "634",
+      "weight": 3
+    },
+    {
+      "from": "869",
+      "to": "691",
+      "weight": 4
+    }
+  ],
+  "friendshipDirectedEdges": [
+    {
+      "from": "151",
+      "to": "201",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "502",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "642",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "694",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "866",
+      "weight": 1
+    },
+    {
+      "from": "151",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "159",
+      "to": "642",
+      "weight": 1
+    },
+    {
+      "from": "201",
+      "to": "502",
+      "weight": 1
+    },
+    {
+      "from": "201",
+      "to": "642",
+      "weight": 1
+    },
+    {
+      "from": "201",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "201",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "151",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "866",
+      "weight": 1
+    },
+    {
+      "from": "502",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "634",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "634",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "151",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "201",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "866",
+      "weight": 1
+    },
+    {
+      "from": "642",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "691",
+      "to": "502",
+      "weight": 1
+    },
+    {
+      "from": "691",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "691",
+      "to": "642",
+      "weight": 1
+    },
+    {
+      "from": "691",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "151",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "502",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "642",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "691",
+      "weight": 1
+    },
+    {
+      "from": "866",
+      "to": "869",
+      "weight": 1
+    },
+    {
+      "from": "869",
+      "to": "634",
+      "weight": 1
+    },
+    {
+      "from": "869",
+      "to": "691",
+      "weight": 1
+    }
+  ],
+  "stats": {
+    "diaryEdgeCount": 26,
+    "diaryOneWay": 8,
+    "diaryUnequal": 12,
+    "friendEdgeCount": 37,
+    "friendOneWay": 15
+  }
+}
