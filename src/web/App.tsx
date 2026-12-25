@@ -172,7 +172,7 @@ export function App() {
 
   useEffect(() => {
     setEnabledModules(composed.cartridges);
-    if (view !== 'settings' && view !== 'oss' && view !== 'atlas' && view !== 'skin' && !composed.views.includes(view)) {
+    if (view !== 'settings' && view !== 'oss' && view !== 'atlas' && view !== 'skin' && view !== 'sim' && !composed.views.includes(view)) {
       setView(composed.defaultView);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

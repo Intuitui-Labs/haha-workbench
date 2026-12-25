@@ -260,6 +260,45 @@
       <line x1="10" y1="7" x2="10" y2="11.5" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round"/>
       <circle cx="10" cy="14" r="1" fill="#fffaf2"/>
     </symbol>
+
+    <!-- Higher-order group attention beam (hyperedge cone) -->
+    <symbol id="sym-group-beam" viewBox="0 0 200 100">
+      <path d="M100 4 L18 96 Q100 84 182 96 Z" fill="#2c6469" fill-opacity="0.11" stroke="#2c6469" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 3"/>
+    </symbol>
+
+    <!-- Dual-engine & Davis-Sumara 5-condition icons (viewBox 0 0 20 20) -->
+    <symbol id="sym-ico-ts" viewBox="0 0 20 20">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="#2c6469"/>
+      <path d="M5 7 H11 M8 7 V14 M12.5 13 C13 14 15.2 14.2 15.5 12.6 C15.8 11 12.5 11.2 12.7 9.4 C12.9 7.8 15 7.9 15.4 8.8" stroke="#fffaf2" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="sym-ico-mesa" viewBox="0 0 20 20">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="#8c4f1e"/>
+      <path d="M4.5 13.5 L8 7 L10.5 11 L13 8.2 L15.5 13.5 Z" fill="none" stroke="#fffaf2" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-ico-diversity" viewBox="0 0 20 20">
+      <circle cx="6.5" cy="7" r="2.2" fill="#2c6469"/>
+      <rect x="11.5" y="4.8" width="4.4" height="4.4" rx="0.9" fill="#8c4f1e"/>
+      <path d="M10 11.2 L14.2 16.4 H5.8 Z" fill="#527b73"/>
+    </symbol>
+    <symbol id="sym-ico-redundancy" viewBox="0 0 20 20">
+      <circle cx="7.5" cy="10" r="4.5" fill="none" stroke="#2c6469" stroke-width="1.6"/>
+      <circle cx="12.5" cy="10" r="4.5" fill="none" stroke="#527b73" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="sym-ico-constraint" viewBox="0 0 20 20">
+      <rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#8c4f1e" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <circle cx="10" cy="10" r="2.6" fill="#2c6469"/>
+    </symbol>
+    <symbol id="sym-ico-neighbor" viewBox="0 0 20 20">
+      <circle cx="5.5" cy="10" r="2.4" fill="#2c6469"/>
+      <circle cx="14.5" cy="10" r="2.4" fill="#2c6469"/>
+      <line x1="7.9" y1="10" x2="12.1" y2="10" stroke="#8c4f1e" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sym-ico-control" viewBox="0 0 20 20">
+      <circle cx="10" cy="4.8" r="2.1" fill="#527b73"/>
+      <circle cx="5" cy="14" r="2.1" fill="#2c6469"/>
+      <circle cx="15" cy="14" r="2.1" fill="#8c4f1e"/>
+      <path d="M10 6.9 L6.2 12.2 M10 6.9 L13.8 12.2 M7.1 14 H12.9" stroke="#5c5448" stroke-width="1.3"/>
+    </symbol>
     </defs>
   </svg>
 
@@ -269,6 +308,13 @@
         <button data-tab="time" class="mode-btn on">Classroom Time Explorer</button>
         <button data-tab="ties" class="mode-btn">Directed Asymmetric Ties</button>
         <button data-tab="teacher" class="mode-btn">Teacher’s Week</button>
+        <button data-tab="compare" class="mode-btn">Compare &amp; Complexity</button>
+      </div>
+      <div id="compare-pills" class="pills" style="display:none">
+        <button data-cmp="dual" class="chip teal on">Browser vs. Mesa</button>
+        <button data-cmp="hyper" class="chip teal">Group vs. Arrows</button>
+        <button data-cmp="oulad" class="chip teal">41-Week Data</button>
+        <button data-cmp="spec" class="chip teal">Model Spec</button>
       </div>
       <div id="ties-layer-pills" class="pills" style="display:none">
         <button data-layer="diary" class="chip teal on">Diary (weighted)</button>
@@ -339,6 +385,12 @@
   <script>
     const PS_DATA = {"durationSec":2400,"tickSec":20,"students":["A","B","C","D","E","F","G","H","I","J","K","L"],"events":[{"t":0,"a":"E","b":"G","k":"p"},{"t":20,"a":"I","b":"G","k":"p"},{"t":40,"a":"T","b":"F","k":"t"},{"t":40,"a":"T","b":"E","k":"t"},{"t":40,"a":"F","b":"C","k":"p"},{"t":60,"a":"T","b":"E","k":"t"},{"t":60,"a":"T","b":"A","k":"t"},{"t":80,"a":"T","b":"E","k":"t"},{"t":80,"a":"T","b":"A","k":"t"},{"t":80,"a":"D","b":"F","k":"p"},{"t":100,"a":"T","b":"E","k":"t"},{"t":100,"a":"D","b":"F","k":"p"},{"t":100,"a":"D","b":"A","k":"p"},{"t":120,"a":"T","b":"G","k":"t"},{"t":120,"a":"D","b":"F","k":"p"},{"t":140,"a":"T","b":"E","k":"t"},{"t":140,"a":"T","b":"G","k":"t"},{"t":140,"a":"I","b":"B","k":"p"},{"t":160,"a":"T","b":"B","k":"t"},{"t":160,"a":"E","b":"B","k":"p"},{"t":180,"a":"T","b":"B","k":"t"},{"t":200,"a":"T","b":"C","k":"t"},{"t":200,"a":"D","b":"F","k":"p"},{"t":220,"a":"B","b":"C","k":"p"},{"t":240,"a":"T","b":"A","k":"t"},{"t":240,"a":"D","b":"F","k":"p"},{"t":240,"a":"E","b":"A","k":"p"},{"t":240,"a":"E","b":"B","k":"p"},{"t":260,"a":"T","b":"A","k":"t"},{"t":280,"a":"T","b":"F","k":"t"},{"t":300,"a":"D","b":"F","k":"p"},{"t":320,"a":"T","b":"D","k":"t"},{"t":320,"a":"T","b":"F","k":"t"},{"t":320,"a":"D","b":"F","k":"p"},{"t":340,"a":"T","b":"D","k":"t"},{"t":340,"a":"T","b":"F","k":"t"},{"t":340,"a":"D","b":"F","k":"p"},{"t":340,"a":"E","b":"G","k":"p"},{"t":360,"a":"T","b":"D","k":"t"},{"t":360,"a":"D","b":"F","k":"p"},{"t":380,"a":"T","b":"D","k":"t"},{"t":380,"a":"B","b":"C","k":"p"},{"t":400,"a":"T","b":"D","k":"t"},{"t":400,"a":"T","b":"F","k":"t"},{"t":400,"a":"E","b":"G","k":"p"},{"t":420,"a":"T","b":"D","k":"t"},{"t":440,"a":"E","b":"L","k":"p"},{"t":440,"a":"E","b":"B","k":"p"},{"t":440,"a":"B","b":"C","k":"p"},{"t":460,"a":"B","b":"C","k":"p"},{"t":480,"a":"J","b":"E","k":"p"},{"t":480,"a":"B","b":"C","k":"p"},{"t":500,"a":"T","b":"B","k":"t"},{"t":500,"a":"J","b":"B","k":"p"},{"t":520,"a":"T","b":"B","k":"t"},{"t":540,"a":"T","b":"B","k":"t"},{"t":540,"a":"T","b":"C","k":"t"},{"t":540,"a":"B","b":"C","k":"p"},{"t":560,"a":"T","b":"B","k":"t"},{"t":560,"a":"D","b":"A","k":"p"},{"t":560,"a":"B","b":"C","k":"p"},{"t":580,"a":"T","b":"C","k":"t"},{"t":620,"a":"D","b":"F","k":"p"},{"t":620,"a":"E","b":"A","k":"p"},{"t":620,"a":"E","b":"L","k":"p"},{"t":640,"a":"D","b":"F","k":"p"},{"t":660,"a":"D","b":"F","k":"p"},{"t":660,"a":"E","b":"G","k":"p"},{"t":680,"a":"F","b":"B","k":"p"},{"t":700,"a":"T","b":"B","k":"t"},{"t":700,"a":"T","b":"C","k":"t"},{"t":720,"a":"T","b":"C","k":"t"},{"t":740,"a":"D","b":"F","k":"p"},{"t":740,"a":"D","b":"B","k":"p"},{"t":760,"a":"D","b":"B","k":"p"},{"t":760,"a":"I","b":"G","k":"p"},{"t":780,"a":"T","b":"B","k":"t"},{"t":780,"a":"D","b":"B","k":"p"},{"t":800,"a":"F","b":"E","k":"p"},{"t":820,"a":"E","b":"G","k":"p"},{"t":820,"a":"I","b":"G","k":"p"},{"t":840,"a":"E","b":"G","k":"p"},{"t":860,"a":"T","b":"B","k":"t"},{"t":860,"a":"T","b":"C","k":"t"},{"t":860,"a":"E","b":"G","k":"p"},{"t":880,"a":"E","b":"G","k":"p"},{"t":920,"a":"D","b":"B","k":"p"},{"t":920,"a":"F","b":"B","k":"p"},{"t":920,"a":"E","b":"G","k":"p"},{"t":940,"a":"T","b":"D","k":"t"},{"t":940,"a":"D","b":"H","k":"p"},{"t":940,"a":"B","b":"C","k":"p"},{"t":960,"a":"T","b":"D","k":"t"},{"t":960,"a":"T","b":"E","k":"t"},{"t":960,"a":"D","b":"A","k":"p"},{"t":980,"a":"T","b":"E","k":"t"},{"t":980,"a":"T","b":"G","k":"t"},{"t":980,"a":"D","b":"A","k":"p"},{"t":1000,"a":"D","b":"C","k":"p"},{"t":1000,"a":"E","b":"I","k":"p"},{"t":1000,"a":"I","b":"L","k":"p"},{"t":1000,"a":"A","b":"C","k":"p"},{"t":1020,"a":"D","b":"F","k":"p"},{"t":1040,"a":"T","b":"E","k":"t"},{"t":1040,"a":"T","b":"B","k":"t"},{"t":1040,"a":"E","b":"B","k":"p"},{"t":1060,"a":"T","b":"E","k":"t"},{"t":1060,"a":"T","b":"B","k":"t"},{"t":1060,"a":"T","b":"C","k":"t"},{"t":1060,"a":"H","b":"L","k":"p"},{"t":1080,"a":"E","b":"I","k":"p"},{"t":1080,"a":"B","b":"C","k":"p"},{"t":1120,"a":"E","b":"B","k":"p"},{"t":1120,"a":"H","b":"B","k":"p"},{"t":1120,"a":"B","b":"C","k":"p"},{"t":1140,"a":"T","b":"E","k":"t"},{"t":1140,"a":"T","b":"B","k":"t"},{"t":1140,"a":"F","b":"L","k":"p"},{"t":1140,"a":"E","b":"B","k":"p"},{"t":1160,"a":"D","b":"F","k":"p"},{"t":1180,"a":"T","b":"C","k":"t"},{"t":1240,"a":"T","b":"C","k":"t"},{"t":1240,"a":"D","b":"E","k":"p"},{"t":1260,"a":"T","b":"A","k":"t"},{"t":1260,"a":"T","b":"C","k":"t"},{"t":1280,"a":"T","b":"C","k":"t"},{"t":1280,"a":"J","b":"K","k":"p"},{"t":1280,"a":"A","b":"B","k":"p"},{"t":1300,"a":"T","b":"C","k":"t"},{"t":1300,"a":"A","b":"B","k":"p"},{"t":1320,"a":"T","b":"H","k":"t"},{"t":1340,"a":"D","b":"F","k":"p"},{"t":1360,"a":"D","b":"F","k":"p"},{"t":1380,"a":"T","b":"F","k":"t"},{"t":1400,"a":"T","b":"D","k":"t"},{"t":1400,"a":"T","b":"F","k":"t"},{"t":1420,"a":"T","b":"D","k":"t"},{"t":1420,"a":"T","b":"F","k":"t"},{"t":1420,"a":"D","b":"F","k":"p"},{"t":1440,"a":"T","b":"F","k":"t"},{"t":1440,"a":"D","b":"F","k":"p"},{"t":1460,"a":"T","b":"D","k":"t"},{"t":1460,"a":"T","b":"F","k":"t"},{"t":1460,"a":"T","b":"A","k":"t"},{"t":1480,"a":"T","b":"D","k":"t"},{"t":1480,"a":"T","b":"F","k":"t"},{"t":1480,"a":"D","b":"F","k":"p"},{"t":1500,"a":"T","b":"A","k":"t"},{"t":1500,"a":"D","b":"F","k":"p"},{"t":1500,"a":"A","b":"B","k":"p"},{"t":1520,"a":"T","b":"E","k":"t"},{"t":1520,"a":"T","b":"A","k":"t"},{"t":1520,"a":"D","b":"F","k":"p"},{"t":1520,"a":"A","b":"B","k":"p"},{"t":1520,"a":"B","b":"C","k":"p"},{"t":1540,"a":"T","b":"A","k":"t"},{"t":1540,"a":"D","b":"F","k":"p"},{"t":1540,"a":"E","b":"G","k":"p"},{"t":1540,"a":"B","b":"C","k":"p"},{"t":1560,"a":"T","b":"D","k":"t"},{"t":1560,"a":"T","b":"A","k":"t"},{"t":1560,"a":"D","b":"F","k":"p"},{"t":1560,"a":"E","b":"G","k":"p"},{"t":1560,"a":"K","b":"B","k":"p"},{"t":1560,"a":"B","b":"C","k":"p"},{"t":1580,"a":"T","b":"A","k":"t"},{"t":1580,"a":"E","b":"G","k":"p"},{"t":1600,"a":"T","b":"A","k":"t"},{"t":1600,"a":"D","b":"F","k":"p"},{"t":1600,"a":"E","b":"G","k":"p"},{"t":1620,"a":"T","b":"A","k":"t"},{"t":1620,"a":"T","b":"C","k":"t"},{"t":1620,"a":"F","b":"B","k":"p"},{"t":1640,"a":"T","b":"C","k":"t"},{"t":1640,"a":"D","b":"I","k":"p"},{"t":1640,"a":"F","b":"I","k":"p"},{"t":1640,"a":"F","b":"B","k":"p"},{"t":1640,"a":"I","b":"B","k":"p"},{"t":1640,"a":"A","b":"C","k":"p"},{"t":1660,"a":"F","b":"I","k":"p"},{"t":1660,"a":"F","b":"B","k":"p"},{"t":1660,"a":"I","b":"B","k":"p"},{"t":1680,"a":"F","b":"B","k":"p"},{"t":1680,"a":"K","b":"I","k":"p"},{"t":1680,"a":"I","b":"B","k":"p"},{"t":1700,"a":"F","b":"L","k":"p"},{"t":1720,"a":"D","b":"B","k":"p"},{"t":1720,"a":"E","b":"G","k":"p"},{"t":1740,"a":"D","b":"F","k":"p"},{"t":1740,"a":"E","b":"G","k":"p"},{"t":1760,"a":"D","b":"F","k":"p"},{"t":1760,"a":"E","b":"G","k":"p"},{"t":1780,"a":"E","b":"G","k":"p"},{"t":1820,"a":"E","b":"G","k":"p"},{"t":1840,"a":"E","b":"G","k":"p"},{"t":1880,"a":"F","b":"E","k":"p"},{"t":1880,"a":"B","b":"C","k":"p"},{"t":1900,"a":"A","b":"B","k":"p"},{"t":1900,"a":"G","b":"B","k":"p"},{"t":1900,"a":"B","b":"C","k":"p"},{"t":1920,"a":"B","b":"C","k":"p"},{"t":1940,"a":"T","b":"I","k":"t"},{"t":1940,"a":"G","b":"B","k":"p"},{"t":2020,"a":"H","b":"A","k":"p"},{"t":2020,"a":"G","b":"B","k":"p"},{"t":2020,"a":"B","b":"C","k":"p"},{"t":2040,"a":"D","b":"L","k":"p"},{"t":2040,"a":"E","b":"I","k":"p"},{"t":2040,"a":"H","b":"G","k":"p"},{"t":2040,"a":"G","b":"B","k":"p"},{"t":2040,"a":"G","b":"C","k":"p"},{"t":2060,"a":"T","b":"H","k":"t"},{"t":2060,"a":"D","b":"L","k":"p"},{"t":2060,"a":"H","b":"I","k":"p"},{"t":2060,"a":"H","b":"A","k":"p"},{"t":2060,"a":"I","b":"B","k":"p"},{"t":2060,"a":"G","b":"C","k":"p"},{"t":2080,"a":"J","b":"F","k":"p"},{"t":2080,"a":"I","b":"B","k":"p"},{"t":2100,"a":"E","b":"B","k":"p"},{"t":2100,"a":"H","b":"I","k":"p"},{"t":2100,"a":"H","b":"B","k":"p"},{"t":2100,"a":"I","b":"B","k":"p"},{"t":2100,"a":"B","b":"C","k":"p"},{"t":2120,"a":"E","b":"A","k":"p"},{"t":2120,"a":"H","b":"I","k":"p"},{"t":2120,"a":"H","b":"B","k":"p"},{"t":2120,"a":"I","b":"B","k":"p"},{"t":2120,"a":"B","b":"C","k":"p"},{"t":2140,"a":"T","b":"H","k":"t"},{"t":2140,"a":"T","b":"A","k":"t"},{"t":2140,"a":"T","b":"B","k":"t"},{"t":2140,"a":"E","b":"A","k":"p"},{"t":2140,"a":"H","b":"I","k":"p"},{"t":2140,"a":"H","b":"B","k":"p"},{"t":2140,"a":"I","b":"A","k":"p"},{"t":2140,"a":"I","b":"B","k":"p"},{"t":2140,"a":"G","b":"C","k":"p"},{"t":2160,"a":"D","b":"L","k":"p"},{"t":2160,"a":"J","b":"K","k":"p"},{"t":2160,"a":"E","b":"I","k":"p"},{"t":2160,"a":"H","b":"I","k":"p"},{"t":2160,"a":"H","b":"A","k":"p"},{"t":2160,"a":"H","b":"B","k":"p"},{"t":2160,"a":"I","b":"B","k":"p"},{"t":2160,"a":"A","b":"B","k":"p"},{"t":2160,"a":"G","b":"C","k":"p"},{"t":2180,"a":"T","b":"E","k":"t"},{"t":2180,"a":"D","b":"L","k":"p"},{"t":2180,"a":"E","b":"H","k":"p"},{"t":2180,"a":"E","b":"I","k":"p"},{"t":2180,"a":"E","b":"A","k":"p"},{"t":2180,"a":"H","b":"I","k":"p"},{"t":2180,"a":"G","b":"C","k":"p"},{"t":2200,"a":"T","b":"E","k":"t"},{"t":2200,"a":"B","b":"C","k":"p"},{"t":2220,"a":"T","b":"G","k":"t"},{"t":2220,"a":"F","b":"K","k":"p"},{"t":2220,"a":"B","b":"C","k":"p"},{"t":2240,"a":"D","b":"L","k":"p"},{"t":2240,"a":"F","b":"K","k":"p"},{"t":2240,"a":"H","b":"I","k":"p"},{"t":2240,"a":"A","b":"G","k":"p"},{"t":2240,"a":"B","b":"C","k":"p"},{"t":2260,"a":"D","b":"L","k":"p"},{"t":2260,"a":"F","b":"K","k":"p"},{"t":2260,"a":"H","b":"C","k":"p"},{"t":2280,"a":"I","b":"B","k":"p"},{"t":2280,"a":"I","b":"C","k":"p"},{"t":2280,"a":"B","b":"C","k":"p"},{"t":2300,"a":"T","b":"I","k":"t"},{"t":2300,"a":"J","b":"L","k":"p"},{"t":2300,"a":"A","b":"L","k":"p"},{"t":2300,"a":"G","b":"B","k":"p"},{"t":2320,"a":"T","b":"F","k":"t"},{"t":2340,"a":"T","b":"I","k":"t"},{"t":2340,"a":"E","b":"G","k":"p"},{"t":2340,"a":"H","b":"I","k":"p"},{"t":2340,"a":"I","b":"G","k":"p"},{"t":2340,"a":"G","b":"B","k":"p"},{"t":2360,"a":"D","b":"F","k":"p"},{"t":2360,"a":"J","b":"F","k":"p"},{"t":2360,"a":"J","b":"K","k":"p"},{"t":2360,"a":"K","b":"L","k":"p"},{"t":2360,"a":"H","b":"I","k":"p"},{"t":2380,"a":"T","b":"B","k":"t"},{"t":2380,"a":"D","b":"F","k":"p"},{"t":2380,"a":"D","b":"K","k":"p"},{"t":2380,"a":"A","b":"B","k":"p"},{"t":2380,"a":"G","b":"B","k":"p"}]};
     const HS_DATA = {"nodes":["A","B","C","D","E","F","G","H","I","J"],"diary":[["B","C",2],["B","I",4],["B","D",4],["J","A",4],["J","F",4],["C","B",1],["C","A",1],["C","H",1],["C","G",1],["C","D",1],["C","E",1],["H","G",4],["H","E",4],["F","J",4],["F","A",2],["F","G",1],["G","C",3],["G","H",4],["G","E",4],["D","B",3],["D","J",3],["D","C",2],["D","I",4],["E","C",2],["E","H",3],["E","G",4]],"friend":[["B","A",1],["B","C",1],["B","H",1],["B","F",1],["B","G",1],["B","I",1],["B","D",1],["B","E",1],["J","F",1],["A","C",1],["A","F",1],["A","G",1],["A","E",1],["C","B",1],["C","G",1],["C","D",1],["C","E",1],["H","G",1],["H","E",1],["F","B",1],["F","A",1],["F","H",1],["F","G",1],["F","D",1],["F","E",1],["G","C",1],["G","H",1],["G","F",1],["G","E",1],["D","B",1],["D","C",1],["D","H",1],["D","F",1],["D","G",1],["D","E",1],["E","H",1],["E","G",1]]};
+    const MESA_DATA = {"schemaVersion":"0.1","engine":"mesa-python-sidecar","scenarios":{"broadcast/fixed":{"summary":{"budgetConservationError":0.0,"finalGini":0.0,"finalFrontZoneShare":0.3333333333333333,"finalRapportGap":0.0,"maxMissedStreakDays":20},"dailyMetrics":[{"day":1,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.451,"bottomQuartileRapport":0.451,"missedCount":12},{"day":2,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.4068,"bottomQuartileRapport":0.4068,"missedCount":12},{"day":3,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.36644000000000004,"bottomQuartileRapport":0.36644000000000004,"missedCount":12},{"day":4,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.329152,"bottomQuartileRapport":0.329152,"missedCount":12},{"day":5,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.2943216,"bottomQuartileRapport":0.2943216,"missedCount":12},{"day":6,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.26145728,"bottomQuartileRapport":0.26145728,"missedCount":12},{"day":7,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.23016582400000005,"bottomQuartileRapport":0.23016582400000005,"missedCount":12},{"day":8,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.2001326592,"bottomQuartileRapport":0.2001326592,"missedCount":12},{"day":9,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.17110612736,"bottomQuartileRapport":0.17110612736,"missedCount":12},{"day":10,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.14288490188800002,"bottomQuartileRapport":0.14288490188800002,"missedCount":12},{"day":11,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.1153079215104,"bottomQuartileRapport":0.1153079215104,"missedCount":12},{"day":12,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.09224633720832003,"bottomQuartileRapport":0.09224633720832003,"missedCount":12},{"day":13,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.07379706976665601,"bottomQuartileRapport":0.07379706976665601,"missedCount":12},{"day":14,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.0590376558133248,"bottomQuartileRapport":0.0590376558133248,"missedCount":12},{"day":15,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.047230124650659844,"bottomQuartileRapport":0.047230124650659844,"missedCount":12},{"day":16,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.037784099720527875,"bottomQuartileRapport":0.037784099720527875,"missedCount":12},{"day":17,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.0302272797764223,"bottomQuartileRapport":0.0302272797764223,"missedCount":12},{"day":18,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.02418182382113784,"bottomQuartileRapport":0.02418182382113784,"missedCount":12},{"day":19,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.01934545905691027,"bottomQuartileRapport":0.01934545905691027,"missedCount":12},{"day":20,"meanAttentionBudgetUsed":12.0,"giniAttention":0.0,"frontZoneShare":0.3333333333333333,"topQuartileRapport":0.015476367245528219,"bottomQuartileRapport":0.015476367245528219,"missedCount":12}],"hyperEventCount":0,"provenance":{"generatedAt":"2026-12-25","runtime":"python+mesa@3.5.5","deterministic":true}},"front_zone/fixed":{"summary":{"budgetConservationError":4.547473508864641e-13,"finalGini":0.49363213323536637,"finalFrontZoneShare":0.7053637031594416,"finalRapportGap":0.8443531502543643,"maxMissedStreakDays":20},"dailyMetrics":[{"day":1,"meanAttentionBudgetUsed":12.0,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.56226648131875,"bottomQuartileRapport":0.451,"missedCount":6},{"day":2,"meanAttentionBudgetUsed":12.0,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6143579759026822,"bottomQuartileRapport":0.4068,"missedCount":6},{"day":3,"meanAttentionBudgetUsed":12.000000000000005,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6576189858154319,"bottomQuartileRapport":0.36644000000000004,"missedCount":6},{"day":4,"meanAttentionBudgetUsed":12.000000000000005,"giniAttention":0.49363213323536614,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6935234953231654,"bottomQuartileRapport":0.329152,"missedCount":6},{"day":5,"meanAttentionBudgetUsed":12.000000000000009,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.7233208042631384,"bottomQuartileRapport":0.2943216,"missedCount":6},{"day":6,"meanAttentionBudgetUsed":12.000000000000009,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.7480495996298829,"bottomQuartileRapport":0.26145728,"missedCount":6},{"day":7,"meanAttentionBudgetUsed":12.000000000000009,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.7685720252946192,"bottomQuartileRapport":0.23016582400000005,"missedCount":6},{"day":8,"meanAttentionBudgetUsed":12.00000000000002,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.7856035843769269,"bottomQuartileRapport":0.2001326592,"missedCount":6},{"day":9,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.7997380735721668,"bottomQuartileRapport":0.17110612736,"missedCount":6},{"day":10,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8114682847517304,"bottomQuartileRapport":0.14288490188800002,"missedCount":6},{"day":11,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.49363213323536614,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8212031858445851,"bottomQuartileRapport":0.1153079215104,"missedCount":6},{"day":12,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.49363213323536614,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8292821792946393,"bottomQuartileRapport":0.09224633720832003,"missedCount":6},{"day":13,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8359869351564035,"bottomQuartileRapport":0.07379706976665601,"missedCount":6},{"day":14,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8415512113801397,"bottomQuartileRapport":0.0590376558133248,"missedCount":6},{"day":15,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.4936321332353657,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8461690036655535,"bottomQuartileRapport":0.047230124650659844,"missedCount":6},{"day":16,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8500013090245617,"bottomQuartileRapport":0.037784099720527875,"missedCount":6},{"day":17,"meanAttentionBudgetUsed":12.0,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8531817388613637,"bottomQuartileRapport":0.0302272797764223,"missedCount":6},{"day":18,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.4936321332353659,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8558211772670331,"bottomQuartileRapport":0.02418182382113784,"missedCount":6},{"day":19,"meanAttentionBudgetUsed":12.0,"giniAttention":0.49363213323536614,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8580116469377392,"bottomQuartileRapport":0.01934545905691027,"missedCount":6},{"day":20,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.8598295174998926,"bottomQuartileRapport":0.015476367245528219,"missedCount":6}],"hyperEventCount":20,"provenance":{"generatedAt":"2026-12-25","runtime":"python+mesa@3.5.5","deterministic":true}},"front_zone/day_rotate":{"summary":{"budgetConservationError":9.094947017729282e-13,"finalGini":0.1635317168748469,"finalFrontZoneShare":0.7053637031594416,"finalRapportGap":0.26068652982704155,"maxMissedStreakDays":2},"dailyMetrics":[{"day":1,"meanAttentionBudgetUsed":12.0,"giniAttention":0.49363213323536637,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.56226648131875,"bottomQuartileRapport":0.451,"missedCount":6},{"day":2,"meanAttentionBudgetUsed":12.0,"giniAttention":0.2946362968405587,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.5826455285209872,"bottomQuartileRapport":0.43797875179539675,"missedCount":6},{"day":3,"meanAttentionBudgetUsed":12.000000000000005,"giniAttention":0.15246142542248364,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.5730441106090094,"bottomQuartileRapport":0.4535438208105658,"missedCount":6},{"day":4,"meanAttentionBudgetUsed":12.000000000000005,"giniAttention":0.20781288268430087,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6070982868051252,"bottomQuartileRapport":0.425971696345345,"missedCount":6},{"day":5,"meanAttentionBudgetUsed":12.00000000000002,"giniAttention":0.1967425912319376,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6185273442601903,"bottomQuartileRapport":0.4192505878343841,"missedCount":6},{"day":6,"meanAttentionBudgetUsed":12.00000000000002,"giniAttention":0.15246142542248364,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6131915215886394,"bottomQuartileRapport":0.4274365908372018,"missedCount":6},{"day":7,"meanAttentionBudgetUsed":12.00000000000002,"giniAttention":0.18409082957209377,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6318801253421166,"bottomQuartileRapport":0.41282567423470756,"missedCount":6},{"day":8,"meanAttentionBudgetUsed":12.000000000000009,"giniAttention":0.18013715405339226,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.638176312447604,"bottomQuartileRapport":0.4093158711595562,"missedCount":6},{"day":9,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.15246142542248364,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6352126552125654,"bottomQuartileRapport":0.413665593284774,"missedCount":6},{"day":10,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.1746020083272104,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6454691697761489,"bottomQuartileRapport":0.4059228018636874,"missedCount":6},{"day":11,"meanAttentionBudgetUsed":12.0,"giniAttention":0.17258922806314425,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6489373317712854,"bottomQuartileRapport":0.4040912543685818,"missedCount":6},{"day":12,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.15246142542248364,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6472920777164212,"bottomQuartileRapport":0.40640283376288117,"missedCount":6},{"day":13,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.16949264304150424,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6529211852486546,"bottomQuartileRapport":0.40229949618253363,"missedCount":6},{"day":14,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.16827612749728837,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6548313775125237,"bottomQuartileRapport":0.40134444597902114,"missedCount":6},{"day":15,"meanAttentionBudgetUsed":11.99999999999998,"giniAttention":0.15246142542248364,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6539184655637724,"bottomQuartileRapport":0.4025730602280427,"missedCount":6},{"day":16,"meanAttentionBudgetUsed":12.0,"giniAttention":0.16629928973793784,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6570080175492948,"bottomQuartileRapport":0.4003983709045205,"missedCount":6},{"day":17,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.1654852977193817,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6580600098732128,"bottomQuartileRapport":0.3999007666938959,"missedCount":6},{"day":18,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.15246142542248342,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6575536872296683,"bottomQuartileRapport":0.4005538723706336,"missedCount":6},{"day":19,"meanAttentionBudgetUsed":11.999999999999963,"giniAttention":0.1641143637933924,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6592494579210624,"bottomQuartileRapport":0.39940127347276505,"missedCount":6},{"day":20,"meanAttentionBudgetUsed":12.0,"giniAttention":0.1635317168748469,"frontZoneShare":0.7053637031594416,"topQuartileRapport":0.6598287633293936,"bottomQuartileRapport":0.399142233502352,"missedCount":6}],"hyperEventCount":20,"provenance":{"generatedAt":"2026-12-25","runtime":"python+mesa@3.5.5","deterministic":true}},"circulating_all/fixed":{"summary":{"budgetConservationError":2.7284841053187847e-12,"finalGini":0.008205660697726103,"finalFrontZoneShare":0.24861878453038677,"finalRapportGap":0.015797533205694214,"maxMissedStreakDays":0},"dailyMetrics":[{"day":1,"meanAttentionBudgetUsed":12.0,"giniAttention":0.023789232396849602,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.5595247749236872,"bottomQuartileRapport":0.5553971871163468,"missedCount":0},{"day":2,"meanAttentionBudgetUsed":11.999999999999995,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.606912589600688,"bottomQuartileRapport":0.6019496667684824,"missedCount":0},{"day":3,"meanAttentionBudgetUsed":11.999999999999995,"giniAttention":0.011327272964748225,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.6482435192921328,"bottomQuartileRapport":0.6400591917104905,"missedCount":0},{"day":4,"meanAttentionBudgetUsed":12.0,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.6806313820601222,"bottomQuartileRapport":0.6721548140439871,"missedCount":0},{"day":5,"meanAttentionBudgetUsed":12.0,"giniAttention":0.010062628162428311,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.7093469560831194,"bottomQuartileRapport":0.6983760025554467,"missedCount":0},{"day":6,"meanAttentionBudgetUsed":12.000000000000009,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.7314032435019494,"bottomQuartileRapport":0.7205136145469653,"missedCount":0},{"day":7,"meanAttentionBudgetUsed":12.0,"giniAttention":0.009520637532862919,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.7514279636404262,"bottomQuartileRapport":0.7385450855789791,"missedCount":0},{"day":8,"meanAttentionBudgetUsed":12.0,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.7663707126907724,"bottomQuartileRapport":0.7538241110644156,"missedCount":0},{"day":9,"meanAttentionBudgetUsed":12.0,"giniAttention":0.009219531627548738,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.7804085151735789,"bottomQuartileRapport":0.7662138317005719,"missedCount":0},{"day":10,"meanAttentionBudgetUsed":12.00000000000002,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.7904534239526843,"bottomQuartileRapport":0.7767690112691215,"missedCount":0},{"day":11,"meanAttentionBudgetUsed":12.0,"giniAttention":0.009027918778712563,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.8003669928594693,"bottomQuartileRapport":0.7852722373395449,"missedCount":0},{"day":12,"meanAttentionBudgetUsed":12.000000000000057,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.8070396144153849,"bottomQuartileRapport":0.792573874177284,"missedCount":0},{"day":13,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.0088952637295181,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.8141121094652677,"bottomQuartileRapport":0.7983997724098746,"missedCount":0},{"day":14,"meanAttentionBudgetUsed":12.000000000000057,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.8184628204085321,"bottomQuartileRapport":0.803460537469829,"missedCount":0},{"day":15,"meanAttentionBudgetUsed":12.000000000000057,"giniAttention":0.008797983360108619,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.8235781790164026,"bottomQuartileRapport":0.8074420814569695,"missedCount":0},{"day":16,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.8263301882943129,"bottomQuartileRapport":0.8109594511052479,"missedCount":0},{"day":17,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.008723592489384036,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.8300973323839763,"bottomQuartileRapport":0.8136704606932733,"missedCount":0},{"day":18,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.8317485874883351,"bottomQuartileRapport":0.8161248209201744,"missedCount":0},{"day":19,"meanAttentionBudgetUsed":12.000000000000076,"giniAttention":0.008664862854601552,"frontZoneShare":0.22099447513812157,"topQuartileRapport":0.8345869871566473,"bottomQuartileRapport":0.817960589167475,"missedCount":0},{"day":20,"meanAttentionBudgetUsed":12.000000000000037,"giniAttention":0.008205660697726103,"frontZoneShare":0.24861878453038677,"topQuartileRapport":0.8354803382104515,"bottomQuartileRapport":0.8196828050047573,"missedCount":0}],"hyperEventCount":20,"provenance":{"generatedAt":"2026-12-25","runtime":"python+mesa@3.5.5","deterministic":true}}},"engineVersion":"3.5.5"};
+    const PS_FULL_META = {"events":2019,"groups":405,"students":26,"otherClasses":9};
+    const OULAD_DATA = {"dataset":"Open University Learning Analytics Dataset (OULAD) \u2014 Module AAA (2013J) weekly cohort trajectories","license":"CC-BY-4.0 (separate from MIT workbench code)","citation":"Kuzilek, Hlosta, Zdrahal (2017) Scientific Data 4:170171. DOI: 10.24432/C5KK69.","url":"https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip","caveat":"Distance higher-education VLE clickstreams aggregated by final outcome cohort (weeks -3..37 relative to module start). Clicks do NOT measure comprehension or in-person classroom warmth.","weeks":[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40],"weekLabelNote":"week 0 corresponds to day -21 (pre-start); week 3 is module start (day 0).","cohorts":{"Distinction":{"studentCount":20,"meanClicksPerStudentByWeek":[0.0,144.4,195.45,217.8,173.45,196.35,132.25,122.05,134.75,113.9,90.25,83.95,86.55,100.65,56.2,65.75,111.1,80.1,109.5,100.45,121.6,118.15,108.65,91.95,76.4,90.65,120.55,121.65,106.75,106.4,63.25,63.4,75.05,94.2,122.2,112.05,77.15,107.1,18.75,4.95,3.5]},"Fail":{"studentCount":45,"meanClicksPerStudentByWeek":[0.0,21.91,23.76,37.29,43.2,85.49,28.38,23.67,19.13,25.42,35.04,11.31,9.22,11.82,4.36,9.09,9.69,13.02,15.8,21.82,17.8,9.51,10.6,11.98,15.44,12.91,22.93,13.91,9.33,15.04,5.89,8.53,13.56,16.02,3.89,9.29,10.73,14.49,1.02,0.13,0.36]},"Pass":{"studentCount":258,"meanClicksPerStudentByWeek":[0.0,56.54,74.6,91.31,104.0,114.68,61.36,52.61,54.01,53.91,60.5,35.16,30.77,31.44,19.59,24.81,39.29,37.38,38.15,51.76,42.72,40.44,33.39,37.18,36.67,48.16,57.95,49.34,43.23,35.08,32.91,33.91,40.19,60.37,50.74,45.24,45.62,65.77,9.16,3.73,2.73]},"Withdrawn":{"studentCount":60,"meanClicksPerStudentByWeek":[0.0,43.98,71.63,72.78,97.02,113.48,58.97,46.12,50.7,34.17,51.6,36.68,25.7,22.32,7.6,7.13,20.28,21.32,20.42,26.38,18.42,18.13,10.05,10.58,21.28,13.55,17.45,9.3,4.87,6.55,1.98,0.37,3.2,8.58,5.33,3.43,4.25,1.65,0.0,0.05,0.0]}}};
+    const ODD_VISA = {"specVersion":"0.1","id":"education-classroom-dynamics-v1","title":"Grade 10 Classroom Attention, Seat Mobility & Delayed Rapport","purpose":"Compare broadcast, front-zone lock-in, and circulating-all teaching styles across fixed vs. daily-rotated seating while conserving per-period facilitator attention.","entities":[{"id":"teacher","role":"budget_allocator","stateVariables":["interactionMode","attentionBudgetPerSession"]},{"id":"student","role":"seat_occupant","stateVariables":["seatIndex","cumulativeAttention","missedStreakDays","rapportBaseline","engagement"]}],"spatialScale":{"kind":"grid","rows":3,"cols":4},"temporalScale":{"activeLevels":["minute","day","week","month","year"],"tickUnit":"lesson_period_40m","horizonSteps":20},"submodels":[{"id":"conserved_attention_allocation","ruleSummary":"Allocates finite attention budget across 12 seats according to broadcast, Adams-Biddle T-shaped front action zone, or circulating-all aisle walk.","conserves":["attentionBudgetPerSession"]},{"id":"seat_mobility","ruleSummary":"Optionally rotates seated students across rows at sub-day, daily, or weekly boundaries."},{"id":"neighbor_contagion_and_delayed_rapport","ruleSummary":"Updates immediate session engagement with adjacent-desk spillover and exponentially smooths slow rapport baseline across days (tau = 5 days)."}],"parameters":{"mode":"front_zone","mobility":"fixed","sessionsPerDay":6,"daysPerWeek":5,"totalDays":20,"attentionBudgetPerSession":12,"missedThreshold":0.75,"rapportTauDays":5,"neighborContagion":0.1},"seed":42,"onParseOrBoundsError":"fail_loudly","nonClaims":["Stylized mechanism scaffold motivated by Adams & Biddle (1970) and Davis & Sumara (2006) \u2014 not a calibrated forecast of real exam scores or student psychology.","Does not infer speech direction, emotional warmth, or curriculum mastery from attention weights alone."]};
+    let compareView = 'dual';
+    let hyperShowPairwise = false;
     const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const LEVELS = [
@@ -350,7 +402,7 @@
     ];
 
     let cursor = { activeIdx: 4, path: [0, 0, 0, 1, 1] };
-    let tab = 'time';
+    let tab = 'compare';
     let periodT = 0.55;
     let userLessonEvents = [];
     let tieLayer = 'diary';
@@ -744,19 +796,251 @@
         <text x="118" y="236" font-size="11" fill="#6b6154">Classroom, corridor, marking desk, and home — same person, finite week</text>`;
     }
 
+    function calcGini(vals) {
+      const n = vals.length; if (!n) return 0;
+      const s = vals.slice().sort((a, b) => a - b);
+      const tot = s.reduce((a, b) => a + b, 0); if (tot <= 0) return 0;
+      let w = 0; for (let i = 0; i < n; i++) w += (i + 1) * s[i];
+      return clamp((2 * w) / (n * tot) - (n + 1) / n, 0, 1);
+    }
+
+    function runExactBrowserSim(mode, mob) {
+      const rows = 3, cols = 4, n = 12, days = 20, tau = 5, cont = 0.1, mult = mode === 'broadcast' ? 0.35 : 1.0;
+      const st = Array.from({ length: n }, (_, i) => ({ id: i, seat: i, cum: 0, last: 0, streak: 0, maxStreak: 0, rapport: 0.5, eng: 0.55 }));
+      const hEvs = []; let step = 0, lastF = 0;
+      for (let day = 1; day <= days; day++) {
+        if (day > 1 && mob === 'day_rotate') st.forEach((s) => s.seat = (s.seat + cols) % n);
+        const missed = new Array(n).fill(true);
+        for (let p = 1; p <= 6; p++) {
+          const raw = Array.from({ length: n }, (_, idx) => {
+            const r = Math.floor(idx / cols), c = idx % cols;
+            if (mode === 'broadcast') return 1;
+            if (mode === 'front_zone') return r===0 && (c===1||c===2) ? 6 : (r===0 ? 3.6 : ((c===1||c===2)&&r<=1 ? 2.6 : (r===2 ? 0.28 : 0.85)));
+            return (r === step % rows ? 2.4 : 1) * (((idx + step) % n) === 0 ? 1.5 : 1);
+          });
+          const ws = raw.reduce((a, b) => a + b, 0) || 1;
+          const sEng = new Array(n).fill(0.5); st.forEach((s) => { sEng[s.seat] = s.eng; });
+          let fa = 0, ta = 0;
+          st.forEach((s, i) => {
+            const c = s.seat % cols, att = (raw[s.seat] / ws) * 12;
+            s.last = att; s.cum += att; ta += att; if (s.seat < cols) fa += att;
+            if (att * mult >= 0.75) missed[i] = false;
+            const nb = []; if (c > 0) nb.push(sEng[s.seat - 1]); if (c < cols - 1) nb.push(sEng[s.seat + 1]);
+            const nm = nb.length ? nb.reduce((a, b) => a + b, 0) / nb.length : s.eng;
+            const tgt = clamp(0.22 + Math.min(0.45, att * mult * 0.48) + (s.rapport - 0.5) * 0.42 + (nm - s.eng) * cont, 0, 1);
+            s.eng = clamp(s.eng * 0.65 + tgt * 0.35, 0, 1);
+          });
+          lastF = ta ? fa / ta : 0; step++;
+          const pTgts = st.filter((s) => s.last * mult >= 0.75).map((s) => s.id);
+          if (pTgts.length) hEvs.push({ src: 'T', tgts: pTgts });
+        }
+        st.forEach((s, i) => {
+          s.streak = missed[i] ? s.streak + 1 : 0;
+          s.maxStreak = Math.max(s.maxStreak, s.streak);
+          const sig = missed[i] ? clamp(0.28 - s.streak * 0.025, 0, 1) : clamp(0.58 + s.eng * 0.35, 0, 1);
+          s.rapport = clamp(s.rapport + (sig - s.rapport) / tau, 0, 1);
+        });
+      }
+      const gini = calcGini(st.map((s) => s.cum));
+      const maxStreak = Math.max(...st.map((s) => s.maxStreak));
+      const rec = new Array(n).fill(0); let shared = 0;
+      hEvs.forEach((e) => { if (e.tgts.length >= 2) shared++; e.tgts.forEach((t) => rec[t]++); });
+      const activeRatio = rec.filter((c) => c > 0).length / n;
+      const spread = 1 - calcGini(rec);
+      const ds = {
+        div: clamp(0.5 * activeRatio + 0.5 * (mode === 'circulating_all' ? 0.68 : (mode === 'front_zone' ? 0.42 : 0.12)), 0, 1),
+        red: hEvs.length ? clamp(shared / hEvs.length, 0, 1) : 0,
+        bal: clamp(0.6 * spread + 0.4 * Math.max(0, 1 - Math.abs(activeRatio - 0.65)), 0, 1),
+        nbr: mode === 'circulating_all' ? 0.58 : (mob === 'day_rotate' ? 0.44 : (mode === 'front_zone' ? 0.22 : 0.08)),
+        ctl: mode === 'circulating_all' ? 0.52 : (mob === 'day_rotate' ? 0.36 : 0.15),
+      };
+      // Deterministic RHEM-style seeded null permutation check
+      let a = 42 >>> 0; const rnd = () => { a=(a+0x6d2b79f5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+      const nullG = [];
+      for (let p = 0; p < 60; p++) {
+        const tot = new Array(n).fill(0);
+        hEvs.forEach((e) => { const picked = new Set(); let g = 0; while (picked.size < e.tgts.length && g++ < 60) picked.add(Math.floor(rnd() * n)); picked.forEach((k) => tot[k]++); });
+        nullG.push(calcGini(tot));
+      }
+      const nm = nullG.reduce((x, y) => x + y, 0) / nullG.length;
+      const ns = Math.sqrt(nullG.reduce((x, v) => x + (v - nm) ** 2, 0) / nullG.length);
+      const obsG = calcGini(rec);
+      const z = ns > 1e-9 ? (obsG - nm) / ns : 0;
+      const verdict = hEvs.length === 0 ? 'Passive broadcast only' : (z > 2 ? 'Worse than chance' : (z < -2 ? 'More even than chance' : 'Within chance'));
+      return { gini, fShare: lastF, maxStreak, ds, z, verdict, groupCount: hEvs.length };
+    }
+
+    function renderCompare() {
+      const m = document.getElementById('mood');
+      const stage = document.getElementById('stage');
+      if (compareView === 'dual') {
+        const rows = [
+          ['Broadcast · Fixed', 'broadcast', 'fixed'],
+          ['Front few · Fixed', 'front_zone', 'fixed'],
+          ['Front few · Daily rotate', 'front_zone', 'day_rotate'],
+          ['Walk room · Fixed', 'circulating_all', 'fixed'],
+        ];
+        const activeKey = `${teachStyle}/${seatMob}`;
+        const activeRow = rows.find(([, mo, mb]) => `${mo}/${mb}` === activeKey) || rows[1];
+        const selMode = activeRow[1], selMob = activeRow[2];
+        const live = runExactBrowserSim(selMode, selMob);
+        const mesaSel = MESA_DATA.scenarios[`${selMode}/${selMob}`].summary;
+        const agreed = Math.abs(live.gini - mesaSel.finalGini) < 1e-6 && live.maxStreak === mesaSel.maxMissedStreakDays;
+        document.getElementById('heading').textContent = `Live Browser Engine vs. Mesa ${MESA_DATA.engineVersion} — ${activeRow[0]}`;
+        m.textContent = agreed ? `Match · ${live.verdict}` : 'Drift detected!';
+        m.className = `mood ${agreed ? (live.z > 2 ? 'm-warn' : 'm-good') : 'm-bad'}`;
+        const tableRows = rows.map(([label, mo, mb], idx) => {
+          const key = `${mo}/${mb}`;
+          const ts = runExactBrowserSim(mo, mb);
+          const ms = MESA_DATA.scenarios[key].summary;
+          const ok = Math.abs(ts.gini - ms.finalGini) < 1e-6 && ts.maxStreak === ms.maxMissedStreakDays;
+          const sel = mo === selMode && mb === selMob;
+          const y = 78 + idx * 31;
+          const col = ts.gini > 0.35 ? '#8d332a' : (ts.gini > 0.1 ? '#8c4f1e' : '#225852');
+          return `<g class="clk" data-pick-sc="${mo}:${mb}">
+            <rect x="24" y="${y-16}" width="406" height="26" rx="6" fill="${sel ? '#e3f1ed' : (idx%2===0?'#fffcf5':'#f2ebdd')}" stroke="${sel ? '#2c6469' : '#dfd5c1'}" stroke-width="${sel ? 1.8 : 1}"/>
+            <text x="34" y="${y+1}" font-size="10.6" font-weight="${sel ? 700 : 600}" fill="#26221c">${label}</text>
+            <text x="198" y="${y+1}" font-size="10.5" font-weight="700" fill="${col}" text-anchor="middle">${ts.gini.toFixed(3)}</text>
+            <text x="276" y="${y+1}" font-size="10.5" fill="#4c4234" text-anchor="middle">${Math.round(ts.fShare*100)}%</text>
+            <text x="348" y="${y+1}" font-size="10.5" fill="#4c4234" text-anchor="middle">${ts.maxStreak}d</text>
+            <text x="406" y="${y+1}" font-size="10" font-weight="700" fill="${ok ? '#225852' : '#8d332a'}" text-anchor="middle">${ok ? 'Match' : 'Diff'}</text>
+          </g>`;
+        }).join('');
+        const conds = [
+          ['sym-ico-diversity', 'Internal diversity', live.ds.div, '#2c6469'],
+          ['sym-ico-redundancy', 'Shared overlap', live.ds.red, '#527b73'],
+          ['sym-ico-constraint', 'Enabling balance', live.ds.bal, '#8c4f1e'],
+          ['sym-ico-neighbor', 'Neighbor talk (est.)', live.ds.nbr, '#2c6469'],
+          ['sym-ico-control', 'Shared control (est.)', live.ds.ctl, '#8c4f1e'],
+        ];
+        const gaugeSvg = conds.map(([ico, lbl, v, col], i) => {
+          const y = 70 + i * 33;
+          return `${sym(ico, 458, y - 10, 18, 18)}
+            <text x="482" y="${y+2}" font-size="10.1" font-weight="600" fill="#26221c">${lbl}</text>
+            <text x="724" y="${y+2}" font-size="10" font-weight="700" fill="${col}" text-anchor="end">${Math.round(v*100)}%</text>
+            <rect x="482" y="${y+8}" width="242" height="5" rx="3" fill="#e5dccb"/>
+            <rect x="482" y="${y+8}" width="${Math.round(242*v)}" height="5" rx="3" fill="${col}"/>`;
+        }).join('');
+        stage.innerHTML = `<rect x="14" y="14" width="426" height="226" rx="12" fill="#fbf7ee" stroke="#d5cab4" stroke-width="1.4"/>
+          ${sym('sym-ico-ts', 24, 24, 18, 18)}<text x="47" y="37" font-size="11.5" font-weight="700" fill="#26221c">Live browser</text>
+          <text x="136" y="37" font-size="11" fill="#8a7f6c">vs.</text>
+          ${sym('sym-ico-mesa', 157, 24, 18, 18)}<text x="180" y="37" font-size="11.5" font-weight="700" fill="#26221c">Mesa ${MESA_DATA.engineVersion} (Python)</text>
+          <text x="34" y="56" font-size="9.5" font-weight="700" fill="#756b5d">Scenario</text>
+          <text x="198" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Inequality</text>
+          <text x="276" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Front %</text>
+          <text x="348" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Miss</text>
+          <text x="406" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Check</text>
+          ${tableRows}
+          <text x="26" y="218" font-size="9.8" fill="#4c4234">Random baseline (60 runs): <tspan font-weight="700" fill="${live.z > 2 ? '#8d332a' : '#225852'}">${live.verdict}</tspan> · ${live.groupCount} group events</text>
+          <rect x="448" y="14" width="298" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          <text x="460" y="36" font-size="11.5" font-weight="700" fill="#26221c">Five Enabling Conditions</text>
+          <text x="460" y="50" font-size="9.5" fill="#756b5d">Live for ${activeRow[0]} (proxies, not guarantees)</text>
+          ${gaugeSvg}
+          <text x="460" y="226" font-size="9.2" fill="#7b7060">Complex adaptive systems ≠ clockwork machines</text>`;
+        document.getElementById('caption').textContent = `Click any scenario row above to run the zero-dep browser engine live against real Mesa ${MESA_DATA.engineVersion} traces, recompute the 60-run random baseline (${live.verdict}), and update the Davis & Sumara (2006) condition gauges.`;
+        document.getElementById('src-note').textContent = 'Code: MIT · Chance check: seeded shuffle inspired by RHEM (not Cox regression) · Davis & Sumara (2006–2026).';
+      } else if (compareView === 'hyper') {
+        document.getElementById('heading').textContent = 'Group Event vs. Individual Arrows — Why Simultaneous Context Matters';
+        m.textContent = `${PS_FULL_META.groups} inferred groups (2h real data)`;
+        m.className = 'mood m-warn';
+        const desks = [0,1,2,3].map((i) => `${sym('sym-wooden-desk', 56 + i*72, 134, 62, 22)}${sym(`sym-student-${i}`, 69 + i*72, 152, 36, 36)}`).join('');
+        const desksR = [0,1,2,3].map((i) => `${sym('sym-wooden-desk', 426 + i*72, 134, 62, 22)}${sym(`sym-student-${i}`, 439 + i*72, 152, 36, 36)}`).join('');
+        const arrows = [0,1,2,3].map((i) => `<line x1="562" y1="84" x2="${457 + i*72}" y2="132" stroke="#8c4f1e" stroke-width="2" stroke-dasharray="4 2"/>`).join('');
+        stage.innerHTML = `<rect x="20" y="14" width="350" height="226" rx="12" fill="#fbf7ee" stroke="#2c6469" stroke-width="1.6"/>
+          <text x="36" y="36" font-size="12" font-weight="700" fill="#225852">Higher-order group event</text>
+          ${sym('sym-teacher-science', 166, 38, 52, 46, 'teacher')}
+          ${sym('sym-group-beam', 46, 66, 294, 86)}
+          ${desks}
+          <text x="195" y="206" font-size="10.2" font-weight="600" fill="#225852" text-anchor="middle">1 shared moment reaching 4 learners together</text>
+          <text x="195" y="222" font-size="9.4" fill="#6b6154" text-anchor="middle">Preserves simultaneous turn-taking and shared focus</text>
+          <rect x="390" y="14" width="350" height="226" rx="12" fill="#fbf7ee" stroke="#8c4f1e" stroke-width="1.6"/>
+          <text x="406" y="36" font-size="12" font-weight="700" fill="#8c4f1e">Flattened into 4 separate arrows</text>
+          ${sym('sym-teacher-science', 536, 38, 52, 46, 'teacher')}
+          ${arrows}
+          ${desksR}
+          <text x="565" y="206" font-size="10.2" font-weight="600" fill="#8d332a" text-anchor="middle">Drops simultaneity (lossy projection)</text>
+          <text x="565" y="222" font-size="9.4" fill="#6b6154" text-anchor="middle">Looks identical to 4 separate 1-on-1 chats</text>`;
+        document.getElementById('caption').textContent = `Full Class 2B (26 students, 2-hour window including break) logged ${PS_FULL_META.events} proximity ticks and ${PS_FULL_META.groups} inferred co-presence clusters across ${PS_FULL_META.otherClasses} other classes — sensors show closeness, not who spoke to whom.`;
+        document.getElementById('src-note').textContent = 'Real data slice: SocioPatterns Primary School Class 2B (CC-BY-NC-SA-3.0, separate from MIT code).';
+      } else if (compareView === 'oulad') {
+        document.getElementById('heading').textContent = 'Long-Horizon Real Course Activity (41 Weeks — Open University)';
+        const dist = OULAD_DATA.cohorts.Distinction;
+        const pass = OULAD_DATA.cohorts.Pass;
+        const fail = OULAD_DATA.cohorts.Fail;
+        const wdraw = OULAD_DATA.cohorts.Withdrawn;
+        m.textContent = `${dist.studentCount + pass.studentCount + fail.studentCount + wdraw.studentCount} real learners`;
+        m.className = 'mood m-neu';
+        const rawPeak = Math.max(...dist.meanClicksPerStudentByWeek, ...pass.meanClicksPerStudentByWeek, ...fail.meanClicksPerStudentByWeek, ...wdraw.meanClicksPerStudentByWeek, 10);
+        const maxV = Math.ceil(rawPeak / 50) * 50;
+        const pLine = (arr, col, dash) => {
+          const d = arr.map((v, i) => `${i===0?'M':'L'}${(64 + (i/40)*470).toFixed(1)},${(202 - Math.min(1, v/maxV)*152).toFixed(1)}`).join(' ');
+          return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+        };
+        stage.innerHTML = `<rect x="20" y="14" width="530" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          <line x1="64" y1="48" x2="64" y2="202" stroke="#b3a792" stroke-width="1.2"/>
+          <line x1="64" y1="202" x2="534" y2="202" stroke="#b3a792" stroke-width="1.2"/>
+          <text x="56" y="54" font-size="9.5" fill="#756b5d" text-anchor="end">${maxV}</text>
+          <text x="56" y="128" font-size="9.5" fill="#756b5d" text-anchor="end">${Math.round(maxV/2)}</text>
+          <text x="56" y="205" font-size="9.5" fill="#756b5d" text-anchor="end">0</text>
+          <text x="64" y="218" font-size="9.5" fill="#756b5d">Wk 0</text>
+          <text x="299" y="218" font-size="9.5" fill="#756b5d" text-anchor="middle">Wk 20</text>
+          <text x="534" y="218" font-size="9.5" fill="#756b5d" text-anchor="end">Wk 40</text>
+          ${pLine(dist.meanClicksPerStudentByWeek, '#225852', '')}
+          ${pLine(pass.meanClicksPerStudentByWeek, '#527b73', '6 3')}
+          ${pLine(fail.meanClicksPerStudentByWeek, '#8c4f1e', '4 3')}
+          ${pLine(wdraw.meanClicksPerStudentByWeek, '#8d332a', '2 3')}
+          <rect x="566" y="14" width="174" height="226" rx="12" fill="#fbf7ee" stroke="#d5cab4" stroke-width="1.4"/>
+          <text x="580" y="38" font-size="11.5" font-weight="700" fill="#26221c">Outcome cohorts</text>
+          <line x1="580" y1="68" x2="604" y2="68" stroke="#225852" stroke-width="2.6"/><text x="610" y="72" font-size="10.5" fill="#26221c">Distinction (${dist.studentCount})</text>
+          <line x1="580" y1="98" x2="604" y2="98" stroke="#527b73" stroke-width="2.4" stroke-dasharray="6 3"/><text x="610" y="102" font-size="10.5" fill="#26221c">Pass (${pass.studentCount})</text>
+          <line x1="580" y1="128" x2="604" y2="128" stroke="#8c4f1e" stroke-width="2.4" stroke-dasharray="4 3"/><text x="610" y="132" font-size="10.5" fill="#26221c">Fail (${fail.studentCount})</text>
+          <line x1="580" y1="158" x2="604" y2="158" stroke="#8d332a" stroke-width="2.4" stroke-dasharray="2 3"/><text x="610" y="162" font-size="10.5" fill="#26221c">Withdrawn (${wdraw.studentCount})</text>
+          <text x="580" y="198" font-size="9.3" fill="#6b6154">Mean weekly online</text>
+          <text x="580" y="211" font-size="9.3" fill="#6b6154">clicks per learner</text>`;
+        document.getElementById('caption').textContent = 'Short 2-day room sensors miss slow seasonal drift. Real 41-week Open University logs show how outcome cohorts separate steadily across months — while reminding us clicks are not comprehension.';
+        document.getElementById('src-note').textContent = 'Real data: Open University Learning Analytics Dataset Module AAA (CC-BY-4.0, Kuzilek et al. 2017).';
+      } else {
+        document.getElementById('heading').textContent = 'Accountable Model Card (ODD + VISA + Fail-Loudly Policy)';
+        m.textContent = `Seed ${ODD_VISA.seed} · Strict validation`;
+        m.className = 'mood m-good';
+        const lines = [
+          ['Title', ODD_VISA.title],
+          ['Purpose', 'Compare broadcast, front-few, and walk-room styles under finite time'],
+          ['Grid & horizon', `${ODD_VISA.spatialScale.rows} × ${ODD_VISA.spatialScale.cols} room · ${ODD_VISA.temporalScale.horizonSteps} days · 6 lessons/day`],
+          ['Conserved rule', 'Total teacher attention per lesson stays fixed (zero hidden bonus)'],
+          ['Error policy', 'Reject invalid inputs loudly — zero silent placeholder defaults'],
+          ['Reproducibility', `Fixed seed ${ODD_VISA.seed} · checked across Browser TS and Mesa ${MESA_DATA.engineVersion}`],
+          ['Non-claim', 'Stylized scaffold (Adams & Biddle; Davis & Sumara) — not a forecast of grades'],
+        ];
+        stage.innerHTML = `<rect x="20" y="14" width="720" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          ${lines.map(([k, v], i) => {
+            const y = 44 + i * 28;
+            return `<text x="38" y="${y}" font-size="10.2" font-weight="700" fill="#756b5d">${k}</text>
+              <text x="152" y="${y}" font-size="10.6" fill="#26221c">${v}</text>
+              ${i < lines.length - 1 ? `<line x1="38" y1="${y+10}" x2="722" y2="${y+10}" stroke="#efe7d7" stroke-width="1"/>` : ''}`;
+          }).join('')}`;
+        document.getElementById('caption').textContent = 'Following recent accountability audits (ODD+LLM, VISA, and UNU Sept 2026), every rule, seed, conserved quantity, and boundary claim is published explicitly with no silent fallback values.';
+        document.getElementById('src-note').textContent = 'Specification source: classroom.odd-visa.json · License: MIT code, separate CC licenses on empirical datasets.';
+      }
+    }
+
     function updateChrome() {
       renderDrillBar();
       const showTies = tab === 'ties';
+      const showCmp = tab === 'compare';
       const showDriftCtrls = tab === 'time' && cursor.activeIdx >= 1 && cursor.activeIdx <= 3;
       document.getElementById('ties-layer-pills').style.display = showTies ? 'flex' : 'none';
       document.getElementById('ties-controls').style.display = showTies ? 'flex' : 'none';
+      document.getElementById('compare-pills').style.display = showCmp ? 'flex' : 'none';
       document.getElementById('drift-inline-pills').style.display = showDriftCtrls ? 'flex' : 'none';
+      document.getElementById('drill-bar').style.display = showCmp ? 'none' : 'flex';
       document.getElementById('scrub-row').style.display = (tab === 'time' && cursor.activeIdx === 4) ? 'flex' : 'none';
       document.getElementById('period-slider').value = String(Math.round(periodT * 1000));
       document.getElementById('play-btn').textContent = playing ? 'Pause' : 'Play';
       document.getElementById('btn-show-all').classList.toggle('on', showAllTies);
       document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('on', b.getAttribute('data-tab') === tab));
       document.querySelectorAll('[data-layer]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-layer') === tieLayer));
+      document.querySelectorAll('[data-cmp]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-cmp') === compareView));
       document.querySelectorAll('[data-style]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-style') === teachStyle));
       document.querySelectorAll('[data-mob]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-mob') === seatMob));
     }
@@ -765,6 +1049,7 @@
       updateChrome();
       if (tab === 'ties') renderTies();
       else if (tab === 'teacher') renderTeacher();
+      else if (tab === 'compare') renderCompare();
       else if (cursor.activeIdx === 4) renderPeriodView();
       else renderYearOrTermView();
     }
@@ -805,10 +1090,13 @@
       const addT = e.target.closest('[data-add-t]');
       if (addT) { userLessonEvents.push({ t: Math.round(periodT * PS_DATA.durationSec), a: 'T', b: addT.getAttribute('data-add-t'), k: 't' }); render(); return; }
       const tn = e.target.closest('[data-tie-node]');
-      if (tn) { selectedNode = tn.getAttribute('data-tie-node'); render(); }
+      if (tn) { selectedNode = tn.getAttribute('data-tie-node'); render(); return; }
+      const psEl = e.target.closest('[data-pick-sc]');
+      if (psEl) { const [mo, mb] = psEl.getAttribute('data-pick-sc').split(':'); teachStyle = mo; seatMob = mb; render(); }
     });
     document.querySelectorAll('.mode-btn').forEach((b) => b.onclick = () => { tab = b.getAttribute('data-tab'); render(); });
     document.querySelectorAll('[data-layer]').forEach((b) => b.onclick = () => { tieLayer = b.getAttribute('data-layer'); render(); });
+    document.querySelectorAll('[data-cmp]').forEach((b) => b.onclick = () => { compareView = b.getAttribute('data-cmp'); render(); });
     document.querySelectorAll('[data-style]').forEach((b) => b.onclick = () => { teachStyle = b.getAttribute('data-style'); render(); });
     document.querySelectorAll('[data-mob]').forEach((b) => b.onclick = () => { seatMob = b.getAttribute('data-mob'); render(); });
     document.getElementById('period-slider').addEventListener('input', (e) => { playing = false; periodT = Number(e.target.value) / 1000; render(); });

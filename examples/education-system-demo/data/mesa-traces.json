@@ -1,0 +1,795 @@
+{
+  "schemaVersion": "0.1",
+  "engine": "mesa-python-sidecar",
+  "scenarios": {
+    "broadcast/fixed": {
+      "summary": {
+        "budgetConservationError": 0.0,
+        "finalGini": 0.0,
+        "finalFrontZoneShare": 0.3333333333333333,
+        "finalRapportGap": 0.0,
+        "maxMissedStreakDays": 20
+      },
+      "dailyMetrics": [
+        {
+          "day": 1,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.451,
+          "bottomQuartileRapport": 0.451,
+          "missedCount": 12
+        },
+        {
+          "day": 2,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.4068,
+          "bottomQuartileRapport": 0.4068,
+          "missedCount": 12
+        },
+        {
+          "day": 3,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.36644000000000004,
+          "bottomQuartileRapport": 0.36644000000000004,
+          "missedCount": 12
+        },
+        {
+          "day": 4,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.329152,
+          "bottomQuartileRapport": 0.329152,
+          "missedCount": 12
+        },
+        {
+          "day": 5,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.2943216,
+          "bottomQuartileRapport": 0.2943216,
+          "missedCount": 12
+        },
+        {
+          "day": 6,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.26145728,
+          "bottomQuartileRapport": 0.26145728,
+          "missedCount": 12
+        },
+        {
+          "day": 7,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.23016582400000005,
+          "bottomQuartileRapport": 0.23016582400000005,
+          "missedCount": 12
+        },
+        {
+          "day": 8,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.2001326592,
+          "bottomQuartileRapport": 0.2001326592,
+          "missedCount": 12
+        },
+        {
+          "day": 9,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.17110612736,
+          "bottomQuartileRapport": 0.17110612736,
+          "missedCount": 12
+        },
+        {
+          "day": 10,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.14288490188800002,
+          "bottomQuartileRapport": 0.14288490188800002,
+          "missedCount": 12
+        },
+        {
+          "day": 11,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.1153079215104,
+          "bottomQuartileRapport": 0.1153079215104,
+          "missedCount": 12
+        },
+        {
+          "day": 12,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.09224633720832003,
+          "bottomQuartileRapport": 0.09224633720832003,
+          "missedCount": 12
+        },
+        {
+          "day": 13,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.07379706976665601,
+          "bottomQuartileRapport": 0.07379706976665601,
+          "missedCount": 12
+        },
+        {
+          "day": 14,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.0590376558133248,
+          "bottomQuartileRapport": 0.0590376558133248,
+          "missedCount": 12
+        },
+        {
+          "day": 15,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.047230124650659844,
+          "bottomQuartileRapport": 0.047230124650659844,
+          "missedCount": 12
+        },
+        {
+          "day": 16,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.037784099720527875,
+          "bottomQuartileRapport": 0.037784099720527875,
+          "missedCount": 12
+        },
+        {
+          "day": 17,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.0302272797764223,
+          "bottomQuartileRapport": 0.0302272797764223,
+          "missedCount": 12
+        },
+        {
+          "day": 18,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.02418182382113784,
+          "bottomQuartileRapport": 0.02418182382113784,
+          "missedCount": 12
+        },
+        {
+          "day": 19,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.01934545905691027,
+          "bottomQuartileRapport": 0.01934545905691027,
+          "missedCount": 12
+        },
+        {
+          "day": 20,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.0,
+          "frontZoneShare": 0.3333333333333333,
+          "topQuartileRapport": 0.015476367245528219,
+          "bottomQuartileRapport": 0.015476367245528219,
+          "missedCount": 12
+        }
+      ],
+      "hyperEventCount": 0,
+      "provenance": {
+        "generatedAt": "2026-12-25",
+        "runtime": "python+mesa@3.5.5",
+        "deterministic": true
+      }
+    },
+    "front_zone/fixed": {
+      "summary": {
+        "budgetConservationError": 4.547473508864641e-13,
+        "finalGini": 0.49363213323536637,
+        "finalFrontZoneShare": 0.7053637031594416,
+        "finalRapportGap": 0.8443531502543643,
+        "maxMissedStreakDays": 20
+      },
+      "dailyMetrics": [
+        {
+          "day": 1,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.56226648131875,
+          "bottomQuartileRapport": 0.451,
+          "missedCount": 6
+        },
+        {
+          "day": 2,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6143579759026822,
+          "bottomQuartileRapport": 0.4068,
+          "missedCount": 6
+        },
+        {
+          "day": 3,
+          "meanAttentionBudgetUsed": 12.000000000000005,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6576189858154319,
+          "bottomQuartileRapport": 0.36644000000000004,
+          "missedCount": 6
+        },
+        {
+          "day": 4,
+          "meanAttentionBudgetUsed": 12.000000000000005,
+          "giniAttention": 0.49363213323536614,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6935234953231654,
+          "bottomQuartileRapport": 0.329152,
+          "missedCount": 6
+        },
+        {
+          "day": 5,
+          "meanAttentionBudgetUsed": 12.000000000000009,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.7233208042631384,
+          "bottomQuartileRapport": 0.2943216,
+          "missedCount": 6
+        },
+        {
+          "day": 6,
+          "meanAttentionBudgetUsed": 12.000000000000009,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.7480495996298829,
+          "bottomQuartileRapport": 0.26145728,
+          "missedCount": 6
+        },
+        {
+          "day": 7,
+          "meanAttentionBudgetUsed": 12.000000000000009,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.7685720252946192,
+          "bottomQuartileRapport": 0.23016582400000005,
+          "missedCount": 6
+        },
+        {
+          "day": 8,
+          "meanAttentionBudgetUsed": 12.00000000000002,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.7856035843769269,
+          "bottomQuartileRapport": 0.2001326592,
+          "missedCount": 6
+        },
+        {
+          "day": 9,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.7997380735721668,
+          "bottomQuartileRapport": 0.17110612736,
+          "missedCount": 6
+        },
+        {
+          "day": 10,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8114682847517304,
+          "bottomQuartileRapport": 0.14288490188800002,
+          "missedCount": 6
+        },
+        {
+          "day": 11,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.49363213323536614,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8212031858445851,
+          "bottomQuartileRapport": 0.1153079215104,
+          "missedCount": 6
+        },
+        {
+          "day": 12,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.49363213323536614,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8292821792946393,
+          "bottomQuartileRapport": 0.09224633720832003,
+          "missedCount": 6
+        },
+        {
+          "day": 13,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8359869351564035,
+          "bottomQuartileRapport": 0.07379706976665601,
+          "missedCount": 6
+        },
+        {
+          "day": 14,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8415512113801397,
+          "bottomQuartileRapport": 0.0590376558133248,
+          "missedCount": 6
+        },
+        {
+          "day": 15,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.4936321332353657,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8461690036655535,
+          "bottomQuartileRapport": 0.047230124650659844,
+          "missedCount": 6
+        },
+        {
+          "day": 16,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8500013090245617,
+          "bottomQuartileRapport": 0.037784099720527875,
+          "missedCount": 6
+        },
+        {
+          "day": 17,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8531817388613637,
+          "bottomQuartileRapport": 0.0302272797764223,
+          "missedCount": 6
+        },
+        {
+          "day": 18,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.4936321332353659,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8558211772670331,
+          "bottomQuartileRapport": 0.02418182382113784,
+          "missedCount": 6
+        },
+        {
+          "day": 19,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.49363213323536614,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8580116469377392,
+          "bottomQuartileRapport": 0.01934545905691027,
+          "missedCount": 6
+        },
+        {
+          "day": 20,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.8598295174998926,
+          "bottomQuartileRapport": 0.015476367245528219,
+          "missedCount": 6
+        }
+      ],
+      "hyperEventCount": 20,
+      "provenance": {
+        "generatedAt": "2026-12-25",
+        "runtime": "python+mesa@3.5.5",
+        "deterministic": true
+      }
+    },
+    "front_zone/day_rotate": {
+      "summary": {
+        "budgetConservationError": 9.094947017729282e-13,
+        "finalGini": 0.1635317168748469,
+        "finalFrontZoneShare": 0.7053637031594416,
+        "finalRapportGap": 0.26068652982704155,
+        "maxMissedStreakDays": 2
+      },
+      "dailyMetrics": [
+        {
+          "day": 1,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.49363213323536637,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.56226648131875,
+          "bottomQuartileRapport": 0.451,
+          "missedCount": 6
+        },
+        {
+          "day": 2,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.2946362968405587,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.5826455285209872,
+          "bottomQuartileRapport": 0.43797875179539675,
+          "missedCount": 6
+        },
+        {
+          "day": 3,
+          "meanAttentionBudgetUsed": 12.000000000000005,
+          "giniAttention": 0.15246142542248364,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.5730441106090094,
+          "bottomQuartileRapport": 0.4535438208105658,
+          "missedCount": 6
+        },
+        {
+          "day": 4,
+          "meanAttentionBudgetUsed": 12.000000000000005,
+          "giniAttention": 0.20781288268430087,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6070982868051252,
+          "bottomQuartileRapport": 0.425971696345345,
+          "missedCount": 6
+        },
+        {
+          "day": 5,
+          "meanAttentionBudgetUsed": 12.00000000000002,
+          "giniAttention": 0.1967425912319376,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6185273442601903,
+          "bottomQuartileRapport": 0.4192505878343841,
+          "missedCount": 6
+        },
+        {
+          "day": 6,
+          "meanAttentionBudgetUsed": 12.00000000000002,
+          "giniAttention": 0.15246142542248364,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6131915215886394,
+          "bottomQuartileRapport": 0.4274365908372018,
+          "missedCount": 6
+        },
+        {
+          "day": 7,
+          "meanAttentionBudgetUsed": 12.00000000000002,
+          "giniAttention": 0.18409082957209377,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6318801253421166,
+          "bottomQuartileRapport": 0.41282567423470756,
+          "missedCount": 6
+        },
+        {
+          "day": 8,
+          "meanAttentionBudgetUsed": 12.000000000000009,
+          "giniAttention": 0.18013715405339226,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.638176312447604,
+          "bottomQuartileRapport": 0.4093158711595562,
+          "missedCount": 6
+        },
+        {
+          "day": 9,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.15246142542248364,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6352126552125654,
+          "bottomQuartileRapport": 0.413665593284774,
+          "missedCount": 6
+        },
+        {
+          "day": 10,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.1746020083272104,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6454691697761489,
+          "bottomQuartileRapport": 0.4059228018636874,
+          "missedCount": 6
+        },
+        {
+          "day": 11,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.17258922806314425,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6489373317712854,
+          "bottomQuartileRapport": 0.4040912543685818,
+          "missedCount": 6
+        },
+        {
+          "day": 12,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.15246142542248364,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6472920777164212,
+          "bottomQuartileRapport": 0.40640283376288117,
+          "missedCount": 6
+        },
+        {
+          "day": 13,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.16949264304150424,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6529211852486546,
+          "bottomQuartileRapport": 0.40229949618253363,
+          "missedCount": 6
+        },
+        {
+          "day": 14,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.16827612749728837,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6548313775125237,
+          "bottomQuartileRapport": 0.40134444597902114,
+          "missedCount": 6
+        },
+        {
+          "day": 15,
+          "meanAttentionBudgetUsed": 11.99999999999998,
+          "giniAttention": 0.15246142542248364,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6539184655637724,
+          "bottomQuartileRapport": 0.4025730602280427,
+          "missedCount": 6
+        },
+        {
+          "day": 16,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.16629928973793784,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6570080175492948,
+          "bottomQuartileRapport": 0.4003983709045205,
+          "missedCount": 6
+        },
+        {
+          "day": 17,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.1654852977193817,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6580600098732128,
+          "bottomQuartileRapport": 0.3999007666938959,
+          "missedCount": 6
+        },
+        {
+          "day": 18,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.15246142542248342,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6575536872296683,
+          "bottomQuartileRapport": 0.4005538723706336,
+          "missedCount": 6
+        },
+        {
+          "day": 19,
+          "meanAttentionBudgetUsed": 11.999999999999963,
+          "giniAttention": 0.1641143637933924,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6592494579210624,
+          "bottomQuartileRapport": 0.39940127347276505,
+          "missedCount": 6
+        },
+        {
+          "day": 20,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.1635317168748469,
+          "frontZoneShare": 0.7053637031594416,
+          "topQuartileRapport": 0.6598287633293936,
+          "bottomQuartileRapport": 0.399142233502352,
+          "missedCount": 6
+        }
+      ],
+      "hyperEventCount": 20,
+      "provenance": {
+        "generatedAt": "2026-12-25",
+        "runtime": "python+mesa@3.5.5",
+        "deterministic": true
+      }
+    },
+    "circulating_all/fixed": {
+      "summary": {
+        "budgetConservationError": 2.7284841053187847e-12,
+        "finalGini": 0.008205660697726103,
+        "finalFrontZoneShare": 0.24861878453038677,
+        "finalRapportGap": 0.015797533205694214,
+        "maxMissedStreakDays": 0
+      },
+      "dailyMetrics": [
+        {
+          "day": 1,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.023789232396849602,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.5595247749236872,
+          "bottomQuartileRapport": 0.5553971871163468,
+          "missedCount": 0
+        },
+        {
+          "day": 2,
+          "meanAttentionBudgetUsed": 11.999999999999995,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.606912589600688,
+          "bottomQuartileRapport": 0.6019496667684824,
+          "missedCount": 0
+        },
+        {
+          "day": 3,
+          "meanAttentionBudgetUsed": 11.999999999999995,
+          "giniAttention": 0.011327272964748225,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.6482435192921328,
+          "bottomQuartileRapport": 0.6400591917104905,
+          "missedCount": 0
+        },
+        {
+          "day": 4,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.6806313820601222,
+          "bottomQuartileRapport": 0.6721548140439871,
+          "missedCount": 0
+        },
+        {
+          "day": 5,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.010062628162428311,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.7093469560831194,
+          "bottomQuartileRapport": 0.6983760025554467,
+          "missedCount": 0
+        },
+        {
+          "day": 6,
+          "meanAttentionBudgetUsed": 12.000000000000009,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.7314032435019494,
+          "bottomQuartileRapport": 0.7205136145469653,
+          "missedCount": 0
+        },
+        {
+          "day": 7,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.009520637532862919,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.7514279636404262,
+          "bottomQuartileRapport": 0.7385450855789791,
+          "missedCount": 0
+        },
+        {
+          "day": 8,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.7663707126907724,
+          "bottomQuartileRapport": 0.7538241110644156,
+          "missedCount": 0
+        },
+        {
+          "day": 9,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.009219531627548738,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.7804085151735789,
+          "bottomQuartileRapport": 0.7662138317005719,
+          "missedCount": 0
+        },
+        {
+          "day": 10,
+          "meanAttentionBudgetUsed": 12.00000000000002,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.7904534239526843,
+          "bottomQuartileRapport": 0.7767690112691215,
+          "missedCount": 0
+        },
+        {
+          "day": 11,
+          "meanAttentionBudgetUsed": 12.0,
+          "giniAttention": 0.009027918778712563,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.8003669928594693,
+          "bottomQuartileRapport": 0.7852722373395449,
+          "missedCount": 0
+        },
+        {
+          "day": 12,
+          "meanAttentionBudgetUsed": 12.000000000000057,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.8070396144153849,
+          "bottomQuartileRapport": 0.792573874177284,
+          "missedCount": 0
+        },
+        {
+          "day": 13,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.0088952637295181,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.8141121094652677,
+          "bottomQuartileRapport": 0.7983997724098746,
+          "missedCount": 0
+        },
+        {
+          "day": 14,
+          "meanAttentionBudgetUsed": 12.000000000000057,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.8184628204085321,
+          "bottomQuartileRapport": 0.803460537469829,
+          "missedCount": 0
+        },
+        {
+          "day": 15,
+          "meanAttentionBudgetUsed": 12.000000000000057,
+          "giniAttention": 0.008797983360108619,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.8235781790164026,
+          "bottomQuartileRapport": 0.8074420814569695,
+          "missedCount": 0
+        },
+        {
+          "day": 16,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.8263301882943129,
+          "bottomQuartileRapport": 0.8109594511052479,
+          "missedCount": 0
+        },
+        {
+          "day": 17,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.008723592489384036,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.8300973323839763,
+          "bottomQuartileRapport": 0.8136704606932733,
+          "missedCount": 0
+        },
+        {
+          "day": 18,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.8317485874883351,
+          "bottomQuartileRapport": 0.8161248209201744,
+          "missedCount": 0
+        },
+        {
+          "day": 19,
+          "meanAttentionBudgetUsed": 12.000000000000076,
+          "giniAttention": 0.008664862854601552,
+          "frontZoneShare": 0.22099447513812157,
+          "topQuartileRapport": 0.8345869871566473,
+          "bottomQuartileRapport": 0.817960589167475,
+          "missedCount": 0
+        },
+        {
+          "day": 20,
+          "meanAttentionBudgetUsed": 12.000000000000037,
+          "giniAttention": 0.008205660697726103,
+          "frontZoneShare": 0.24861878453038677,
+          "topQuartileRapport": 0.8354803382104515,
+          "bottomQuartileRapport": 0.8196828050047573,
+          "missedCount": 0
+        }
+      ],
+      "hyperEventCount": 20,
+      "provenance": {
+        "generatedAt": "2026-12-25",
+        "runtime": "python+mesa@3.5.5",
+        "deterministic": true
+      }
+    }
+  },
+  "engineVersion": "3.5.5"
+}

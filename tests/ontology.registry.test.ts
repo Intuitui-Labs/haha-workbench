@@ -289,8 +289,15 @@ describe('Source Metaregistry (ontology/sources/sources.cue) — R11', () => {
       for (const d2 of src.coversD2Families) {
         expect(arena.d2Families[d2], `${key}.coversD2Families unknown: ${d2}`).toBeDefined();
       }
+      const msPath = path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json');
+      const msArena = fs.existsSync(msPath) ? JSON.parse(fs.readFileSync(msPath, 'utf8')) : { d2Families: {}, d3Paradigms: {} };
       for (const c of src.coverageClaims) {
-        const ok = Boolean(arena.d2Families[c.target] || arena.d3Paradigms[c.target]);
+        const ok = Boolean(
+          arena.d2Families[c.target] ||
+            arena.d3Paradigms[c.target] ||
+            msArena.d2Families?.[c.target] ||
+            msArena.d3Paradigms?.[c.target]
+        );
         expect(ok, `${key}.coverageClaims unknown target: ${c.target}`).toBe(true);
       }
       if (src.reconcilerScript) {

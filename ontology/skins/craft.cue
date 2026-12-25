@@ -38,12 +38,20 @@ package skins
 	note?:          string
 }
 
+#NotationCrosswalkKind: "registered_source" | "arena_entry" | "academic_literature" | "internal_workbench"
+
+#NotationCrosswalkEntry: {
+	kind: #NotationCrosswalkKind
+	ref:  string & !=""
+}
+
 #VisualCraftManifest: {
-	schemaVersion: "0.1"
-	id:            string & =~"^[a-z0-9][a-z0-9-]*$"
-	title:         string & !=""
-	skeletonRef:   string & !=""
-	notationRefs:  [string & !="", ...string & !=""]
+	schemaVersion:      "0.1"
+	id:                 string & =~"^[a-z0-9][a-z0-9-]*$"
+	title:              string & !=""
+	skeletonRef:        string & !=""
+	notationRefs:       [string & !="", ...string & !=""]
+	notationCrosswalk?: [string]: #NotationCrosswalkEntry
 	spatial: {
 		metaphor:  string & !=""
 		archetype: #SpatialArchetype

@@ -21,6 +21,7 @@ import { MatrixTableView } from '../MatrixTableView.js';
 import { OssLicensesView } from '../OssLicensesView.js';
 import { SettingsView } from '../SettingsView.js';
 import { SkinnedModelView, type SkinSourceId } from '../SkinnedModelView.js';
+import { SimulationTraceView } from '../SimulationTraceView.js';
 import { CloseIcon } from './Icons.js';
 import { JsonTreeView } from './JsonTreeView.js';
 import type { ActiveStageView } from './TopBar.js';
@@ -169,6 +170,8 @@ export function StageRouter({
           onClose={() => onChangeView(defaultView)}
         />
       )}
+
+      {view === 'sim' && <SimulationTraceView />}
 
       {view === 'graph' && isGraphDoc(doc) && (
         <GraphView

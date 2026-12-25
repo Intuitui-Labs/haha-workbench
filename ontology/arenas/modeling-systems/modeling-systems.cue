@@ -76,10 +76,12 @@ arena: {
 		"p:system-dynamics":   { id: "p:system-dynamics", name: "System Dynamics (Stocks & Flows)", d2Families: ["D2.2", "D2.4"], summary: "Feedback loops with explicit accumulation/delay equations." }
 		"p:enterprise-arch":   { id: "p:enterprise-arch", name: "Enterprise & Software Architecture Models", d2Families: ["D2.3"], summary: "ArchiMate, UML 2.5, Mermaid, and diagram-as-code." }
 		"p:equation-physics":  { id: "p:equation-physics", name: "Continuous ODE/DAE & Acausal Physics", d2Families: ["D2.4"], summary: "Modelica, OpenModelica, and SciPy ODE solvers." }
-		"p:abm":               { id: "p:abm", name: "Agent-Based Modeling (ABM)", d2Families: ["D2.4"], summary: "Bottom-up heterogeneous agent simulation." }
-		"p:causal-inference":  { id: "p:causal-inference", name: "Causal DAGs & Structural Causal Models", d2Families: ["D2.5"], summary: "Intervention/do-calculus and counterfactual reasoning." }
-		"p:probabilistic":     { id: "p:probabilistic", name: "Bayesian Networks & Probabilistic Programming", d2Families: ["D2.5"], summary: "Graphical models and MCMC/variational inference." }
-		"p:conceptual-domain": { id: "p:conceptual-domain", name: "Conceptual, Domain & Viable-System Models", d2Families: ["D2.6", "D2.3"], summary: "EventStorming, ER/ORM, VSM, and structural network graphs." }
+		"p:abm":                 { id: "p:abm", name: "Agent-Based Modeling (ABM)", d2Families: ["D2.4"], summary: "Bottom-up heterogeneous agent simulation." }
+		"p:abm-protocol":        { id: "p:abm-protocol", name: "Accountable ABM Specification Protocols", d2Families: ["D2.4"], summary: "ODD, ODD+LLM, and VISA machine-parseable agent-based model documentation standards." }
+		"p:temporal-hypergraph": { id: "p:temporal-hypergraph", name: "Higher-Order Temporal Networks & Hypergraphs", d2Families: ["D2.6", "D2.4"], summary: "Time-stamped multi-actor directed hyperedges, temporal motifs, and tailored null models (RHEM)." }
+		"p:causal-inference":    { id: "p:causal-inference", name: "Causal DAGs & Structural Causal Models", d2Families: ["D2.5"], summary: "Intervention/do-calculus and counterfactual reasoning." }
+		"p:probabilistic":       { id: "p:probabilistic", name: "Bayesian Networks & Probabilistic Programming", d2Families: ["D2.5"], summary: "Graphical models and MCMC/variational inference." }
+		"p:conceptual-domain":   { id: "p:conceptual-domain", name: "Conceptual, Domain & Viable-System Models", d2Families: ["D2.6", "D2.3"], summary: "EventStorming, ER/ORM, VSM, and structural network graphs." }
 	}
 
 	tools: [string]: #ModelingEntry
@@ -475,6 +477,109 @@ arena: {
 			nonClaims: "In-memory Python graph library; not a persistent triple store or constraint verifier."
 			externalRefs: [{ catalog: "pypi", externalId: "networkx", status: "mapped", lastCheckedAt: "2026-12-23" }]
 		}
+		"mod:gama": {
+			id: "mod:gama", name: "GAMA Platform", summary: "Spatially explicit 2D/3D/GIS agent-based modeling and participatory simulation platform (GAML language)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm"], depth: "D4"
+			repositoryUrl: "https://github.com/gama-platform/gama"
+			projectUrl: "https://gama-platform.org/"
+			modelingPurpose: "executable", formalismKind: "agent_based"
+			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
+			servesDomains: ["dom:education", "dom:waste-mfa", "dom:business-operations"]
+			pool: "core", maturity: "active", spdxLicense: "GPL-3.0-only", latestVersion: "2026.12.1", releaseDate: "2026-12-15"
+			surfaces: ["gui", "cli"], runtimes: ["jvm"]
+			recordedAt: "2026-12-25", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/repos/gama-platform/gama", "https://api.github.com/repos/gama-platform/gama/releases/latest"]
+			rationale: "GitHub API verified release 2026.12.1 (2026-12-15) and GPL-3.0 license."
+			inclusionBasis: "domain_standard"
+			nonClaims: "Metadata checked via GitHub API only; headless GAMA server is not executed locally in this workbench. Verify GPL-3.0 'only' vs 'or-later' before redistributing."
+			externalRefs: [{ catalog: "gama-platform", externalId: "gama-2026.12.1", status: "mapped", lastCheckedAt: "2026-12-25" }]
+		}
+		"mod:agents-jl": {
+			id: "mod:agents-jl", name: "Agents.jl", summary: "High-performance pure Julia framework for discrete-time and continuous event-queue ABMs with Makie visualization."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm"], depth: "D4"
+			repositoryUrl: "https://github.com/JuliaDynamics/Agents.jl"
+			projectUrl: "https://juliadynamics.github.io/Agents.jl/stable/"
+			modelingPurpose: "predictive", formalismKind: "agent_based"
+			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
+			servesDomains: ["dom:education", "dom:waste-mfa", "dom:business-operations"]
+			pool: "core", maturity: "active", spdxLicense: "MIT", latestVersion: "v7.1.3", releaseDate: "2026-12-10"
+			surfaces: ["library"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/repos/JuliaDynamics/Agents.jl", "https://api.github.com/repos/JuliaDynamics/Agents.jl/releases/latest"]
+			rationale: "GitHub API verified release v7.1.3 (2026-12-10) and MIT SPDX license."
+			inclusionBasis: "strength_neighbor"
+			nonClaims: "Metadata checked only; Julia runtime is not installed in this workbench."
+		}
+		"mod:concordia": {
+			id: "mod:concordia", name: "Concordia (DeepMind)", summary: "Generative LLM agent-based social simulation library using a tabletop Game Master mediation loop."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm"], depth: "D4"
+			repositoryUrl: "https://github.com/google-deepmind/concordia"
+			modelingPurpose: "predictive", formalismKind: "agent_based"
+			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
+			servesDomains: ["dom:education", "dom:business-operations"]
+			pool: "newcomers", maturity: "preview", spdxLicense: "Apache-2.0", latestVersion: "v2.4.0", releaseDate: "2026-03-06"
+			surfaces: ["library"], runtimes: ["python"]
+			recordedAt: "2026-12-25", evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/repos/google-deepmind/concordia", "https://pypi.org/pypi/gdm-concordia/json"]
+			rationale: "GitHub and PyPI verified gdm-concordia 2.4.0 (Apache-2.0); kept in newcomers pool because PyPI classifies it Beta and LLM outputs are non-deterministic."
+			inclusionBasis: "strength_neighbor"
+			nonClaims: "Generative LLM simulations are sensitive to silent model-provider drift and are not reproducible like seeded numerical ABMs."
+			externalRefs: [{ catalog: "pypi", externalId: "gdm-concordia", status: "mapped", lastCheckedAt: "2026-12-25" }]
+		}
+		"mod:odd-protocol": {
+			id: "mod:odd-protocol", name: "ODD Protocol (Grimm et al.)", summary: "Standard Overview, Design concepts, and Details reporting protocol for reproducible agent-based models (2006/2010/2020)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm-protocol", "p:abm"], depth: "D3"
+			modelingPurpose: "descriptive", formalismKind: "graphical_notation"
+			appliesLenses: ["lens:modeling-simulation"]
+			servesDomains: ["dom:education", "dom:waste-mfa", "dom:business-operations"]
+			pool: "core", maturity: "mature", surfaces: ["spec-only"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Text-centric human documentation convention; does not enforce runtime type safety or prevent silent parser fallbacks."
+			externalRefs: [{ catalog: "comses-net", externalId: "odd-protocol", status: "mapped", lastCheckedAt: "2026-12-25" }]
+		}
+		"mod:odd-plus-llm": {
+			id: "mod:odd-plus-llm", name: "ODD+LLM Protocol", summary: "Five-block extension to ODD specifying model identity, context assembly, parsing, and stochasticity for LLM-agent social simulations (arXiv:2611.08932)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm-protocol", "p:abm"], depth: "D4"
+			projectUrl: "https://arxiv.org/html/2611.08932v1"
+			modelingPurpose: "descriptive", formalismKind: "textual_dsl"
+			appliesLenses: ["lens:modeling-simulation", "lens:knowledge-ontology-logic"]
+			servesDomains: ["dom:education", "dom:software-sdlc"]
+			pool: "newcomers", maturity: "preview", surfaces: ["spec-only"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Preprint indexed via summary only; cannot guarantee reproducibility when external LLM providers update silently."
+		}
+		"mod:visa-abm": {
+			id: "mod:visa-abm", name: "VISA ABM Description Protocol", summary: "Table-based, symbol-driven, machine-parseable ABM description protocol bridging conceptual spec and execution (arXiv:2607.28027)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.4", d3Paradigms: ["p:abm-protocol", "p:abm"], depth: "D4"
+			projectUrl: "https://arxiv.org/html/2607.28027v1"
+			modelingPurpose: "descriptive", formalismKind: "textual_dsl"
+			appliesLenses: ["lens:modeling-simulation", "lens:knowledge-ontology-logic"]
+			servesDomains: ["dom:education", "dom:software-sdlc"]
+			pool: "newcomers", maturity: "preview", surfaces: ["spec-only"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Preprint indexed via summary only; HAHA OddVisaSpec adapts its machine-parseable philosophy rather than implementing full VISA tables."
+		}
+		"mod:rhem": {
+			id: "mod:rhem", name: "Relational Hyperevent Models (RHEM)", summary: "Statistical Cox-regression model family for time-stamped higher-order hyperedges and tailored null distributions (arXiv:2506.01408)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.6", d3Paradigms: ["p:temporal-hypergraph"], depth: "D3"
+			projectUrl: "https://arxiv.org/html/2506.01408v1"
+			modelingPurpose: "analytical", formalismKind: "causal_probabilistic"
+			appliesLenses: ["lens:modeling-simulation", "lens:systems-cybernetics"]
+			servesDomains: ["dom:education", "dom:business-operations"]
+			pool: "newcomers", maturity: "active", surfaces: ["spec-only"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "HAHA implements a deterministic seeded permutation null baseline inspired by RHEM, NOT full Cox partial-likelihood estimation."
+		}
+		"mod:davis-sumara-cas": {
+			id: "mod:davis-sumara-cas", name: "Davis & Sumara Complex Learning Systems (2006-2026)", summary: "Conceptual framework treating classrooms as nested, self-organizing complex adaptive systems governed by 5 enabling conditions (diversity, redundancy, enabling constraints, neighbor interactions, distributed control)."
+			d1Arena: "arena:modeling-systems", d2Family: "D2.6", d3Paradigms: ["p:conceptual-domain", "p:abm"], depth: "D3"
+			modelingPurpose: "descriptive", formalismKind: "graphical_notation"
+			appliesLenses: ["lens:systems-cybernetics", "lens:modeling-simulation"]
+			servesDomains: ["dom:education"]
+			pool: "core", maturity: "mature", surfaces: ["spec-only"], runtimes: ["language-agnostic"]
+			recordedAt: "2026-12-25", evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Conceptual interpretive framework — NOT executable software. Its 5 enabling conditions are necessary-enabling diagnostics, NOT sufficient guarantees of learning emergence."
+		}
 	}
 
 	edges: [...meta.#TypedEdge]
@@ -488,6 +593,14 @@ arena: {
 		{ from: "mod:bw2calc", to: "mod:brightway25", type: "backend_of", rationale: "Core matrix-based LCA calculation engine backing the Brightway 2.5 meta-package." }
 		{ from: "mod:pysd", to: "mod:system-dynamics-family", type: "bridges_to", rationale: "Executes Vensim/XMILE stock-and-flow models in Python." }
 		{ from: "mod:mesa", to: "mod:netlogo", type: "competes_with" }
+		{ from: "mod:gama", to: "mod:netlogo", type: "competes_with", rationale: "Spatially explicit GIS/3D GAML ABM vs educational participatory NetLogo." }
+		{ from: "mod:agents-jl", to: "mod:mesa", type: "competes_with", rationale: "High-speed Julia event-queue ABM vs Python AgentSet ecosystem." }
+		{ from: "mod:concordia", to: "mod:mesa", type: "distinguished_from", rationale: "Non-deterministic LLM Game-Master social simulation vs seeded rule-based numerical ABM." }
+		{ from: "mod:odd-plus-llm", to: "mod:odd-protocol", type: "bridges_to", rationale: "Adds 5 LLM specification blocks (model, context, parsing, stochasticity) onto classic ODD." }
+		{ from: "mod:visa-abm", to: "mod:odd-protocol", type: "complemented_by", rationale: "Machine-parseable symbol tables vs prose-centric ODD narratives." }
+		{ from: "mod:rhem", to: "mod:networkx", type: "distinguished_from", rationale: "Higher-order temporal hyperedge null models vs primarily pairwise static/graph utilities." }
+		{ from: "mod:davis-sumara-cas", to: "mod:vsm", type: "complemented_by", rationale: "Nested complex adaptive learning conditions complement Beer's S1-S5 cybernetic recursion (both preserve autonomy vs coherence)." }
+		{ from: "mod:davis-sumara-cas", to: "mod:mesa", type: "distinguished_from", rationale: "Interpretive educational complexity frame vs executable numerical simulation library." }
 		{ from: "mod:dowhy", to: "mod:causal-dag", type: "implemented_by" }
 		{ from: "mod:causal-dag", to: "mod:system-dynamics-family", type: "distinguished_from", rationale: "Acyclic causal graphs vs feedback loops with explicit stocks/delays." }
 		{ from: "mod:scipy-ode", to: "mod:stan", type: "complemented_by", rationale: "Programmatic Python reconciliation alongside GUI STAN." }

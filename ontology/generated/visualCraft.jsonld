@@ -18,7 +18,11 @@
         "HAHA-Bitemporal-ChangeLog",
         "Adams-Biddle-1970-ActionZone",
         "Flanders-FIAC-Interaction",
-        "Beer-VSM-Recursion"
+        "Beer-VSM-Recursion",
+        "Davis-Sumara-2006-CAS",
+        "ODD-VISA-Spec",
+        "SocioPatterns-Primary-HS13",
+        "RHEM-Null-Baseline"
       ],
       "haha:spatialArchetype": "floor_plan",
       "haha:temporalMode": "continuous_nested",
@@ -70,7 +74,19 @@
       "haha:manifestIds": []
     },
     {
+      "@id": "https://intuituilabs.dev/haha/sources#comses-net",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
       "@id": "https://intuituilabs.dev/haha/sources#crates-io",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/sources#ednet",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
       "haha:manifestIds": []
@@ -83,6 +99,12 @@
     },
     {
       "@id": "https://intuituilabs.dev/haha/sources#fm-tools",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/sources#gama-platform",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
       "haha:manifestIds": []
@@ -112,6 +134,12 @@
       "haha:manifestIds": []
     },
     {
+      "@id": "https://intuituilabs.dev/haha/sources#netlogo-center",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
       "@id": "https://intuituilabs.dev/haha/sources#npm",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
@@ -125,6 +153,12 @@
     },
     {
       "@id": "https://intuituilabs.dev/haha/sources#omg",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/sources#oulad",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
       "haha:manifestIds": []
@@ -160,6 +194,14 @@
       "haha:manifestIds": []
     },
     {
+      "@id": "https://intuituilabs.dev/haha/sources#sociopatterns",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": true,
+      "haha:manifestIds": [
+        "education-classroom-year-scene"
+      ]
+    },
+    {
       "@id": "https://intuituilabs.dev/haha/sources#spdx",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
@@ -184,6 +226,12 @@
       "haha:manifestIds": []
     },
     {
+      "@id": "https://intuituilabs.dev/haha/sources#tgb-benchmark",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": false,
+      "haha:manifestIds": []
+    },
+    {
       "@id": "https://intuituilabs.dev/haha/sources#the-open-group",
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
@@ -194,6 +242,14 @@
       "@type": "haha:NotationCoverageRow",
       "haha:coveredByVisualManifest": false,
       "haha:manifestIds": []
+    },
+    {
+      "@id": "https://intuituilabs.dev/haha/sources#unesco-uis",
+      "@type": "haha:NotationCoverageRow",
+      "haha:coveredByVisualManifest": true,
+      "haha:manifestIds": [
+        "education-classroom-year-scene"
+      ]
     },
     {
       "@id": "https://intuituilabs.dev/haha/sources#verifythis",

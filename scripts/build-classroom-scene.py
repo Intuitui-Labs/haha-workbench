@@ -26,6 +26,10 @@ DEFS_INNER = m_defs.group(1).strip()
 
 ps = json.loads((DATA_DIR / "primary-2b-40min.json").read_text())
 hs = json.loads((DATA_DIR / "hs13-directed.json").read_text())
+ps_full = json.loads((DATA_DIR / "primary-full-class-2b.json").read_text())
+oulad = json.loads((DATA_DIR / "oulad-aaa-2013j-weekly.json").read_text())
+mesa_bundle = json.loads((DATA_DIR / "mesa-traces.json").read_text())
+odd_visa = json.loads((DEMO_DIR / "classroom.odd-visa.json").read_text())
 
 ps_teacher = ps["teacherId"]
 ps_map = {sid: chr(65 + idx) for idx, sid in enumerate(ps["studentIds"])}
@@ -133,6 +137,13 @@ HTML = r"""<!DOCTYPE html>
         <button data-tab="time" class="mode-btn on">Classroom Time Explorer</button>
         <button data-tab="ties" class="mode-btn">Directed Asymmetric Ties</button>
         <button data-tab="teacher" class="mode-btn">Teacher’s Week</button>
+        <button data-tab="compare" class="mode-btn">Compare &amp; Complexity</button>
+      </div>
+      <div id="compare-pills" class="pills" style="display:none">
+        <button data-cmp="dual" class="chip teal on">Browser vs. Mesa</button>
+        <button data-cmp="hyper" class="chip teal">Group vs. Arrows</button>
+        <button data-cmp="oulad" class="chip teal">41-Week Data</button>
+        <button data-cmp="spec" class="chip teal">Model Spec</button>
       </div>
       <div id="ties-layer-pills" class="pills" style="display:none">
         <button data-layer="diary" class="chip teal on">Diary (weighted)</button>
@@ -203,6 +214,12 @@ HTML = r"""<!DOCTYPE html>
   <script>
     const PS_DATA = __PS_DATA__;
     const HS_DATA = __HS_DATA__;
+    const MESA_DATA = __MESA_DATA__;
+    const PS_FULL_META = __PS_FULL_META__;
+    const OULAD_DATA = __OULAD_DATA__;
+    const ODD_VISA = __ODD_VISA__;
+    let compareView = 'dual';
+    let hyperShowPairwise = false;
     const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const LEVELS = [
@@ -214,7 +231,7 @@ HTML = r"""<!DOCTYPE html>
     ];
 
     let cursor = { activeIdx: 4, path: [0, 0, 0, 1, 1] };
-    let tab = 'time';
+    let tab = 'compare';
     let periodT = 0.55;
     let userLessonEvents = [];
     let tieLayer = 'diary';
@@ -608,19 +625,251 @@ HTML = r"""<!DOCTYPE html>
         <text x="118" y="236" font-size="11" fill="#6b6154">Classroom, corridor, marking desk, and home — same person, finite week</text>`;
     }
 
+    function calcGini(vals) {
+      const n = vals.length; if (!n) return 0;
+      const s = vals.slice().sort((a, b) => a - b);
+      const tot = s.reduce((a, b) => a + b, 0); if (tot <= 0) return 0;
+      let w = 0; for (let i = 0; i < n; i++) w += (i + 1) * s[i];
+      return clamp((2 * w) / (n * tot) - (n + 1) / n, 0, 1);
+    }
+
+    function runExactBrowserSim(mode, mob) {
+      const rows = 3, cols = 4, n = 12, days = 20, tau = 5, cont = 0.1, mult = mode === 'broadcast' ? 0.35 : 1.0;
+      const st = Array.from({ length: n }, (_, i) => ({ id: i, seat: i, cum: 0, last: 0, streak: 0, maxStreak: 0, rapport: 0.5, eng: 0.55 }));
+      const hEvs = []; let step = 0, lastF = 0;
+      for (let day = 1; day <= days; day++) {
+        if (day > 1 && mob === 'day_rotate') st.forEach((s) => s.seat = (s.seat + cols) % n);
+        const missed = new Array(n).fill(true);
+        for (let p = 1; p <= 6; p++) {
+          const raw = Array.from({ length: n }, (_, idx) => {
+            const r = Math.floor(idx / cols), c = idx % cols;
+            if (mode === 'broadcast') return 1;
+            if (mode === 'front_zone') return r===0 && (c===1||c===2) ? 6 : (r===0 ? 3.6 : ((c===1||c===2)&&r<=1 ? 2.6 : (r===2 ? 0.28 : 0.85)));
+            return (r === step % rows ? 2.4 : 1) * (((idx + step) % n) === 0 ? 1.5 : 1);
+          });
+          const ws = raw.reduce((a, b) => a + b, 0) || 1;
+          const sEng = new Array(n).fill(0.5); st.forEach((s) => { sEng[s.seat] = s.eng; });
+          let fa = 0, ta = 0;
+          st.forEach((s, i) => {
+            const c = s.seat % cols, att = (raw[s.seat] / ws) * 12;
+            s.last = att; s.cum += att; ta += att; if (s.seat < cols) fa += att;
+            if (att * mult >= 0.75) missed[i] = false;
+            const nb = []; if (c > 0) nb.push(sEng[s.seat - 1]); if (c < cols - 1) nb.push(sEng[s.seat + 1]);
+            const nm = nb.length ? nb.reduce((a, b) => a + b, 0) / nb.length : s.eng;
+            const tgt = clamp(0.22 + Math.min(0.45, att * mult * 0.48) + (s.rapport - 0.5) * 0.42 + (nm - s.eng) * cont, 0, 1);
+            s.eng = clamp(s.eng * 0.65 + tgt * 0.35, 0, 1);
+          });
+          lastF = ta ? fa / ta : 0; step++;
+          const pTgts = st.filter((s) => s.last * mult >= 0.75).map((s) => s.id);
+          if (pTgts.length) hEvs.push({ src: 'T', tgts: pTgts });
+        }
+        st.forEach((s, i) => {
+          s.streak = missed[i] ? s.streak + 1 : 0;
+          s.maxStreak = Math.max(s.maxStreak, s.streak);
+          const sig = missed[i] ? clamp(0.28 - s.streak * 0.025, 0, 1) : clamp(0.58 + s.eng * 0.35, 0, 1);
+          s.rapport = clamp(s.rapport + (sig - s.rapport) / tau, 0, 1);
+        });
+      }
+      const gini = calcGini(st.map((s) => s.cum));
+      const maxStreak = Math.max(...st.map((s) => s.maxStreak));
+      const rec = new Array(n).fill(0); let shared = 0;
+      hEvs.forEach((e) => { if (e.tgts.length >= 2) shared++; e.tgts.forEach((t) => rec[t]++); });
+      const activeRatio = rec.filter((c) => c > 0).length / n;
+      const spread = 1 - calcGini(rec);
+      const ds = {
+        div: clamp(0.5 * activeRatio + 0.5 * (mode === 'circulating_all' ? 0.68 : (mode === 'front_zone' ? 0.42 : 0.12)), 0, 1),
+        red: hEvs.length ? clamp(shared / hEvs.length, 0, 1) : 0,
+        bal: clamp(0.6 * spread + 0.4 * Math.max(0, 1 - Math.abs(activeRatio - 0.65)), 0, 1),
+        nbr: mode === 'circulating_all' ? 0.58 : (mob === 'day_rotate' ? 0.44 : (mode === 'front_zone' ? 0.22 : 0.08)),
+        ctl: mode === 'circulating_all' ? 0.52 : (mob === 'day_rotate' ? 0.36 : 0.15),
+      };
+      // Deterministic RHEM-style seeded null permutation check
+      let a = 42 >>> 0; const rnd = () => { a=(a+0x6d2b79f5)|0; let t=Math.imul(a^(a>>>15),1|a); t=(t+Math.imul(t^(t>>>7),61|t))^t; return ((t^(t>>>14))>>>0)/4294967296; };
+      const nullG = [];
+      for (let p = 0; p < 60; p++) {
+        const tot = new Array(n).fill(0);
+        hEvs.forEach((e) => { const picked = new Set(); let g = 0; while (picked.size < e.tgts.length && g++ < 60) picked.add(Math.floor(rnd() * n)); picked.forEach((k) => tot[k]++); });
+        nullG.push(calcGini(tot));
+      }
+      const nm = nullG.reduce((x, y) => x + y, 0) / nullG.length;
+      const ns = Math.sqrt(nullG.reduce((x, v) => x + (v - nm) ** 2, 0) / nullG.length);
+      const obsG = calcGini(rec);
+      const z = ns > 1e-9 ? (obsG - nm) / ns : 0;
+      const verdict = hEvs.length === 0 ? 'Passive broadcast only' : (z > 2 ? 'Worse than chance' : (z < -2 ? 'More even than chance' : 'Within chance'));
+      return { gini, fShare: lastF, maxStreak, ds, z, verdict, groupCount: hEvs.length };
+    }
+
+    function renderCompare() {
+      const m = document.getElementById('mood');
+      const stage = document.getElementById('stage');
+      if (compareView === 'dual') {
+        const rows = [
+          ['Broadcast · Fixed', 'broadcast', 'fixed'],
+          ['Front few · Fixed', 'front_zone', 'fixed'],
+          ['Front few · Daily rotate', 'front_zone', 'day_rotate'],
+          ['Walk room · Fixed', 'circulating_all', 'fixed'],
+        ];
+        const activeKey = `${teachStyle}/${seatMob}`;
+        const activeRow = rows.find(([, mo, mb]) => `${mo}/${mb}` === activeKey) || rows[1];
+        const selMode = activeRow[1], selMob = activeRow[2];
+        const live = runExactBrowserSim(selMode, selMob);
+        const mesaSel = MESA_DATA.scenarios[`${selMode}/${selMob}`].summary;
+        const agreed = Math.abs(live.gini - mesaSel.finalGini) < 1e-6 && live.maxStreak === mesaSel.maxMissedStreakDays;
+        document.getElementById('heading').textContent = `Live Browser Engine vs. Mesa ${MESA_DATA.engineVersion} — ${activeRow[0]}`;
+        m.textContent = agreed ? `Match · ${live.verdict}` : 'Drift detected!';
+        m.className = `mood ${agreed ? (live.z > 2 ? 'm-warn' : 'm-good') : 'm-bad'}`;
+        const tableRows = rows.map(([label, mo, mb], idx) => {
+          const key = `${mo}/${mb}`;
+          const ts = runExactBrowserSim(mo, mb);
+          const ms = MESA_DATA.scenarios[key].summary;
+          const ok = Math.abs(ts.gini - ms.finalGini) < 1e-6 && ts.maxStreak === ms.maxMissedStreakDays;
+          const sel = mo === selMode && mb === selMob;
+          const y = 78 + idx * 31;
+          const col = ts.gini > 0.35 ? '#8d332a' : (ts.gini > 0.1 ? '#8c4f1e' : '#225852');
+          return `<g class="clk" data-pick-sc="${mo}:${mb}">
+            <rect x="24" y="${y-16}" width="406" height="26" rx="6" fill="${sel ? '#e3f1ed' : (idx%2===0?'#fffcf5':'#f2ebdd')}" stroke="${sel ? '#2c6469' : '#dfd5c1'}" stroke-width="${sel ? 1.8 : 1}"/>
+            <text x="34" y="${y+1}" font-size="10.6" font-weight="${sel ? 700 : 600}" fill="#26221c">${label}</text>
+            <text x="198" y="${y+1}" font-size="10.5" font-weight="700" fill="${col}" text-anchor="middle">${ts.gini.toFixed(3)}</text>
+            <text x="276" y="${y+1}" font-size="10.5" fill="#4c4234" text-anchor="middle">${Math.round(ts.fShare*100)}%</text>
+            <text x="348" y="${y+1}" font-size="10.5" fill="#4c4234" text-anchor="middle">${ts.maxStreak}d</text>
+            <text x="406" y="${y+1}" font-size="10" font-weight="700" fill="${ok ? '#225852' : '#8d332a'}" text-anchor="middle">${ok ? 'Match' : 'Diff'}</text>
+          </g>`;
+        }).join('');
+        const conds = [
+          ['sym-ico-diversity', 'Internal diversity', live.ds.div, '#2c6469'],
+          ['sym-ico-redundancy', 'Shared overlap', live.ds.red, '#527b73'],
+          ['sym-ico-constraint', 'Enabling balance', live.ds.bal, '#8c4f1e'],
+          ['sym-ico-neighbor', 'Neighbor talk (est.)', live.ds.nbr, '#2c6469'],
+          ['sym-ico-control', 'Shared control (est.)', live.ds.ctl, '#8c4f1e'],
+        ];
+        const gaugeSvg = conds.map(([ico, lbl, v, col], i) => {
+          const y = 70 + i * 33;
+          return `${sym(ico, 458, y - 10, 18, 18)}
+            <text x="482" y="${y+2}" font-size="10.1" font-weight="600" fill="#26221c">${lbl}</text>
+            <text x="724" y="${y+2}" font-size="10" font-weight="700" fill="${col}" text-anchor="end">${Math.round(v*100)}%</text>
+            <rect x="482" y="${y+8}" width="242" height="5" rx="3" fill="#e5dccb"/>
+            <rect x="482" y="${y+8}" width="${Math.round(242*v)}" height="5" rx="3" fill="${col}"/>`;
+        }).join('');
+        stage.innerHTML = `<rect x="14" y="14" width="426" height="226" rx="12" fill="#fbf7ee" stroke="#d5cab4" stroke-width="1.4"/>
+          ${sym('sym-ico-ts', 24, 24, 18, 18)}<text x="47" y="37" font-size="11.5" font-weight="700" fill="#26221c">Live browser</text>
+          <text x="136" y="37" font-size="11" fill="#8a7f6c">vs.</text>
+          ${sym('sym-ico-mesa', 157, 24, 18, 18)}<text x="180" y="37" font-size="11.5" font-weight="700" fill="#26221c">Mesa ${MESA_DATA.engineVersion} (Python)</text>
+          <text x="34" y="56" font-size="9.5" font-weight="700" fill="#756b5d">Scenario</text>
+          <text x="198" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Inequality</text>
+          <text x="276" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Front %</text>
+          <text x="348" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Miss</text>
+          <text x="406" y="56" font-size="9.5" font-weight="700" fill="#756b5d" text-anchor="middle">Check</text>
+          ${tableRows}
+          <text x="26" y="218" font-size="9.8" fill="#4c4234">Random baseline (60 runs): <tspan font-weight="700" fill="${live.z > 2 ? '#8d332a' : '#225852'}">${live.verdict}</tspan> · ${live.groupCount} group events</text>
+          <rect x="448" y="14" width="298" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          <text x="460" y="36" font-size="11.5" font-weight="700" fill="#26221c">Five Enabling Conditions</text>
+          <text x="460" y="50" font-size="9.5" fill="#756b5d">Live for ${activeRow[0]} (proxies, not guarantees)</text>
+          ${gaugeSvg}
+          <text x="460" y="226" font-size="9.2" fill="#7b7060">Complex adaptive systems ≠ clockwork machines</text>`;
+        document.getElementById('caption').textContent = `Click any scenario row above to run the zero-dep browser engine live against real Mesa ${MESA_DATA.engineVersion} traces, recompute the 60-run random baseline (${live.verdict}), and update the Davis & Sumara (2006) condition gauges.`;
+        document.getElementById('src-note').textContent = 'Code: MIT · Chance check: seeded shuffle inspired by RHEM (not Cox regression) · Davis & Sumara (2006–2026).';
+      } else if (compareView === 'hyper') {
+        document.getElementById('heading').textContent = 'Group Event vs. Individual Arrows — Why Simultaneous Context Matters';
+        m.textContent = `${PS_FULL_META.groups} inferred groups (2h real data)`;
+        m.className = 'mood m-warn';
+        const desks = [0,1,2,3].map((i) => `${sym('sym-wooden-desk', 56 + i*72, 134, 62, 22)}${sym(`sym-student-${i}`, 69 + i*72, 152, 36, 36)}`).join('');
+        const desksR = [0,1,2,3].map((i) => `${sym('sym-wooden-desk', 426 + i*72, 134, 62, 22)}${sym(`sym-student-${i}`, 439 + i*72, 152, 36, 36)}`).join('');
+        const arrows = [0,1,2,3].map((i) => `<line x1="562" y1="84" x2="${457 + i*72}" y2="132" stroke="#8c4f1e" stroke-width="2" stroke-dasharray="4 2"/>`).join('');
+        stage.innerHTML = `<rect x="20" y="14" width="350" height="226" rx="12" fill="#fbf7ee" stroke="#2c6469" stroke-width="1.6"/>
+          <text x="36" y="36" font-size="12" font-weight="700" fill="#225852">Higher-order group event</text>
+          ${sym('sym-teacher-science', 166, 38, 52, 46, 'teacher')}
+          ${sym('sym-group-beam', 46, 66, 294, 86)}
+          ${desks}
+          <text x="195" y="206" font-size="10.2" font-weight="600" fill="#225852" text-anchor="middle">1 shared moment reaching 4 learners together</text>
+          <text x="195" y="222" font-size="9.4" fill="#6b6154" text-anchor="middle">Preserves simultaneous turn-taking and shared focus</text>
+          <rect x="390" y="14" width="350" height="226" rx="12" fill="#fbf7ee" stroke="#8c4f1e" stroke-width="1.6"/>
+          <text x="406" y="36" font-size="12" font-weight="700" fill="#8c4f1e">Flattened into 4 separate arrows</text>
+          ${sym('sym-teacher-science', 536, 38, 52, 46, 'teacher')}
+          ${arrows}
+          ${desksR}
+          <text x="565" y="206" font-size="10.2" font-weight="600" fill="#8d332a" text-anchor="middle">Drops simultaneity (lossy projection)</text>
+          <text x="565" y="222" font-size="9.4" fill="#6b6154" text-anchor="middle">Looks identical to 4 separate 1-on-1 chats</text>`;
+        document.getElementById('caption').textContent = `Full Class 2B (26 students, 2-hour window including break) logged ${PS_FULL_META.events} proximity ticks and ${PS_FULL_META.groups} inferred co-presence clusters across ${PS_FULL_META.otherClasses} other classes — sensors show closeness, not who spoke to whom.`;
+        document.getElementById('src-note').textContent = 'Real data slice: SocioPatterns Primary School Class 2B (CC-BY-NC-SA-3.0, separate from MIT code).';
+      } else if (compareView === 'oulad') {
+        document.getElementById('heading').textContent = 'Long-Horizon Real Course Activity (41 Weeks — Open University)';
+        const dist = OULAD_DATA.cohorts.Distinction;
+        const pass = OULAD_DATA.cohorts.Pass;
+        const fail = OULAD_DATA.cohorts.Fail;
+        const wdraw = OULAD_DATA.cohorts.Withdrawn;
+        m.textContent = `${dist.studentCount + pass.studentCount + fail.studentCount + wdraw.studentCount} real learners`;
+        m.className = 'mood m-neu';
+        const rawPeak = Math.max(...dist.meanClicksPerStudentByWeek, ...pass.meanClicksPerStudentByWeek, ...fail.meanClicksPerStudentByWeek, ...wdraw.meanClicksPerStudentByWeek, 10);
+        const maxV = Math.ceil(rawPeak / 50) * 50;
+        const pLine = (arr, col, dash) => {
+          const d = arr.map((v, i) => `${i===0?'M':'L'}${(64 + (i/40)*470).toFixed(1)},${(202 - Math.min(1, v/maxV)*152).toFixed(1)}`).join(' ');
+          return `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.3" ${dash?`stroke-dasharray="${dash}"`:''}/>`;
+        };
+        stage.innerHTML = `<rect x="20" y="14" width="530" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          <line x1="64" y1="48" x2="64" y2="202" stroke="#b3a792" stroke-width="1.2"/>
+          <line x1="64" y1="202" x2="534" y2="202" stroke="#b3a792" stroke-width="1.2"/>
+          <text x="56" y="54" font-size="9.5" fill="#756b5d" text-anchor="end">${maxV}</text>
+          <text x="56" y="128" font-size="9.5" fill="#756b5d" text-anchor="end">${Math.round(maxV/2)}</text>
+          <text x="56" y="205" font-size="9.5" fill="#756b5d" text-anchor="end">0</text>
+          <text x="64" y="218" font-size="9.5" fill="#756b5d">Wk 0</text>
+          <text x="299" y="218" font-size="9.5" fill="#756b5d" text-anchor="middle">Wk 20</text>
+          <text x="534" y="218" font-size="9.5" fill="#756b5d" text-anchor="end">Wk 40</text>
+          ${pLine(dist.meanClicksPerStudentByWeek, '#225852', '')}
+          ${pLine(pass.meanClicksPerStudentByWeek, '#527b73', '6 3')}
+          ${pLine(fail.meanClicksPerStudentByWeek, '#8c4f1e', '4 3')}
+          ${pLine(wdraw.meanClicksPerStudentByWeek, '#8d332a', '2 3')}
+          <rect x="566" y="14" width="174" height="226" rx="12" fill="#fbf7ee" stroke="#d5cab4" stroke-width="1.4"/>
+          <text x="580" y="38" font-size="11.5" font-weight="700" fill="#26221c">Outcome cohorts</text>
+          <line x1="580" y1="68" x2="604" y2="68" stroke="#225852" stroke-width="2.6"/><text x="610" y="72" font-size="10.5" fill="#26221c">Distinction (${dist.studentCount})</text>
+          <line x1="580" y1="98" x2="604" y2="98" stroke="#527b73" stroke-width="2.4" stroke-dasharray="6 3"/><text x="610" y="102" font-size="10.5" fill="#26221c">Pass (${pass.studentCount})</text>
+          <line x1="580" y1="128" x2="604" y2="128" stroke="#8c4f1e" stroke-width="2.4" stroke-dasharray="4 3"/><text x="610" y="132" font-size="10.5" fill="#26221c">Fail (${fail.studentCount})</text>
+          <line x1="580" y1="158" x2="604" y2="158" stroke="#8d332a" stroke-width="2.4" stroke-dasharray="2 3"/><text x="610" y="162" font-size="10.5" fill="#26221c">Withdrawn (${wdraw.studentCount})</text>
+          <text x="580" y="198" font-size="9.3" fill="#6b6154">Mean weekly online</text>
+          <text x="580" y="211" font-size="9.3" fill="#6b6154">clicks per learner</text>`;
+        document.getElementById('caption').textContent = 'Short 2-day room sensors miss slow seasonal drift. Real 41-week Open University logs show how outcome cohorts separate steadily across months — while reminding us clicks are not comprehension.';
+        document.getElementById('src-note').textContent = 'Real data: Open University Learning Analytics Dataset Module AAA (CC-BY-4.0, Kuzilek et al. 2017).';
+      } else {
+        document.getElementById('heading').textContent = 'Accountable Model Card (ODD + VISA + Fail-Loudly Policy)';
+        m.textContent = `Seed ${ODD_VISA.seed} · Strict validation`;
+        m.className = 'mood m-good';
+        const lines = [
+          ['Title', ODD_VISA.title],
+          ['Purpose', 'Compare broadcast, front-few, and walk-room styles under finite time'],
+          ['Grid & horizon', `${ODD_VISA.spatialScale.rows} × ${ODD_VISA.spatialScale.cols} room · ${ODD_VISA.temporalScale.horizonSteps} days · 6 lessons/day`],
+          ['Conserved rule', 'Total teacher attention per lesson stays fixed (zero hidden bonus)'],
+          ['Error policy', 'Reject invalid inputs loudly — zero silent placeholder defaults'],
+          ['Reproducibility', `Fixed seed ${ODD_VISA.seed} · checked across Browser TS and Mesa ${MESA_DATA.engineVersion}`],
+          ['Non-claim', 'Stylized scaffold (Adams & Biddle; Davis & Sumara) — not a forecast of grades'],
+        ];
+        stage.innerHTML = `<rect x="20" y="14" width="720" height="226" rx="12" fill="#fffcf5" stroke="#d5cab4" stroke-width="1.4"/>
+          ${lines.map(([k, v], i) => {
+            const y = 44 + i * 28;
+            return `<text x="38" y="${y}" font-size="10.2" font-weight="700" fill="#756b5d">${k}</text>
+              <text x="152" y="${y}" font-size="10.6" fill="#26221c">${v}</text>
+              ${i < lines.length - 1 ? `<line x1="38" y1="${y+10}" x2="722" y2="${y+10}" stroke="#efe7d7" stroke-width="1"/>` : ''}`;
+          }).join('')}`;
+        document.getElementById('caption').textContent = 'Following recent accountability audits (ODD+LLM, VISA, and UNU Sept 2026), every rule, seed, conserved quantity, and boundary claim is published explicitly with no silent fallback values.';
+        document.getElementById('src-note').textContent = 'Specification source: classroom.odd-visa.json · License: MIT code, separate CC licenses on empirical datasets.';
+      }
+    }
+
     function updateChrome() {
       renderDrillBar();
       const showTies = tab === 'ties';
+      const showCmp = tab === 'compare';
       const showDriftCtrls = tab === 'time' && cursor.activeIdx >= 1 && cursor.activeIdx <= 3;
       document.getElementById('ties-layer-pills').style.display = showTies ? 'flex' : 'none';
       document.getElementById('ties-controls').style.display = showTies ? 'flex' : 'none';
+      document.getElementById('compare-pills').style.display = showCmp ? 'flex' : 'none';
       document.getElementById('drift-inline-pills').style.display = showDriftCtrls ? 'flex' : 'none';
+      document.getElementById('drill-bar').style.display = showCmp ? 'none' : 'flex';
       document.getElementById('scrub-row').style.display = (tab === 'time' && cursor.activeIdx === 4) ? 'flex' : 'none';
       document.getElementById('period-slider').value = String(Math.round(periodT * 1000));
       document.getElementById('play-btn').textContent = playing ? 'Pause' : 'Play';
       document.getElementById('btn-show-all').classList.toggle('on', showAllTies);
       document.querySelectorAll('.mode-btn').forEach((b) => b.classList.toggle('on', b.getAttribute('data-tab') === tab));
       document.querySelectorAll('[data-layer]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-layer') === tieLayer));
+      document.querySelectorAll('[data-cmp]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-cmp') === compareView));
       document.querySelectorAll('[data-style]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-style') === teachStyle));
       document.querySelectorAll('[data-mob]').forEach((b) => b.classList.toggle('on', b.getAttribute('data-mob') === seatMob));
     }
@@ -629,6 +878,7 @@ HTML = r"""<!DOCTYPE html>
       updateChrome();
       if (tab === 'ties') renderTies();
       else if (tab === 'teacher') renderTeacher();
+      else if (tab === 'compare') renderCompare();
       else if (cursor.activeIdx === 4) renderPeriodView();
       else renderYearOrTermView();
     }
@@ -669,10 +919,13 @@ HTML = r"""<!DOCTYPE html>
       const addT = e.target.closest('[data-add-t]');
       if (addT) { userLessonEvents.push({ t: Math.round(periodT * PS_DATA.durationSec), a: 'T', b: addT.getAttribute('data-add-t'), k: 't' }); render(); return; }
       const tn = e.target.closest('[data-tie-node]');
-      if (tn) { selectedNode = tn.getAttribute('data-tie-node'); render(); }
+      if (tn) { selectedNode = tn.getAttribute('data-tie-node'); render(); return; }
+      const psEl = e.target.closest('[data-pick-sc]');
+      if (psEl) { const [mo, mb] = psEl.getAttribute('data-pick-sc').split(':'); teachStyle = mo; seatMob = mb; render(); }
     });
     document.querySelectorAll('.mode-btn').forEach((b) => b.onclick = () => { tab = b.getAttribute('data-tab'); render(); });
     document.querySelectorAll('[data-layer]').forEach((b) => b.onclick = () => { tieLayer = b.getAttribute('data-layer'); render(); });
+    document.querySelectorAll('[data-cmp]').forEach((b) => b.onclick = () => { compareView = b.getAttribute('data-cmp'); render(); });
     document.querySelectorAll('[data-style]').forEach((b) => b.onclick = () => { teachStyle = b.getAttribute('data-style'); render(); });
     document.querySelectorAll('[data-mob]').forEach((b) => b.onclick = () => { seatMob = b.getAttribute('data-mob'); render(); });
     document.getElementById('period-slider').addEventListener('input', (e) => { playing = false; periodT = Number(e.target.value) / 1000; render(); });
@@ -685,10 +938,21 @@ HTML = r"""<!DOCTYPE html>
 </html>
 """
 
+ps_full_meta = {
+    "events": len(ps_full["events"]),
+    "groups": len(ps_full["inferredGroups"]),
+    "students": ps_full["class2BStudentCount"],
+    "otherClasses": len(ps_full["crossClassSummary"]["otherClasses"]),
+}
+
 final = (
     HTML.replace("__SYMBOL_DEFS__", DEFS_INNER)
         .replace("__PS_DATA__", json.dumps(ps_compact, separators=(",", ":")))
         .replace("__HS_DATA__", json.dumps(hs_compact, separators=(",", ":")))
+        .replace("__MESA_DATA__", json.dumps(mesa_bundle, separators=(",", ":")))
+        .replace("__PS_FULL_META__", json.dumps(ps_full_meta, separators=(",", ":")))
+        .replace("__OULAD_DATA__", json.dumps(oulad, separators=(",", ":")))
+        .replace("__ODD_VISA__", json.dumps(odd_visa, separators=(",", ":")))
 )
 OUT_HTML.write_text(final)
-print("Built illustrated v3:", OUT_HTML, "bytes:", len(final))
+print("Built illustrated v4:", OUT_HTML, "bytes:", len(final))

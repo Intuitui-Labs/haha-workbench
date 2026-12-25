@@ -1,0 +1,60 @@
+{
+  "specVersion": "0.1",
+  "id": "education-classroom-dynamics-v1",
+  "title": "Grade 10 Classroom Attention, Seat Mobility & Delayed Rapport",
+  "purpose": "Compare broadcast, front-zone lock-in, and circulating-all teaching styles across fixed vs. daily-rotated seating while conserving per-period facilitator attention.",
+  "entities": [
+    {
+      "id": "teacher",
+      "role": "budget_allocator",
+      "stateVariables": ["interactionMode", "attentionBudgetPerSession"]
+    },
+    {
+      "id": "student",
+      "role": "seat_occupant",
+      "stateVariables": ["seatIndex", "cumulativeAttention", "missedStreakDays", "rapportBaseline", "engagement"]
+    }
+  ],
+  "spatialScale": {
+    "kind": "grid",
+    "rows": 3,
+    "cols": 4
+  },
+  "temporalScale": {
+    "activeLevels": ["minute", "day", "week", "month", "year"],
+    "tickUnit": "lesson_period_40m",
+    "horizonSteps": 20
+  },
+  "submodels": [
+    {
+      "id": "conserved_attention_allocation",
+      "ruleSummary": "Allocates finite attention budget across 12 seats according to broadcast, Adams-Biddle T-shaped front action zone, or circulating-all aisle walk.",
+      "conserves": ["attentionBudgetPerSession"]
+    },
+    {
+      "id": "seat_mobility",
+      "ruleSummary": "Optionally rotates seated students across rows at sub-day, daily, or weekly boundaries."
+    },
+    {
+      "id": "neighbor_contagion_and_delayed_rapport",
+      "ruleSummary": "Updates immediate session engagement with adjacent-desk spillover and exponentially smooths slow rapport baseline across days (tau = 5 days)."
+    }
+  ],
+  "parameters": {
+    "mode": "front_zone",
+    "mobility": "fixed",
+    "sessionsPerDay": 6,
+    "daysPerWeek": 5,
+    "totalDays": 20,
+    "attentionBudgetPerSession": 12,
+    "missedThreshold": 0.75,
+    "rapportTauDays": 5,
+    "neighborContagion": 0.1
+  },
+  "seed": 42,
+  "onParseOrBoundsError": "fail_loudly",
+  "nonClaims": [
+    "Stylized mechanism scaffold motivated by Adams & Biddle (1970) and Davis & Sumara (2006) — not a calibrated forecast of real exam scores or student psychology.",
+    "Does not infer speech direction, emotional warmth, or curriculum mastery from attention weights alone."
+  ]
+}

@@ -704,6 +704,135 @@ metaregistry: {
 			rationale: "Live STAN website verified reachable (https://www.stan2web.net/)."
 			nonClaims: "Landing page verified only; closed-source freeware version/license not exposed via API."
 		}
+		"comses-net": {
+			id: "comses-net", name: "CoMSES Net / OpenABM", summary: "FAIR international open repository for peer-reviewed agent-based and computational social/ecological models with ODD documentation."
+			sourceKind: "tool_registry", authorityLevel: "community_curated", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://www.comses.net/codebases/"
+			formats: ["html", "zip", "nlogo", "py"], apiProtocols: ["static-html"]
+			publicationSchedule: { cadence: "continuous" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Primary FAIR repository for archiving and peer-reviewing reproducible social/ecological ABMs alongside ODD specs."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.4"]
+			coverageClaims: [{ target: "p:abm", level: "high", scopeNote: "Peer-reviewed ABMs with ODD documentation." }]
+			doesNotCover: ["Empirical sensor/clickstream datasets, formal software verification, or general npm/PyPI library indexes"]
+			evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Catalog metadata not yet pulled via API; individual model licenses vary per codebase."
+		}
+		"sociopatterns": {
+			id: "sociopatterns", name: "SocioPatterns Datasets", summary: "Open wearable proximity-sensor temporal contact datasets (primary school, high school, workplace, hospital) plus HS13 self-reported diaries/friendships."
+			sourceKind: "competition_benchmark", authorityLevel: "primary_authority", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://sociopatterns.org/datasets/"
+			formats: ["tsv", "gml", "csv"], apiProtocols: ["static-html"]
+			metadataLicense: "CC-BY-NC-SA-3.0"
+			publicationSchedule: { cadence: "ad_hoc" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Widely cited empirical temporal contact network datasets (Stehle et al. 2011; Mastrandrea et al. 2015)."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.4", "D2.6"]
+			coverageClaims: [{ target: "p:temporal-hypergraph", level: "partial", scopeNote: "Pairwise 20s proximity contacts plus HS13 directed nominations." }]
+			doesNotCover: ["Speech direction/content, pedagogical quality, emotional warmth, or multi-month academic trajectories"]
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://sociopatterns.org/datasets/primary-school-temporal-network-data/", "https://sociopatterns.org/datasets"]
+			rationale: "Verified dataset format (20s intervals), CC-BY-NC-SA licensing, and citations from SocioPatterns dataset pages."
+			nonClaims: "MIT workbench code license does NOT cover SocioPatterns data; CC-BY-NC-SA applies separately to downloaded slices."
+		}
+		"tgb-benchmark": {
+			id: "tgb-benchmark", name: "Temporal Graph Benchmark (TGB)", summary: "Open-source benchmark suite for dynamic graphs with strict chronological splits (TGB 1.0, TGB 2.0, TGB-Seq)."
+			sourceKind: "competition_benchmark", authorityLevel: "community_curated", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://tgb.complexdatalab.com/"
+			formats: ["csv", "python", "json"], apiProtocols: ["static-html", "git-yaml"]
+			publicationSchedule: { cadence: "periodic", latestEdition: "TGB 2.0 / TGB-Seq (2025)" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Standardized chronological train/val/test protocols preventing future leakage and edge-repetition memorization."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.6"]
+			coverageClaims: [{ target: "p:temporal-hypergraph", level: "partial", scopeNote: "Dynamic link/node prediction benchmarks and strict temporal splits." }]
+			doesNotCover: ["Classroom sensor/pedagogy semantics or ABM specification protocols"]
+			evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Indexed from research summaries only; TGB Python loader and dataset licenses not yet pulled locally."
+		}
+		"oulad": {
+			id: "oulad", name: "Open University Learning Analytics Dataset (OULAD)", summary: "Anonymized longitudinal student, module, assessment, and daily VLE clickstream tables (32,593 students, CC-BY 4.0)."
+			sourceKind: "competition_benchmark", authorityLevel: "primary_authority", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://archive.ics.uci.edu/dataset/349/open+university+learning+analytics+dataset"
+			formats: ["csv", "zip"], apiProtocols: ["static-html"]
+			metadataLicense: "CC-BY-4.0"
+			publicationSchedule: { cadence: "static", latestEdition: "2013-2014 presentations (Kuzilek et al. 2017)" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Open University / UCI reference benchmark (DOI 10.24432/C5KK69; Scientific Data 2017)."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.6"]
+			coverageClaims: [{ target: "p:temporal-hypergraph", level: "minimal", scopeNote: "Multi-month student-resource temporal interaction logs (not physical classroom proximity)." }]
+			doesNotCover: ["In-person seating/proximity, teacher-student spoken dialogue, or K-12 primary classrooms"]
+			evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Distance higher-education VLE logs only; download reachability and local SHA-256 receipt verified separately in Phase 3."
+		}
+		"ednet": {
+			id: "ednet", name: "EdNet (Riiid / KAIST)", summary: "Large-scale hierarchical student-item interaction dataset (131M interactions, 784k students, CC-BY-NC 4.0)."
+			sourceKind: "competition_benchmark", authorityLevel: "primary_authority", governance: "corporate_vendor", status: "active", accessModel: "open_free"
+			homepageUrl: "https://github.com/riiid/ednet"
+			formats: ["csv", "zip"], apiProtocols: ["git-yaml", "static-html"]
+			metadataLicense: "CC-BY-NC-4.0"
+			publicationSchedule: { cadence: "static", latestEdition: "AIED 2020 release" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Widely cited hierarchical ITS/knowledge-tracing dataset (Choi et al., AIED 2020)."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.6"]
+			coverageClaims: []
+			doesNotCover: ["Physical classroom spatial seating, teacher workload, or commercial reuse (NC license)"]
+			evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Not pulled locally due to multi-GB raw archive size and CC-BY-NC non-commercial restriction."
+		}
+		"unesco-uis": {
+			id: "unesco-uis", name: "UNESCO Institute for Statistics (UIS / ISCED)", summary: "Primary international education statistics & classification authority publishing ISCED 2011 and global PTR/OPRI indicators."
+			sourceKind: "standards_body", authorityLevel: "primary_authority", governance: "standards_consortium", status: "active", accessModel: "open_free"
+			homepageUrl: "https://uis.unesco.org/"
+			formats: ["html", "csv", "json", "pdf"], apiProtocols: ["static-html", "rest-json"]
+			publicationSchedule: { cadence: "annual" }
+			recordedAt: "2026-12-25"
+			communityAcceptance: "de_jure_standard"
+			acceptanceBasis: "Official UN statistical agency for ISCED 2011 education levels and SDG 4 indicators (PTR/OPRI)."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: []
+			coverageClaims: []
+			doesNotCover: ["Within-classroom micro-interactions, ABM simulation engines, or software verification tools"]
+			evidenceKind: "secondary_only", rationaleStatus: "unverified_seed"
+			nonClaims: "Macro annual indicators hide within-school, within-term, and within-class variance."
+		}
+		"gama-platform": {
+			id: "gama-platform", name: "GAMA Platform", summary: "Official home of GAMA spatially explicit 2D/3D/GIS agent-based modeling platform."
+			sourceKind: "tool_registry", authorityLevel: "primary_authority", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://gama-platform.org/"
+			formats: ["html", "gaml", "svg"], apiProtocols: ["static-html"]
+			publicationSchedule: { cadence: "periodic", latestEdition: "2026.12.1" }
+			sourceModifiedAt: "2026-12-15", recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Established open-source spatially explicit ABM platform (GitHub release 2026.12.1 verified 2026-12-15)."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.4"]
+			coverageClaims: [{ target: "p:abm", level: "high", scopeNote: "GAML spatial/GIS/participatory ABM environment." }]
+			doesNotCover: ["Formal software verification, non-ABM LCA accounting, or standardized datasets"]
+			evidenceKind: "api_checked", rationaleStatus: "verified"
+			sourceUrls: ["https://api.github.com/repos/gama-platform/gama/releases/latest"]
+			rationale: "Verified GitHub release 2026.12.1 (2026-12-15) and GPL-3.0 SPDX license via GitHub API."
+			nonClaims: "Release metadata checked only; headless GAMA server not executed locally in this workbench."
+		}
+		"netlogo-center": {
+			id: "netlogo-center", name: "NetLogo Center (Northwestern)", summary: "Official home of NetLogo Desktop, NetLogo Web, HubNet Web, and Turtle Universe."
+			sourceKind: "tool_registry", authorityLevel: "primary_authority", governance: "academic_jury", status: "active", accessModel: "open_free"
+			homepageUrl: "https://www.netlogo.org/"
+			formats: ["html", "nlogo", "nlogox"], apiProtocols: ["static-html"]
+			publicationSchedule: { cadence: "periodic", latestEdition: "v7.0.4" }
+			sourceModifiedAt: "2026-05-01", recordedAt: "2026-12-25"
+			communityAcceptance: "de_facto_anchor"
+			acceptanceBasis: "Foundational educational & research ABM environment maintained at Northwestern University."
+			coversArenas: ["arena:modeling-systems"], coversD2Families: ["D2.4"]
+			coverageClaims: [{ target: "p:abm", level: "high", scopeNote: "NetLogo desktop/web participatory models library." }]
+			doesNotCover: ["Python/Julia ecosystem integration, formal deductive proofs, or higher-order hypergraph inference"]
+			evidenceKind: "primary_source_read", rationaleStatus: "verified"
+			sourceUrls: ["https://github.com/NetLogo/NetLogo/blob/main/LICENSE", "https://api.github.com/repos/NetLogo/NetLogo"]
+			rationale: "Upstream LICENSE and v7.0.4 release verified in Arena #2."
+			nonClaims: "Does not track third-party CoMSES extensions or NetLogo Web export parity quirks."
+		}
 	}
 
 	sourceEdges: [...#SourceEdge]
@@ -726,6 +855,11 @@ metaregistry: {
 		{ from: "fairsharing", to: "re3data", type: "complemented_by", rationale: "Standards/databases/policies vs research data repositories." }
 		{ from: "bartoc", to: "fairsharing", type: "complemented_by", rationale: "SKOS vocabularies/classifications vs FAIR standards/policies." }
 		{ from: "bioregistry", to: "fairsharing", type: "aggregates", rationale: "Aligns FAIRsharing, re3data, BARTOC, and Identifiers.org via crosswalks." }
+		{ from: "comses-net", to: "netlogo-center", type: "complemented_by", rationale: "CoMSES archives peer-reviewed NetLogo/Mesa/GAMA models with ODD documentation." }
+		{ from: "gama-platform", to: "netlogo-center", type: "competes_with", rationale: "Spatially explicit GIS/3D GAML ABM vs educational participatory NetLogo/Web." }
+		{ from: "sociopatterns", to: "oulad", type: "complemented_by", rationale: "Short 20s physical proximity ticks (1-2d) vs multi-month digital VLE clickstreams." }
+		{ from: "tgb-benchmark", to: "sociopatterns", type: "complemented_by", rationale: "Strict chronological eval splits prevent leakage on empirical temporal graphs." }
+		{ from: "ednet", to: "oulad", type: "complemented_by", rationale: "Fine-grained mobile ITS question logs (CC-BY-NC 4.0) vs university course clickstreams (CC-BY 4.0)." }
 	]
 
 	knownUncoveredGaps: [...#KnownGap]

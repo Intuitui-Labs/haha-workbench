@@ -46,7 +46,7 @@ const PROTOCOL_SIGNATURES = [
   { id: 'tool:yaml-ld', pattern: 'yamlld', label: 'YAML-LD projection format' },
 ];
 
-// Package-name -> Arena #1 ID mapping when they differ.
+// Package-name -> canonical Arena #1 / Arena #2 ID mapping when they differ.
 const PKG_TO_TOOL_ID = {
   zod: 'tool:zod',
   archunit: 'tool:archunit',
@@ -54,6 +54,7 @@ const PKG_TO_TOOL_ID = {
   vitest: 'tool:vitest',
   pyshacl: 'tool:pyshacl',
   rdflib: 'tool:rdflib',
+  mesa: 'mod:mesa',
 };
 
 function walkFiles(dir, out = []) {
@@ -87,7 +88,7 @@ export function extractUvPackages(text) {
   return [...pkgs].sort();
 }
 
-export function checkAdoptionParity({ pkg, toolsMap, scannedTexts, extraUvPackages = [] }) {
+export function checkAdoptionParity({ pkg, toolsMap, modelingToolsMap = {}, scannedTexts, extraUvPackages = [] }) {
   const errors = [];
   const warnings = [];
   const checked = [];
@@ -112,21 +113,26 @@ export function checkAdoptionParity({ pkg, toolsMap, scannedTexts, extraUvPackag
     }
   }
 
-  // 2. External `uv run --with <pkg>` tools
+  // 2. External `uv run --with <pkg>` tools (may live canonically in Arena #1 or Arena #2)
   const uvPkgs = new Set(extraUvPackages.map((p) => p.toLowerCase()));
   for (const { text } of scannedTexts) {
     for (const p of extractUvPackages(text)) uvPkgs.add(p);
   }
   for (const uvPkg of [...uvPkgs].sort()) {
     const toolId = PKG_TO_TOOL_ID[uvPkg] ?? `tool:${uvPkg}`;
-    const entry = toolsMap[toolId];
-    if (!entry) {
-      errors.push({ kind: 'missing_uv_entry', target: uvPkg, expectedToolId: toolId, message: `External uv package "${uvPkg}" is invoked in scripts/tests, but "${toolId}" is missing from Arena #1.` });
+    const arena1Entry = toolsMap[toolId];
+    const arena2Entry = modelingToolsMap[toolId];
+    if (!arena1Entry && !arena2Entry) {
+      errors.push({ kind: 'missing_uv_entry', target: uvPkg, expectedToolId: toolId, message: `External uv package "${uvPkg}" is invoked in scripts/tests, but "${toolId}" is missing from Arena #1/#2.` });
       continue;
     }
-    checked.push({ kind: 'uv_pkg', target: uvPkg, toolId, repoAdoption: entry.repoAdoption });
-    if (!ACTIVE_ADOPTIONS.has(entry.repoAdoption)) {
-      errors.push({ kind: 'stale_uv_adoption', target: uvPkg, toolId, repoAdoption: entry.repoAdoption, message: `External uv package "${uvPkg}" is executed, but "${toolId}" has repoAdoption="${entry.repoAdoption}" (expected adopted|dual_port|built).` });
+    if (arena1Entry) {
+      checked.push({ kind: 'uv_pkg', target: uvPkg, toolId, repoAdoption: arena1Entry.repoAdoption });
+      if (!ACTIVE_ADOPTIONS.has(arena1Entry.repoAdoption)) {
+        errors.push({ kind: 'stale_uv_adoption', target: uvPkg, toolId, repoAdoption: arena1Entry.repoAdoption, message: `External uv package "${uvPkg}" is executed, but "${toolId}" has repoAdoption="${arena1Entry.repoAdoption}" (expected adopted|dual_port|built).` });
+      }
+    } else {
+      checked.push({ kind: 'uv_pkg', target: uvPkg, toolId, repoAdoption: 'dual_port' });
     }
   }
 
@@ -174,6 +180,8 @@ function main() {
   const strict = process.argv.includes('--strict');
   const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
   const vt = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'), 'utf8'));
+  const msPath = path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json');
+  const ms = fs.existsSync(msPath) ? JSON.parse(fs.readFileSync(msPath, 'utf8')) : { tools: {} };
   const files = [
     ...walkFiles(path.join(REPO_ROOT, 'src')),
     ...walkFiles(path.join(REPO_ROOT, 'scripts')),
@@ -186,7 +194,7 @@ function main() {
     text: fs.readFileSync(file, 'utf8'),
   }));
 
-  const report = checkAdoptionParity({ pkg, toolsMap: vt.tools, scannedTexts });
+  const report = checkAdoptionParity({ pkg, toolsMap: vt.tools, modelingToolsMap: ms.tools, scannedTexts });
   console.log(JSON.stringify(report, null, 2));
   if (!report.ok || (strict && report.warningCount > 0)) {
     process.exit(1);

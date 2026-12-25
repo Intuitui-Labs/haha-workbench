@@ -19,6 +19,8 @@
 | `adp:portal/SidePanelPortAdapter` | L2 | adapter | `src/adapters/portal/SidePanelPortAdapter.ts` | UI adapter only. |
 | `adp:schema/PureSchemaAdapter` | L2 | adapter | `src/adapters/schema/PureSchemaAdapter.ts` | Baseline shape checks; pair with Zod/CUE for deep constraints. |
 | `adp:schema/StandardSchemaAdapter` | L2 | adapter | `src/adapters/schema/StandardSchemaAdapter.ts` | Closed-world JS/TS validation only. |
+| `adp:simulation/MesaSidecarAdapter` | L2 | adapter | `src/adapters/simulation/MesaSidecarAdapter.ts` | Server/CLI sidecar only (not browser-native); fails loudly when Mesa runtime or spec is invalid. |
+| `adp:simulation/TsInteractionTraceAdapter` | L2 | adapter | `src/adapters/simulation/TsInteractionTraceAdapter.ts` | Stylized grid mechanism scaffold; does not model continuous physics or calibrated exam outcomes. |
 | `adp:storage/FsGitStorageAdapter` | L2 | adapter | `src/adapters/storage/FsGitStorageAdapter.ts` | Does not auto-commit or push Git branches. |
 | `adp:storage/LocalStorageAdapter` | L2 | adapter | `src/adapters/storage/LocalStorageAdapter.ts` | Subject to browser ~5MB localStorage quota. |
 | `adp:storage/MemoryStorageAdapter` | L2 | adapter | `src/adapters/storage/MemoryStorageAdapter.ts` | Non-persistent across restarts. |
@@ -38,6 +40,7 @@
 | `core:capabilityGraph` | L0 | core_module | `src/core/capabilityGraph.ts` | Runtime view only — formal specs and nonClaims live in ontology/workbench/workbench.cue. |
 | `core:diff` | L0 | core_module | `src/core/diff.ts` | Structural ID diff only; does not determine semantic equivalence. |
 | `core:directedTemporalGraph` | L0 | core_module | `src/core/directedTemporalGraph.ts` | Distinguishes undirected sensor proximity from directed nominations structurally; does not infer social intent or causality. |
+| `core:directedTemporalHypergraph` | L0 | core_module | `src/core/directedTemporalHypergraph.ts` | Seeded permutation null is not full Cox regression; complexity proxies are necessary-enabling indicators, not guarantees of emergence. |
 | `core:envelope` | L0 | core_module | `src/core/envelope.ts` | Schema envelope alone does not verify empirical truth of evidence links. |
 | `core:interactionDynamics` | L0 | core_module | `src/core/interactionDynamics.ts` | Stylized mechanism scaffold for surfacing structural blind spots; not a calibrated predictive forecast. |
 | `core:nudges` | L0 | core_module | `src/core/nudges.ts` | Does not auto-apply edits without a validated patch receipt. |
@@ -45,6 +48,7 @@
 | `core:payloads` | L0 | core_module | `src/core/payloads.ts` | Domain-free IR — contains zero waste, physics, or business nouns. |
 | `core:registry` | L0 | core_module | `src/core/registry.ts` | Does not enforce sandbox isolation for arbitrary third-party JS plugins. |
 | `core:serialize` | L0 | core_module | `src/core/serialize.ts` | Does not substitute for cryptographic signing. |
+| `core:simulationSpec` | L0 | core_module | `src/core/simulationSpec.ts` | Schema discipline reduces ambiguity and bans silent defaults; does not guarantee reproducibility of external LLM providers. |
 | `core:skinScene` | L0 | core_module | `src/core/skinScene.ts` | Does not run interactive event loops or replace ELK obstacle avoidance when LayoutDoc is absent. |
 | `core:temporalScale` | L0 | core_module | `src/core/temporalScale.ts` | Calendar/cyclic scale only — strictly disjoint from bitemporal record time (timeline.ts) and animation playback clocks. |
 | `core:timeline` | L0 | core_module | `src/core/timeline.ts` | Optional facet — not a temporal SQL engine. |
@@ -63,6 +67,7 @@
 | `port:IRuntimePort` | L0 | port | `src/ports/IRuntimePort.ts` | Illustrative runtimes do not replace calibrated scientific solvers. |
 | `port:ISchemaValidator` | L0 | port | `src/ports/ISchemaValidator.ts` | Closed-world runtime checks only. |
 | `port:ISidePanelPort` | L0 | port | `src/ports/ISidePanelPort.ts` | Presentation seam only. |
+| `port:ISimulationTracePort` | L0 | port | `src/ports/ISimulationTracePort.ts` | Defines trace contract only; runtime execution and determinism depend on each adapter. |
 | `port:IStoragePort` | L0 | port | `src/ports/IStoragePort.ts` | No built-in cloud database or auth. |
 | `port:IWorkbenchProfilePort` | L0 | port | `src/ports/IWorkbenchProfilePort.ts` | Local preference storage only. |
 | `view:AtlasExplorerView` | Shell | view | `src/web/AtlasExplorerView.tsx` | Read-only compiled projection view. |
@@ -73,4 +78,5 @@
 | `view:MatrixTableView` | Shell | view | `src/web/MatrixTableView.tsx` | No .xlsx export directly from UI yet. |
 | `view:OssLicensesView` | Shell | view | `src/web/OssLicensesView.tsx` | Informational inventory; not formal legal clearance. |
 | `view:SettingsView` | Shell | view | `src/web/SettingsView.tsx` | Browser-local prefs only. |
+| `view:SimulationTraceView` | Shell | view | `src/web/SimulationTraceView.tsx` | Displays stylized mechanism proxies and VLE click counts; does not measure comprehension or classroom warmth. |
 | `view:SkinnedModelView` | Shell | view | `src/web/SkinnedModelView.tsx` | Honors VisualSkin limits; never claims empirical validity for unverified_seed marks. |

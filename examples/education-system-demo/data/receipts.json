@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "0.1",
+  "fetchedAt": "2026-12-25",
+  "note": "MIT workbench license covers code only. Each external dataset retains its own license listed below.",
+  "datasets": {
+    "sociopatterns-primary": {
+      "status": "pulled",
+      "url": "https://sociopatterns.org/assets/data/primaryschool.csv.gz",
+      "license": "CC-BY-NC-SA-3.0 (separate from MIT workbench code)",
+      "rawBytes": 476062,
+      "rawSha256": "5c93d9f5a61ad44b3c90fb5146d42345ae86dd44d77bc5da2461989d3d547fc9",
+      "sliceFile": "primary-full-class-2b.json",
+      "sliceBytes": 57450,
+      "sliceSha256": "1b1ea1f063aed5e1d8b47b578ded52f3062f7688f633d437755c419d935b18fc"
+    },
+    "oulad-uci": {
+      "status": "pulled_sliced",
+      "url": "https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip",
+      "license": "CC-BY-4.0 (separate from MIT workbench code)",
+      "rawBytes": 46748244,
+      "rawSha256": "f2ed1902616c1fe8d2824d872c0b7d2d72be435bf0124d077044fe4be2c6d3e4",
+      "sliceFile": "oulad-aaa-2013j-weekly.json",
+      "sliceBytes": 3833,
+      "sliceSha256": "aca5858be2aead718124a8b9a4a76adda283ddfd2ced49349c3a7a59fd97304c"
+    }
+  }
+}

@@ -1193,6 +1193,7 @@
       "capabilityGraph",
       "diff",
       "directedTemporalGraph",
+      "directedTemporalHypergraph",
       "envelope",
       "interactionDynamics",
       "nudges",
@@ -1200,6 +1201,7 @@
       "payloads",
       "registry",
       "serialize",
+      "simulationSpec",
       "skinScene",
       "temporalScale",
       "timeline",
@@ -1218,6 +1220,7 @@
       "IRuntimePort",
       "ISchemaValidator",
       "ISidePanelPort",
+      "ISimulationTracePort",
       "IStoragePort",
       "IWorkbenchProfilePort"
     ],
@@ -1247,6 +1250,7 @@
       "MatrixTableView",
       "OssLicensesView",
       "SettingsView",
+      "SimulationTraceView",
       "SkinnedModelView"
     ],
     "webComponents": [
@@ -1279,6 +1283,8 @@
       "portal/SidePanelPortAdapter",
       "schema/PureSchemaAdapter",
       "schema/StandardSchemaAdapter",
+      "simulation/MesaSidecarAdapter",
+      "simulation/TsInteractionTraceAdapter",
       "storage/FsGitStorageAdapter",
       "storage/LocalStorageAdapter",
       "storage/MemoryStorageAdapter",
@@ -1305,6 +1311,7 @@
       "build-classroom-scene.py",
       "check-adoption-parity.mjs",
       "check-visual-labels.mjs",
+      "data/fetch-education-datasets.mjs",
       "generate-oss-inventory.mjs",
       "inspect-source-doc.mjs",
       "pipeline/adapters/crates-io.mjs",
@@ -1318,6 +1325,7 @@
       "pipeline/run.mjs",
       "reconcile-fm-tools.mjs",
       "sensemaking/check-sensemaking.mjs",
+      "sim/mesa_classroom_sidecar.py",
       "snapshot-visuals.py",
       "verify-ontology-shacl.py"
     ],

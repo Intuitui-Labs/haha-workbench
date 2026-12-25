@@ -2,8 +2,8 @@
 
 # Modeling & Simulation Systems *(Generated Arena #2 Registry View)*
 
-> **Snapshot:** `2026-12-23` · **Schema:** `v0.1.0` · **Total:** `28` entries (`28` core · `0` newcomers · `0` archived)
-> **Evidence honesty (G4):** `17` verified (`17` primary/API) · `11` unverified_seed
+> **Snapshot:** `2026-12-23` · **Schema:** `v0.1.0` · **Total:** `36` entries (`32` core · `4` newcomers · `0` archived)
+> **Evidence honesty (G4):** `20` verified (`20` primary/API) · `11` unverified_seed
 
 ## Reverse View — By Application Domain (`dom:*` × Formalism)
 
@@ -11,10 +11,10 @@
 
 | Application Domain | Count | Entries |
 | :--- | :---: | :--- |
-| `dom:business-operations` | 21 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:mesa`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:simpy`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
-| `dom:education` | 14 | `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:openmodelica`, `mod:pgmpy`, `mod:pymc`, `mod:pysd`, `mod:scipy-ode`, `mod:system-dynamics-family`, `mod:vsm` |
-| `dom:software-sdlc` | 12 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:pm4py`, `mod:simpy`, `mod:uml-2` |
-| `dom:waste-mfa` | 22 | `mod:bpmn-2`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
+| `dom:business-operations` | 26 | `mod:agents-jl`, `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:causal-dag`, `mod:concordia`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:gama`, `mod:mermaid`, `mod:mesa`, `mod:networkx`, `mod:ocel-2`, `mod:odd-protocol`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:rhem`, `mod:salabim`, `mod:simpy`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
+| `dom:education` | 22 | `mod:agents-jl`, `mod:causal-dag`, `mod:concordia`, `mod:davis-sumara-cas`, `mod:dowhy`, `mod:er-orm`, `mod:gama`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:odd-plus-llm`, `mod:odd-protocol`, `mod:openmodelica`, `mod:pgmpy`, `mod:pymc`, `mod:pysd`, `mod:rhem`, `mod:scipy-ode`, `mod:system-dynamics-family`, `mod:visa-abm`, `mod:vsm` |
+| `dom:software-sdlc` | 14 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:networkx`, `mod:ocel-2`, `mod:odd-plus-llm`, `mod:petri-nets`, `mod:pm4py`, `mod:simpy`, `mod:uml-2`, `mod:visa-abm` |
+| `dom:waste-mfa` | 25 | `mod:agents-jl`, `mod:bpmn-2`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:gama`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:odd-protocol`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
 
 ## Reverse View — By Discipline Lens (`lens:*` × Formalism)
 
@@ -22,10 +22,10 @@
 | :--- | :---: | :--- |
 | `lens:decision-sciences` | 9 | `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:openlca`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:simpy` |
 | `lens:design-accessibility` | 2 | `mod:bpmn-js`, `mod:mermaid` |
-| `lens:knowledge-ontology-logic` | 5 | `mod:er-orm`, `mod:networkx`, `mod:ocel-2`, `mod:petri-nets`, `mod:uml-2` |
-| `lens:modeling-simulation` | 28 | `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:vsm` |
+| `lens:knowledge-ontology-logic` | 7 | `mod:er-orm`, `mod:networkx`, `mod:ocel-2`, `mod:odd-plus-llm`, `mod:petri-nets`, `mod:uml-2`, `mod:visa-abm` |
+| `lens:modeling-simulation` | 36 | `mod:agents-jl`, `mod:archimate`, `mod:bpmn-2`, `mod:bpmn-js`, `mod:brightway25`, `mod:bw2calc`, `mod:causal-dag`, `mod:concordia`, `mod:davis-sumara-cas`, `mod:dowhy`, `mod:er-orm`, `mod:eventstorming`, `mod:gama`, `mod:mermaid`, `mod:mesa`, `mod:netlogo`, `mod:networkx`, `mod:ocel-2`, `mod:odd-plus-llm`, `mod:odd-protocol`, `mod:openlca`, `mod:openmodelica`, `mod:petri-nets`, `mod:pgmpy`, `mod:pm4py`, `mod:pymc`, `mod:pysd`, `mod:rhem`, `mod:salabim`, `mod:scipy-ode`, `mod:simpy`, `mod:stan`, `mod:system-dynamics-family`, `mod:uml-2`, `mod:visa-abm`, `mod:vsm` |
 | `lens:physics-dynamics` | 2 | `mod:openmodelica`, `mod:scipy-ode` |
-| `lens:systems-cybernetics` | 9 | `mod:archimate`, `mod:bpmn-2`, `mod:eventstorming`, `mod:mesa`, `mod:netlogo`, `mod:pysd`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
+| `lens:systems-cybernetics` | 14 | `mod:agents-jl`, `mod:archimate`, `mod:bpmn-2`, `mod:concordia`, `mod:davis-sumara-cas`, `mod:eventstorming`, `mod:gama`, `mod:mesa`, `mod:netlogo`, `mod:pysd`, `mod:rhem`, `mod:stan`, `mod:system-dynamics-family`, `mod:vsm` |
 
 ## D2.1 — Process, Workflow & Event-Sequence *(7)*
 
@@ -58,14 +58,20 @@
 | `mod:mermaid` | **Mermaid** | `descriptive` | `textual_dsl` | `MIT` | `api_checked` | `dom:software-sdlc`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:design-accessibility` |
 | `mod:uml-2` | **UML 2.5** | `descriptive` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:software-sdlc`, `dom:business-operations` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
 
-## D2.4 — Dynamic, Physical & Agent-Based Simulation *(4)*
+## D2.4 — Dynamic, Physical & Agent-Based Simulation *(10)*
 
 | ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `mod:agents-jl` | **Agents.jl** | `predictive` | `agent_based` | `MIT` | `api_checked` | `dom:education`, `dom:waste-mfa`, `dom:business-operations` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:concordia` | **Concordia (DeepMind)** | `predictive` | `agent_based` | `Apache-2.0` | `api_checked` | `dom:education`, `dom:business-operations` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:gama` | **GAMA Platform** | `executable` | `agent_based` | `GPL-3.0-only` | `api_checked` | `dom:education`, `dom:waste-mfa`, `dom:business-operations` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:mesa` | **Mesa** | `predictive` | `agent_based` | `Apache-2.0` | `api_checked` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:netlogo` | **NetLogo** | `executable` | `agent_based` | `GPL-2.0-only` | `primary_source_read` | `dom:education`, `dom:waste-mfa` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
+| `mod:odd-plus-llm` | **ODD+LLM Protocol** | `descriptive` | `textual_dsl` | `spec-only` | `secondary_only` | `dom:education`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
+| `mod:odd-protocol` | **ODD Protocol (Grimm et al.)** | `descriptive` | `graphical_notation` | `spec-only` | `secondary_only` | `dom:education`, `dom:waste-mfa`, `dom:business-operations` | `lens:modeling-simulation` |
 | `mod:openmodelica` | **OpenModelica** | `executable` | `equation_based` | `NOASSERTION` | `primary_source_read` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
 | `mod:scipy-ode` | **SciPy (integrate / optimize)** | `analytical` | `equation_based` | `BSD-3-Clause` | `api_checked` | `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:physics-dynamics` |
+| `mod:visa-abm` | **VISA ABM Description Protocol** | `descriptive` | `textual_dsl` | `spec-only` | `secondary_only` | `dom:education`, `dom:software-sdlc` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
 
 ## D2.5 — Causal, Probabilistic & Qualitative Set Models *(4)*
 
@@ -76,13 +82,15 @@
 | `mod:pgmpy` | **pgmpy** | `predictive` | `causal_probabilistic` | `MIT` | `api_checked` | `dom:business-operations`, `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
 | `mod:pymc` | **PyMC** | `predictive` | `causal_probabilistic` | `Apache-2.0` | `primary_source_read` | `dom:waste-mfa`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:decision-sciences` |
 
-## D2.6 — Conceptual, Domain & Strategy Models *(4)*
+## D2.6 — Conceptual, Domain & Strategy Models *(6)*
 
 | ID | Name | Purpose | Formalism | SPDX | Evidence | Domains | Lenses |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `mod:davis-sumara-cas` | **Davis & Sumara Complex Learning Systems (2006-2026)** | `descriptive` | `graphical_notation` | `spec-only` | `secondary_only` | `dom:education` | `lens:systems-cybernetics`, `lens:modeling-simulation` |
 | `mod:er-orm` | **ER / Fact-Based Modeling (ORM 2)** | `descriptive` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:software-sdlc`, `dom:business-operations`, `dom:education` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
 | `mod:eventstorming` | **EventStorming** | `descriptive` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:software-sdlc`, `dom:business-operations` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:networkx` | **NetworkX** | `analytical` | `data_balance` | `BSD-3-Clause` | `api_checked` | `dom:education`, `dom:software-sdlc`, `dom:waste-mfa`, `dom:business-operations` | `lens:modeling-simulation`, `lens:knowledge-ontology-logic` |
+| `mod:rhem` | **Relational Hyperevent Models (RHEM)** | `analytical` | `causal_probabilistic` | `spec-only` | `secondary_only` | `dom:education`, `dom:business-operations` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 | `mod:vsm` | **Viable System Model (Beer)** | `analytical` | `graphical_notation` | `spec-only` | `unverified_seed` | `dom:business-operations`, `dom:waste-mfa`, `dom:education` | `lens:modeling-simulation`, `lens:systems-cybernetics` |
 
 ## Intra-Arena & Cross-Arena Bridge Edges
@@ -97,6 +105,14 @@
 | `mod:bw2calc` | `backend_of` | `mod:brightway25` | intra-arena | Core matrix-based LCA calculation engine backing the Brightway 2.5 meta-package. |
 | `mod:pysd` | `bridges_to` | `mod:system-dynamics-family` | intra-arena | Executes Vensim/XMILE stock-and-flow models in Python. |
 | `mod:mesa` | `competes_with` | `mod:netlogo` | intra-arena |  |
+| `mod:gama` | `competes_with` | `mod:netlogo` | intra-arena | Spatially explicit GIS/3D GAML ABM vs educational participatory NetLogo. |
+| `mod:agents-jl` | `competes_with` | `mod:mesa` | intra-arena | High-speed Julia event-queue ABM vs Python AgentSet ecosystem. |
+| `mod:concordia` | `distinguished_from` | `mod:mesa` | intra-arena | Non-deterministic LLM Game-Master social simulation vs seeded rule-based numerical ABM. |
+| `mod:odd-plus-llm` | `bridges_to` | `mod:odd-protocol` | intra-arena | Adds 5 LLM specification blocks (model, context, parsing, stochasticity) onto classic ODD. |
+| `mod:visa-abm` | `complemented_by` | `mod:odd-protocol` | intra-arena | Machine-parseable symbol tables vs prose-centric ODD narratives. |
+| `mod:rhem` | `distinguished_from` | `mod:networkx` | intra-arena | Higher-order temporal hyperedge null models vs primarily pairwise static/graph utilities. |
+| `mod:davis-sumara-cas` | `complemented_by` | `mod:vsm` | intra-arena | Nested complex adaptive learning conditions complement Beer's S1-S5 cybernetic recursion (both preserve autonomy vs coherence). |
+| `mod:davis-sumara-cas` | `distinguished_from` | `mod:mesa` | intra-arena | Interpretive educational complexity frame vs executable numerical simulation library. |
 | `mod:dowhy` | `implemented_by` | `mod:causal-dag` | intra-arena |  |
 | `mod:causal-dag` | `distinguished_from` | `mod:system-dynamics-family` | intra-arena | Acyclic causal graphs vs feedback loops with explicit stocks/delays. |
 | `mod:scipy-ode` | `complemented_by` | `mod:stan` | intra-arena | Programmatic Python reconciliation alongside GUI STAN. |

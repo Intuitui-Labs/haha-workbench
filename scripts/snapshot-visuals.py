@@ -46,7 +46,11 @@ def capture_scene(html_path: pathlib.Path, out_dir: pathlib.Path, viewport=(900,
         # Nested drill-down classroom scenes (v3+: [data-tab] + [data-up-to] crumbs)
         if page.locator('[data-tab="time"]').count() > 0 and page.locator('#btn-up').count() > 0:
             states = [
-                ("period", lambda: None),
+                ("compare_dual", lambda: page.locator('[data-tab="compare"]').click()),
+                ("compare_hyper", lambda: page.locator('[data-cmp="hyper"]').click()),
+                ("compare_oulad", lambda: page.locator('[data-cmp="oulad"]').click()),
+                ("compare_spec", lambda: page.locator('[data-cmp="spec"]').click()),
+                ("period", lambda: page.locator('[data-tab="time"]').click()),
                 ("week", lambda: page.locator('[data-up-to="2"]').click()),
                 ("year", lambda: page.locator('[data-up-to="0"]').click()),
                 ("ties", lambda: page.locator('[data-tab="ties"]').click()),
@@ -118,7 +122,8 @@ def compare_baselines(current_files: list[pathlib.Path], baseline_dir: pathlib.P
         if bbox is None:
             print(f"MATCH {cur.name}")
         else:
-            changed_px = sum(1 for px in diff.getdata() if px[0] > 6 or px[1] > 6 or px[2] > 6)
+            pixels = diff.get_flattened_data() if hasattr(diff, "get_flattened_data") else diff.getdata()
+            changed_px = sum(1 for px in pixels if px[0] > 6 or px[1] > 6 or px[2] > 6)
             pct = (changed_px / (im_a.size[0] * im_a.size[1])) * 100.0
             print(f"DIFF  {cur.name}: {pct:.2f}% pixels differ (bbox={bbox})")
             if pct > 0.5:

@@ -17,3 +17,5 @@ export * from './temporalScale.js';
 export * from './visualCraft.js';
 export * from './interactionDynamics.js';
 export * from './directedTemporalGraph.js';
+export * from './simulationSpec.js';
+export * from './directedTemporalHypergraph.js';

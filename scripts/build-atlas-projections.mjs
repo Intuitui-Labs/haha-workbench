@@ -1191,18 +1191,39 @@ async function main() {
   const sourcesJson = fs.existsSync(sourcesPath) ? JSON.parse(fs.readFileSync(sourcesPath, 'utf8')) : { sources: {} };
   const registeredSourceIds = Object.keys(sourcesJson.sources ?? {}).sort();
 
+  const resolveRefEntry = (m, ref) => m.notationCrosswalk?.[ref] ?? null;
+
   const sourceCoverage = registeredSourceIds.map((srcId) => {
     const token = srcId.toLowerCase();
     const matchedManifests = manifestList
-      .filter((m) => (m.notationRefs ?? []).some((n) => n.toLowerCase().includes(token)))
+      .filter((m) =>
+        (m.notationRefs ?? []).some((n) => {
+          const cw = resolveRefEntry(m, n);
+          if (cw?.kind === 'registered_source' && cw.ref === srcId) return true;
+          return n.toLowerCase().includes(token);
+        })
+      )
       .map((m) => m.id);
     return { sourceId: srcId, covered: matchedManifests.length > 0, manifests: matchedManifests };
   });
 
   const allNotationRefs = [...new Set(manifestList.flatMap((m) => m.notationRefs ?? []))].sort();
-  const unregisteredRefs = allNotationRefs.filter(
-    (ref) => !registeredSourceIds.some((srcId) => ref.toLowerCase().includes(srcId.toLowerCase()))
-  );
+  const crosswalkSummary = { registeredSource: [], arenaEntry: [], academicLiterature: [], internalWorkbench: [] };
+  const unregisteredRefs = [];
+  for (const ref of allNotationRefs) {
+    const cw = manifestList.map((m) => resolveRefEntry(m, ref)).find(Boolean);
+    if (cw?.kind === 'registered_source' && registeredSourceIds.includes(cw.ref)) {
+      crosswalkSummary.registeredSource.push({ ref, target: cw.ref });
+    } else if (cw?.kind === 'arena_entry') {
+      crosswalkSummary.arenaEntry.push({ ref, target: cw.ref });
+    } else if (cw?.kind === 'academic_literature') {
+      crosswalkSummary.academicLiterature.push({ ref, target: cw.ref });
+    } else if (cw?.kind === 'internal_workbench') {
+      crosswalkSummary.internalWorkbench.push({ ref, target: cw.ref });
+    } else if (!registeredSourceIds.some((srcId) => ref.toLowerCase().includes(srcId.toLowerCase()))) {
+      unregisteredRefs.push(ref);
+    }
+  }
 
   const visualCraftData = {
     schemaVersion: '0.1.0',
@@ -1215,6 +1236,7 @@ async function main() {
       uncoveredSources: sourceCoverage.filter((s) => !s.covered).map((s) => s.sourceId),
       sourceMatrix: sourceCoverage,
       usedNotationRefs: allNotationRefs,
+      crosswalk: crosswalkSummary,
       unregisteredExternalRefs: unregisteredRefs,
     },
   };
@@ -1266,6 +1288,9 @@ async function main() {
     '## Notation-Coverage Matrix (Registered Sources vs. Dressed Manifests)',
     `- Registered upstream sources: **${visualCraftData.notationCoverage.registeredSourceCount}**`,
     `- Covered by at least one \`*.visual.json\`: **${visualCraftData.notationCoverage.coveredSourceCount}**`,
+    `- Crosswalked arena entries: ${crosswalkSummary.arenaEntry.length > 0 ? crosswalkSummary.arenaEntry.map((c) => `\`${c.ref}\` → \`${c.target}\``).join(', ') : '_none_'}`,
+    `- Academic literature refs: ${crosswalkSummary.academicLiterature.length > 0 ? crosswalkSummary.academicLiterature.map((c) => `\`${c.ref}\``).join(', ') : '_none_'}`,
+    `- Internal workbench refs: ${crosswalkSummary.internalWorkbench.length > 0 ? crosswalkSummary.internalWorkbench.map((c) => `\`${c.ref}\` → \`${c.target}\``).join(', ') : '_none_'}`,
     `- Unregistered external notation refs used by manifests: ${unregisteredRefs.length > 0 ? unregisteredRefs.map((r) => `\`${r}\``).join(', ') : '_none_'}`,
     '',
     '| Source ID | Covered? | Linked Visual Manifests |',

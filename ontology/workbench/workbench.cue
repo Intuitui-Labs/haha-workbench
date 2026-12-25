@@ -191,6 +191,22 @@ workbench: {
 			nonClaims: "Validates separation, linkage, consistency, and non-placeholder rationales — not aesthetic beauty or human meaning.",
 			verifiedBy: ["tests/visualCraft.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
+		"core:directedTemporalHypergraph": {
+			id: "core:directedTemporalHypergraph", name: "Directed Temporal Hypergraph & Complexity Engine", kind: "core_module", layer: "L0",
+			repoPath: "src/core/directedTemporalHypergraph.ts", inventoryKey: "directedTemporalHypergraph",
+			summary: "Domain-free higher-order temporal hyperedges (G5/G6/G7 tags), motif counting, RHEM-inspired permutation null baseline, TGB chronological split, and Davis-Sumara 5-condition proxies.",
+			inputs: ["DirectedHyperEvent[]", "nodeIds", "seed"], outputs: ["pairwise projection + lossiness warnings", "motifs", "null baseline z-scores", "chronological split", "complexity proxies"],
+			nonClaims: "Seeded permutation null is not full Cox regression; complexity proxies are necessary-enabling indicators, not guarantees of emergence.",
+			verifiedBy: ["tests/directedTemporalHypergraph.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:simulationSpec": {
+			id: "core:simulationSpec", name: "OddVisaSpec Contract", kind: "core_module", layer: "L0",
+			repoPath: "src/core/simulationSpec.ts", inventoryKey: "simulationSpec",
+			summary: "Machine-parseable ABM specification contract aligned with ODD, VISA, and ODD+LLM enforcing fail_loudly validation and mandatory nonClaims.",
+			inputs: ["OddVisaSpec JSON"], outputs: ["validation report"],
+			nonClaims: "Schema discipline reduces ambiguity and bans silent defaults; does not guarantee reproducibility of external LLM providers.",
+			verifiedBy: ["tests/simulationSpec.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
 
 		// ── L0 Ports (zero-dep hexagonal seams) ──
 		"port:IAgentBridgePort": {
@@ -256,6 +272,14 @@ workbench: {
 			inputs: ["HahaDoc", "params"], outputs: ["trajectory / result"],
 			nonClaims: "Illustrative runtimes do not replace calibrated scientific solvers.",
 			verifiedBy: ["tests/visualSkin.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"port:ISimulationTracePort": {
+			id: "port:ISimulationTracePort", name: "ISimulationTracePort", kind: "port", layer: "L0",
+			repoPath: "src/ports/ISimulationTracePort.ts", inventoryKey: "ISimulationTracePort",
+			summary: "Zero-dep hexagonal seam enabling dual-engine ABM comparison (TypeScript core vs. real Mesa 3.5.5 sidecar) over the exact same OddVisaSpec.",
+			inputs: ["OddVisaSpec"], outputs: ["SimulationTrace"],
+			nonClaims: "Defines trace contract only; runtime execution and determinism depend on each adapter.",
+			verifiedBy: ["tests/sim/simulation.dual.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
 		"port:ISchemaValidator": {
 			id: "port:ISchemaValidator", name: "ISchemaValidator", kind: "port", layer: "L0",
@@ -522,6 +546,24 @@ workbench: {
 			nonClaims: "Non-persistent across restarts.",
 			verifiedBy: ["tests/haha.test.ts"], rationaleStatus: "verified",
 		}
+		"adp:simulation/MesaSidecarAdapter": {
+			id: "adp:simulation/MesaSidecarAdapter", name: "MesaSidecarAdapter", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/simulation/MesaSidecarAdapter.ts", inventoryKey: "simulation/MesaSidecarAdapter",
+			summary: "Node/test adapter invoking the real Mesa 3.5.5 Python sidecar via uv run --with mesa==3.5.5.",
+			inputs: ["OddVisaSpec"], outputs: ["SimulationTrace"],
+			portsUsed: ["port:ISimulationTracePort"],
+			nonClaims: "Server/CLI sidecar only (not browser-native); fails loudly when Mesa runtime or spec is invalid.",
+			verifiedBy: ["tests/sim/simulation.dual.test.ts"], rationaleStatus: "verified",
+		}
+		"adp:simulation/TsInteractionTraceAdapter": {
+			id: "adp:simulation/TsInteractionTraceAdapter", name: "TsInteractionTraceAdapter", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/simulation/TsInteractionTraceAdapter.ts", inventoryKey: "simulation/TsInteractionTraceAdapter",
+			summary: "Zero-dep browser-safe adapter running src/core/interactionDynamics.ts behind ISimulationTracePort.",
+			inputs: ["OddVisaSpec"], outputs: ["SimulationTrace"],
+			portsUsed: ["port:ISimulationTracePort"],
+			nonClaims: "Stylized grid mechanism scaffold; does not model continuous physics or calibrated exam outcomes.",
+			verifiedBy: ["tests/sim/simulation.dual.test.ts"], rationaleStatus: "verified",
+		}
 		"adp:workbenches/ProfileAdapters": {
 			id: "adp:workbenches/ProfileAdapters", name: "ProfileAdapters", kind: "adapter", layer: "L2",
 			repoPath: "src/adapters/workbenches/ProfileAdapters.ts", inventoryKey: "workbenches/ProfileAdapters",
@@ -606,6 +648,14 @@ workbench: {
 			inputs: ["HahaDoc<GraphPayload>", "LayoutDoc?", "VisualSkin"], outputs: ["interactive dressed SVG", "offline HTML export"],
 			nonClaims: "Honors VisualSkin limits; never claims empirical validity for unverified_seed marks.",
 			verifiedBy: ["tests/visualSkin.test.ts", "tests/ontology.completeness.test.ts"], rationaleStatus: "verified",
+		}
+		"view:SimulationTraceView": {
+			id: "view:SimulationTraceView", name: "SimulationTraceView", kind: "view", layer: "Shell",
+			repoPath: "src/web/SimulationTraceView.tsx", inventoryKey: "SimulationTraceView",
+			summary: "Interactive workbench view running browser-native classroom ABM live alongside pre-computed Mesa 3.5.5 traces, Davis-Sumara 5-condition gauges, and real 41-week OULAD data.",
+			inputs: ["InteractionMode", "MobilityCadence", "mesa-traces.json", "oulad-aaa-2013j-weekly.json"], outputs: ["live trust-divergence curves", "dual-engine check table", "complexity condition bars"],
+			nonClaims: "Displays stylized mechanism proxies and VLE click counts; does not measure comprehension or classroom warmth.",
+			verifiedBy: ["tests/ontology.completeness.test.ts", "tests/sim/simulation.dual.test.ts"], rationaleStatus: "verified",
 		}
 
 		// ── Spine: Exporter, CLI, MCP ──

@@ -188,6 +188,28 @@
     layer: L0
     repoPath: src/core/visualCraft.ts
     nonClaims: Validates separation, linkage, consistency, and non-placeholder rationales — not aesthetic beauty or human meaning.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:directedTemporalHypergraph
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:directedTemporalHypergraph
+    name: Directed Temporal Hypergraph & Complexity Engine
+    summary: Domain-free higher-order temporal hyperedges (G5/G6/G7 tags), motif counting, RHEM-inspired permutation null
+      baseline, TGB chronological split, and Davis-Sumara 5-condition proxies.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/directedTemporalHypergraph.ts
+    nonClaims: Seeded permutation null is not full Cox regression; complexity proxies are necessary-enabling indicators, not
+      guarantees of emergence.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:simulationSpec
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:simulationSpec
+    name: OddVisaSpec Contract
+    summary: Machine-parseable ABM specification contract aligned with ODD, VISA, and ODD+LLM enforcing fail_loudly
+      validation and mandatory nonClaims.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/simulationSpec.ts
+    nonClaims: Schema discipline reduces ambiguity and bans silent defaults; does not guarantee reproducibility of external
+      LLM providers.
   - "@id": https://intuituilabs.dev/haha/workbench#port:IAgentBridgePort
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: port:IAgentBridgePort
@@ -260,6 +282,16 @@
     layer: L0
     repoPath: src/ports/IRuntimePort.ts
     nonClaims: Illustrative runtimes do not replace calibrated scientific solvers.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ISimulationTracePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ISimulationTracePort
+    name: ISimulationTracePort
+    summary: Zero-dep hexagonal seam enabling dual-engine ABM comparison (TypeScript core vs. real Mesa 3.5.5 sidecar) over
+      the exact same OddVisaSpec.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ISimulationTracePort.ts
+    nonClaims: Defines trace contract only; runtime execution and determinism depend on each adapter.
   - "@id": https://intuituilabs.dev/haha/workbench#port:ISchemaValidator
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: port:ISchemaValidator
@@ -530,6 +562,24 @@
     layer: L2
     repoPath: src/adapters/storage/MemoryStorageAdapter.ts
     nonClaims: Non-persistent across restarts.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:simulation/MesaSidecarAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:simulation/MesaSidecarAdapter
+    name: MesaSidecarAdapter
+    summary: Node/test adapter invoking the real Mesa 3.5.5 Python sidecar via uv run --with mesa==3.5.5.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/simulation/MesaSidecarAdapter.ts
+    nonClaims: Server/CLI sidecar only (not browser-native); fails loudly when Mesa runtime or spec is invalid.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:simulation/TsInteractionTraceAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:simulation/TsInteractionTraceAdapter
+    name: TsInteractionTraceAdapter
+    summary: Zero-dep browser-safe adapter running src/core/interactionDynamics.ts behind ISimulationTracePort.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/simulation/TsInteractionTraceAdapter.ts
+    nonClaims: Stylized grid mechanism scaffold; does not model continuous physics or calibrated exam outcomes.
   - "@id": https://intuituilabs.dev/haha/workbench#adp:workbenches/ProfileAdapters
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: adp:workbenches/ProfileAdapters
@@ -621,6 +671,16 @@
     layer: Shell
     repoPath: src/web/SkinnedModelView.tsx
     nonClaims: Honors VisualSkin limits; never claims empirical validity for unverified_seed marks.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:SimulationTraceView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:SimulationTraceView
+    name: SimulationTraceView
+    summary: Interactive workbench view running browser-native classroom ABM live alongside pre-computed Mesa 3.5.5 traces,
+      Davis-Sumara 5-condition gauges, and real 41-week OULAD data.
+    kind: view
+    layer: Shell
+    repoPath: src/web/SimulationTraceView.tsx
+    nonClaims: Displays stylized mechanism proxies and VLE click counts; does not measure comprehension or classroom warmth.
   - "@id": https://intuituilabs.dev/haha/workbench#exp:htmlExport
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: exp:htmlExport

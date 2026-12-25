@@ -165,6 +165,23 @@
     skos:inScheme: haha:modeling-systems
     skos:broader:
       - haha:D2.4
+  - "@id": haha:p:abm-protocol
+    "@type": skos:Concept
+    name: Accountable ABM Specification Protocols
+    summary: ODD, ODD+LLM, and VISA machine-parseable agent-based model documentation standards.
+    skos:notation: p:abm-protocol
+    skos:inScheme: haha:modeling-systems
+    skos:broader:
+      - haha:D2.4
+  - "@id": haha:p:temporal-hypergraph
+    "@type": skos:Concept
+    name: Higher-Order Temporal Networks & Hypergraphs
+    summary: Time-stamped multi-actor directed hyperedges, temporal motifs, and tailored null models (RHEM).
+    skos:notation: p:temporal-hypergraph
+    skos:inScheme: haha:modeling-systems
+    skos:broader:
+      - haha:D2.6
+      - haha:D2.4
   - "@id": haha:p:causal-inference
     "@type": skos:Concept
     name: Causal DAGs & Structural Causal Models
@@ -190,6 +207,45 @@
     skos:broader:
       - haha:D2.6
       - haha:D2.3
+  - "@id": haha:mod:agents-jl
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:agents-jl
+    name: Agents.jl
+    summary: High-performance pure Julia framework for discrete-time and continuous event-queue ABMs with Makie visualization.
+    projectUrl: https://juliadynamics.github.io/Agents.jl/stable/
+    repositoryUrl: https://github.com/JuliaDynamics/Agents.jl
+    spdxLicense: MIT
+    latestVersion: v7.1.3
+    releaseDate: 2026-12-10
+    recordedAt: 2026-12-25
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm
+    modelingPurpose: predictive
+    formalismKind: agent_based
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:systems-cybernetics
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:waste-mfa
+      - atlas:dom:business-operations
+    pool: core
+    maturity: active
+    evidenceKind: api_checked
+    rationaleStatus: verified
+    surfaces:
+      - library
+    runtimes:
+      - language-agnostic
+    sourceUrls:
+      - https://api.github.com/repos/JuliaDynamics/Agents.jl
+      - https://api.github.com/repos/JuliaDynamics/Agents.jl/releases/latest
+    nonClaims: Metadata checked only; Julia runtime is not installed in this workbench.
+    haha:competes_with:
+      - "@id": haha:mod:mesa
+        rationale: High-speed Julia event-queue ABM vs Python AgentSet ecosystem.
   - "@id": haha:mod:archimate
     "@type": schema:SoftwareApplication
     skos:notation: mod:archimate
@@ -412,6 +468,85 @@
     haha:complemented_by:
       - "@id": vt:tool:qca-sets
         rationale: Probabilistic/interventional DAGs vs Boolean crisp-set QCA (canonical in verification-tools.cue).
+  - "@id": haha:mod:concordia
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:concordia
+    name: Concordia (DeepMind)
+    summary: Generative LLM agent-based social simulation library using a tabletop Game Master mediation loop.
+    repositoryUrl: https://github.com/google-deepmind/concordia
+    spdxLicense: Apache-2.0
+    latestVersion: v2.4.0
+    releaseDate: 2026-03-06
+    recordedAt: 2026-12-25
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm
+    modelingPurpose: predictive
+    formalismKind: agent_based
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:systems-cybernetics
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:business-operations
+    pool: newcomers
+    maturity: preview
+    evidenceKind: api_checked
+    rationaleStatus: verified
+    surfaces:
+      - library
+    runtimes:
+      - python
+    sourceUrls:
+      - https://api.github.com/repos/google-deepmind/concordia
+      - https://pypi.org/pypi/gdm-concordia/json
+    nonClaims: Generative LLM simulations are sensitive to silent model-provider drift and are not reproducible like seeded
+      numerical ABMs.
+    externalRefs:
+      - catalog: pypi
+        externalId: gdm-concordia
+        status: mapped
+        lastCheckedAt: 2026-12-25
+    haha:distinguished_from:
+      - "@id": haha:mod:mesa
+        rationale: Non-deterministic LLM Game-Master social simulation vs seeded rule-based numerical ABM.
+  - "@id": haha:mod:davis-sumara-cas
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:davis-sumara-cas
+    name: Davis & Sumara Complex Learning Systems (2006-2026)
+    summary: Conceptual framework treating classrooms as nested, self-organizing complex adaptive systems governed by 5
+      enabling conditions (diversity, redundancy, enabling constraints, neighbor interactions, distributed control).
+    recordedAt: 2026-12-25
+    depth: D3
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:conceptual-domain
+      - haha:p:abm
+    modelingPurpose: descriptive
+    formalismKind: graphical_notation
+    appliesLenses:
+      - atlas:lens:systems-cybernetics
+      - atlas:lens:modeling-simulation
+    servesDomains:
+      - atlas:dom:education
+    pool: core
+    maturity: mature
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    nonClaims: Conceptual interpretive framework — NOT executable software. Its 5 enabling conditions are necessary-enabling
+      diagnostics, NOT sufficient guarantees of learning emergence.
+    haha:complemented_by:
+      - "@id": haha:mod:vsm
+        rationale: Nested complex adaptive learning conditions complement Beer's S1-S5 cybernetic recursion (both preserve
+          autonomy vs coherence).
+    haha:distinguished_from:
+      - "@id": haha:mod:mesa
+        rationale: Interpretive educational complexity frame vs executable numerical simulation library.
   - "@id": haha:mod:dowhy
     "@type": schema:SoftwareApplication
     skos:notation: mod:dowhy
@@ -506,6 +641,52 @@
       - spec-only
     runtimes:
       - language-agnostic
+  - "@id": haha:mod:gama
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:gama
+    name: GAMA Platform
+    summary: Spatially explicit 2D/3D/GIS agent-based modeling and participatory simulation platform (GAML language).
+    projectUrl: https://gama-platform.org/
+    repositoryUrl: https://github.com/gama-platform/gama
+    spdxLicense: GPL-3.0-only
+    latestVersion: 2026.12.1
+    releaseDate: 2026-12-15
+    recordedAt: 2026-12-25
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm
+    modelingPurpose: executable
+    formalismKind: agent_based
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:systems-cybernetics
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:waste-mfa
+      - atlas:dom:business-operations
+    pool: core
+    maturity: active
+    evidenceKind: api_checked
+    rationaleStatus: verified
+    surfaces:
+      - gui
+      - cli
+    runtimes:
+      - jvm
+    sourceUrls:
+      - https://api.github.com/repos/gama-platform/gama
+      - https://api.github.com/repos/gama-platform/gama/releases/latest
+    nonClaims: Metadata checked via GitHub API only; headless GAMA server is not executed locally in this workbench. Verify
+      GPL-3.0 'only' vs 'or-later' before redistributing.
+    externalRefs:
+      - catalog: gama-platform
+        externalId: gama-2026.12.1
+        status: mapped
+        lastCheckedAt: 2026-12-25
+    haha:competes_with:
+      - "@id": haha:mod:netlogo
+        rationale: Spatially explicit GIS/3D GAML ABM vs educational participatory NetLogo.
   - "@id": haha:mod:mermaid
     "@type": schema:SoftwareApplication
     skos:notation: mod:mermaid
@@ -708,6 +889,74 @@
         rationale: Many-to-many object-centric event logs vs single-case workflow diagrams.
     haha:backend_of:
       - "@id": haha:mod:pm4py
+  - "@id": haha:mod:odd-plus-llm
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:odd-plus-llm
+    name: ODD+LLM Protocol
+    summary: Five-block extension to ODD specifying model identity, context assembly, parsing, and stochasticity for
+      LLM-agent social simulations (arXiv:2611.08932).
+    projectUrl: https://arxiv.org/html/2611.08932v1
+    recordedAt: 2026-12-25
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm-protocol
+      - haha:p:abm
+    modelingPurpose: descriptive
+    formalismKind: textual_dsl
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:knowledge-ontology-logic
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:software-sdlc
+    pool: newcomers
+    maturity: preview
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    nonClaims: Preprint indexed via summary only; cannot guarantee reproducibility when external LLM providers update silently.
+    haha:bridges_to:
+      - "@id": haha:mod:odd-protocol
+        rationale: Adds 5 LLM specification blocks (model, context, parsing, stochasticity) onto classic ODD.
+  - "@id": haha:mod:odd-protocol
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:odd-protocol
+    name: ODD Protocol (Grimm et al.)
+    summary: Standard Overview, Design concepts, and Details reporting protocol for reproducible agent-based models
+      (2006/2010/2020).
+    recordedAt: 2026-12-25
+    depth: D3
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm-protocol
+      - haha:p:abm
+    modelingPurpose: descriptive
+    formalismKind: graphical_notation
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:waste-mfa
+      - atlas:dom:business-operations
+    pool: core
+    maturity: mature
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    nonClaims: Text-centric human documentation convention; does not enforce runtime type safety or prevent silent parser
+      fallbacks.
+    externalRefs:
+      - catalog: comses-net
+        externalId: odd-protocol
+        status: mapped
+        lastCheckedAt: 2026-12-25
   - "@id": haha:mod:openlca
     "@type": schema:SoftwareApplication
     skos:notation: mod:openlca
@@ -984,6 +1233,39 @@
     haha:bridges_to:
       - "@id": haha:mod:system-dynamics-family
         rationale: Executes Vensim/XMILE stock-and-flow models in Python.
+  - "@id": haha:mod:rhem
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:rhem
+    name: Relational Hyperevent Models (RHEM)
+    summary: Statistical Cox-regression model family for time-stamped higher-order hyperedges and tailored null
+      distributions (arXiv:2506.01408).
+    projectUrl: https://arxiv.org/html/2506.01408v1
+    recordedAt: 2026-12-25
+    depth: D3
+    d2Family: haha:D2.6
+    d3Paradigms:
+      - haha:p:temporal-hypergraph
+    modelingPurpose: analytical
+    formalismKind: causal_probabilistic
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:systems-cybernetics
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:business-operations
+    pool: newcomers
+    maturity: active
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    nonClaims: HAHA implements a deterministic seeded permutation null baseline inspired by RHEM, NOT full Cox
+      partial-likelihood estimation.
+    haha:distinguished_from:
+      - "@id": haha:mod:networkx
+        rationale: Higher-order temporal hyperedge null models vs primarily pairwise static/graph utilities.
   - "@id": haha:mod:salabim
     "@type": schema:SoftwareApplication
     skos:notation: mod:salabim
@@ -1197,6 +1479,40 @@
       - catalog: omg
         externalId: uml-2.5
         status: mapped
+  - "@id": haha:mod:visa-abm
+    "@type": schema:SoftwareApplication
+    skos:notation: mod:visa-abm
+    name: VISA ABM Description Protocol
+    summary: Table-based, symbol-driven, machine-parseable ABM description protocol bridging conceptual spec and execution
+      (arXiv:2607.28027).
+    projectUrl: https://arxiv.org/html/2607.28027v1
+    recordedAt: 2026-12-25
+    depth: D4
+    d2Family: haha:D2.4
+    d3Paradigms:
+      - haha:p:abm-protocol
+      - haha:p:abm
+    modelingPurpose: descriptive
+    formalismKind: textual_dsl
+    appliesLenses:
+      - atlas:lens:modeling-simulation
+      - atlas:lens:knowledge-ontology-logic
+    servesDomains:
+      - atlas:dom:education
+      - atlas:dom:software-sdlc
+    pool: newcomers
+    maturity: preview
+    evidenceKind: secondary_only
+    rationaleStatus: unverified_seed
+    surfaces:
+      - spec-only
+    runtimes:
+      - language-agnostic
+    nonClaims: Preprint indexed via summary only; HAHA OddVisaSpec adapts its machine-parseable philosophy rather than
+      implementing full VISA tables.
+    haha:complemented_by:
+      - "@id": haha:mod:odd-protocol
+        rationale: Machine-parseable symbol tables vs prose-centric ODD narratives.
   - "@id": haha:mod:vsm
     "@type": schema:SoftwareApplication
     skos:notation: mod:vsm

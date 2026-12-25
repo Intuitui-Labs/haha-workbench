@@ -13,7 +13,7 @@ import {
 } from './Icons.js';
 import { Button, Select } from './ui.js';
 
-export type ActiveStageView = WorkbenchViewId | 'settings' | 'oss' | 'atlas' | 'skin';
+export type ActiveStageView = WorkbenchViewId | 'settings' | 'oss' | 'atlas' | 'skin' | 'sim';
 
 export function TopBar({
   headerCollapsed,
@@ -121,6 +121,9 @@ export function TopBar({
             </Button>
             <Button active={view === 'skin'} onClick={() => onChangeView(view === 'skin' ? defaultView : 'skin')} title="Preview pluggable Visual Skins & animated stock-flow simulation">
               Skins
+            </Button>
+            <Button active={view === 'sim'} onClick={() => onChangeView(view === 'sim' ? defaultView : 'sim')} title="Run live browser ABM alongside Mesa 3.5.5 traces and open longitudinal data">
+              Live ABM
             </Button>
           </div>
 

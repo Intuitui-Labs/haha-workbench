@@ -306,13 +306,13 @@
       "coverageRatio": 1
     },
     "where": {
-      "totalSources": 30,
-      "verifiedSources": 23,
-      "withDoesNotCover": 30,
+      "totalSources": 38,
+      "verifiedSources": 26,
+      "withDoesNotCover": 38,
       "coverageRatio": 1
     },
     "how": {
-      "totalSources": 30,
+      "totalSources": 38,
       "pulledSources": 6,
       "linkedTools": 47,
       "linkRatio": 0.5595,

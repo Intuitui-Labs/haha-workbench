@@ -15,8 +15,54 @@
         "HAHA-Bitemporal-ChangeLog",
         "Adams-Biddle-1970-ActionZone",
         "Flanders-FIAC-Interaction",
-        "Beer-VSM-Recursion"
+        "Beer-VSM-Recursion",
+        "Davis-Sumara-2006-CAS",
+        "ODD-VISA-Spec",
+        "SocioPatterns-Primary-HS13",
+        "RHEM-Null-Baseline"
       ],
+      "notationCrosswalk": {
+        "UNESCO-UIS-PTR-OPRI": {
+          "kind": "registered_source",
+          "ref": "unesco-uis"
+        },
+        "UNESCO-ISCED-2011": {
+          "kind": "registered_source",
+          "ref": "unesco-uis"
+        },
+        "SocioPatterns-Primary-HS13": {
+          "kind": "registered_source",
+          "ref": "sociopatterns"
+        },
+        "HAHA-Bitemporal-ChangeLog": {
+          "kind": "internal_workbench",
+          "ref": "src/core/timeline.ts"
+        },
+        "Adams-Biddle-1970-ActionZone": {
+          "kind": "academic_literature",
+          "ref": "Adams & Biddle (1970), Realities of Teaching"
+        },
+        "Flanders-FIAC-Interaction": {
+          "kind": "academic_literature",
+          "ref": "Flanders (1970), Analyzing Teaching Behavior"
+        },
+        "Beer-VSM-Recursion": {
+          "kind": "arena_entry",
+          "ref": "mod:vsm"
+        },
+        "Davis-Sumara-2006-CAS": {
+          "kind": "arena_entry",
+          "ref": "mod:davis-sumara-cas"
+        },
+        "ODD-VISA-Spec": {
+          "kind": "arena_entry",
+          "ref": "mod:odd-protocol"
+        },
+        "RHEM-Null-Baseline": {
+          "kind": "arena_entry",
+          "ref": "mod:rhem"
+        }
+      },
       "spatial": {
         "metaphor": "Bird's-eye classroom floor plan shifting into two corridor-linked rooms, a week-capacity strip, concentric student life rings, and a live attention/mobility/rapport grid.",
         "archetype": "floor_plan",
@@ -144,8 +190,8 @@
     }
   ],
   "notationCoverage": {
-    "registeredSourceCount": 30,
-    "coveredSourceCount": 0,
+    "registeredSourceCount": 38,
+    "coveredSourceCount": 2,
     "uncoveredSources": [
       "acm-ccs",
       "bartoc",
@@ -153,16 +199,21 @@
       "casc",
       "chc-comp",
       "cncf",
+      "comses-net",
       "crates-io",
+      "ednet",
       "fairsharing",
       "fm-tools",
+      "gama-platform",
       "github",
       "gitlab",
       "iso",
       "modelica-assoc",
+      "netlogo-center",
       "npm",
       "ocel-standard",
       "omg",
+      "oulad",
       "pypi",
       "qcomp",
       "re3data",
@@ -172,6 +223,7 @@
       "sv-comp",
       "termcomp",
       "test-comp",
+      "tgb-benchmark",
       "the-open-group",
       "tuwien-stan",
       "verifythis",
@@ -210,7 +262,17 @@
         "manifests": []
       },
       {
+        "sourceId": "comses-net",
+        "covered": false,
+        "manifests": []
+      },
+      {
         "sourceId": "crates-io",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "ednet",
         "covered": false,
         "manifests": []
       },
@@ -221,6 +283,11 @@
       },
       {
         "sourceId": "fm-tools",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "gama-platform",
         "covered": false,
         "manifests": []
       },
@@ -245,6 +312,11 @@
         "manifests": []
       },
       {
+        "sourceId": "netlogo-center",
+        "covered": false,
+        "manifests": []
+      },
+      {
         "sourceId": "npm",
         "covered": false,
         "manifests": []
@@ -256,6 +328,11 @@
       },
       {
         "sourceId": "omg",
+        "covered": false,
+        "manifests": []
+      },
+      {
+        "sourceId": "oulad",
         "covered": false,
         "manifests": []
       },
@@ -285,6 +362,13 @@
         "manifests": []
       },
       {
+        "sourceId": "sociopatterns",
+        "covered": true,
+        "manifests": [
+          "education-classroom-year-scene"
+        ]
+      },
+      {
         "sourceId": "spdx",
         "covered": false,
         "manifests": []
@@ -305,6 +389,11 @@
         "manifests": []
       },
       {
+        "sourceId": "tgb-benchmark",
+        "covered": false,
+        "manifests": []
+      },
+      {
         "sourceId": "the-open-group",
         "covered": false,
         "manifests": []
@@ -313,6 +402,13 @@
         "sourceId": "tuwien-stan",
         "covered": false,
         "manifests": []
+      },
+      {
+        "sourceId": "unesco-uis",
+        "covered": true,
+        "manifests": [
+          "education-classroom-year-scene"
+        ]
       },
       {
         "sourceId": "verifythis",
@@ -333,18 +429,65 @@
     "usedNotationRefs": [
       "Adams-Biddle-1970-ActionZone",
       "Beer-VSM-Recursion",
+      "Davis-Sumara-2006-CAS",
       "Flanders-FIAC-Interaction",
       "HAHA-Bitemporal-ChangeLog",
+      "ODD-VISA-Spec",
+      "RHEM-Null-Baseline",
+      "SocioPatterns-Primary-HS13",
       "UNESCO-ISCED-2011",
       "UNESCO-UIS-PTR-OPRI"
     ],
-    "unregisteredExternalRefs": [
-      "Adams-Biddle-1970-ActionZone",
-      "Beer-VSM-Recursion",
-      "Flanders-FIAC-Interaction",
-      "HAHA-Bitemporal-ChangeLog",
-      "UNESCO-ISCED-2011",
-      "UNESCO-UIS-PTR-OPRI"
-    ]
+    "crosswalk": {
+      "registeredSource": [
+        {
+          "ref": "SocioPatterns-Primary-HS13",
+          "target": "sociopatterns"
+        },
+        {
+          "ref": "UNESCO-ISCED-2011",
+          "target": "unesco-uis"
+        },
+        {
+          "ref": "UNESCO-UIS-PTR-OPRI",
+          "target": "unesco-uis"
+        }
+      ],
+      "arenaEntry": [
+        {
+          "ref": "Beer-VSM-Recursion",
+          "target": "mod:vsm"
+        },
+        {
+          "ref": "Davis-Sumara-2006-CAS",
+          "target": "mod:davis-sumara-cas"
+        },
+        {
+          "ref": "ODD-VISA-Spec",
+          "target": "mod:odd-protocol"
+        },
+        {
+          "ref": "RHEM-Null-Baseline",
+          "target": "mod:rhem"
+        }
+      ],
+      "academicLiterature": [
+        {
+          "ref": "Adams-Biddle-1970-ActionZone",
+          "target": "Adams & Biddle (1970), Realities of Teaching"
+        },
+        {
+          "ref": "Flanders-FIAC-Interaction",
+          "target": "Flanders (1970), Analyzing Teaching Behavior"
+        }
+      ],
+      "internalWorkbench": [
+        {
+          "ref": "HAHA-Bitemporal-ChangeLog",
+          "target": "src/core/timeline.ts"
+        }
+      ]
+    },
+    "unregisteredExternalRefs": []
   }
 }

@@ -190,5 +190,44 @@
       <line x1="10" y1="7" x2="10" y2="11.5" stroke="#fffaf2" stroke-width="1.6" stroke-linecap="round"/>
       <circle cx="10" cy="14" r="1" fill="#fffaf2"/>
     </symbol>
+
+    <!-- Higher-order group attention beam (hyperedge cone) -->
+    <symbol id="sym-group-beam" viewBox="0 0 200 100">
+      <path d="M100 4 L18 96 Q100 84 182 96 Z" fill="#2c6469" fill-opacity="0.11" stroke="#2c6469" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 3"/>
+    </symbol>
+
+    <!-- Dual-engine & Davis-Sumara 5-condition icons (viewBox 0 0 20 20) -->
+    <symbol id="sym-ico-ts" viewBox="0 0 20 20">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="#2c6469"/>
+      <path d="M5 7 H11 M8 7 V14 M12.5 13 C13 14 15.2 14.2 15.5 12.6 C15.8 11 12.5 11.2 12.7 9.4 C12.9 7.8 15 7.9 15.4 8.8" stroke="#fffaf2" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="sym-ico-mesa" viewBox="0 0 20 20">
+      <rect x="2" y="2" width="16" height="16" rx="3" fill="#8c4f1e"/>
+      <path d="M4.5 13.5 L8 7 L10.5 11 L13 8.2 L15.5 13.5 Z" fill="none" stroke="#fffaf2" stroke-width="1.4" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="sym-ico-diversity" viewBox="0 0 20 20">
+      <circle cx="6.5" cy="7" r="2.2" fill="#2c6469"/>
+      <rect x="11.5" y="4.8" width="4.4" height="4.4" rx="0.9" fill="#8c4f1e"/>
+      <path d="M10 11.2 L14.2 16.4 H5.8 Z" fill="#527b73"/>
+    </symbol>
+    <symbol id="sym-ico-redundancy" viewBox="0 0 20 20">
+      <circle cx="7.5" cy="10" r="4.5" fill="none" stroke="#2c6469" stroke-width="1.6"/>
+      <circle cx="12.5" cy="10" r="4.5" fill="none" stroke="#527b73" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="sym-ico-constraint" viewBox="0 0 20 20">
+      <rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="#8c4f1e" stroke-width="1.6" stroke-dasharray="3 2"/>
+      <circle cx="10" cy="10" r="2.6" fill="#2c6469"/>
+    </symbol>
+    <symbol id="sym-ico-neighbor" viewBox="0 0 20 20">
+      <circle cx="5.5" cy="10" r="2.4" fill="#2c6469"/>
+      <circle cx="14.5" cy="10" r="2.4" fill="#2c6469"/>
+      <line x1="7.9" y1="10" x2="12.1" y2="10" stroke="#8c4f1e" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="sym-ico-control" viewBox="0 0 20 20">
+      <circle cx="10" cy="4.8" r="2.1" fill="#527b73"/>
+      <circle cx="5" cy="14" r="2.1" fill="#2c6469"/>
+      <circle cx="15" cy="14" r="2.1" fill="#8c4f1e"/>
+      <path d="M10 6.9 L6.2 12.2 M10 6.9 L13.8 12.2 M7.1 14 H12.9" stroke="#5c5448" stroke-width="1.3"/>
+    </symbol>
   </defs>
 </svg>

@@ -9,8 +9,24 @@
     "HAHA-Bitemporal-ChangeLog",
     "Adams-Biddle-1970-ActionZone",
     "Flanders-FIAC-Interaction",
-    "Beer-VSM-Recursion"
+    "Beer-VSM-Recursion",
+    "Davis-Sumara-2006-CAS",
+    "ODD-VISA-Spec",
+    "SocioPatterns-Primary-HS13",
+    "RHEM-Null-Baseline"
   ],
+  "notationCrosswalk": {
+    "UNESCO-UIS-PTR-OPRI": { "kind": "registered_source", "ref": "unesco-uis" },
+    "UNESCO-ISCED-2011": { "kind": "registered_source", "ref": "unesco-uis" },
+    "SocioPatterns-Primary-HS13": { "kind": "registered_source", "ref": "sociopatterns" },
+    "HAHA-Bitemporal-ChangeLog": { "kind": "internal_workbench", "ref": "src/core/timeline.ts" },
+    "Adams-Biddle-1970-ActionZone": { "kind": "academic_literature", "ref": "Adams & Biddle (1970), Realities of Teaching" },
+    "Flanders-FIAC-Interaction": { "kind": "academic_literature", "ref": "Flanders (1970), Analyzing Teaching Behavior" },
+    "Beer-VSM-Recursion": { "kind": "arena_entry", "ref": "mod:vsm" },
+    "Davis-Sumara-2006-CAS": { "kind": "arena_entry", "ref": "mod:davis-sumara-cas" },
+    "ODD-VISA-Spec": { "kind": "arena_entry", "ref": "mod:odd-protocol" },
+    "RHEM-Null-Baseline": { "kind": "arena_entry", "ref": "mod:rhem" }
+  },
   "spatial": {
     "metaphor": "Bird's-eye classroom floor plan shifting into two corridor-linked rooms, a week-capacity strip, concentric student life rings, and a live attention/mobility/rapport grid.",
     "archetype": "floor_plan",

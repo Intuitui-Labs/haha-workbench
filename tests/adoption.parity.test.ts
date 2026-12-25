@@ -20,6 +20,7 @@ describe('Semantic Code <-> Ontology Adoption Parity (W2)', () => {
   it('passes on the real repo with zero missing or stale adoption entries', () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'package.json'), 'utf8'));
     const vt = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/verificationTools.json'), 'utf8'));
+    const ms = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, 'src/web/generated/modelingSystems.json'), 'utf8'));
     const files = [
       ...walkFiles(path.join(REPO_ROOT, 'src')),
       ...walkFiles(path.join(REPO_ROOT, 'scripts')),
@@ -28,7 +29,7 @@ describe('Semantic Code <-> Ontology Adoption Parity (W2)', () => {
     ].filter((f) => !f.endsWith('check-adoption-parity.mjs') && !f.endsWith('adoption.parity.test.ts'));
 
     const scannedTexts = files.map((file) => ({ file, text: fs.readFileSync(file, 'utf8') }));
-    const report = checkAdoptionParity({ pkg, toolsMap: vt.tools, scannedTexts });
+    const report = checkAdoptionParity({ pkg, toolsMap: vt.tools, modelingToolsMap: ms.tools, scannedTexts });
     expect(report.ok, JSON.stringify(report.errors, null, 2)).toBe(true);
     expect(report.checkedCount).toBeGreaterThanOrEqual(8);
   });

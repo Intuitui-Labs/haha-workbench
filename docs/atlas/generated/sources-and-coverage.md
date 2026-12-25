@@ -2,7 +2,7 @@
 
 # Source Metaregistry & Computed Coverage-Gap Matrix
 
-> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `30` (`23` verified primary · `7` unverified_seed)
+> **Snapshot:** `2026-12-22` · **Schema:** `v0.1.0` · **Sources:** `38` (`26` verified primary · `12` unverified_seed)
 > **Arena #1 External Linkage:** `47/84` tools (`56.0%`) carry an `externalRefs` link to a registered source.
 
 ## 1. Upstream Source Directory *(DCAT 3 / re3data v4.0 / FAIRsharing aligned)*
@@ -15,27 +15,35 @@
 | `casc` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 1996 | annual | — | *(not pulled)* | `primary_source_read` |
 | `chc-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2018 | annual | — | *(not pulled)* | `primary_source_read` |
 | `cncf` | `landscape_catalog` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
+| `comses-net` | `tool_registry` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `secondary_only` |
 | `crates-io` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-16 | 2026-12-23 | `api_checked` |
+| `ednet` | `competition_benchmark` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `open_free` | — | static · AIED 2020 release | — | *(not pulled)* | `secondary_only` |
 | `fairsharing` | `metaregistry` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_with_registration` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `fm-tools` | `tool_registry` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | continuous · SV-COMP 2027 data | 2026-12-05 | 2026-12-23 | `primary_source_read` |
+| `gama-platform` | `tool_registry` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | periodic · 2026.12.1 | 2026-12-15 | *(not pulled)* | `api_checked` |
 | `github` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | 2026-12-22 | 2026-12-23 | `api_checked` |
 | `gitlab` | `source_host` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `freemium` | — | continuous | — | *(not pulled)* | `unverified_seed` |
 | `iso` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `paywalled_spec` | 1947 | periodic | — | *(not pulled)* | `unverified_seed` |
 | `modelica-assoc` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `primary_source_read` |
+| `netlogo-center` | `tool_registry` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | periodic · v7.0.4 | 2026-05-01 | *(not pulled)* | `primary_source_read` |
 | `npm` | `package_registry` | `primary_authority` | `corporate_vendor` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-22 | 2026-12-23 | `api_checked` |
 | `ocel-standard` | `standards_body` | `community_curated` | `academic_jury` | `established_niche` | `open_free` | — | periodic | — | *(not pulled)* | `primary_source_read` |
 | `omg` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `unverified_seed` |
+| `oulad` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | static · 2013-2014 presentations (Kuzilek et al. 2017) | — | *(not pulled)* | `secondary_only` |
 | `pypi` | `package_registry` | `primary_authority` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous | 2026-12-18 | 2026-12-23 | `api_checked` |
 | `qcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2019 | periodic | — | *(not pulled)* | `primary_source_read` |
 | `re3data` | `metaregistry` | `community_curated` | `foundation_board` | `de_facto_anchor` | `open_free` | — | continuous · Metadata Schema v4.0 (2023-06-08) | 2023-06-08 | *(not pulled)* | `primary_source_read` |
 | `sat-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 1992 | annual · SAT Competition 2025 | — | *(not pulled)* | `primary_source_read` |
 | `smt-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2005 | annual | — | *(not pulled)* | `primary_source_read` |
+| `sociopatterns` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | ad_hoc | — | *(not pulled)* | `primary_source_read` |
 | `spdx` | `vocabulary_registry` | `primary_authority` | `foundation_board` | `de_jure_standard` | `open_free` | — | periodic · 4103e93 | 2026-11-25 | 2026-12-23 | `api_checked` |
 | `sv-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2012 | annual · SV-COMP 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
 | `termcomp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2004 | annual | — | *(not pulled)* | `primary_source_read` |
 | `test-comp` | `competition_benchmark` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | 2019 | annual · Test-Comp 2026 / 2027 cycle | — | *(not pulled)* | `primary_source_read` |
+| `tgb-benchmark` | `competition_benchmark` | `community_curated` | `academic_jury` | `de_facto_anchor` | `open_free` | — | periodic · TGB 2.0 / TGB-Seq (2025) | — | *(not pulled)* | `secondary_only` |
 | `the-open-group` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | periodic | — | *(not pulled)* | `primary_source_read` |
 | `tuwien-stan` | `tool_registry` | `primary_authority` | `academic_jury` | `de_facto_anchor` | `open_free` | — | periodic | — | *(not pulled)* | `primary_source_read` |
+| `unesco-uis` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | — | annual | — | *(not pulled)* | `secondary_only` |
 | `verifythis` | `competition_benchmark` | `primary_authority` | `academic_jury` | `established_niche` | `open_free` | 2011 | annual | — | *(not pulled)* | `primary_source_read` |
 | `w3c` | `standards_body` | `primary_authority` | `standards_consortium` | `de_jure_standard` | `open_free` | 1994 | continuous · DCAT 3 (2024-01-18) / YAML-LD 1.0 WD (2026-11-29) | 2026-11-29 | *(not pulled)* | `primary_source_read` |
 | `wikidata` | `metaregistry` | `aggregator` | `community_open` | `de_facto_anchor` | `open_free` | — | continuous | — | *(not pulled)* | `unverified_seed` |
@@ -123,3 +131,8 @@
 | `fairsharing` | `complemented_by` | `re3data` | Standards/databases/policies vs research data repositories. |
 | `bartoc` | `complemented_by` | `fairsharing` | SKOS vocabularies/classifications vs FAIR standards/policies. |
 | `bioregistry` | `aggregates` | `fairsharing` | Aligns FAIRsharing, re3data, BARTOC, and Identifiers.org via crosswalks. |
+| `comses-net` | `complemented_by` | `netlogo-center` | CoMSES archives peer-reviewed NetLogo/Mesa/GAMA models with ODD documentation. |
+| `gama-platform` | `competes_with` | `netlogo-center` | Spatially explicit GIS/3D GAML ABM vs educational participatory NetLogo/Web. |
+| `sociopatterns` | `complemented_by` | `oulad` | Short 20s physical proximity ticks (1-2d) vs multi-month digital VLE clickstreams. |
+| `tgb-benchmark` | `complemented_by` | `sociopatterns` | Strict chronological eval splits prevent leakage on empirical temporal graphs. |
+| `ednet` | `complemented_by` | `oulad` | Fine-grained mobile ITS question logs (CC-BY-NC 4.0) vs university course clickstreams (CC-BY 4.0). |
