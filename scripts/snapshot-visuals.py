@@ -20,6 +20,15 @@ from playwright.sync_api import sync_playwright
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEFAULT_HTML = REPO_ROOT / "examples" / "education-system-demo" / "classroom-scene.html"
 DEFAULT_OUT = REPO_ROOT / ".visual-snapshots"
+DEFAULT_BASELINE = REPO_ROOT / "examples" / "education-system-demo" / "visual-baselines"
+
+
+def _settle(page, ms: int = 180) -> None:
+    try:
+        page.evaluate("() => document.fonts ? document.fonts.ready : Promise.resolve()")
+    except Exception:
+        pass
+    page.wait_for_timeout(ms)
 
 
 def capture_scene(html_path: pathlib.Path, out_dir: pathlib.Path, viewport=(900, 620)) -> list[pathlib.Path]:
@@ -32,38 +41,54 @@ def capture_scene(html_path: pathlib.Path, out_dir: pathlib.Path, viewport=(900,
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": viewport[0], "height": viewport[1]}, reduced_motion="reduce")
         page.goto(url, wait_until="networkidle")
-        page.wait_for_timeout(200)
+        _settle(page, 250)
 
-        # Capture default initial state
-        p0 = out_dir / f"{stem}_initial.png"
-        page.screenshot(path=str(p0), full_page=True)
-        saved.append(p0)
+        # Nested drill-down classroom scenes (v3+: [data-tab] + [data-up-to] crumbs)
+        if page.locator('[data-tab="time"]').count() > 0 and page.locator('#btn-up').count() > 0:
+            states = [
+                ("period", lambda: None),
+                ("week", lambda: page.locator('[data-up-to="2"]').click()),
+                ("year", lambda: page.locator('[data-up-to="0"]').click()),
+                ("ties", lambda: page.locator('[data-tab="ties"]').click()),
+                ("teacher", lambda: page.locator('[data-tab="teacher"]').click()),
+            ]
+            for name, action in states:
+                if action is not None:
+                    action()
+                    _settle(page, 180)
+                out = out_dir / f"{stem}_{name}.png"
+                page.screenshot(path=str(out), full_page=True)
+                saved.append(out)
+        else:
+            # Generic fallback for legacy .mode-btn / [data-jump] scenes
+            p0 = out_dir / f"{stem}_initial.png"
+            page.screenshot(path=str(p0), full_page=True)
+            saved.append(p0)
 
-        # Step through standard scene controls if present (data-mode / data-jump / data-style / data-scale)
-        mode_btns = page.locator(".mode-btn")
-        if mode_btns.count() > 0:
-            for i in range(mode_btns.count()):
-                btn = mode_btns.nth(i)
-                mode = btn.get_attribute("data-mode") or f"m{i}"
-                btn.click()
-                page.wait_for_timeout(120)
-                if mode == "room":
-                    jumps = page.locator("[data-jump]")
-                    seen = set()
-                    for j in range(jumps.count()):
-                        val = jumps.nth(j).get_attribute("data-jump") or ""
-                        label = (jumps.nth(j).inner_text() or "").strip().lower().replace(" ", "_").replace("·", "")
-                        if val in ("0.16", "0.50", "0.84") and val not in seen:
-                            seen.add(val)
-                            jumps.nth(j).click()
-                            page.wait_for_timeout(120)
-                            out = out_dir / f"{stem}_{mode}_{label or val}.png"
-                            page.screenshot(path=str(out), full_page=True)
-                            saved.append(out)
-                else:
-                    out = out_dir / f"{stem}_{mode}.png"
-                    page.screenshot(path=str(out), full_page=True)
-                    saved.append(out)
+            mode_btns = page.locator(".mode-btn")
+            if mode_btns.count() > 0:
+                for i in range(mode_btns.count()):
+                    btn = mode_btns.nth(i)
+                    mode = btn.get_attribute("data-mode") or btn.get_attribute("data-tab") or f"m{i}"
+                    btn.click()
+                    _settle(page, 150)
+                    if mode == "room":
+                        jumps = page.locator("[data-jump]")
+                        seen = set()
+                        for j in range(jumps.count()):
+                            val = jumps.nth(j).get_attribute("data-jump") or ""
+                            label = (jumps.nth(j).inner_text() or "").strip().lower().replace(" ", "_").replace("·", "")
+                            if val in ("0.16", "0.50", "0.84") and val not in seen:
+                                seen.add(val)
+                                jumps.nth(j).click()
+                                _settle(page, 150)
+                                out = out_dir / f"{stem}_{mode}_{label or val}.png"
+                                page.screenshot(path=str(out), full_page=True)
+                                saved.append(out)
+                    else:
+                        out = out_dir / f"{stem}_{mode}.png"
+                        page.screenshot(path=str(out), full_page=True)
+                        saved.append(out)
 
         browser.close()
     return saved
@@ -93,8 +118,6 @@ def compare_baselines(current_files: list[pathlib.Path], baseline_dir: pathlib.P
         if bbox is None:
             print(f"MATCH {cur.name}")
         else:
-            hist = diff.histogram()
-            # Quick fraction of non-zero channel entries
             changed_px = sum(1 for px in diff.getdata() if px[0] > 6 or px[1] > 6 or px[2] > 6)
             pct = (changed_px / (im_a.size[0] * im_a.size[1])) * 100.0
             print(f"DIFF  {cur.name}: {pct:.2f}% pixels differ (bbox={bbox})")
@@ -106,8 +129,17 @@ def compare_baselines(current_files: list[pathlib.Path], baseline_dir: pathlib.P
 def main() -> int:
     parser = argparse.ArgumentParser(description="Capture rendered visual regression PNG snapshots.")
     parser.add_argument("html", nargs="?", default=str(DEFAULT_HTML), help="HTML file to capture.")
-    parser.add_argument("--out", default=str(DEFAULT_OUT), help="Directory for captured PNGs.")
-    parser.add_argument("--baseline", default="", help="Optional baseline directory for pixel diffing.")
+    parser.add_argument("--out", default=str(DEFAULT_OUT), help="Directory for captured scratch PNGs.")
+    parser.add_argument(
+        "--baseline",
+        default="",
+        help="Optional baseline directory for pixel diffing (defaults to examples/education-system-demo/visual-baselines for default scene).",
+    )
+    parser.add_argument(
+        "--update-baselines",
+        action="store_true",
+        help="Write freshly captured PNGs directly to the baseline directory instead of scratch output.",
+    )
     args = parser.parse_args()
 
     html_path = pathlib.Path(args.html)
@@ -115,12 +147,23 @@ def main() -> int:
         print(f"HTML file not found: {html_path}", file=sys.stderr)
         return 1
 
+    baseline_dir = pathlib.Path(args.baseline) if args.baseline else (
+        DEFAULT_BASELINE if html_path.resolve() == DEFAULT_HTML.resolve() and DEFAULT_BASELINE.exists() else None
+    )
+
+    if args.update_baselines:
+        target_dir = pathlib.Path(args.baseline) if args.baseline else DEFAULT_BASELINE
+        saved = capture_scene(html_path, target_dir)
+        for p in saved:
+            print(f"BASELINE {p}")
+        return 0
+
     saved = capture_scene(html_path, pathlib.Path(args.out))
     for p in saved:
         print(f"SAVED {p}")
 
-    if args.baseline:
-        mismatches = compare_baselines(saved, pathlib.Path(args.baseline))
+    if baseline_dir is not None:
+        mismatches = compare_baselines(saved, baseline_dir)
         if mismatches > 0:
             print(f"FAIL: {mismatches} snapshot(s) drifted >0.5% from baseline.", file=sys.stderr)
             return 1

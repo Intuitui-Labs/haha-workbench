@@ -30,5 +30,9 @@ Never collapse data schemas, standard notations, spatial layout, visual dressing
   - `node ./scripts/inspect-source-doc.mjs <file.html>`
 
 ## Gate 4 — Interactive UI & Human Visual Inspection
+- **Committed baselines:** Keep verified rendered PNG baselines in git (e.g. `examples/education-system-demo/visual-baselines/`), while `.visual-snapshots/` stays gitignored as scratch output for local diff runs.
+- **Pass check (pixel regression):**
+  - `pnpm run visual:snapshot` (captures current views into `.visual-snapshots/` and compares against committed baselines)
+  - `pnpm run visual:snapshot --update-baselines` (only after inspecting updated rendered pixels!)
 - **Honest boundary:** Automated checks enforce *structure, linkage, non-placeholder rationales, temporal nesting, motion honesty, and zero ID leaks* — **not** visual beauty or semantic truth.
 - **Escalation rule:** Keep `review.status: "needs_human_review"` until a human approves. Schema validation rejects `human_approved` without `reviewer` and ISO `reviewedAt`.
