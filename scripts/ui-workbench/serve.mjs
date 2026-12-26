@@ -30,6 +30,8 @@ import {
   formatPatchTicketMarkdown,
   resolveSourceHint,
 } from './pins/pin-store.mjs';
+import { buildPairStoryboard } from './storyboard/matrix-runner.mjs';
+import { createTokenBridge } from './tokens/token-bridge.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -261,6 +263,29 @@ const server = http.createServer(async (req, res) => {
         primaryCtaLabels: b.primaryCtaLabels,
       });
       return sendJson(res, 200, result);
+    }
+    if (pathname === '/api/storyboard' && req.method === 'POST') {
+      const b = await readBody(req);
+      const label = String(b.label || `sb-${Date.now()}`).replace(/[^a-zA-Z0-9_-]+/g, '-');
+      const outDir = path.join(wsDir(), 'storyboards', label);
+      const resSb = await buildPairStoryboard({
+        label,
+        title: b.title,
+        subtitle: b.subtitle,
+        pairs: Array.isArray(b.pairs) ? b.pairs : [],
+        outDir,
+      });
+      return sendJson(res, 200, resSb);
+    }
+    if (pathname === '/api/tokens/diff' && req.method === 'POST') {
+      const b = await readBody(req);
+      const bridge = createTokenBridge(wsDir());
+      return sendJson(res, 200, { ok: true, diffs: await bridge.diff(b.patches || []) });
+    }
+    if (pathname === '/api/tokens/apply' && req.method === 'POST') {
+      const b = await readBody(req);
+      const bridge = createTokenBridge(wsDir());
+      return sendJson(res, 200, { ok: true, ...(await bridge.apply(b.patches || [], b.formats)) });
     }
     if (pathname === '/inspector-bridge.js' && req.method === 'GET') {
       const bridgeFile = path.join(__dirname, 'pins', 'inspector-bridge.js');
