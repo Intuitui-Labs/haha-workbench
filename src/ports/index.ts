@@ -11,4 +11,7 @@ export * from './IWorkbenchProfilePort.js';
 export * from './IPortalDataPort.js';
 export * from './IArchRulePort.js';
 export * from './IUiCapturePort.js';
-
+export * from './IUiCriticPort.js';
+export * from './IUiPinStorePort.js';
+export * from './ITokenBridgePort.js';
+export * from './IStateCatalogPort.js';

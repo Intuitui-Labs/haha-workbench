@@ -24,7 +24,12 @@ import {
   SNAPSHOTS_DIR,
 } from './drivers.mjs';
 import { scanRepository, slugifyRepo, WORKSPACES_DIR } from './scan-repo.mjs';
-import { renderSingleFile } from './render-component.mjs';
+import { runVisualCritics } from './critics/runner.mjs';
+import {
+  createSpatialPin,
+  formatPatchTicketMarkdown,
+  resolveSourceHint,
+} from './pins/pin-store.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -209,12 +214,58 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/reviews' && req.method === 'POST') {
       const b = await readBody(req);
+      const manifestFile = path.join(wsDir(), 'manifest.json');
+      const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : { projects: [] };
+      const sourceHint =
+        b.sourceHint ||
+        resolveSourceHint({
+          repoRoot: activeRepoPath,
+          manifest,
+          textSnippet: b.textSnippet,
+          dataSource: b.dataSource,
+          targetId: b.targetId,
+        });
+      const pin = createSpatialPin(path.join(wsDir(), 'reviews.json'), { ...b, sourceHint });
+      return sendJson(res, 201, { ok: true, pin, ticketMarkdown: formatPatchTicketMarkdown(pin) });
+    }
+    if (pathname === '/api/reviews/ticket' && req.method === 'GET') {
+      const targetId = url.searchParams.get('targetId') || '';
+      const pinId = url.searchParams.get('pinId') || '';
       const reviews = loadReviews();
-      if (!reviews[b.targetId]) reviews[b.targetId] = [];
-      const pin = { id: `pin_${crypto.randomBytes(4).toString('hex')}`, ...b, status: 'open', createdAt: new Date().toISOString() };
-      reviews[b.targetId].push(pin);
-      saveReviews(reviews);
-      return sendJson(res, 201, { ok: true, pin });
+      const pin = (reviews[targetId] || []).find((p) => p.id === pinId);
+      if (!pin) return sendJson(res, 404, { ok: false, error: 'pin not found' });
+      res.writeHead(200, { 'Content-Type': 'text/markdown; charset=utf-8' });
+      return res.end(formatPatchTicketMarkdown(pin));
+    }
+    if (pathname === '/api/pins/resolve-source' && req.method === 'POST') {
+      const b = await readBody(req);
+      const manifestFile = path.join(wsDir(), 'manifest.json');
+      const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : { projects: [] };
+      const sourceHint = resolveSourceHint({
+        repoRoot: activeRepoPath,
+        manifest,
+        textSnippet: b.textSnippet,
+        dataSource: b.dataSource,
+        targetId: b.targetId,
+      });
+      return sendJson(res, 200, { ok: true, sourceHint });
+    }
+    if (pathname === '/api/audit' && req.method === 'POST') {
+      const b = await readBody(req);
+      const targetUrl = b.url || `http://127.0.0.1:${PORT}/preview`;
+      const result = await runVisualCritics({
+        url: targetUrl,
+        viewport: b.viewport || 'mobile',
+        waitForSelector: b.waitForSelector,
+        waitMs: b.waitMs,
+        primaryCtaLabels: b.primaryCtaLabels,
+      });
+      return sendJson(res, 200, result);
+    }
+    if (pathname === '/inspector-bridge.js' && req.method === 'GET') {
+      const bridgeFile = path.join(__dirname, 'pins', 'inspector-bridge.js');
+      res.writeHead(200, { 'Content-Type': 'text/javascript; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(bridgeFile, 'utf8'));
     }
     if (pathname === '/api/reviews/status' && req.method === 'PATCH') {
       const b = await readBody(req);

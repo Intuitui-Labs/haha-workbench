@@ -30,6 +30,10 @@ export interface UiCaptureRequest {
   waitForSelector?: string;
   /** Optional extra settle delay in milliseconds after load/selector. */
   waitMs?: number;
+  /** Optional flag to request DOM geometry / layout metrics alongside capture. */
+  domReport?: boolean;
+  /** Optional pixel rectangle to crop the resulting screenshot (e.g. for spatial pin evidence). */
+  cropRect?: { x: number; y: number; width: number; height: number };
 }
 
 export interface UiCaptureResult {
