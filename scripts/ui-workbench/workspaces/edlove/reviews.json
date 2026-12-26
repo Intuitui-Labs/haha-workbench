@@ -1,0 +1,13 @@
+{
+  "packages/ui:src/screens/SpatialSanctuaryWelcomeScreen": [
+    {
+      "id": "pin_39ec0c4f",
+      "targetId": "packages/ui:src/screens/SpatialSanctuaryWelcomeScreen",
+      "note": "390px mobile: Sanctuary Realms card sits side-by-side next to hero text instead of stacking vertically, crushing copy into 1-word lines.",
+      "viewport": "mobile",
+      "author": "human-review",
+      "status": "resolved",
+      "createdAt": "2026-12-26T12:59:27.739Z"
+    }
+  ]
+}

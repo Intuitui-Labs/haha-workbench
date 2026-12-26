@@ -10,3 +10,5 @@ export * from './IAgentBridgePort.js';
 export * from './IWorkbenchProfilePort.js';
 export * from './IPortalDataPort.js';
 export * from './IArchRulePort.js';
+export * from './IUiCapturePort.js';
+

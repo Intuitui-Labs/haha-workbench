@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HAHA · Universal UI Workbench</title>
+  <style>
+    :root {
+      --bg: #F6F5F1; --surface: #FFFFFF; --subtle: #ECEAE3; --elevated: #FAF8F3;
+      --ink: #1C1D1F; --muted: #666A70; --primary: #C96A2E; --primary-soft: rgba(201,106,46,.12);
+      --ok: #2E7D32; --ok-soft: rgba(46,125,50,.12); --warn: #B45309; --border: #DDDAD0;
+      --shadow: 0 6px 20px rgba(28,29,31,.08); --radius: 11px; --r-sm: 7px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; font-family: Inter, -apple-system, sans-serif; background: var(--bg); color: var(--ink); font-size: 13px; }
+    .app { display: grid; grid-template-rows: 54px 1fr; height: 100vh; overflow: hidden; }
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 0 14px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .brand { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 14px; white-space: nowrap; }
+    .mark { width: 24px; height: 24px; border-radius: 6px; background: var(--ink); color: var(--surface); display: grid; place-items: center; font-size: 12px; }
+    .repo-bar { display: flex; align-items: center; gap: 6px; flex: 1; max-width: 520px; }
+    .input, select {
+      padding: 6px 9px; border-radius: var(--r-sm); border: 1px solid var(--border);
+      background: var(--bg); color: var(--ink); font-size: 12px; outline: none;
+    }
+    .repo-bar .input { flex: 1; font-family: ui-monospace, monospace; font-size: 11px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px;
+      border-radius: var(--r-sm); border: 1px solid var(--border); background: var(--surface);
+      color: var(--ink); font-size: 11px; font-weight: 600; cursor: pointer; white-space: nowrap;
+    }
+    .btn:hover { background: var(--subtle); }
+    .btn.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .chip { padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; background: var(--subtle); color: var(--muted); }
+    .chip.ok { background: var(--ok-soft); color: var(--ok); }
+
+    .workspace { display: grid; grid-template-columns: 280px 1fr 310px; min-height: 0; overflow: hidden; }
+    .rail { background: var(--surface); display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .rail.left { border-right: 1px solid var(--border); }
+    .rail.right { border-left: 1px solid var(--border); }
+    .block { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    .label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 6px; display: block; }
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--border); background: var(--subtle); }
+    .tab { border: 0; background: transparent; padding: 8px 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+    .tab.active { color: var(--ink); background: var(--surface); border-bottom-color: var(--primary); }
+    .list { flex: 1; overflow-y: auto; padding: 6px; }
+    .item { padding: 7px 9px; border-radius: var(--r-sm); cursor: pointer; margin-bottom: 2px; display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+    .item:hover { background: var(--subtle); }
+    .item.selected { background: var(--primary-soft); }
+    .item-title { font-size: 12px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item-sub { font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .badge { font-size: 9px; font-weight: 700; padding: 2px 5px; border-radius: 4px; background: var(--subtle); color: var(--muted); }
+    .badge.web { background: var(--ok-soft); color: var(--ok); }
+
+    .stage { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--border);
+    }
+    .group { display: flex; align-items: center; gap: 6px; }
+    .canvas {
+      flex: 1; overflow: auto; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 16px;
+      background-image: radial-gradient(rgba(28,29,31,.09) 1px, transparent 1px); background-size: 18px 18px;
+    }
+    .device {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; transition: width .2s, height .2s;
+    }
+    .device-bar { height: 26px; background: var(--subtle); padding: 0 10px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .frame-wrap { flex: 1; position: relative; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .panel-view { width: 100%; max-width: 900px; display: flex; flex-direction: column; gap: 12px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+    .card h3 { font-size: 13px; margin-bottom: 8px; }
+    .driver-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+    .driver-card { border: 1px solid var(--border); border-radius: var(--r-sm); padding: 10px; background: var(--elevated); display: flex; flex-direction: column; gap: 6px; }
+    .driver-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .driver-card img { width: 100%; border-radius: 6px; border: 1px solid var(--border); margin-top: 4px; }
+    pre.code { background: #1C1D1F; color: #F5F3EE; padding: 12px; border-radius: var(--r-sm); font-size: 11px; font-family: ui-monospace, monospace; overflow: auto; max-height: 460px; white-space: pre; }
+    .swatch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .swatch { border: 1px solid var(--border); border-radius: 7px; overflow: hidden; }
+    .swatch-c { height: 34px; }
+    .swatch-m { padding: 5px 7px; font-size: 10px; }
+    .pins { flex: 1; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+    .pin { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px 10px; font-size: 12px; }
+    .pin-form { padding: 10px 12px; border-top: 1px solid var(--border); background: var(--subtle); display: flex; flex-direction: column; gap: 6px; }
+    .pin-form textarea { width: 100%; min-height: 50px; padding: 6px 8px; border-radius: var(--r-sm); border: 1px solid var(--border); font-family: inherit; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><div class="mark">H</div><span>HAHA UI Workbench</span></div>
+      <form class="repo-bar" id="repoForm">
+        <input class="input" id="repoInput" placeholder="/path/to/any/repo (RN, Expo, Flutter, React, Vue...)" />
+        <button class="btn primary" type="submit">Import Repo</button>
+      </form>
+      <div class="group" id="statsBar"></div>
+    </header>
+
+    <div class="workspace">
+      <aside class="rail left">
+        <div class="block" style="background: var(--elevated);">
+          <label class="label">Showcase Project</label>
+          <select id="projectSelect" style="width:100%"></select>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-tab="all">Files</button>
+          <button class="tab" data-tab="route">Routes</button>
+          <button class="tab" data-tab="component">UI</button>
+          <button class="tab" data-tab="tokens">Tokens</button>
+        </div>
+        <div class="block">
+          <input class="input" id="searchInput" style="width:100%" placeholder="Filter files..." />
+        </div>
+        <div class="list" id="itemList"></div>
+      </aside>
+
+      <main class="stage">
+        <div class="toolbar">
+          <div class="group">
+            <button class="btn active" data-vp="mobile">390</button>
+            <button class="btn" data-vp="tablet">768</button>
+            <button class="btn" data-vp="desktop">1280</button>
+            <span style="width:1px;height:18px;background:var(--border);margin:0 2px"></span>
+            <button class="btn active" data-mode="preview">Preview</button>
+            <button class="btn" data-mode="source">Source</button>
+            <button class="btn" data-mode="drivers">Capture Drivers</button>
+          </div>
+          <div class="group">
+            <input class="input" id="runtimeUrlInput" value="/preview" style="width:205px;font-family:ui-monospace,monospace;font-size:11px" title="Any running runtime URL (Expo Web, Storybook, Flutter Web, Widgetbook Web)" />
+            <button class="btn" id="loadRuntimeBtn">Load</button>
+            <button class="btn" data-preset="http://127.0.0.1:8081">Expo :8081</button>
+            <button class="btn" data-preset="http://127.0.0.1:6006">Storybook :6006</button>
+            <button class="btn" data-preset="http://127.0.0.1:8082">Flutter :8082</button>
+            <button class="btn" data-preset="http://127.0.0.1:8083">Widgetbook :8083</button>
+          </div>
+          <div class="group">
+            <select id="driverSelect" title="Realtime Capture Driver"></select>
+            <button class="btn" id="captureBtn">Capture</button>
+            <button class="btn primary" id="compareBtn">Compare All</button>
+          </div>
+        </div>
+        <div class="canvas" id="canvas">
+          <div class="device" id="device" style="width:390px;height:680px">
+            <div class="device-bar">
+              <span id="devTitle">/preview</span>
+              <span id="devDims">390×680</span>
+            </div>
+            <div class="frame-wrap">
+              <iframe id="previewFrame" src="/preview"></iframe>
+            </div>
+          </div>
+          <div class="panel-view" id="panelView" style="display:none"></div>
+        </div>
+      </main>
+
+      <aside class="rail right">
+        <div class="block">
+          <span class="label">Active Selection</span>
+          <div id="selTitle" style="font-weight:600;margin-bottom:4px">—</div>
+          <div id="selFile" style="font-family:ui-monospace,monospace;font-size:11px;color:var(--muted);word-break:break-all">—</div>
+        </div>
+        <div class="block">
+          <span class="label">Active Capture Driver</span>
+          <div id="activeDriverInfo" style="font-size:12px">—</div>
+        </div>
+        <div class="pins" id="pinsList"></div>
+        <form class="pin-form" id="pinForm">
+          <textarea id="pinInput" placeholder="Leave a review note saved to workspace JSON..."></textarea>
+          <button class="btn primary" type="submit">Save Review Pin</button>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const VPS = { mobile: [390, 680], tablet: [768, 760], desktop: [1120, 680] };
+    const state = { manifest: null, tokens: null, reviews: {}, drivers: [], activeDriverId: 'chrome-headless', projectId: '__all__', tab: 'all', mode: 'preview', viewport: 'mobile', search: '', selected: null, lastCompare: null };
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    async function refreshAll() {
+      const [m, t, r, d] = await Promise.all([
+        fetch('/api/manifest').then((x) => x.json()),
+        fetch('/api/tokens').then((x) => x.json()),
+        fetch('/api/reviews').then((x) => x.json()),
+        fetch('/api/drivers').then((x) => x.json()),
+      ]);
+      state.manifest = m; state.tokens = t; state.reviews = r;
+      state.drivers = d.drivers || []; state.activeDriverId = d.activeDriverId;
+      $('repoInput').value = m.repoRoot || '';
+      $('statsBar').innerHTML = `<span class="chip ok">${m.totals?.projects || 0} projects</span><span class="chip">${m.totals?.totalLogical || 0} UI</span><span class="chip">${m.totals?.colorTokens || 0} tokens</span>`;
+      $('projectSelect').innerHTML = `<option value="__all__">All Projects (${m.totals?.totalLogical || 0})</option>` + (m.projects || []).map((p) => `<option value="${esc(p.id)}">${esc(p.id)} (${p.counts.total} · ${p.runtime})</option>`).join('');
+      $('projectSelect').value = state.projectId;
+      renderDriverSelect();
+      renderList();
+      renderMode();
+      $('previewFrame').src = '/preview?t=' + Date.now();
+    }
+
+    function renderDriverSelect() {
+      $('driverSelect').innerHTML = state.drivers.map((d) => `<option value="${esc(d.id)}" ${d.id === state.activeDriverId ? 'selected' : ''}>${d.available ? '●' : '○'} ${esc(d.id)}</option>`).join('');
+      const act = state.drivers.find((d) => d.id === state.activeDriverId);
+      $('activeDriverInfo').innerHTML = act ? `<b>${esc(act.label)}</b><br><span style="color:var(--muted)">${esc(act.detail)}</span>` : '—';
+    }
+
+    function items() {
+      const all = state.projectId === '__all__' ? (state.manifest?.projects || []).flatMap((p) => p.items || []) : ((state.manifest?.projects || []).find((p) => p.id === state.projectId)?.items || []);
+      const q = state.search.toLowerCase();
+      return all.filter((i) => (state.tab === 'all' || state.tab === 'tokens' || i.kind === state.tab) && (!q || i.title.toLowerCase().includes(q) || i.file.toLowerCase().includes(q)));
+    }
+
+    function renderList() {
+      const arr = items();
+      $('itemList').innerHTML = arr.slice(0, 300).map((i) => `
+        <div class="item ${state.selected?.id === i.id ? 'selected' : ''}" data-id="${esc(i.id)}">
+          <div style="min-width:0"><div class="item-title">${esc(i.title)}</div><div class="item-sub">${esc(i.route || i.file.split('/').slice(-2).join('/'))}</div></div>
+          <span class="badge ${i.hasWebVariant ? 'web' : ''}">${i.hasWebVariant ? 'Web' : esc(i.kind)}</span>
+        </div>`).join('');
+      $('itemList').querySelectorAll('.item').forEach((el) => el.onclick = () => {
+        state.selected = arr.find((x) => x.id === el.dataset.id);
+        $('selTitle').textContent = state.selected.title;
+        $('selFile').textContent = state.selected.file;
+        $('devTitle').textContent = state.selected.route || state.selected.file.split('/').slice(-2).join('/');
+        if (state.selected.route && $('runtimeUrlInput').value.includes(':8081')) {
+          const next = 'http://127.0.0.1:8081' + state.selected.route.replace(/\[[^\]]+\]/g, 'demo');
+          $('runtimeUrlInput').value = next;
+          $('previewFrame').src = next;
+        }
+        renderList(); renderPins(); if (state.mode === 'source') renderMode();
+      });
+    }
+
+    function renderPins() {
+      const id = state.selected?.id;
+      const list = id ? (state.reviews[id] || []) : [];
+      $('pinsList').innerHTML = list.length ? list.map((p) => `<div class="pin"><b>${esc(p.status)}</b> · ${esc(p.note)}</div>`).join('') : '<div style="font-size:12px;color:var(--muted)">No review pins for this item yet.</div>';
+    }
+
+    async function renderMode() {
+      const showDev = state.mode === 'preview' && state.tab !== 'tokens';
+      $('device').style.display = showDev ? 'flex' : 'none';
+      $('panelView').style.display = showDev ? 'none' : 'flex';
+      if (showDev) return;
+
+      if (state.tab === 'tokens') {
+        const cols = Object.entries(state.tokens?.color || {});
+        const dart = await fetch('/api/tokens/dart').then((x) => x.text());
+        $('panelView').innerHTML = `<div class="card"><h3>Extracted Tokens (${cols.length})</h3><div class="swatch-grid">${cols.map(([k, v]) => `<div class="swatch"><div class="swatch-c" style="background:${esc(v.$value)}"></div><div class="swatch-m"><b>${esc(k)}</b><br>${esc(v.$value)}</div></div>`).join('')}</div></div><div class="card"><h3>Generated Flutter Dart Tokens</h3><pre class="code">${esc(dart)}</pre></div>`;
+        return;
+      }
+      if (state.mode === 'source') {
+        const code = state.selected ? await fetch('/api/file?path=' + encodeURIComponent(state.selected.file)).then((x) => x.text()) : '// Select a UI file on the left to inspect its real source.';
+        $('panelView').innerHTML = `<div class="card"><h3>${esc(state.selected?.file || 'Source Inspector')}</h3><pre class="code">${esc(code)}</pre></div>`;
+        return;
+      }
+      if (state.mode === 'drivers') {
+        const cmp = state.lastCompare?.results || [];
+        $('panelView').innerHTML = `
+          <div class="card"><h3>Hexagonal Capture Drivers (Realtime Switchable)</h3>
+            <div class="driver-grid">${state.drivers.map((d) => `
+              <div class="driver-card ${d.id === state.activeDriverId ? 'active' : ''}">
+                <div style="display:flex;justify-content:space-between"><b>${esc(d.id)}</b><span class="badge ${d.available ? 'web' : ''}">${d.available ? 'READY' : 'MISSING'}</span></div>
+                <div style="font-size:11px;color:var(--muted)">${esc(d.capabilities.notes)}</div>
+                <div style="font-size:10px">Screenshot: ${d.capabilities.canScreenshot ? '✓' : '✗'} · Interact: ${d.capabilities.canInteract ? '✓' : '✗'} · Tokens: ${esc(d.capabilities.tokenEfficiency)}</div>
+                <button class="btn" onclick="switchDriver('${esc(d.id)}')">${d.id === state.activeDriverId ? 'Active' : 'Switch To'}</button>
+              </div>`).join('')}
+            </div>
+          </div>
+          ${cmp.length ? `<div class="card"><h3>Empirical Side-by-Side Comparison (${esc(state.lastCompare.viewport)})</h3>
+            <div class="driver-grid">${cmp.map((r) => `
+              <div class="driver-card">
+                <div style="display:flex;justify-content:space-between"><b>${esc(r.driver)}</b><span class="badge ${r.ok ? 'web' : ''}">${r.ok ? `${r.durationMs}ms · ${Math.round(r.bytes/1024)}KB` : esc(r.reason)}</span></div>
+                ${r.publicUrl ? `<img src="${esc(r.publicUrl)}" alt="${esc(r.driver)} snapshot" />` : `<div style="font-size:11px;color:var(--muted)">${esc(r.hint || '')}</div>`}
+              </div>`).join('')}
+            </div></div>` : ''}`;
+      }
+    }
+
+    window.switchDriver = async (id) => {
+      await fetch('/api/drivers/active', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ driverId: id }) });
+      state.activeDriverId = id;
+      state.drivers.forEach((d) => (d.active = d.id === id));
+      renderDriverSelect();
+      renderMode();
+    };
+
+    $('driverSelect').onchange = (e) => window.switchDriver(e.target.value);
+    $('captureBtn').onclick = async () => {
+      state.mode = 'drivers';
+      $('panelView').innerHTML = '<div class="card">Capturing with <b>' + esc(state.activeDriverId) + '</b>...</div>';
+      $('device').style.display = 'none'; $('panelView').style.display = 'flex';
+      const r = await fetch('/api/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ viewport: state.viewport }) }).then((x) => x.json());
+      state.lastCompare = { viewport: state.viewport, results: [r] };
+      renderMode();
+    };
+    $('compareBtn').onclick = async () => {
+      state.mode = 'drivers';
+      $('panelView').innerHTML = '<div class="card">Running empirical side-by-side comparison across all drivers...</div>';
+      $('device').style.display = 'none'; $('panelView').style.display = 'flex';
+      state.lastCompare = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ viewport: state.viewport }) }).then((x) => x.json());
+      renderMode();
+    };
+    $('repoForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const repoPath = $('repoInput').value.trim();
+      if (!repoPath) return;
+      await fetch('/api/repo', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ repoPath }) });
+      state.projectId = '__all__'; state.selected = null;
+      await refreshAll();
+    };
+    $('projectSelect').onchange = (e) => { state.projectId = e.target.value; renderList(); };
+    $('searchInput').oninput = (e) => { state.search = e.target.value; renderList(); };
+    document.querySelectorAll('.tab').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('.tab').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); state.tab = b.dataset.tab; renderList(); renderMode();
+    });
+    document.querySelectorAll('[data-vp]').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('[data-vp]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); state.viewport = b.dataset.vp;
+      const [w, h] = VPS[state.viewport];
+      $('device').style.width = w + 'px'; $('device').style.height = h + 'px';
+      $('devDims').textContent = `${w}×${h}`;
+    });
+    document.querySelectorAll('[data-mode]').forEach((b) => b.onclick = () => {
+      document.querySelectorAll('[data-mode]').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); state.mode = b.dataset.mode; state.tab = state.tab === 'tokens' ? 'all' : state.tab; renderMode();
+    });
+    $('pinForm').onsubmit = async (e) => {
+      e.preventDefault();
+      if (!state.selected || !$('pinInput').value.trim()) return;
+      await fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ targetId: state.selected.id, note: $('pinInput').value.trim() }) });
+      $('pinInput').value = '';
+      state.reviews = await fetch('/api/reviews').then((x) => x.json());
+      renderPins();
+    };
+
+    $('loadRuntimeBtn').onclick = () => {
+      const u = $('runtimeUrlInput').value.trim() || '/preview';
+      $('previewFrame').src = u;
+      $('devTitle').textContent = u;
+    };
+    document.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => {
+      const u = b.dataset.preset;
+      $('runtimeUrlInput').value = u;
+      $('previewFrame').src = u;
+      $('devTitle').textContent = u;
+    });
+    refreshAll();
+  </script>
+</body>
+</html>
