@@ -1,0 +1,49 @@
+{
+  "name": "edlove-welcome-realm-and-guest-flow",
+  "viewport": { "width": 390, "height": 844 },
+  "reducedMotion": false,
+  "steps": [
+    {
+      "label": "Landing (Self realm)",
+      "action": "goto",
+      "url": "http://127.0.0.1:8081/welcome",
+      "waitForSelector": ".sanctuary-welcome-main",
+      "waitMs": 600
+    },
+    {
+      "label": "Tap Workspace Realm",
+      "action": "clickText",
+      "text": "Workspace",
+      "exact": true,
+      "filmstrip": true,
+      "offsetsMs": [0, 80, 180, 320, 520]
+    },
+    {
+      "label": "Tap Community Realm",
+      "action": "clickText",
+      "text": "Community",
+      "exact": true,
+      "waitMs": 300
+    },
+    {
+      "label": "Tap Library Realm",
+      "action": "clickText",
+      "text": "Library",
+      "exact": true,
+      "waitMs": 300
+    },
+    {
+      "label": "Switch to Sinhala (සිං)",
+      "action": "clickText",
+      "text": "සිං",
+      "exact": false,
+      "waitMs": 350
+    },
+    {
+      "label": "Toggle Dark Mode",
+      "action": "clickAria",
+      "labelContains": "mode",
+      "waitMs": 400
+    }
+  ]
+}

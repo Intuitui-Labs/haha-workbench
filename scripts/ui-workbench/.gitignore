@@ -1,3 +1,4 @@
 # Ephemeral local capture artifacts (reproducible via drivers.mjs)
 snapshots/*.png
 workspaces/*/storyboards/
+workspaces/*/flows/
