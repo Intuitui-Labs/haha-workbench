@@ -32,6 +32,9 @@ import {
 } from './pins/pin-store.mjs';
 import { buildPairStoryboard } from './storyboard/matrix-runner.mjs';
 import { createTokenBridge } from './tokens/token-bridge.mjs';
+import { buildCatalogFixtures, saveCatalog } from './catalog/generate-fixtures.mjs';
+import { loadCanvas, saveCanvas } from './canvas/canvas-store.mjs';
+import { listRepoWorktrees } from './canvas/branch-pool.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -286,6 +289,33 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const bridge = createTokenBridge(wsDir());
       return sendJson(res, 200, { ok: true, ...(await bridge.apply(b.patches || [], b.formats)) });
+    }
+    if (pathname === '/api/catalog' && req.method === 'GET') {
+      const f = path.join(wsDir(), 'catalog.json');
+      return sendJson(res, 200, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { fixtures: [], summary: {} });
+    }
+    if (pathname === '/api/catalog/scan' && req.method === 'POST') {
+      const b = await readBody(req);
+      const mf = path.join(wsDir(), 'manifest.json');
+      const manifest = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : { projects: [] };
+      const catalog = buildCatalogFixtures({ repoRoot: activeRepoPath, manifest, limit: Number(b.limit) || 40 });
+      saveCatalog(wsDir(), catalog);
+      return sendJson(res, 200, { ok: true, ...catalog });
+    }
+    if (pathname === '/api/canvas' && req.method === 'GET') {
+      return sendJson(res, 200, loadCanvas(wsDir()));
+    }
+    if (pathname === '/api/canvas' && req.method === 'POST') {
+      const b = await readBody(req);
+      return sendJson(res, 200, { ok: true, layout: saveCanvas(wsDir(), b) });
+    }
+    if (pathname === '/api/canvas/worktrees' && req.method === 'GET') {
+      return sendJson(res, 200, listRepoWorktrees(activeRepoPath));
+    }
+    if (pathname === '/canvas' && req.method === 'GET') {
+      const f = path.join(PUBLIC_DIR, 'canvas.html');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(f, 'utf8'));
     }
     if (pathname === '/inspector-bridge.js' && req.method === 'GET') {
       const bridgeFile = path.join(__dirname, 'pins', 'inspector-bridge.js');
