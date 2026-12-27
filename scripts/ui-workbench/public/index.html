@@ -99,7 +99,10 @@
         <input class="input" id="repoInput" placeholder="/path/to/any/repo (RN, Expo, Flutter, React, Vue...)" />
         <button class="btn primary" type="submit">Import Repo</button>
       </form>
-      <div class="group" id="statsBar"></div>
+      <div class="group">
+        <div class="group" id="statsBar"></div>
+        <a class="btn" href="/canvas" style="text-decoration:none">Spatial Canvas</a>
+      </div>
     </header>
 
     <div class="workspace">
@@ -142,6 +145,8 @@
           <div class="group">
             <select id="driverSelect" title="Realtime Capture Driver"></select>
             <button class="btn" id="captureBtn">Capture</button>
+            <button class="btn" id="auditBtn" title="Run @axe-core/playwright accessibility & layout audit">axe Audit</button>
+            <button class="btn" id="traceBtn" title="Run zero-config Playwright Trace & route crawler">Trace Crawl</button>
             <button class="btn primary" id="compareBtn">Compare All</button>
           </div>
         </div>
@@ -251,7 +256,12 @@
       if (state.tab === 'tokens') {
         const cols = Object.entries(state.tokens?.color || {});
         const dart = await fetch('/api/tokens/dart').then((x) => x.text());
-        $('panelView').innerHTML = `<div class="card"><h3>Extracted Tokens (${cols.length})</h3><div class="swatch-grid">${cols.map(([k, v]) => `<div class="swatch"><div class="swatch-c" style="background:${esc(v.$value)}"></div><div class="swatch-m"><b>${esc(k)}</b><br>${esc(v.$value)}</div></div>`).join('')}</div></div><div class="card"><h3>Generated Flutter Dart Tokens</h3><pre class="code">${esc(dart)}</pre></div>`;
+        $('panelView').innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>Extracted Tokens (${cols.length})</h3><button class="btn primary" id="sdDiffBtn">Preview Style Dictionary v5 Diff</button></div><div class="swatch-grid">${cols.map(([k, v]) => `<div class="swatch"><div class="swatch-c" style="background:${esc(v.$value)}"></div><div class="swatch-m"><b>${esc(k)}</b><br>${esc(v.$value)}</div></div>`).join('')}</div><div id="sdDiffOut" style="margin-top:10px"></div></div><div class="card"><h3>Generated Flutter Dart Tokens (Style Dictionary v5)</h3><pre class="code">${esc(dart)}</pre></div>`;
+        $('sdDiffBtn').onclick = async () => {
+          $('sdDiffOut').innerHTML = '<div style="font-size:12px;color:var(--muted)">Compiling with Style Dictionary v5...</div>';
+          const res = await fetch('/api/tokens/diff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ patches: [] }) }).then((x) => x.json());
+          $('sdDiffOut').innerHTML = (res.diffs || []).map((d) => `<div class="chip ok" style="margin-right:6px">${esc(d.format)}: ${d.after.length} B</div>`).join('');
+        };
         return;
       }
       if (state.mode === 'source') {
@@ -282,6 +292,11 @@
       }
     }
 
+    function currentRuntimeUrl() {
+      const raw = $('runtimeUrlInput').value.trim() || '/preview';
+      return raw.startsWith('http') ? raw : location.origin + (raw.startsWith('/') ? raw : '/' + raw);
+    }
+
     window.switchDriver = async (id) => {
       await fetch('/api/drivers/active', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ driverId: id }) });
       state.activeDriverId = id;
@@ -295,7 +310,7 @@
       state.mode = 'drivers';
       $('panelView').innerHTML = '<div class="card">Capturing with <b>' + esc(state.activeDriverId) + '</b>...</div>';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
-      const r = await fetch('/api/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ viewport: state.viewport }) }).then((x) => x.json());
+      const r = await fetch('/api/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
       state.lastCompare = { viewport: state.viewport, results: [r] };
       renderMode();
     };
@@ -303,8 +318,22 @@
       state.mode = 'drivers';
       $('panelView').innerHTML = '<div class="card">Running empirical side-by-side comparison across all drivers...</div>';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
-      state.lastCompare = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ viewport: state.viewport }) }).then((x) => x.json());
+      state.lastCompare = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
       renderMode();
+    };
+    $('auditBtn').onclick = async () => {
+      state.tab = 'all'; state.mode = 'audit';
+      $('device').style.display = 'none'; $('panelView').style.display = 'flex';
+      $('panelView').innerHTML = '<div class="card">Running <b>@axe-core/playwright</b> audit on <code>' + esc(currentRuntimeUrl()) + '</code>...</div>';
+      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
+      $('panelView').innerHTML = `<div class="card"><h3>axe-core Audit · ${esc(r.viewport)} · ${r.durationMs}ms (${r.summary?.errors || 0} errors, ${r.summary?.warns || 0} warns)</h3><div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(r.url)}</div>${(r.findings || []).length ? r.findings.map((f) => `<div class="pin" style="margin-bottom:6px"><b>${esc(f.severity.toUpperCase())}</b> · <code>${esc(f.ruleId)}</code> — ${esc(f.message)}${f.selector ? `<br><span style="font-size:10px;color:var(--muted)">Selector: <code>${esc(f.selector)}</code></span>` : ''}</div>`).join('') : '<div class="chip ok">Zero axe violations</div>'}</div>`;
+    };
+    $('traceBtn').onclick = async () => {
+      state.tab = 'all'; state.mode = 'trace';
+      $('device').style.display = 'none'; $('panelView').style.display = 'flex';
+      $('panelView').innerHTML = '<div class="card">Recording <b>Playwright Trace</b> & auto-crawling links on <code>' + esc(currentRuntimeUrl()) + '</code>...</div>';
+      const r = await fetch('/api/trace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
+      $('panelView').innerHTML = `<div class="card"><h3>Playwright Trace Recorded (${(r.visited || []).length} visited · ${r.discoveredLinks || 0} links discovered)</h3><pre class="code">${esc(r.showTraceCmd || '')}\n\nVideo: ${esc(r.videoFile || 'none')}</pre>${(r.visited || []).map((v) => `<div class="pin" style="margin-top:6px"><b>${esc(v.label)}</b> · <code>${esc(v.url)}</code><br><span style="font-size:10px;color:var(--muted)">Animations: ${(v.animations || []).length ? esc(v.animations.map((a) => `${a.name} (${a.duration}ms)`).join(', ')) : 'none'}</span></div>`).join('')}</div>`;
     };
     $('repoForm').onsubmit = async (e) => {
       e.preventDefault();
