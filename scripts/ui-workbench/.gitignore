@@ -4,3 +4,4 @@ workspaces/*/storyboards/
 workspaces/*/flows/
 workspaces/*/traces/
 workspaces/
+.ci-check/
