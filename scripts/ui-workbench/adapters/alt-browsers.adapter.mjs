@@ -2,21 +2,14 @@
  * Adapters: agent-browser (Vercel Labs), playwright-cli (Microsoft), Lightpanda (Zig CDP)
  */
 
-import { execFile, execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { makeCaptureResult, VIEWPORTS } from '../core/capture-port.mjs';
+import { findBin } from '../core/safe-io.mjs';
 
 const execFileAsync = promisify(execFile);
-
-function findBin(name) {
-  try {
-    return execFileSync('which', [name], { encoding: 'utf8' }).trim() || null;
-  } catch {
-    return null;
-  }
-}
 
 export const agentBrowserAdapter = {
   id: 'agent-browser',
@@ -58,7 +51,7 @@ export const agentBrowserAdapter = {
       await execFileAsync(bin, ['--session', session, 'open', url], { timeout: 25000 });
       await execFileAsync(bin, ['--session', session, 'set', 'viewport', String(vp.width), String(vp.height)], { timeout: 10000 });
       if (waitForSelector) {
-        await execFileAsync(bin, ['--session', session, 'wait', waitForSelector], { timeout: 15000 }).catch(() => {});
+        await execFileAsync(bin, ['--session', session, 'wait', waitForSelector], { timeout: 15000 });
       }
       await new Promise((r) => setTimeout(r, settleMs));
       await execFileAsync(bin, ['--session', session, 'screenshot', outFile], { timeout: 15000 });

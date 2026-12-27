@@ -184,6 +184,7 @@
     "pretest": "tsc -p tsconfig.lib.json",
     "test": "vitest run",
     "test:fast": "vitest run --exclude tests/arch/arch.dual.test.ts --exclude tests/shacl.dual.test.ts",
+    "test:ui-workbench": "node ./scripts/ui-workbench/test-e2e.mjs",
     "test:watch": "vitest",
     "verify:gates": "node ./scripts/pipeline/check-hygiene.mjs && node ./scripts/sensemaking/check-sensemaking.mjs && node ./scripts/check-adoption-parity.mjs && node ./scripts/check-visual-labels.mjs && uv run --with pyshacl --with rdflib python3 ./scripts/verify-ontology-shacl.py",
     "verify:all": "pnpm run check-types && pnpm run build && pnpm test && pnpm run verify:gates",

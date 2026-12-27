@@ -3,3 +3,4 @@ snapshots/*.png
 workspaces/*/storyboards/
 workspaces/*/flows/
 workspaces/*/traces/
+workspaces/

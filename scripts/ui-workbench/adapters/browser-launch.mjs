@@ -1,16 +1,14 @@
 /**
- * Shared Playwright Chromium launcher.
- * Uses Playwright's bundled browser if present, otherwise reuses system Chrome/Chromium.
+ * Shared Playwright Chromium launcher (cross-platform).
+ * Reuses system Chrome/Chromium if available, otherwise Playwright's bundled browser.
  */
-import { execFileSync } from 'node:child_process';
 import { chromium } from 'playwright';
+import { findBin } from '../core/safe-io.mjs';
 
 function findSystemChrome() {
-  for (const bin of ['google-chrome', 'chromium', 'chromium-browser']) {
-    try {
-      const p = execFileSync('which', [bin], { encoding: 'utf8' }).trim();
-      if (p) return p;
-    } catch {}
+  for (const bin of ['google-chrome', 'chromium', 'chromium-browser', 'chrome']) {
+    const p = findBin(bin);
+    if (p) return p;
   }
   return null;
 }

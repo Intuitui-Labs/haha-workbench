@@ -184,17 +184,23 @@
   </div>
 
   <script>
-    const VPS = { mobile: [390, 680], tablet: [768, 760], desktop: [1120, 680] };
+    const VPS = { mobile: [390, 844], tablet: [768, 1024], desktop: [1280, 800] };
     const state = { manifest: null, tokens: null, reviews: {}, drivers: [], activeDriverId: 'chrome-headless', projectId: '__all__', tab: 'all', mode: 'preview', viewport: 'mobile', search: '', selected: null, lastCompare: null };
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    async function fetchJson(url, opts) {
+      const r = await fetch(url, opts);
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(body.error || `HTTP ${r.status}`);
+      return body;
+    }
 
     async function refreshAll() {
       const [m, t, r, d] = await Promise.all([
-        fetch('/api/manifest').then((x) => x.json()),
-        fetch('/api/tokens').then((x) => x.json()),
-        fetch('/api/reviews').then((x) => x.json()),
-        fetch('/api/drivers').then((x) => x.json()),
+        fetchJson('/api/manifest'),
+        fetchJson('/api/tokens'),
+        fetchJson('/api/reviews'),
+        fetchJson('/api/drivers'),
       ]);
       state.manifest = m; state.tokens = t; state.reviews = r;
       state.drivers = d.drivers || []; state.activeDriverId = d.activeDriverId;
@@ -232,10 +238,14 @@
         $('selTitle').textContent = state.selected.title;
         $('selFile').textContent = state.selected.file;
         $('devTitle').textContent = state.selected.route || state.selected.file.split('/').slice(-2).join('/');
-        if (state.selected.route && $('runtimeUrlInput').value.includes(':8081')) {
-          const next = 'http://127.0.0.1:8081' + state.selected.route.replace(/\[[^\]]+\]/g, 'demo');
-          $('runtimeUrlInput').value = next;
-          $('previewFrame').src = next;
+        const curVal = $('runtimeUrlInput').value.trim();
+        if (state.selected.route && /^https?:\/\/(127\.0\.0\.1|localhost):\d+/.test(curVal)) {
+          const origin = new URL(curVal).origin;
+          if (origin !== location.origin) {
+            const next = origin + state.selected.route.replace(/\[[^\]]+\]/g, 'demo');
+            $('runtimeUrlInput').value = next;
+            $('previewFrame').src = next;
+          }
         }
         renderList(); renderPins(); if (state.mode === 'source') renderMode();
       });
@@ -339,31 +349,47 @@
       state.mode = 'drivers';
       $('panelView').innerHTML = '<div class="card">Capturing with <b>' + esc(state.activeDriverId) + '</b>...</div>';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
-      const r = await fetch('/api/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
-      state.lastCompare = { viewport: state.viewport, results: [r] };
-      renderMode();
+      try {
+        const r = await fetchJson('/api/capture', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) });
+        state.lastCompare = { viewport: state.viewport, results: [r] };
+        renderMode();
+      } catch (err) {
+        $('panelView').innerHTML = `<div class="card" style="color:#b91c1c"><b>Capture failed:</b> ${esc(err.message)}</div>`;
+      }
     };
     $('compareBtn').onclick = async () => {
       state.mode = 'drivers';
       $('panelView').innerHTML = '<div class="card">Running empirical side-by-side comparison across all drivers...</div>';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
-      state.lastCompare = await fetch('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
-      renderMode();
+      try {
+        state.lastCompare = await fetchJson('/api/compare', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) });
+        renderMode();
+      } catch (err) {
+        $('panelView').innerHTML = `<div class="card" style="color:#b91c1c"><b>Compare failed:</b> ${esc(err.message)}</div>`;
+      }
     };
     $('auditBtn').onclick = async () => {
       state.tab = 'all'; state.mode = 'audit';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
       $('panelView').innerHTML = '<div class="card">Running <b>@axe-core/playwright</b> audit on <code>' + esc(currentRuntimeUrl()) + '</code>...</div>';
-      const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
-      state.lastAudit = r;
-      $('panelView').innerHTML = `<div class="card"><h3>axe-core Audit · ${esc(r.viewport)} · ${r.durationMs}ms (${r.summary?.errors || 0} errors, ${r.summary?.warns || 0} warns)</h3><div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(r.url)}</div>${(r.findings || []).length ? r.findings.map((f, i) => `<div class="pin" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(f.severity.toUpperCase())}</b> · <code>${esc(f.ruleId)}</code> — ${esc(f.message)}${f.selector ? `<br><span style="font-size:10px;color:var(--muted)">Selector: <code>${esc(f.selector)}</code></span>` : ''}</div><button class="btn" onclick="pinAuditFinding(${i})">Pin</button></div>`).join('') : '<div class="chip ok">Zero axe violations</div>'}</div>`;
+      try {
+        const r = await fetchJson('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) });
+        state.lastAudit = r;
+        $('panelView').innerHTML = `<div class="card"><h3>axe-core Audit · ${esc(r.viewport)} · ${r.durationMs}ms (${r.summary?.errors || 0} errors, ${r.summary?.warns || 0} warns)</h3><div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(r.url)}</div>${(r.findings || []).length ? r.findings.map((f, i) => `<div class="pin" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(f.severity.toUpperCase())}</b> · <code>${esc(f.ruleId)}</code> — ${esc(f.message)}${f.selector ? `<br><span style="font-size:10px;color:var(--muted)">Selector: <code>${esc(f.selector)}</code></span>` : ''}</div><button class="btn" onclick="pinAuditFinding(${i})">Pin</button></div>`).join('') : '<div class="chip ok">Zero axe violations</div>'}</div>`;
+      } catch (err) {
+        $('panelView').innerHTML = `<div class="card" style="color:#b91c1c"><b>Audit failed:</b> ${esc(err.message)}</div>`;
+      }
     };
     $('traceBtn').onclick = async () => {
       state.tab = 'all'; state.mode = 'trace';
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
       $('panelView').innerHTML = '<div class="card">Recording <b>Playwright Trace</b> & auto-crawling links on <code>' + esc(currentRuntimeUrl()) + '</code>...</div>';
-      const r = await fetch('/api/trace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
-      $('panelView').innerHTML = `<div class="card"><h3>Playwright Trace Recorded (${(r.visited || []).length} visited · ${r.discoveredLinks || 0} links discovered)</h3><pre class="code">${esc(r.showTraceCmd || '')}\n\nVideo: ${esc(r.videoFile || 'none')}</pre>${(r.visited || []).map((v) => `<div class="pin" style="margin-top:6px"><b>${esc(v.label)}</b> · <code>${esc(v.url)}</code><br><span style="font-size:10px;color:var(--muted)">Animations: ${(v.animations || []).length ? esc(v.animations.map((a) => `${a.name} (${a.duration}ms)`).join(', ')) : 'none'}</span></div>`).join('')}</div>`;
+      try {
+        const r = await fetchJson('/api/trace', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) });
+        $('panelView').innerHTML = `<div class="card"><h3>Playwright Trace Recorded (${(r.visited || []).length} visited · ${r.discoveredLinks || 0} links discovered)</h3><pre class="code">${esc(r.showTraceCmd || '')}\n\nVideo: ${esc(r.videoFile || 'none')}</pre>${(r.visited || []).map((v) => `<div class="pin" style="margin-top:6px"><b>${esc(v.label)}</b> · <code>${esc(v.url)}</code><br><span style="font-size:10px;color:var(--muted)">Animations: ${(v.animations || []).length ? esc(v.animations.map((a) => `${a.name} (${a.duration}ms)`).join(', ')) : 'none'}</span></div>`).join('')}</div>`;
+      } catch (err) {
+        $('panelView').innerHTML = `<div class="card" style="color:#b91c1c"><b>Trace failed:</b> ${esc(err.message)}</div>`;
+      }
     };
     $('repoForm').onsubmit = async (e) => {
       e.preventDefault();

@@ -200,11 +200,60 @@ try {
     assert.equal(r.status, 404);
   });
 
-  await test('Edge: POST /api/drivers/active rejects unknown driver without crashing server', async () => {
+  await test('Edge: POST /api/drivers/active rejects unknown driver with 400 without crashing server', async () => {
     const { status } = await postJson('/api/drivers/active', { driverId: 'does-not-exist' });
-    assert.ok(status >= 400, `expected 4xx/5xx, got ${status}`);
+    assert.equal(status, 400, `expected 400, got ${status}`);
     const health = await fetch(`${BASE}/api/health`);
     assert.equal(health.status, 200);
+  });
+
+  await test('Security: SSRF guard blocks file:// and cloud metadata URLs on /api/capture', async () => {
+    const r1 = await postJson('/api/capture', { driverId: 'playwright', url: 'file:///etc/passwd', viewport: 'mobile' });
+    assert.equal(r1.status, 400);
+    const r2 = await postJson('/api/capture', { driverId: 'playwright', url: 'http://169.254.169.254/latest/meta-data/', viewport: 'mobile' });
+    assert.equal(r2.status, 400);
+  });
+
+  await test('Security: CSRF Origin guard blocks cross-origin mutating requests with 403', async () => {
+    const r = await fetch(`${BASE}/api/repo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://evil.example' },
+      body: JSON.stringify({ repoPath: '/tmp' }),
+    });
+    assert.equal(r.status, 403);
+  });
+
+  await test('Security: Request body over 1 MB returns 413', async () => {
+    const big = JSON.stringify({ pad: 'a'.repeat(1024 * 1024 + 500) });
+    const r = await fetch(`${BASE}/api/repo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: big,
+    });
+    assert.equal(r.status, 413);
+  });
+
+  await test('Edge: Invalid JSON body returns 400', async () => {
+    const r = await fetch(`${BASE}/api/repo`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{bad json',
+    });
+    assert.equal(r.status, 400);
+  });
+
+  await test('Hygiene: Default canvas contains no hardcoded external repo URLs', async () => {
+    const canvas = await fetch(`${BASE}/api/canvas`).then((x) => x.json());
+    const serialized = JSON.stringify(canvas);
+    assert.ok(!serialized.includes('fix/expo-web-config'), 'found hardcoded EdLove branch');
+    assert.ok(!serialized.includes(':8081/welcome'), 'found hardcoded :8081 URL');
+    assert.ok(!serialized.includes(':8083/'), 'found hardcoded :8083 URL');
+  });
+
+  await test('Ops: POST /api/artifacts/prune succeeds cleanly', async () => {
+    const { status, json } = await postJson('/api/artifacts/prune', { max: 50 });
+    assert.equal(status, 200);
+    assert.equal(json.ok, true);
   });
 
   await test('Edge: POST /api/capture with lightpanda returns honest no_graphical_rendering', async () => {

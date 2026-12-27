@@ -56,19 +56,31 @@
     zoomLabel.textContent = `${Math.round(zoom * 100)}%`;
   }
 
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function isSafeFrameUrl(raw) {
+    if (!raw) return false;
+    if (raw.startsWith('/')) return true;
+    try {
+      const u = new URL(raw);
+      return u.protocol === 'http:' || u.protocol === 'https:';
+    } catch {
+      return false;
+    }
+  }
+
   function renderArtboards() {
     world.innerHTML = '';
     for (const ab of state.artboards) {
       const card = document.createElement('div');
       card.className = 'artboard';
-      card.style.left = `${ab.x}px`;
-      card.style.top = `${ab.y}px`;
-      card.style.width = `${ab.width}px`;
-      card.style.height = `${ab.height + 36}px`;
+      card.style.left = `${Number(ab.x) || 0}px`;
+      card.style.top = `${Number(ab.y) || 0}px`;
+      card.style.width = `${Number(ab.width) || 390}px`;
+      card.style.height = `${(Number(ab.height) || 844) + 36}px`;
 
       const head = document.createElement('div');
       head.className = 'ab-head';
-      head.innerHTML = `<strong>${ab.label}</strong><div style="display:flex;align-items:center;gap:6px"><span class="ab-branch">${ab.branch || 'live'}</span><button class="ab-close" title="Remove">×</button></div>`;
+      head.innerHTML = `<strong>${esc(ab.label)}</strong><div style="display:flex;align-items:center;gap:6px"><span class="ab-branch">${esc(ab.branch || 'live')}</span><button class="ab-close" title="Remove">×</button></div>`;
       head.querySelector('.ab-close').onclick = (e) => {
         e.stopPropagation();
         state.artboards = state.artboards.filter((x) => x.id !== ab.id);
@@ -79,8 +91,8 @@
         e.stopPropagation();
         const startX = e.clientX;
         const startY = e.clientY;
-        const origX = ab.x;
-        const origY = ab.y;
+        const origX = Number(ab.x) || 0;
+        const origY = Number(ab.y) || 0;
         const onMove = (ev) => {
           ab.x = Math.round(origX + (ev.clientX - startX) / state.camera.zoom);
           ab.y = Math.round(origY + (ev.clientY - startY) / state.camera.zoom);
@@ -96,8 +108,12 @@
       };
 
       const frame = document.createElement('iframe');
-      frame.src = ab.url;
-      frame.style.height = `${ab.height}px`;
+      if (isSafeFrameUrl(ab.url)) {
+        frame.src = ab.url;
+      } else {
+        frame.srcdoc = `<p style="font-family:sans-serif;padding:16px;color:#b91c1c">Blocked unsafe URL: ${esc(ab.url)}</p>`;
+      }
+      frame.style.height = `${Number(ab.height) || 844}px`;
       card.appendChild(head);
       card.appendChild(frame);
       world.appendChild(card);
@@ -137,8 +153,12 @@
     applyCamera();
   }
   function addArtboard() {
-    const url = prompt('Runtime URL to mount:', 'http://127.0.0.1:8081/welcome');
+    const url = prompt('Runtime URL to mount (http/https or /preview):', '/preview');
     if (!url) return;
+    if (!isSafeFrameUrl(url)) {
+      alert('Only http:, https:, or relative / paths are allowed.');
+      return;
+    }
     const label = prompt('Artboard label:', 'New Live Artboard') || 'Artboard';
     state.artboards.push({
       id: `ab-${Date.now()}`,
@@ -155,18 +175,28 @@
   }
   async function saveLayout() {
     statusEl.textContent = 'Saving…';
-    const res = await fetch('/api/canvas', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(state),
-    });
-    statusEl.textContent = res.ok ? 'Saved to canvas.json' : 'Save failed';
+    try {
+      const res = await fetch('/api/canvas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      statusEl.textContent = 'Saved to canvas.json';
+    } catch (err) {
+      statusEl.textContent = `Save failed: ${err.message}`;
+    }
   }
   async function loadLayout() {
-    const res = await fetch('/api/canvas');
-    state = await res.json();
-    renderArtboards();
-    statusEl.textContent = `${state.artboards.length} live artboards`;
+    try {
+      const res = await fetch('/api/canvas');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      state = await res.json();
+      renderArtboards();
+      statusEl.textContent = `${state.artboards.length} live artboards`;
+    } catch (err) {
+      statusEl.textContent = `Load failed: ${err.message}`;
+    }
   }
   loadLayout();
 </script>

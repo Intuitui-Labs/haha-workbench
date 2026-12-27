@@ -8,18 +8,14 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { safeReadJson, writeFileAtomicSync } from '../core/safe-io.mjs';
+
 export function loadReviewsFile(reviewsFile) {
-  if (!fs.existsSync(reviewsFile)) return {};
-  try {
-    return JSON.parse(fs.readFileSync(reviewsFile, 'utf8'));
-  } catch {
-    return {};
-  }
+  return safeReadJson(reviewsFile, {});
 }
 
 export function saveReviewsFile(reviewsFile, data) {
-  fs.mkdirSync(path.dirname(reviewsFile), { recursive: true });
-  fs.writeFileSync(reviewsFile, JSON.stringify(data, null, 2));
+  writeFileAtomicSync(reviewsFile, JSON.stringify(data, null, 2) + '\n');
 }
 
 function searchSnippetInFiles(repoRoot, candidateFiles, snippet) {

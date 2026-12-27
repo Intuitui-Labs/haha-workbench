@@ -55,7 +55,12 @@
     return null;
   }
 
+  const ALLOWED_ORIGIN =
+    window.__HAHA_PARENT_ORIGIN__ ||
+    (document.referrer ? new URL(document.referrer).origin : window.location.origin);
+
   window.addEventListener('message', (ev) => {
+    if (ALLOWED_ORIGIN && ev.origin !== ALLOWED_ORIGIN) return;
     if (ev.data?.type === 'haha:inspector:toggle') {
       enabled = Boolean(ev.data.enabled);
       if (!enabled) box.style.display = 'none';
@@ -97,6 +102,6 @@
       },
       url: location.href,
     };
-    window.parent?.postMessage(payload, '*');
+    window.parent?.postMessage(payload, ALLOWED_ORIGIN);
   }, true);
 })();

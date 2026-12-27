@@ -2,15 +2,17 @@
 /**
  * HAHA Workbench — Universal UI Workbench Server (zero external deps)
  *
- * Anyone opens haha-workbench, imports ANY local repo (--repo <path> or via
- * the UI's "Import Repo" input), inspects real files project-wise, pins review
- * notes, and switches/benchmarks capture drivers in real time.
- *
- * Usage:
- *   node scripts/ui-workbench/serve.mjs [--repo /path/to/repo] [--port 4420]
+ * Security & reliability defaults:
+ *   - Binds to 127.0.0.1 only
+ *   - Loopback-only Origin check on mutating routes (CSRF guard)
+ *   - Loopback-only URL allowlist on capture/audit/trace (SSRF guard; opt in via HAHA_ALLOW_REMOTE_URLS=1)
+ *   - 1 MB request body cap (413)
+ *   - realpath + trailing path.sep file-read guard (prevents sibling/symlink escape)
+ *   - Atomic JSON writes & HTML/CSS escaping on generated preview HTML
+ *   - Browser concurrency semaphore (max 2 parallel browser jobs)
+ *   - Automatic artifact retention pruning & graceful SIGTERM/SIGINT shutdown
  */
 
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
@@ -36,10 +38,23 @@ import { writeDesignMd } from './tokens/design-md.mjs';
 import { buildCatalogFixtures, saveCatalog } from './catalog/generate-fixtures.mjs';
 import { loadCanvas, saveCanvas } from './canvas/canvas-store.mjs';
 import { listRepoWorktrees } from './canvas/branch-pool.mjs';
+import {
+  assertAllowedTargetUrl,
+  escapeHtml,
+  isLoopbackOrigin,
+  pruneDirByCount,
+  resolveSafeRepoFile,
+  safeReadJson,
+  sanitizeCssValue,
+  writeFileAtomicSync,
+} from './core/safe-io.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const MAX_BODY_BYTES = 1024 * 1024; // 1 MB
+const MAX_CONCURRENT_BROWSER_JOBS = 2;
+let activeBrowserJobs = 0;
 
 function getArg(flag, fallback) {
   const idx = process.argv.indexOf(flag);
@@ -50,7 +65,6 @@ const PORT = Number(getArg('--port', 4420));
 let activeRepoPath = path.resolve(getArg('--repo', path.resolve(__dirname, '..', '..')));
 let activeSlug = slugifyRepo(activeRepoPath);
 
-// Scan initial repo on startup
 try {
   scanRepository(activeRepoPath);
 } catch (err) {
@@ -75,13 +89,51 @@ function sendJson(res, status, data) {
 function readBody(req) {
   return new Promise((resolve, reject) => {
     const chunks = [];
-    req.on('data', (c) => chunks.push(c));
-    req.on('end', () => {
-      try { resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {}); }
-      catch (err) { reject(err); }
+    let total = 0;
+    let settled = false;
+    req.on('data', (c) => {
+      if (settled) return;
+      total += c.length;
+      if (total > MAX_BODY_BYTES) {
+        settled = true;
+        const err = new Error(`Request body exceeds ${MAX_BODY_BYTES} bytes limit`);
+        err.statusCode = 413;
+        reject(err);
+        return;
+      }
+      chunks.push(c);
     });
-    req.on('error', reject);
+    req.on('end', () => {
+      if (settled) return;
+      settled = true;
+      try {
+        resolve(chunks.length ? JSON.parse(Buffer.concat(chunks).toString('utf8')) : {});
+      } catch {
+        const err = new Error('Invalid JSON request body');
+        err.statusCode = 400;
+        reject(err);
+      }
+    });
+    req.on('error', (err) => {
+      if (settled) return;
+      settled = true;
+      reject(err);
+    });
   });
+}
+
+async function withBrowserSlot(fn) {
+  if (activeBrowserJobs >= MAX_CONCURRENT_BROWSER_JOBS) {
+    const err = new Error(`Too many concurrent browser jobs (limit ${MAX_CONCURRENT_BROWSER_JOBS}). Retry shortly.`);
+    err.statusCode = 429;
+    throw err;
+  }
+  activeBrowserJobs++;
+  try {
+    return await fn();
+  } finally {
+    activeBrowserJobs--;
+  }
 }
 
 function wsDir() {
@@ -93,22 +145,17 @@ function reviewsPath() {
 }
 
 function loadReviews() {
-  const f = reviewsPath();
-  if (!fs.existsSync(f)) return {};
-  return JSON.parse(fs.readFileSync(f, 'utf8'));
+  return safeReadJson(reviewsPath(), {});
 }
 
 function saveReviews(data) {
-  fs.mkdirSync(wsDir(), { recursive: true });
-  fs.writeFileSync(reviewsPath(), JSON.stringify(data, null, 2) + '\n');
+  writeFileAtomicSync(reviewsPath(), JSON.stringify(data, null, 2) + '\n');
 }
 
 function buildLivePreviewHtml() {
-  const tokFile = path.join(wsDir(), 'tokens.dtcg.json');
-  const manFile = path.join(wsDir(), 'manifest.json');
-  const tokens = fs.existsSync(tokFile) ? JSON.parse(fs.readFileSync(tokFile, 'utf8')) : { color: {} };
-  const manifest = fs.existsSync(manFile) ? JSON.parse(fs.readFileSync(manFile, 'utf8')) : { name: activeSlug, totals: {} };
-  const c = (name, fb) => (tokens.color && tokens.color[name] && tokens.color[name].$value) || fb;
+  const tokens = safeReadJson(path.join(wsDir(), 'tokens.dtcg.json'), { color: {} });
+  const manifest = safeReadJson(path.join(wsDir(), 'manifest.json'), { name: activeSlug, totals: {} });
+  const c = (name, fb) => sanitizeCssValue(tokens.color?.[name]?.$value, fb);
   const bg = c('background', '#F5F3EE');
   const surface = c('surface', '#FFFFFF');
   const ink = c('ink', '#1F2328');
@@ -119,15 +166,17 @@ function buildLivePreviewHtml() {
   const error = c('error', '#DC2626');
   const focus = c('focus', '#0EA5E9');
   const swatches = Object.entries(tokens.color || {}).slice(0, 8);
+  const title = escapeHtml(manifest.name || activeSlug);
+  const sourceLabel = escapeHtml(tokens.source || 'defaults');
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${manifest.name} · Live Preview</title>
+<title>${title} · Live Preview</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{font-family:Inter,-apple-system,sans-serif;background:${bg};color:${ink};padding:18px;font-size:13px;line-height:1.45}
   .banner{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border-radius:10px;background:${surface};border:1px solid ${border};margin-bottom:14px}
-  .pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:${secondary}33;color:${ink}}
+  .pill{font-size:10px;font-weight:700;padding:3px 8px;border-radius:999px;background:${secondary};color:${surface}}
   .card{background:${surface};border:1px solid ${border};border-radius:14px;padding:14px;margin-bottom:12px}
   h1{font-size:17px;font-weight:600;margin-bottom:2px}
   h2{font-size:13px;font-weight:600;margin-bottom:8px}
@@ -149,20 +198,20 @@ function buildLivePreviewHtml() {
 </style></head>
 <body>
   <div class="banner">
-    <div><h1>${manifest.name}</h1><div class="muted">Real repo tokens & UI inventory</div></div>
+    <div><h1>${title}</h1><div class="muted">Real repo tokens &amp; UI inventory</div></div>
     <span class="pill">LIVE PREVIEW</span>
   </div>
   <div class="card">
     <h2>Indexed Ecosystem</h2>
     <div class="stat-grid">
-      <div class="stat"><b>${manifest.totals?.projects || 0}</b><span class="muted">Projects</span></div>
-      <div class="stat"><b>${manifest.totals?.totalLogical || 0}</b><span class="muted">UI Files</span></div>
-      <div class="stat"><b>${manifest.totals?.colorTokens || 0}</b><span class="muted">Tokens</span></div>
+      <div class="stat"><b>${Number(manifest.totals?.projects) || 0}</b><span class="muted">Projects</span></div>
+      <div class="stat"><b>${Number(manifest.totals?.totalLogical) || 0}</b><span class="muted">UI Files</span></div>
+      <div class="stat"><b>${Number(manifest.totals?.colorTokens) || 0}</b><span class="muted">Tokens</span></div>
     </div>
   </div>
   <div class="card">
     <h2>Interactive Component States</h2>
-    <div class="muted">Styled live from <code>${tokens.source || 'defaults'}</code></div>
+    <div class="muted">Styled live from <code>${sourceLabel}</code></div>
     <div class="row">
       <button class="btn btn-primary" onclick="document.getElementById('status').textContent='Primary clicked'">Primary</button>
       <button class="btn btn-secondary" onclick="document.getElementById('status').textContent='Secondary clicked'">Secondary</button>
@@ -175,7 +224,7 @@ function buildLivePreviewHtml() {
   <div class="card">
     <h2>Live Design Tokens</h2>
     <div class="swatches">
-      ${swatches.map(([k, v]) => `<div class="sw"><div class="sw-c" style="background:${v.$value}"></div><div class="sw-l">${k}</div></div>`).join('')}
+      ${swatches.map(([k, v]) => `<div class="sw"><div class="sw-c" style="background:${sanitizeCssValue(v?.$value, '#ccc')}"></div><div class="sw-l">${escapeHtml(k)}</div></div>`).join('')}
     </div>
   </div>
 </body></html>`;
@@ -186,8 +235,22 @@ const server = http.createServer(async (req, res) => {
   const pathname = url.pathname;
 
   try {
+    // CSRF guard on mutating requests
+    if (req.method === 'POST' || req.method === 'PATCH' || req.method === 'DELETE') {
+      if (!isLoopbackOrigin(req.headers.origin)) {
+        return sendJson(res, 403, { ok: false, error: 'Cross-origin mutating request blocked' });
+      }
+    }
+
     if (pathname === '/api/health') {
-      return sendJson(res, 200, { ok: true, workbench: 'haha-ui-workbench', activeRepoPath, activeSlug, activeDriverId: getActiveDriverId() });
+      return sendJson(res, 200, {
+        ok: true,
+        workbench: 'haha-ui-workbench',
+        activeRepoPath,
+        activeSlug,
+        activeDriverId: getActiveDriverId(),
+        activeBrowserJobs,
+      });
     }
     if (pathname === '/api/repo' && req.method === 'POST') {
       const body = await readBody(req);
@@ -198,12 +261,10 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, manifest });
     }
     if (pathname === '/api/manifest') {
-      const f = path.join(wsDir(), 'manifest.json');
-      return sendJson(res, 200, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { projects: [], totals: {} });
+      return sendJson(res, 200, safeReadJson(path.join(wsDir(), 'manifest.json'), { projects: [], totals: {} }));
     }
     if (pathname === '/api/tokens') {
-      const f = path.join(wsDir(), 'tokens.dtcg.json');
-      return sendJson(res, 200, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { color: {} });
+      return sendJson(res, 200, safeReadJson(path.join(wsDir(), 'tokens.dtcg.json'), { color: {} }));
     }
     if (pathname === '/api/tokens/dart') {
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -220,8 +281,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/reviews' && req.method === 'POST') {
       const b = await readBody(req);
-      const manifestFile = path.join(wsDir(), 'manifest.json');
-      const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : { projects: [] };
+      const manifest = safeReadJson(path.join(wsDir(), 'manifest.json'), { projects: [] });
       const sourceHint =
         b.sourceHint ||
         resolveSourceHint({
@@ -231,7 +291,7 @@ const server = http.createServer(async (req, res) => {
           dataSource: b.dataSource,
           targetId: b.targetId,
         });
-      const pin = createSpatialPin(path.join(wsDir(), 'reviews.json'), { ...b, sourceHint });
+      const pin = createSpatialPin(reviewsPath(), { ...b, sourceHint });
       return sendJson(res, 201, { ok: true, pin, ticketMarkdown: formatPatchTicketMarkdown(pin) });
     }
     if (pathname === '/api/reviews/ticket' && req.method === 'GET') {
@@ -245,8 +305,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/pins/resolve-source' && req.method === 'POST') {
       const b = await readBody(req);
-      const manifestFile = path.join(wsDir(), 'manifest.json');
-      const manifest = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : { projects: [] };
+      const manifest = safeReadJson(path.join(wsDir(), 'manifest.json'), { projects: [] });
       const sourceHint = resolveSourceHint({
         repoRoot: activeRepoPath,
         manifest,
@@ -258,27 +317,34 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/audit' && req.method === 'POST') {
       const b = await readBody(req);
-      const targetUrl = b.url || `http://127.0.0.1:${PORT}/preview`;
-      const result = await runVisualCritics({
-        url: targetUrl,
-        viewport: b.viewport || 'mobile',
-        waitForSelector: b.waitForSelector,
-        waitMs: b.waitMs,
-        primaryCtaLabels: b.primaryCtaLabels,
-      });
+      const targetUrl = assertAllowedTargetUrl(b.url || `http://127.0.0.1:${PORT}/preview`);
+      const result = await withBrowserSlot(() =>
+        runVisualCritics({
+          url: targetUrl,
+          viewport: b.viewport || 'mobile',
+          waitForSelector: b.waitForSelector,
+          waitMs: b.waitMs,
+          primaryCtaLabels: b.primaryCtaLabels,
+        })
+      );
       return sendJson(res, 200, result);
     }
     if (pathname === '/api/trace' && req.method === 'POST') {
       const b = await readBody(req);
+      const targetUrl = assertAllowedTargetUrl(b.url || `http://127.0.0.1:${PORT}/preview`);
       const label = String(b.label || `trace-${Date.now()}`).replace(/[^a-zA-Z0-9_-]+/g, '-');
-      const outDir = path.join(wsDir(), 'traces', label);
-      const traceRes = await runAutoTrace({
-        url: b.url || `http://127.0.0.1:${PORT}/preview`,
-        viewport: b.viewport || 'mobile',
-        outDir,
-        maxLinks: Number(b.maxLinks) || 6,
-        waitMs: Number(b.waitMs) || 600,
-      });
+      const tracesRoot = path.join(wsDir(), 'traces');
+      const outDir = path.join(tracesRoot, label);
+      const traceRes = await withBrowserSlot(() =>
+        runAutoTrace({
+          url: targetUrl,
+          viewport: b.viewport || 'mobile',
+          outDir,
+          maxLinks: Number(b.maxLinks) || 6,
+          waitMs: Number(b.waitMs) || 600,
+        })
+      );
+      pruneDirByCount(tracesRoot, 15);
       return sendJson(res, 200, traceRes);
     }
     if (pathname === '/api/tokens/diff' && req.method === 'POST') {
@@ -301,19 +367,18 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, writeDesignMd(wsDir()));
     }
     if (pathname === '/api/catalog' && req.method === 'GET') {
-      const f = path.join(wsDir(), 'catalog.json');
-      return sendJson(res, 200, fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : { fixtures: [], summary: {} });
+      return sendJson(res, 200, safeReadJson(path.join(wsDir(), 'catalog.json'), { fixtures: [], summary: {} }));
     }
     if (pathname === '/api/catalog/scan' && req.method === 'POST') {
       const b = await readBody(req);
-      const mf = path.join(wsDir(), 'manifest.json');
-      const manifest = fs.existsSync(mf) ? JSON.parse(fs.readFileSync(mf, 'utf8')) : { projects: [] };
+      const manifest = safeReadJson(path.join(wsDir(), 'manifest.json'), { projects: [] });
       const catalog = buildCatalogFixtures({ repoRoot: activeRepoPath, manifest, limit: Number(b.limit) || 40 });
       saveCatalog(wsDir(), catalog);
       return sendJson(res, 200, { ok: true, ...catalog });
     }
     if (pathname === '/api/canvas' && req.method === 'GET') {
-      return sendJson(res, 200, loadCanvas(wsDir()));
+      const manifest = safeReadJson(path.join(wsDir(), 'manifest.json'), { name: activeSlug });
+      return sendJson(res, 200, loadCanvas(wsDir(), { port: PORT, repoName: manifest.name || activeSlug }));
     }
     if (pathname === '/api/canvas' && req.method === 'POST') {
       const b = await readBody(req);
@@ -321,6 +386,15 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/canvas/worktrees' && req.method === 'GET') {
       return sendJson(res, 200, listRepoWorktrees(activeRepoPath));
+    }
+    if (pathname === '/api/artifacts/prune' && req.method === 'POST') {
+      const b = await readBody(req);
+      const max = Math.max(1, Number(b.max) || 30);
+      return sendJson(res, 200, {
+        ok: true,
+        removedSnapshots: pruneDirByCount(SNAPSHOTS_DIR, max),
+        removedTraces: pruneDirByCount(path.join(wsDir(), 'traces'), Math.min(max, 15)),
+      });
     }
     if (pathname === '/canvas' && req.method === 'GET') {
       const f = path.join(PUBLIC_DIR, 'canvas.html');
@@ -346,15 +420,17 @@ const server = http.createServer(async (req, res) => {
     }
     if (pathname === '/api/drivers/active' && req.method === 'POST') {
       const b = await readBody(req);
-      return sendJson(res, 200, { ok: true, activeDriverId: setActiveDriverId(b.driverId) });
+      try {
+        return sendJson(res, 200, { ok: true, activeDriverId: setActiveDriverId(b.driverId) });
+      } catch (err) {
+        return sendJson(res, 400, { ok: false, error: err.message });
+      }
     }
     if (pathname === '/api/capture' && req.method === 'POST') {
       const b = await readBody(req);
-      const targetUrl = b.url || `http://127.0.0.1:${PORT}/preview`;
-      return sendJson(
-        res,
-        200,
-        await captureWithDriver({
+      const targetUrl = assertAllowedTargetUrl(b.url || `http://127.0.0.1:${PORT}/preview`);
+      const resCap = await withBrowserSlot(() =>
+        captureWithDriver({
           driverId: b.driverId,
           url: targetUrl,
           viewport: b.viewport || 'mobile',
@@ -362,14 +438,14 @@ const server = http.createServer(async (req, res) => {
           waitMs: b.waitMs,
         })
       );
+      pruneDirByCount(SNAPSHOTS_DIR, 60);
+      return sendJson(res, 200, resCap);
     }
     if (pathname === '/api/compare' && req.method === 'POST') {
       const b = await readBody(req);
-      const targetUrl = b.url || `http://127.0.0.1:${PORT}/preview`;
-      return sendJson(
-        res,
-        200,
-        await compareDrivers({
+      const targetUrl = assertAllowedTargetUrl(b.url || `http://127.0.0.1:${PORT}/preview`);
+      const resCmp = await withBrowserSlot(() =>
+        compareDrivers({
           url: targetUrl,
           viewport: b.viewport || 'mobile',
           driverIds: b.driverIds,
@@ -377,11 +453,13 @@ const server = http.createServer(async (req, res) => {
           waitMs: b.waitMs,
         })
       );
+      pruneDirByCount(SNAPSHOTS_DIR, 60);
+      return sendJson(res, 200, resCmp);
     }
     if (pathname === '/api/file') {
       const rel = url.searchParams.get('path') || '';
-      const safe = path.resolve(activeRepoPath, rel);
-      if (!safe.startsWith(activeRepoPath) || !fs.existsSync(safe)) return sendJson(res, 404, { ok: false, error: 'file not found' });
+      const safe = resolveSafeRepoFile(activeRepoPath, rel);
+      if (!safe) return sendJson(res, 404, { ok: false, error: 'file not found' });
       res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
       return res.end(fs.readFileSync(safe, 'utf8'));
     }
@@ -403,9 +481,18 @@ const server = http.createServer(async (req, res) => {
     res.writeHead(404);
     res.end('Not found');
   } catch (err) {
-    return sendJson(res, 500, { ok: false, error: err.message });
+    const status = Number(err.statusCode) || 500;
+    return sendJson(res, status, { ok: false, error: err.message });
   }
 });
+
+function shutdown(signal) {
+  console.log(`\nReceived ${signal}, shutting down cleanly...`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 3000).unref();
+}
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`HAHA Universal UI Workbench listening on http://127.0.0.1:${PORT}`);
