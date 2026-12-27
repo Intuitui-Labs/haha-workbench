@@ -21,6 +21,8 @@ function normalizeToDtcg(raw) {
   return { color };
 }
 
+import { writeFileAtomicSync } from '../core/safe-io.mjs';
+
 export async function compileTokensWithStyleDictionary(workspaceDir, patches = []) {
   const dtcgFile = path.join(workspaceDir, 'tokens.dtcg.json');
   const raw = fs.existsSync(dtcgFile) ? JSON.parse(fs.readFileSync(dtcgFile, 'utf8')) : { color: {} };
@@ -53,16 +55,23 @@ export async function compileTokensWithStyleDictionary(workspaceDir, patches = [
           },
         ],
       },
+      ts: {
+        transformGroup: 'js',
+        buildPath: `${workspaceDir}/`,
+        files: [{ destination: 'tokens.generated.js', format: 'javascript/es6' }],
+      },
     },
   });
 
   await sd.hasInitialized;
   const cssFiles = await sd.formatPlatform('css');
   const flutterFiles = await sd.formatPlatform('flutter');
+  const tsFiles = await sd.formatPlatform('ts');
   return {
     nextRaw,
     cssOut: cssFiles[0]?.output || '',
     dartOut: flutterFiles[0]?.output || '',
+    tsOut: tsFiles[0]?.output || '',
   };
 }
 
@@ -70,6 +79,7 @@ export function createTokenBridge(workspaceDir) {
   const dtcgFile = path.join(workspaceDir, 'tokens.dtcg.json');
   const cssFile = path.join(workspaceDir, 'tokens.css');
   const dartFile = path.join(workspaceDir, 'tokens.dart');
+  const tsFile = path.join(workspaceDir, 'tokens.generated.js');
 
   return {
     id: 'style-dictionary-v5-bridge',
@@ -77,11 +87,13 @@ export function createTokenBridge(workspaceDir) {
       const beforeDtcg = fs.existsSync(dtcgFile) ? fs.readFileSync(dtcgFile, 'utf8') : '';
       const beforeCss = fs.existsSync(cssFile) ? fs.readFileSync(cssFile, 'utf8') : '';
       const beforeDart = fs.existsSync(dartFile) ? fs.readFileSync(dartFile, 'utf8') : '';
-      const { nextRaw, cssOut, dartOut } = await compileTokensWithStyleDictionary(workspaceDir, patches);
+      const beforeTs = fs.existsSync(tsFile) ? fs.readFileSync(tsFile, 'utf8') : '';
+      const { nextRaw, cssOut, dartOut, tsOut } = await compileTokensWithStyleDictionary(workspaceDir, patches);
       return [
         { format: 'dtcg', file: dtcgFile, before: beforeDtcg, after: JSON.stringify(nextRaw, null, 2) + '\n' },
         { format: 'css', file: cssFile, before: beforeCss, after: cssOut },
         { format: 'dart', file: dartFile, before: beforeDart, after: dartOut },
+        { format: 'ts', file: tsFile, before: beforeTs, after: tsOut },
       ];
     },
     async apply(patches = [], formats = ['dtcg', 'css', 'dart']) {
@@ -89,8 +101,7 @@ export function createTokenBridge(workspaceDir) {
       const applied = [];
       for (const d of diffs) {
         if (!formats.includes(d.format)) continue;
-        fs.mkdirSync(path.dirname(d.file), { recursive: true });
-        fs.writeFileSync(d.file, d.after, 'utf8');
+        writeFileAtomicSync(d.file, d.after);
         applied.push(d);
       }
       return { applied };

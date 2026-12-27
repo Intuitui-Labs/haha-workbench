@@ -38,6 +38,7 @@ import { writeDesignMd } from './tokens/design-md.mjs';
 import { buildCatalogFixtures, saveCatalog } from './catalog/generate-fixtures.mjs';
 import { loadCanvas, saveCanvas } from './canvas/canvas-store.mjs';
 import { listRepoWorktrees } from './canvas/branch-pool.mjs';
+import { runCiCheck } from './ci-check.mjs';
 import {
   assertAllowedTargetUrl,
   escapeHtml,
@@ -400,6 +401,51 @@ const server = http.createServer(async (req, res) => {
       const f = path.join(PUBLIC_DIR, 'canvas.html');
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' });
       return res.end(fs.readFileSync(f, 'utf8'));
+    }
+    if (pathname === '/api/ci-check' && req.method === 'POST') {
+      const b = await readBody(req);
+      const targetUrl = assertAllowedTargetUrl(b.url || `http://127.0.0.1:${PORT}/preview`);
+      const report = await withBrowserSlot(() =>
+        runCiCheck({
+          url: targetUrl,
+          viewport: b.viewport || 'mobile',
+          baselineFile: b.baselineFile,
+          updateBaseline: Boolean(b.updateBaseline),
+          waitForSelector: b.waitForSelector,
+          waitMs: Number(b.waitMs) || 400,
+        })
+      );
+      return sendJson(res, 200, report);
+    }
+    if (pathname === '/proxy' && req.method === 'GET') {
+      const raw = url.searchParams.get('url') || '';
+      const targetUrl = assertAllowedTargetUrl(raw);
+      const parsedTarget = new URL(targetUrl);
+      const upstream = await fetch(targetUrl, { redirect: 'follow' });
+      const contentType = upstream.headers.get('content-type') || 'application/octet-stream';
+      if (contentType.includes('text/html')) {
+        let html = await upstream.text();
+        const originTag = `<base href="${escapeHtml(parsedTarget.origin)}/">`;
+        const bridgeTag = `<script>window.__HAHA_PARENT_ORIGIN__=${JSON.stringify(`http://127.0.0.1:${PORT}`)};</script><script src="http://127.0.0.1:${PORT}/inspector-bridge.js"></script>`;
+        if (/<head[^>]*>/i.test(html)) {
+          html = html.replace(/<head[^>]*>/i, (m) => `${m}${originTag}`);
+        } else {
+          html = originTag + html;
+        }
+        if (/<\/body>/i.test(html)) {
+          html = html.replace(/<\/body>/i, `${bridgeTag}</body>`);
+        } else {
+          html += bridgeTag;
+        }
+        res.writeHead(upstream.status, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+        });
+        return res.end(html);
+      }
+      const buf = Buffer.from(await upstream.arrayBuffer());
+      res.writeHead(upstream.status, { 'Content-Type': contentType, 'Cache-Control': 'no-store' });
+      return res.end(buf);
     }
     if (pathname === '/inspector-bridge.js' && req.method === 'GET') {
       const bridgeFile = path.join(__dirname, 'pins', 'inspector-bridge.js');

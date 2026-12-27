@@ -137,6 +137,7 @@
           <div class="group">
             <input class="input" id="runtimeUrlInput" value="/preview" style="width:205px;font-family:ui-monospace,monospace;font-size:11px" title="Any running runtime URL (Expo Web, Storybook, Flutter Web, Widgetbook Web)" />
             <button class="btn" id="loadRuntimeBtn">Load</button>
+            <button class="btn" id="inspectBtn" title="Load through loopback /proxy with Click-to-Source inspector injected">Inspect</button>
             <button class="btn" data-preset="http://127.0.0.1:8081">Expo :8081</button>
             <button class="btn" data-preset="http://127.0.0.1:6006">Storybook :6006</button>
             <button class="btn" data-preset="http://127.0.0.1:8082">Flutter :8082</button>
@@ -430,6 +431,21 @@
       $('previewFrame').src = u;
       $('devTitle').textContent = u;
     };
+    $('inspectBtn').onclick = () => {
+      const u = currentRuntimeUrl();
+      $('previewFrame').src = '/proxy?url=' + encodeURIComponent(u);
+      $('devTitle').textContent = 'INSPECT: ' + u;
+      state.mode = 'preview';
+      renderMode();
+    };
+    window.addEventListener('message', (ev) => {
+      if (ev.origin !== location.origin) return;
+      if (ev.data?.type !== 'haha:pin:picked') return;
+      const d = ev.data;
+      state.lastPicked = d;
+      $('pinInput').value = `[${d.selector || 'element'}] ${(d.textSnippet || '').slice(0, 80)}`.trim();
+      $('pinInput').focus();
+    });
     document.querySelectorAll('[data-preset]').forEach((b) => b.onclick = () => {
       const u = b.dataset.preset;
       $('runtimeUrlInput').value = u;

@@ -256,6 +256,39 @@ try {
     assert.equal(json.ok, true);
   });
 
+  await test('P3: GET /proxy injects inspector-bridge.js into loopback HTML', async () => {
+    const r = await fetch(`${BASE}/proxy?url=${encodeURIComponent(`${BASE}/preview`)}`);
+    assert.equal(r.status, 200);
+    const html = await r.text();
+    assert.ok(html.includes('<base href='), 'missing injected <base> tag');
+    assert.ok(html.includes('/inspector-bridge.js'), 'missing injected inspector-bridge.js');
+  });
+
+  await test('P3: GET /proxy blocks SSRF remote URLs with 400', async () => {
+    const r = await fetch(`${BASE}/proxy?url=${encodeURIComponent('http://169.254.169.254/latest/meta-data/')}`);
+    assert.equal(r.status, 400);
+  });
+
+  await test('P3: POST /api/ci-check returns structured capture + audit report', async () => {
+    const { status, json } = await postJson('/api/ci-check', {
+      url: `${BASE}/preview`,
+      viewport: 'mobile',
+      waitMs: 150,
+    });
+    assert.equal(status, 200);
+    assert.ok(json.capture && json.audit && json.baseline);
+    assert.equal(json.capture.ok, true);
+  });
+
+  await test('P3: Style Dictionary v5 emits ts/es6 format cleanly', async () => {
+    const { status, json } = await postJson('/api/tokens/diff', {
+      patches: [{ path: 'color.primary', value: '#445566' }],
+    });
+    assert.equal(status, 200);
+    const ts = json.diffs.find((d) => d.format === 'ts');
+    assert.ok(ts && ts.after.includes('#445566'), 'missing ts/es6 token output');
+  });
+
   await test('Edge: POST /api/capture with lightpanda returns honest no_graphical_rendering', async () => {
     const { status, json } = await postJson('/api/capture', {
       driverId: 'lightpanda',

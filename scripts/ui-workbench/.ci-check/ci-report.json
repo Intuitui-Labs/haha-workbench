@@ -1,0 +1,72 @@
+{
+  "ok": false,
+  "url": "http://127.0.0.1:4499/preview",
+  "viewport": "mobile",
+  "capture": {
+    "ok": true,
+    "bytes": 34434,
+    "durationMs": 1571,
+    "file": "/home/antigravity/Intuitui-Labs/haha-workbench/scripts/ui-workbench/.ci-check/current-mobile.png"
+  },
+  "audit": {
+    "ok": false,
+    "summary": {
+      "errors": 1,
+      "warns": 3,
+      "infos": 0
+    },
+    "durationMs": 2654,
+    "findings": [
+      {
+        "ruleId": "contrast_wcag_aa",
+        "severity": "error",
+        "message": "Elements must meet minimum color contrast ratio thresholds (4 nodes)",
+        "selector": ".pill",
+        "textSnippet": "<span class=\"pill\">LIVE PREVIEW</span>",
+        "measured": {
+          "impact": "serious",
+          "nodes": 4,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright"
+        }
+      },
+      {
+        "ruleId": "landmark-one-main",
+        "severity": "warn",
+        "message": "Document should have one main landmark (1 node)",
+        "selector": "html",
+        "textSnippet": "<html lang=\"en\">",
+        "measured": {
+          "impact": "moderate",
+          "nodes": 1,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright"
+        }
+      },
+      {
+        "ruleId": "region",
+        "severity": "warn",
+        "message": "All page content should be contained by landmarks (7 nodes)",
+        "selector": ".banner",
+        "textSnippet": "<div class=\"banner\">\n    <div><h1>haha-workbench</h1><div class=\"muted\">Real repo tokens &amp; UI inventory</div></div>\n",
+        "measured": {
+          "impact": "moderate",
+          "nodes": 7,
+          "helpUrl": "https://dequeuniversity.com/rules/axe/4.14/region?application=playwright"
+        }
+      },
+      {
+        "ruleId": "console_error",
+        "severity": "warn",
+        "message": "1 runtime console/page error(s) detected.",
+        "measured": {
+          "count": 1
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "status": "skipped",
+    "match": null,
+    "file": null
+  },
+  "timestamp": "2026-12-27T10:04:05.262Z"
+}
