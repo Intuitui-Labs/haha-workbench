@@ -6,7 +6,7 @@ import { execFile, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
-import { makeCaptureResult } from '../core/capture-port.mjs';
+import { makeCaptureResult, VIEWPORTS } from '../core/capture-port.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -36,7 +36,7 @@ export const agentBrowserAdapter = {
       detail: bin ? `Found ${bin}` : 'Not installed (npm i -g agent-browser)',
     };
   },
-  async capture({ url, viewport = 'mobile', outFile, publicUrl }) {
+  async capture({ url, viewport = 'mobile', outFile, publicUrl, waitForSelector, waitMs }) {
     const bin = findBin('agent-browser');
     const t0 = Date.now();
     if (!bin) {
@@ -50,14 +50,43 @@ export const agentBrowserAdapter = {
         hint: 'npm i -g agent-browser',
       });
     }
+    const vp = VIEWPORTS[viewport] || VIEWPORTS.mobile;
+    const settleMs = Math.max(800, Number(waitMs) > 0 ? Number(waitMs) : 0);
+    const session = `haha-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     try {
-      await execFileAsync(bin, ['open', url], { timeout: 25000 });
-      await execFileAsync(bin, ['screenshot', outFile], { timeout: 15000 });
+      await execFileAsync(bin, ['--session', session, 'open', url], { timeout: 25000 });
+      await execFileAsync(bin, ['--session', session, 'set', 'viewport', String(vp.width), String(vp.height)], { timeout: 10000 });
+      if (waitForSelector) {
+        await execFileAsync(bin, ['--session', session, 'wait', waitForSelector], { timeout: 15000 }).catch(() => {});
+      }
+      await new Promise((r) => setTimeout(r, settleMs));
+      await execFileAsync(bin, ['--session', session, 'screenshot', outFile], { timeout: 15000 });
       const bytes = fs.existsSync(outFile) ? fs.statSync(outFile).size : 0;
-      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes, note: `Captured via ${bin}` });
+      return makeCaptureResult({
+        ok: bytes > 0,
+        driver: this.id,
+        url,
+        viewport,
+        durationMs: Date.now() - t0,
+        file: outFile,
+        publicUrl: bytes > 0 ? publicUrl : null,
+        bytes,
+        reason: bytes > 0 ? null : 'empty_screenshot',
+        note: `Captured via ${bin} (${vp.width}x${vp.height}${waitForSelector ? `, selector: ${waitForSelector}` : ''}, +${settleMs}ms)`,
+      });
     } catch (err) {
-      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'agent_browser_failed', hint: String(err.stderr || err.message || err).slice(0, 220) });
+      return makeCaptureResult({
+        ok: false,
+        driver: this.id,
+        url,
+        viewport,
+        durationMs: Date.now() - t0,
+        reason: 'agent_browser_failed',
+        hint: String(err.stderr || err.message || err).slice(0, 220),
+      });
+    } finally {
+      await execFileAsync(bin, ['--session', session, 'close'], { timeout: 8000 }).catch(() => {});
     }
   },
 };
@@ -80,7 +109,7 @@ export const playwrightCliAdapter = {
       detail: bin ? `Found ${bin}` : 'Not installed (npm i -g @playwright/cli)',
     };
   },
-  async capture({ url, viewport = 'mobile', outFile, publicUrl }) {
+  async capture({ url, viewport = 'mobile', outFile, publicUrl, waitForSelector, waitMs }) {
     const bin = findBin('playwright-cli');
     const t0 = Date.now();
     if (!bin) {
@@ -94,14 +123,40 @@ export const playwrightCliAdapter = {
         hint: 'npm i -g @playwright/cli',
       });
     }
+    const vp = VIEWPORTS[viewport] || VIEWPORTS.mobile;
+    const settleMs = Math.max(800, Number(waitMs) > 0 ? Number(waitMs) : 0);
+    const session = `haha-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     try {
-      await execFileAsync(bin, ['open', url], { timeout: 25000 });
-      await execFileAsync(bin, ['screenshot', '--filename', outFile], { timeout: 15000 });
+      await execFileAsync(bin, [`-s=${session}`, 'open', url], { timeout: 25000 });
+      await execFileAsync(bin, [`-s=${session}`, 'resize', String(vp.width), String(vp.height)], { timeout: 10000 });
+      await new Promise((r) => setTimeout(r, settleMs));
+      await execFileAsync(bin, [`-s=${session}`, 'screenshot', '--filename', outFile], { timeout: 15000 });
       const bytes = fs.existsSync(outFile) ? fs.statSync(outFile).size : 0;
-      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes, note: `Captured via ${bin}` });
+      return makeCaptureResult({
+        ok: bytes > 0,
+        driver: this.id,
+        url,
+        viewport,
+        durationMs: Date.now() - t0,
+        file: outFile,
+        publicUrl: bytes > 0 ? publicUrl : null,
+        bytes,
+        reason: bytes > 0 ? null : 'empty_screenshot',
+        note: `Captured via ${bin} (${vp.width}x${vp.height}${waitForSelector ? '; selector wait unsupported in CLI' : ''}, +${settleMs}ms)`,
+      });
     } catch (err) {
-      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'playwright_cli_failed', hint: String(err.stderr || err.message || err).slice(0, 220) });
+      return makeCaptureResult({
+        ok: false,
+        driver: this.id,
+        url,
+        viewport,
+        durationMs: Date.now() - t0,
+        reason: 'playwright_cli_failed',
+        hint: String(err.stderr || err.message || err).slice(0, 220),
+      });
+    } finally {
+      await execFileAsync(bin, [`-s=${session}`, 'close'], { timeout: 8000 }).catch(() => {});
     }
   },
 };

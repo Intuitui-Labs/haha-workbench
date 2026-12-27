@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { makeCaptureResult, VIEWPORTS } from '../core/capture-port.mjs';
+import { launchChromium } from './browser-launch.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -53,8 +54,7 @@ export const playwrightAdapter = {
     const t0 = Date.now();
 
     try {
-      const playwright = await import('playwright');
-      const browser = await playwright.chromium.launch();
+      const browser = await launchChromium();
       try {
         const page = await browser.newPage({ viewport: vp });
         await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 });

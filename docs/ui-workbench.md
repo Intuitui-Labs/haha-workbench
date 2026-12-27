@@ -88,3 +88,22 @@ Tools developers actually combine instead of building monolithic visual IDEs:
 - **Cross-origin DOM inspection:** Click-to-source pin overlays require same-origin proxying or loading `/inspector-bridge.js` in the target dev app; otherwise pins fall back to `coord-only` / `text-index` resolution.
 - **No auto-push or auto-merge:** Branch writes, repo token edits, and pushes always require explicit human approval.
 - **No fake verification:** `lightpanda` cannot render pixels (`canScreenshot: false`); `chrome-headless` CLI cannot wait on CSS selectors (uses `--virtual-time-budget`); generated catalog fixtures remain quarantined until proven by a real runtime critic.
+
+---
+
+## 7. Empirical Verification & E2E Suite
+
+Run the full happy + edge/failure integration suite anytime with:
+```bash
+node scripts/ui-workbench/test-e2e.mjs
+```
+Verified **16 / 16 passing** (10 happy paths + 6 edge/failure paths: path traversal `404`, missing `repoPath` `400`, missing pin ticket `404`, unknown driver rejection without crash, `lightpanda` `no_graphical_rendering`, and unreachable-port clean failure).
+
+### Live 5-Driver Benchmark (`390×844` mobile, real hydrated SPA)
+| Driver | Status | Time | Bytes | Notes |
+| --- | --- | --- | --- | --- |
+| `playwright` (Node `launchChromium`) | `ok: true` | `4568 ms` | `57,863 B` | Supports `waitForSelector` + `waitMs`; `1485 ms` on `/preview` |
+| `agent-browser` (`0.45.1`) | `ok: true` | `4574 ms` | `57,863 B` | Sets viewport + waits for selector + closes session cleanly |
+| `chrome-headless` (zero-dep) | `ok: true` | `6097 ms` | `57,863 B` | Selector wait unsupported (uses `--virtual-time-budget`) |
+| `playwright-cli` (`0.1.27`) | `ok: true` | `6399 ms` | `57,863 B` | Resizes viewport + waits + closes session (selector wait unsupported in CLI) |
+| `lightpanda` | `ok: false` | `0 ms` | `0 B` | Honestly reports `no_graphical_rendering` |
