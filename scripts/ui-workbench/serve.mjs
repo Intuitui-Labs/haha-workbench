@@ -30,8 +30,8 @@ import {
   formatPatchTicketMarkdown,
   resolveSourceHint,
 } from './pins/pin-store.mjs';
-import { buildPairStoryboard } from './storyboard/matrix-runner.mjs';
-import { createTokenBridge } from './tokens/token-bridge.mjs';
+import { runAutoTrace } from './flows/trace-crawler.mjs';
+import { createTokenBridge } from './tokens/style-dictionary.adapter.mjs';
 import { buildCatalogFixtures, saveCatalog } from './catalog/generate-fixtures.mjs';
 import { loadCanvas, saveCanvas } from './canvas/canvas-store.mjs';
 import { listRepoWorktrees } from './canvas/branch-pool.mjs';
@@ -267,18 +267,18 @@ const server = http.createServer(async (req, res) => {
       });
       return sendJson(res, 200, result);
     }
-    if (pathname === '/api/storyboard' && req.method === 'POST') {
+    if (pathname === '/api/trace' && req.method === 'POST') {
       const b = await readBody(req);
-      const label = String(b.label || `sb-${Date.now()}`).replace(/[^a-zA-Z0-9_-]+/g, '-');
-      const outDir = path.join(wsDir(), 'storyboards', label);
-      const resSb = await buildPairStoryboard({
-        label,
-        title: b.title,
-        subtitle: b.subtitle,
-        pairs: Array.isArray(b.pairs) ? b.pairs : [],
+      const label = String(b.label || `trace-${Date.now()}`).replace(/[^a-zA-Z0-9_-]+/g, '-');
+      const outDir = path.join(wsDir(), 'traces', label);
+      const traceRes = await runAutoTrace({
+        url: b.url || `http://127.0.0.1:${PORT}/preview`,
+        viewport: b.viewport || 'mobile',
         outDir,
+        maxLinks: Number(b.maxLinks) || 6,
+        waitMs: Number(b.waitMs) || 600,
       });
-      return sendJson(res, 200, resSb);
+      return sendJson(res, 200, traceRes);
     }
     if (pathname === '/api/tokens/diff' && req.method === 'POST') {
       const b = await readBody(req);

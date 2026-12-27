@@ -1,23 +1,19 @@
 #!/usr/bin/env node
 /**
- * Phase 2: Visual Critic Runner CLI
- * Usage:
- *   node scripts/ui-workbench/critics/runner.mjs --url http://127.0.0.1:8081/welcome --viewport mobile --wait-selector .sanctuary-welcome-main --wait-ms 800
+ * Visual Critic Runner CLI — delegates to @axe-core/playwright adapter.
  */
-
 import { fileURLToPath } from 'node:url';
-import { domLayoutCritic } from './dom-layout.critic.mjs';
+import { axeCritic } from './axe.critic.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 
 export async function runVisualCritics(req) {
-  return domLayoutCritic.audit(req);
+  return axeCritic.audit(req);
 }
 
 function getArg(args, flag, fallback) {
   const idx = args.indexOf(flag);
-  if (idx === -1 || idx + 1 >= args.length) return fallback;
-  return args[idx + 1];
+  return idx !== -1 && idx + 1 < args.length ? args[idx + 1] : fallback;
 }
 
 if (process.argv[1] === __filename) {
