@@ -32,6 +32,7 @@ import {
 } from './pins/pin-store.mjs';
 import { runAutoTrace } from './flows/trace-crawler.mjs';
 import { createTokenBridge } from './tokens/style-dictionary.adapter.mjs';
+import { writeDesignMd } from './tokens/design-md.mjs';
 import { buildCatalogFixtures, saveCatalog } from './catalog/generate-fixtures.mjs';
 import { loadCanvas, saveCanvas } from './canvas/canvas-store.mjs';
 import { listRepoWorktrees } from './canvas/branch-pool.mjs';
@@ -289,6 +290,15 @@ const server = http.createServer(async (req, res) => {
       const b = await readBody(req);
       const bridge = createTokenBridge(wsDir());
       return sendJson(res, 200, { ok: true, ...(await bridge.apply(b.patches || [], b.formats)) });
+    }
+    if (pathname === '/api/design-md' && req.method === 'GET') {
+      const f = path.join(wsDir(), 'DESIGN.md');
+      if (!fs.existsSync(f)) writeDesignMd(wsDir());
+      res.writeHead(200, { 'Content-Type': 'text/markdown; charset=utf-8', 'Cache-Control': 'no-store' });
+      return res.end(fs.readFileSync(f, 'utf8'));
+    }
+    if (pathname === '/api/design-md/generate' && req.method === 'POST') {
+      return sendJson(res, 200, writeDesignMd(wsDir()));
     }
     if (pathname === '/api/catalog' && req.method === 'GET') {
       const f = path.join(wsDir(), 'catalog.json');

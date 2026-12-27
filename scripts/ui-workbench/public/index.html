@@ -256,11 +256,15 @@
       if (state.tab === 'tokens') {
         const cols = Object.entries(state.tokens?.color || {});
         const dart = await fetch('/api/tokens/dart').then((x) => x.text());
-        $('panelView').innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h3>Extracted Tokens (${cols.length})</h3><button class="btn primary" id="sdDiffBtn">Preview Style Dictionary v5 Diff</button></div><div class="swatch-grid">${cols.map(([k, v]) => `<div class="swatch"><div class="swatch-c" style="background:${esc(v.$value)}"></div><div class="swatch-m"><b>${esc(k)}</b><br>${esc(v.$value)}</div></div>`).join('')}</div><div id="sdDiffOut" style="margin-top:10px"></div></div><div class="card"><h3>Generated Flutter Dart Tokens (Style Dictionary v5)</h3><pre class="code">${esc(dart)}</pre></div>`;
+        $('panelView').innerHTML = `<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:8px"><h3>Extracted Tokens (${cols.length})</h3><div class="group"><button class="btn" id="designMdBtn">View DESIGN.md</button><button class="btn primary" id="sdDiffBtn">Preview Style Dictionary v5 Diff</button></div></div><div class="swatch-grid">${cols.map(([k, v]) => `<div class="swatch"><div class="swatch-c" style="background:${esc(v.$value)}"></div><div class="swatch-m"><b>${esc(k)}</b><br>${esc(v.$value)}</div></div>`).join('')}</div><div id="sdDiffOut" style="margin-top:10px"></div></div><div class="card"><h3>Generated Flutter Dart Tokens (Style Dictionary v5)</h3><pre class="code">${esc(dart)}</pre></div>`;
         $('sdDiffBtn').onclick = async () => {
           $('sdDiffOut').innerHTML = '<div style="font-size:12px;color:var(--muted)">Compiling with Style Dictionary v5...</div>';
           const res = await fetch('/api/tokens/diff', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ patches: [] }) }).then((x) => x.json());
           $('sdDiffOut').innerHTML = (res.diffs || []).map((d) => `<div class="chip ok" style="margin-right:6px">${esc(d.format)}: ${d.after.length} B</div>`).join('');
+        };
+        $('designMdBtn').onclick = async () => {
+          const md = await fetch('/api/design-md').then((x) => x.text());
+          $('sdDiffOut').innerHTML = `<pre class="code">${esc(md)}</pre>`;
         };
         return;
       }
@@ -297,6 +301,31 @@
       return raw.startsWith('http') ? raw : location.origin + (raw.startsWith('/') ? raw : '/' + raw);
     }
 
+    window.pinAuditFinding = async (idx) => {
+      const f = (state.lastAudit?.findings || [])[idx];
+      if (!f) return;
+      const targetId = state.selected?.id || `runtime:${new URL(currentRuntimeUrl()).pathname || '/'}`;
+      await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          targetId,
+          viewport: state.viewport,
+          author: 'axe-playwright-critic',
+          selector: f.selector,
+          textSnippet: f.textSnippet,
+          note: `[${f.ruleId}] ${f.message}`,
+        }),
+      });
+      state.reviews = await fetch('/api/reviews').then((x) => x.json());
+      if (!state.selected) {
+        const list = state.reviews[targetId] || [];
+        $('pinsList').innerHTML = list.map((p) => `<div class="pin"><b>${esc(p.status)}</b> · ${esc(p.note)}</div>`).join('');
+      } else {
+        renderPins();
+      }
+    };
+
     window.switchDriver = async (id) => {
       await fetch('/api/drivers/active', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ driverId: id }) });
       state.activeDriverId = id;
@@ -326,7 +355,8 @@
       $('device').style.display = 'none'; $('panelView').style.display = 'flex';
       $('panelView').innerHTML = '<div class="card">Running <b>@axe-core/playwright</b> audit on <code>' + esc(currentRuntimeUrl()) + '</code>...</div>';
       const r = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: currentRuntimeUrl(), viewport: state.viewport }) }).then((x) => x.json());
-      $('panelView').innerHTML = `<div class="card"><h3>axe-core Audit · ${esc(r.viewport)} · ${r.durationMs}ms (${r.summary?.errors || 0} errors, ${r.summary?.warns || 0} warns)</h3><div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(r.url)}</div>${(r.findings || []).length ? r.findings.map((f) => `<div class="pin" style="margin-bottom:6px"><b>${esc(f.severity.toUpperCase())}</b> · <code>${esc(f.ruleId)}</code> — ${esc(f.message)}${f.selector ? `<br><span style="font-size:10px;color:var(--muted)">Selector: <code>${esc(f.selector)}</code></span>` : ''}</div>`).join('') : '<div class="chip ok">Zero axe violations</div>'}</div>`;
+      state.lastAudit = r;
+      $('panelView').innerHTML = `<div class="card"><h3>axe-core Audit · ${esc(r.viewport)} · ${r.durationMs}ms (${r.summary?.errors || 0} errors, ${r.summary?.warns || 0} warns)</h3><div style="font-size:11px;color:var(--muted);margin-bottom:8px">${esc(r.url)}</div>${(r.findings || []).length ? r.findings.map((f, i) => `<div class="pin" style="margin-bottom:6px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(f.severity.toUpperCase())}</b> · <code>${esc(f.ruleId)}</code> — ${esc(f.message)}${f.selector ? `<br><span style="font-size:10px;color:var(--muted)">Selector: <code>${esc(f.selector)}</code></span>` : ''}</div><button class="btn" onclick="pinAuditFinding(${i})">Pin</button></div>`).join('') : '<div class="chip ok">Zero axe violations</div>'}</div>`;
     };
     $('traceBtn').onclick = async () => {
       state.tab = 'all'; state.mode = 'trace';

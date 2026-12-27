@@ -2,10 +2,13 @@
  * Adapters: agent-browser (Vercel Labs), playwright-cli (Microsoft), Lightpanda (Zig CDP)
  */
 
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { makeCaptureResult } from '../core/capture-port.mjs';
+
+const execFileAsync = promisify(execFile);
 
 function findBin(name) {
   try {
@@ -49,12 +52,12 @@ export const agentBrowserAdapter = {
     }
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     try {
-      execFileSync(bin, ['open', url], { stdio: 'pipe', timeout: 25000 });
-      execFileSync(bin, ['screenshot', outFile], { stdio: 'pipe', timeout: 15000 });
+      await execFileAsync(bin, ['open', url], { timeout: 25000 });
+      await execFileAsync(bin, ['screenshot', outFile], { timeout: 15000 });
       const bytes = fs.existsSync(outFile) ? fs.statSync(outFile).size : 0;
-      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes });
+      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes, note: `Captured via ${bin}` });
     } catch (err) {
-      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'agent_browser_failed', hint: String(err.message || err).slice(0, 200) });
+      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'agent_browser_failed', hint: String(err.stderr || err.message || err).slice(0, 220) });
     }
   },
 };
@@ -93,12 +96,12 @@ export const playwrightCliAdapter = {
     }
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
     try {
-      execFileSync(bin, ['open', url], { stdio: 'pipe', timeout: 25000 });
-      execFileSync(bin, ['screenshot', outFile], { stdio: 'pipe', timeout: 15000 });
+      await execFileAsync(bin, ['open', url], { timeout: 25000 });
+      await execFileAsync(bin, ['screenshot', '--filename', outFile], { timeout: 15000 });
       const bytes = fs.existsSync(outFile) ? fs.statSync(outFile).size : 0;
-      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes });
+      return makeCaptureResult({ ok: bytes > 0, driver: this.id, url, viewport, durationMs: Date.now() - t0, file: outFile, publicUrl: bytes > 0 ? publicUrl : null, bytes, note: `Captured via ${bin}` });
     } catch (err) {
-      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'playwright_cli_failed', hint: String(err.message || err).slice(0, 200) });
+      return makeCaptureResult({ ok: false, driver: this.id, url, viewport, durationMs: Date.now() - t0, reason: 'playwright_cli_failed', hint: String(err.stderr || err.message || err).slice(0, 220) });
     }
   },
 };
