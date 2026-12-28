@@ -1,0 +1,444 @@
+import { useMemo, useState } from 'react';
+import {
+  PROCESS_PRESETS,
+  buildRequirementRtm,
+  createStarterDecisionTable,
+  evaluateDecisionTable,
+  lintEarsCriteria,
+  parseProcessFlow,
+  type DecisionTableSpec,
+  type RequirementItem,
+} from '../../cartridges/placid-sdlc/index.js';
+import { DrawView } from '../DrawView.js';
+import { Button, Pill } from './ui.js';
+
+export type BaSubTab = 'ears' | 'decision' | 'process' | 'wireframe' | 'rtm';
+
+const tabBtn = (active: boolean): React.CSSProperties => ({
+  border: 'none',
+  background: active ? 'var(--bg-elevated, #ffffff)' : 'transparent',
+  padding: '4px 10px',
+  borderRadius: '6px',
+  fontSize: '0.76rem',
+  fontWeight: active ? 600 : 500,
+  opacity: active ? 1 : 0.72,
+  cursor: 'pointer',
+  color: 'inherit',
+  boxShadow: active ? '0 1px 2px rgba(15,23,42,0.08), 0 0 0 1px rgba(15,23,42,0.06)' : 'none',
+});
+
+const cellInput: React.CSSProperties = {
+  width: '100%',
+  boxSizing: 'border-box',
+  padding: '3px 6px',
+  borderRadius: '4px',
+  border: '1px solid rgba(15, 23, 42, 0.14)',
+  background: 'var(--bg-elevated, #ffffff)',
+  color: 'inherit',
+  fontSize: '0.75rem',
+  fontFamily: 'inherit',
+};
+
+function readTable(raw: unknown, title: string): DecisionTableSpec {
+  if (
+    raw &&
+    typeof raw === 'object' &&
+    Array.isArray((raw as DecisionTableSpec).inputColumns) &&
+    Array.isArray((raw as DecisionTableSpec).outputColumns) &&
+    Array.isArray((raw as DecisionTableSpec).rules)
+  ) {
+    return raw as DecisionTableSpec;
+  }
+  return createStarterDecisionTable(`${title} Rules`);
+}
+
+function SimpleFlowSvg({ source }: { source: string }) {
+  const { nodes, edges } = useMemo(() => parseProcessFlow(source), [source]);
+  if (nodes.length === 0) {
+    return (
+      <div className="ui-muted" style={{ fontSize: '0.78rem', padding: '0.75rem' }}>
+        Add edges like <code>Start[User Request] --&gt; Review[BA Review]</code> to render the diagram.
+      </div>
+    );
+  }
+
+  const colWidth = 172;
+  const nodeW = 132;
+  const nodeH = 40;
+  const padX = 20;
+  const padY = 30;
+  const width = Math.max(460, padX * 2 + nodes.length * colWidth - (colWidth - nodeW));
+  const height = 130;
+
+  const pos = new Map<string, { x: number; y: number }>();
+  nodes.forEach((n, i) => {
+    pos.set(n.id, { x: padX + i * colWidth, y: padY + 18 });
+  });
+
+  return (
+    <div style={{ overflowX: 'auto', borderRadius: '7px', border: '1px solid rgba(15, 23, 42, 0.08)', background: 'var(--bg-elevated, #ffffff)', padding: '0.35rem' }}>
+      <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Process flowchart">
+        <defs>
+          <marker id="ba-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569" />
+          </marker>
+        </defs>
+        {edges.map((e, idx) => {
+          const p1 = pos.get(e.from);
+          const p2 = pos.get(e.to);
+          if (!p1 || !p2) return null;
+          const forward = p2.x >= p1.x;
+          if (forward && p2.x - p1.x <= colWidth) {
+            const x1 = p1.x + nodeW;
+            const y1 = p1.y + nodeH / 2;
+            const x2 = p2.x;
+            const y2 = p2.y + nodeH / 2;
+            return (
+              <g key={`${e.from}-${e.to}-${idx}`}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#475569" strokeWidth={1.5} markerEnd="url(#ba-arrow)" />
+                {e.label && (
+                  <text x={(x1 + x2) / 2} y={y1 - 6} textAnchor="middle" fontSize={10} fill="#334155">
+                    {e.label}
+                  </text>
+                )}
+              </g>
+            );
+          }
+          // Curved loop / skip arc
+          const x1 = p1.x + nodeW / 2;
+          const x2 = p2.x + nodeW / 2;
+          const yBase = forward ? p1.y : p1.y + nodeH;
+          const cy = forward ? 8 : height - 10;
+          const mx = (x1 + x2) / 2;
+          return (
+            <g key={`${e.from}-${e.to}-${idx}`}>
+              <path
+                d={`M ${x1} ${yBase} Q ${mx} ${cy} ${x2} ${yBase}`}
+                fill="none"
+                stroke={forward ? '#64748b' : '#b45309'}
+                strokeWidth={1.3}
+                strokeDasharray={forward ? undefined : '4 3'}
+                markerEnd="url(#ba-arrow)"
+              />
+              {e.label && (
+                <text x={mx} y={forward ? 14 : height - 12} textAnchor="middle" fontSize={10} fill={forward ? '#334155' : '#92400e'}>
+                  {e.label}
+                </text>
+              )}
+            </g>
+          );
+        })}
+        {nodes.map((n) => {
+          const p = pos.get(n.id)!;
+          return (
+            <g key={n.id}>
+              <rect x={p.x} y={p.y} width={nodeW} height={nodeH} rx={8} fill="#f8fafc" stroke="#1d5b93" strokeWidth={1.2} />
+              <text x={p.x + nodeW / 2} y={p.y + nodeH / 2 + 4} textAnchor="middle" fontSize={11} fontWeight={600} fill="#0f172a">
+                {n.label.length > 18 ? `${n.label.slice(0, 17)}…` : n.label}
+              </text>
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Interactive Business Analyst (BA) mini-workbench scoped to a single `req:*` node:
+ *   1. EARS Spec Linter
+ *   2. Executable Decision Table (first-hit evaluator)
+ *   3. AS-IS / TO-BE Process Diagram (live SVG from Mermaid syntax)
+ *   4. Wireframe Sketch (embedded Excalidraw scoped to `${req.id}:wireframe`)
+ *   5. Requirements Traceability Matrix (RTM)
+ */
+export function BaWorkbench({
+  req,
+  acceptanceCriteria,
+  canMutate,
+  onSaveDecisionTable,
+  onSaveProcessFlow,
+}: {
+  req: RequirementItem;
+  acceptanceCriteria: string[];
+  canMutate: boolean;
+  onSaveDecisionTable: (table: DecisionTableSpec) => void;
+  onSaveProcessFlow: (source: string) => void;
+}) {
+  const [tab, setTab] = useState<BaSubTab>('ears');
+  const [table, setTable] = useState<DecisionTableSpec>(() =>
+    readTable(req.data.decisionTable, req.data.title)
+  );
+  const [testInputs, setTestInputs] = useState<Record<string, string>>({
+    priority: req.data.priority || 'p0',
+    hasTests: req.data.qaPassed ? 'true' : 'false',
+  });
+  const [flowSource, setFlowSource] = useState<string>(
+    () => req.data.processFlow ?? PROCESS_PRESETS['as-is-to-be']!.source
+  );
+
+  const earsItems = useMemo(() => lintEarsCriteria(acceptanceCriteria), [acceptanceCriteria]);
+  const evalResult = useMemo(() => evaluateDecisionTable(table, testInputs), [table, testInputs]);
+  const hasWireframe = useMemo(() => {
+    try {
+      const raw = localStorage.getItem(`haha.draw.${req.id}:wireframe`);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw) as { elements?: unknown[] };
+      return Array.isArray(parsed.elements) && parsed.elements.length > 0;
+    } catch {
+      return false;
+    }
+  }, [req.id, tab]);
+
+  const rtm = useMemo(
+    () =>
+      buildRequirementRtm(req.data, {
+        decisionTable: (req.data.decisionTable as DecisionTableSpec | undefined) ?? table,
+        processFlow: req.data.processFlow ?? flowSource,
+        hasWireframe,
+      }),
+    [req.data, table, flowSource, hasWireframe]
+  );
+
+  const updateCell = (rowIndex: number, kind: 'inputs' | 'outputs', col: string, value: string) => {
+    setTable((prev) => {
+      const rules = prev.rules.map((r, idx) =>
+        idx === rowIndex ? { ...r, [kind]: { ...r[kind], [col]: value } } : r
+      );
+      return { ...prev, rules };
+    });
+  };
+
+  const addRuleRow = () => {
+    setTable((prev) => ({
+      ...prev,
+      rules: [
+        ...prev.rules,
+        {
+          id: `r${prev.rules.length + 1}`,
+          inputs: Object.fromEntries(prev.inputColumns.map((c) => [c, '*'])),
+          outputs: Object.fromEntries(prev.outputColumns.map((c) => [c, ''])),
+        },
+      ],
+    }));
+  };
+
+  const removeRuleRow = (rowIndex: number) => {
+    setTable((prev) => ({ ...prev, rules: prev.rules.filter((_, i) => i !== rowIndex) }));
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.025)', border: '1px solid rgba(15, 23, 42, 0.06)' }}>
+      {/* Sub-tab bar */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '0.45rem' }}>
+        <div style={{ display: 'inline-flex', flexWrap: 'wrap', gap: '2px', padding: '2px', borderRadius: '7px', background: 'rgba(15,23,42,0.05)' }}>
+          <button type="button" style={tabBtn(tab === 'ears')} onClick={() => setTab('ears')}>
+            EARS Lint ({earsItems.filter((i) => i.ok).length}/{earsItems.length})
+          </button>
+          <button type="button" style={tabBtn(tab === 'decision')} onClick={() => setTab('decision')}>
+            Decision Table ({table.rules.length})
+          </button>
+          <button type="button" style={tabBtn(tab === 'process')} onClick={() => setTab('process')}>
+            Process Flow
+          </button>
+          <button type="button" style={tabBtn(tab === 'wireframe')} onClick={() => setTab('wireframe')}>
+            Wireframe
+          </button>
+          <button type="button" style={tabBtn(tab === 'rtm')} onClick={() => setTab('rtm')}>
+            RTM ({rtm.pct}%)
+          </button>
+        </div>
+      </div>
+
+      {/* Tab 1: EARS Lint */}
+      {tab === 'ears' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', fontSize: '0.78rem' }}>
+          {earsItems.length === 0 ? (
+            <div className="ui-muted">Add acceptance criteria above to run live EARS pattern linting.</div>
+          ) : (
+            earsItems.map((item) => (
+              <div key={item.index} style={{ display: 'flex', flexDirection: 'column', gap: '2px', padding: '0.4rem 0.55rem', borderRadius: '6px', background: 'var(--bg-elevated, #ffffff)', border: '1px solid rgba(15,23,42,0.06)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', flexWrap: 'wrap' }}>
+                  <Pill tone={item.ok ? 'success' : 'warning'}>{item.ok ? item.pattern : 'needs EARS'}</Pill>
+                  <span style={{ fontWeight: 500 }}>{item.text}</span>
+                </div>
+                <div className="ui-muted" style={{ fontSize: '0.72rem' }}>{item.hint}</div>
+              </div>
+            ))
+          )}
+        </div>
+      )}
+
+      {/* Tab 2: Executable Decision Table */}
+      {tab === 'decision' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          {/* Live Test Input Evaluator */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', fontSize: '0.76rem' }}>
+            <span className="ui-muted" style={{ fontWeight: 600 }}>Test inputs:</span>
+            {table.inputColumns.map((col) => (
+              <label key={col} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }}>
+                <span className="ui-muted">{col}=</span>
+                <input
+                  type="text"
+                  value={testInputs[col] ?? ''}
+                  onChange={(e) => setTestInputs((prev) => ({ ...prev, [col]: e.target.value }))}
+                  style={{ ...cellInput, width: '90px' }}
+                />
+              </label>
+            ))}
+            <span style={{ flex: 1 }} />
+            {evalResult.matchedRuleId ? (
+              <Pill tone="success">
+                Match {evalResult.matchedRuleId} → {Object.entries(evalResult.outputs).map(([k, v]) => `${k}=${v}`).join(', ')}
+              </Pill>
+            ) : (
+              <Pill tone="warning">No rule matched</Pill>
+            )}
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.75rem', background: 'var(--bg-elevated, #ffffff)', borderRadius: '6px', overflow: 'hidden' }}>
+              <thead>
+                <tr style={{ background: 'rgba(15,23,42,0.04)', textAlign: 'left' }}>
+                  <th style={{ padding: '5px 6px' }}>Rule</th>
+                  {table.inputColumns.map((c) => (
+                    <th key={`in-${c}`} style={{ padding: '5px 6px' }}>IF {c}</th>
+                  ))}
+                  {table.outputColumns.map((c) => (
+                    <th key={`out-${c}`} style={{ padding: '5px 6px' }}>THEN {c}</th>
+                  ))}
+                  <th style={{ padding: '5px 6px', width: '40px' }} />
+                </tr>
+              </thead>
+              <tbody>
+                {table.rules.map((row, idx) => {
+                  const matched = evalResult.matchedRuleId === row.id;
+                  return (
+                    <tr
+                      key={row.id}
+                      style={{
+                        borderTop: '1px solid rgba(15,23,42,0.07)',
+                        background: matched ? 'rgba(21, 128, 61, 0.09)' : 'transparent',
+                      }}
+                    >
+                      <td style={{ padding: '4px 6px', fontWeight: matched ? 700 : 500 }}>
+                        {matched ? `▶ ${row.id}` : row.id}
+                      </td>
+                      {table.inputColumns.map((c) => (
+                        <td key={`${row.id}-in-${c}`} style={{ padding: '4px 6px' }}>
+                          <input
+                            type="text"
+                            disabled={!canMutate}
+                            value={row.inputs[c] ?? ''}
+                            onChange={(e) => updateCell(idx, 'inputs', c, e.target.value)}
+                            style={cellInput}
+                          />
+                        </td>
+                      ))}
+                      {table.outputColumns.map((c) => (
+                        <td key={`${row.id}-out-${c}`} style={{ padding: '4px 6px' }}>
+                          <input
+                            type="text"
+                            disabled={!canMutate}
+                            value={row.outputs[c] ?? ''}
+                            onChange={(e) => updateCell(idx, 'outputs', c, e.target.value)}
+                            style={cellInput}
+                          />
+                        </td>
+                      ))}
+                      <td style={{ padding: '4px 6px', textAlign: 'right' }}>
+                        {canMutate && (
+                          <button
+                            type="button"
+                            onClick={() => removeRuleRow(idx)}
+                            title="Remove rule"
+                            style={{ border: 'none', background: 'transparent', cursor: 'pointer', opacity: 0.6 }}
+                          >
+                            ×
+                          </button>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+
+          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+            <Button disabled={!canMutate} onClick={addRuleRow}>+ Add Rule</Button>
+            <Button variant="primary" disabled={!canMutate} onClick={() => onSaveDecisionTable(table)}>
+              Save Table to {req.id}
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: AS-IS / TO-BE Process Flow */}
+      {tab === 'process' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="ui-muted" style={{ fontSize: '0.75rem' }}>Templates:</span>
+            {Object.entries(PROCESS_PRESETS).map(([key, preset]) => (
+              <Button key={key} onClick={() => setFlowSource(preset.source)}>
+                {preset.label}
+              </Button>
+            ))}
+            <span style={{ flex: 1 }} />
+            <Button variant="primary" disabled={!canMutate} onClick={() => onSaveProcessFlow(flowSource)}>
+              Save Diagram
+            </Button>
+          </div>
+          <SimpleFlowSvg source={flowSource} />
+          <textarea
+            rows={5}
+            disabled={!canMutate}
+            value={flowSource}
+            onChange={(e) => setFlowSource(e.target.value)}
+            style={{ ...cellInput, fontFamily: 'ui-monospace, SFMono-Regular, monospace', padding: '0.5rem 0.6rem', lineHeight: 1.45 }}
+          />
+        </div>
+      )}
+
+      {/* Tab 4: Wireframe (Excalidraw scoped to req:id) */}
+      {tab === 'wireframe' && (
+        <div style={{ height: '420px', borderRadius: '7px', overflow: 'hidden', border: '1px solid rgba(15,23,42,0.1)', background: '#fff' }}>
+          <DrawView artifactId={`${req.id}:wireframe`} theme="light" />
+        </div>
+      )}
+
+      {/* Tab 5: Requirements Traceability Matrix */}
+      {tab === 'rtm' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.78rem' }}>
+            <strong>Traceability Coverage: {rtm.covered}/{rtm.total} ({rtm.pct}%)</strong>
+            {rtm.gaps.length > 0 && <Pill tone="warning">{rtm.gaps.length} gap(s)</Pill>}
+          </div>
+          <div style={{ height: '6px', borderRadius: '999px', background: 'rgba(15,23,42,0.08)', overflow: 'hidden' }}>
+            <div style={{ height: '100%', width: `${rtm.pct}%`, background: rtm.pct >= 75 ? '#15803d' : '#1d5b93' }} />
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.35rem' }}>
+            {rtm.rows.map((row) => (
+              <div
+                key={`${row.stage}-${row.label}`}
+                style={{
+                  padding: '0.4rem 0.55rem',
+                  borderRadius: '6px',
+                  background: 'var(--bg-elevated, #ffffff)',
+                  border: `1px solid ${row.status === 'complete' ? 'rgba(21,128,61,0.28)' : 'rgba(180,83,9,0.25)'}`,
+                  fontSize: '0.75rem',
+                }}
+              >
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 600 }}>
+                  <span>{row.stage} · {row.label}</span>
+                  <span>{row.status === 'complete' ? '✓' : '○'}</span>
+                </div>
+                <div className="ui-muted" style={{ fontSize: '0.71rem', marginTop: '2px' }}>{row.detail}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

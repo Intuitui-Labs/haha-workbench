@@ -144,6 +144,8 @@ export interface RequirementData {
   qaPassed: boolean;
   releaseNotes: string;
   feedback: string;
+  decisionTable?: unknown;
+  processFlow?: string;
   history: CycleHistoryEntry[];
 }
 
@@ -209,6 +211,8 @@ export function readRequirement(node: GraphNode): RequirementItem {
       qaPassed: Boolean(m.qaPassed),
       releaseNotes: asString(m.releaseNotes),
       feedback: asString(m.feedback),
+      decisionTable: m.decisionTable,
+      processFlow: typeof m.processFlow === 'string' ? m.processFlow : undefined,
       history: rawHistory,
     },
   };
@@ -316,6 +320,8 @@ function buildRequirementMeta(data: RequirementData): Record<string, unknown> {
     qaPassed: data.qaPassed,
     releaseNotes: data.releaseNotes,
     feedback: data.feedback,
+    ...(data.decisionTable !== undefined ? { decisionTable: data.decisionTable } : {}),
+    ...(data.processFlow !== undefined ? { processFlow: data.processFlow } : {}),
     history: data.history,
     layer: roleToLayer(data.activeRole),
     tool: 'placid-cycle',

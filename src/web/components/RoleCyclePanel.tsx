@@ -18,6 +18,7 @@ import {
 import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
 import type { ActiveStageView } from './TopBar.js';
+import { BaWorkbench } from './BaWorkbench.js';
 import { Button, Pill, Select } from './ui.js';
 
 function toLines(v: unknown): string {
@@ -532,6 +533,35 @@ export function RoleCyclePanel({
                 );
               })}
             </div>
+
+            {/* Interactive BA Mini-Workbench */}
+            {activeRole === 'ba' && (
+              <BaWorkbench
+                req={activeReq}
+                acceptanceCriteria={Array.isArray(draft.acceptanceCriteria) ? (draft.acceptanceCriteria as string[]) : activeReq.data.acceptanceCriteria}
+                canMutate={canMutate}
+                onSaveDecisionTable={(table) => {
+                  if (!onApplyOps) return;
+                  const ops = updateRequirementOps(
+                    activeReq,
+                    { decisionTable: table },
+                    { role: 'ba', actor: 'human:ba', note: `Saved decision table (${table.rules.length} rules)` }
+                  );
+                  onApplyOps(ops, `Saved decision table on ${activeReq.id}`);
+                  setStatusNote(`Saved ${table.rules.length} decision rules`);
+                }}
+                onSaveProcessFlow={(source) => {
+                  if (!onApplyOps) return;
+                  const ops = updateRequirementOps(
+                    activeReq,
+                    { processFlow: source },
+                    { role: 'ba', actor: 'human:ba', note: 'Saved process flow diagram' }
+                  );
+                  onApplyOps(ops, `Saved process diagram on ${activeReq.id}`);
+                  setStatusNote('Saved process diagram');
+                }}
+              />
+            )}
 
             {/* Calm Action Bar */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', paddingTop: '0.65rem', borderTop: '1px solid rgba(15, 23, 42, 0.07)' }}>

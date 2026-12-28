@@ -100,6 +100,42 @@ export {
   type ToolSourceRepo,
 };
 
+import {
+  PROCESS_PRESETS,
+  buildRequirementRtm,
+  createStarterDecisionTable,
+  evaluateDecisionTable,
+  lintEarsCriteria,
+  parseProcessFlow,
+  type DecisionEvaluationResult,
+  type DecisionRuleRow,
+  type DecisionTableSpec,
+  type EarsLintItem,
+  type EarsPattern,
+  type ProcessEdge,
+  type ProcessNode,
+  type RtmReport,
+  type RtmRow,
+} from './baWorkbench.js';
+
+export {
+  PROCESS_PRESETS,
+  buildRequirementRtm,
+  createStarterDecisionTable,
+  evaluateDecisionTable,
+  lintEarsCriteria,
+  parseProcessFlow,
+  type DecisionEvaluationResult,
+  type DecisionRuleRow,
+  type DecisionTableSpec,
+  type EarsLintItem,
+  type EarsPattern,
+  type ProcessEdge,
+  type ProcessNode,
+  type RtmReport,
+  type RtmRow,
+};
+
 export interface BlastRadiusResult {
   centerId: string;
   maxDepth: number;
