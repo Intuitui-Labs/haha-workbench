@@ -9,14 +9,21 @@ import { applyPin, ManualPinnedLayoutAdapter } from '../adapters/layout/ManualPi
 import { AuditPinPortAdapter } from '../adapters/portal/AuditPinPortAdapter.js';
 import { SidePanelPortAdapter } from '../adapters/portal/SidePanelPortAdapter.js';
 import { LocalStorageWorkbenchProfileAdapter } from '../adapters/workbenches/ProfileAdapters.js';
-import { queryBlastRadius } from '../cartridges/placid-sdlc/index.js';
+import {
+  BUILTIN_EXTENSION_MANIFESTS,
+  DEFAULT_ENABLED_EXTENSION_IDS,
+  LocalStorageExtensionConfigAdapter,
+  RemoteHttpProbeLoader,
+} from '../adapters/extensions/index.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
 import type { AtlasGraphScope } from '../core/atlasGraph.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout, type LayoutDoc } from '../core/envelope.js';
+import { createExtensionHost, type ExtensionRecord } from '../core/extensions.js';
 import { addNudge, buildNudgeBundle, dismissNudge, formatAgentRef, type NudgeAction, type NudgeDoc } from '../core/nudges.js';
 import { applyPatchBatch, type PatchOp, type PatchReceipt } from '../core/patch.js';
 import { isGraphDoc, isTableDoc, recommendedViewForDoc, type AnyHahaDoc } from '../core/payloads.js';
+import { createPortRegistry } from '../core/portRegistry.js';
 import { canonicalStringify } from '../core/serialize.js';
 import { validateVisualSkin, type VisualSkin } from '../core/visualSkin.js';
 import {
@@ -39,6 +46,7 @@ import {
   saveDesignConfig,
   type DesignConfig,
 } from './designTokens.js';
+import { loadPlacidInspectorSlot, sortInspectorSlots, type InspectorPanelSlot } from './extensionSlots.js';
 import type { DocEntry } from './moduleDocs.js';
 import { SAMPLE_WORKSPACES } from './samples.js';
 import { loadShellPrefs, saveShellPrefs, type ShellPrefs } from './shellPrefs.js';
@@ -96,7 +104,29 @@ export function App() {
     if (activeSkinId === skinId) setActiveSkinId(null);
   };
 
-  const [enabledWorkbenches, setEnabledWorkbenches] = useState<string[]>(['canvas', 'ontology', 'math', 'idp', 'placid']);
+  const portRegistry = useMemo(() => createPortRegistry('reject'), []);
+  const extensionConfig = useMemo(() => new LocalStorageExtensionConfigAdapter([...DEFAULT_ENABLED_EXTENSION_IDS]), []);
+  const extensionHost = useMemo(() => {
+    const host = createExtensionHost({ coreApiVersion: '0.1.0', portRegistry, defaultConflictPolicy: 'reject' });
+    host.declareMany(BUILTIN_EXTENSION_MANIFESTS);
+    host.registerLoader(new RemoteHttpProbeLoader());
+    host.registerLoader({
+      name: 'builtin-workbench-loader',
+      canLoad: (m) => m.origin.kind === 'builtin',
+      load: async (m) => ({
+        id: m.id,
+        version: m.version,
+        cartridges: (m.provides?.cartridges ?? [])
+          .map((cid) => registry.get(cid))
+          .filter((c): c is NonNullable<typeof c> => Boolean(c)),
+      }),
+    });
+    return host;
+  }, [portRegistry, registry]);
+  const [extensionRecords, setExtensionRecords] = useState<ExtensionRecord[]>(() => extensionHost.getSnapshot().extensions);
+  const [inspectorSlots, setInspectorSlots] = useState<InspectorPanelSlot[]>([]);
+
+  const [enabledWorkbenches, setEnabledWorkbenches] = useState<string[]>([...DEFAULT_ENABLED_EXTENSION_IDS]);
   const [activeWorkbenchId, setActiveWorkbenchId] = useState<string>('canvas');
   const activeProfile = useMemo(
     () => BUILTIN_WORKBENCH_PROFILES.find((p) => p.id === activeWorkbenchId) ?? BUILTIN_WORKBENCH_PROFILES[0]!,
@@ -227,7 +257,6 @@ export function App() {
   const diagnostics = useMemo(() => registry.validateDoc(doc, enabledModules), [registry, doc, enabledModules]);
   const qcaActive = enabledModules.includes('qca-sets');
   const oscActive = enabledModules.includes('oscillators');
-  const placidActive = enabledModules.includes('placid-sdlc');
 
   const docDiff = useMemo(() => diffDocs(baselineDoc, doc), [baselineDoc, doc]);
   const removedNodes = useMemo(() => {
@@ -241,10 +270,80 @@ export function App() {
     return baselineDoc.payload.edges.filter((e) => !curIds.has(e.id));
   }, [baselineDoc, doc]);
 
-  const blastRadius = useMemo(() => {
-    if (!placidActive || !isGraphDoc(doc) || !selectedIds[0]) return null;
-    return queryBlastRadius(doc.payload, selectedIds[0], 2);
-  }, [placidActive, doc, selectedIds]);
+  const syncExtensionsSnapshot = () => {
+    setExtensionRecords(extensionHost.getSnapshot().extensions);
+  };
+
+  useEffect(() => {
+    let alive = true;
+    void (async () => {
+      const externals = await extensionConfig.loadExternalManifests();
+      for (const m of externals) extensionHost.declare(m, 'keep_existing');
+      const savedIds = await extensionConfig.loadEnabledIds();
+      for (const id of savedIds) {
+        if (id === 'placid') {
+          const slot = await loadPlacidInspectorSlot();
+          if (alive) {
+            setInspectorSlots((prev) => sortInspectorSlots([...prev.filter((s) => s.id !== slot.id), slot]));
+          }
+        }
+        await extensionHost.activate(id);
+      }
+      if (alive) {
+        syncExtensionsSnapshot();
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleToggleExtension = async (id: string) => {
+    const rec = extensionHost.getRecord(id);
+    if (!rec) return;
+    if (rec.status === 'active') {
+      await extensionHost.deactivate(id);
+      setInspectorSlots((prev) => prev.filter((s) => s.extensionId !== id));
+      setEnabledWorkbenches((prev) => prev.filter((x) => x !== id));
+      const nextEnabled = extensionHost.getSnapshot().activeIds;
+      void extensionConfig.saveEnabledIds(nextEnabled);
+      notify(`Disabled extension "${id}"`);
+    } else {
+      const res = await extensionHost.activate(id);
+      if (res.ok && id === 'placid') {
+        const slot = await loadPlacidInspectorSlot();
+        setInspectorSlots((prev) => sortInspectorSlots([...prev.filter((s) => s.id !== slot.id), slot]));
+        setEnabledModules((prev) => [...new Set([...prev, 'placid-sdlc'])]);
+      }
+      if (res.ok) {
+        setEnabledWorkbenches((prev) => [...new Set([...prev, id])]);
+        const nextEnabled = extensionHost.getSnapshot().activeIds;
+        void extensionConfig.saveEnabledIds(nextEnabled);
+        notify(`Enabled extension "${id}"`);
+      } else {
+        notify(`Extension "${id}" ${res.status}: ${res.error?.message ?? 'unknown error'}`);
+      }
+    }
+    syncExtensionsSnapshot();
+  };
+
+  const handleRetryExtension = async (id: string) => {
+    const res = await extensionHost.retry(id);
+    if (res.ok && id === 'placid') {
+      const slot = await loadPlacidInspectorSlot();
+      setInspectorSlots((prev) => sortInspectorSlots([...prev.filter((s) => s.id !== slot.id), slot]));
+      setEnabledModules((prev) => [...new Set([...prev, 'placid-sdlc'])]);
+    }
+    notify(res.ok ? `Retried "${id}" — active` : `Retry "${id}" failed: ${res.error?.message ?? res.status}`);
+    syncExtensionsSnapshot();
+  };
+
+  const missingRequirements = useMemo(
+    () => extensionHost.resolveMissingForDoc(doc),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [extensionHost, doc, extensionRecords]
+  );
 
   const nudgeCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -620,7 +719,9 @@ export function App() {
               selectedIds={selectedIds}
               nudgeAction={nudgeAction}
               nudgeText={nudgeText}
-              blastRadius={blastRadius}
+              inspectorSlots={inspectorSlots}
+              extensionRecords={extensionRecords}
+              missingRequirements={missingRequirements}
               docDiff={docDiff}
               undoCount={undoStack.length}
               lastReceipt={lastReceipt}
@@ -638,6 +739,8 @@ export function App() {
               }}
               onUndo={handleUndo}
               onToggleModule={toggleModule}
+              onToggleExtension={(id) => void handleToggleExtension(id)}
+              onRetryExtension={(id) => void handleRetryExtension(id)}
               onOpenDocs={setActiveDocEntry}
               onChangeNudgeAction={setNudgeAction}
               onChangeNudgeText={setNudgeText}

@@ -32,10 +32,33 @@ import {
   type SensemakingData,
   type VerificationToolArena,
 } from '../core/atlas.js';
+import {
+  BUILTIN_EXTENSION_MANIFESTS,
+  DEFAULT_ENABLED_EXTENSION_IDS,
+  parseExtensionsConfig,
+  type ParsedExtensionsConfig,
+} from '../adapters/extensions/index.js';
+import { validateExtensionManifest, type HahaExtensionManifest } from '../core/extensions.js';
 import { diffDocs } from '../core/diff.js';
 import { resolveNudge } from '../core/nudges.js';
 import { applyPatchBatch, type PatchOp } from '../core/patch.js';
 import { exportStandaloneHtml } from '../export/htmlExport.js';
+
+async function readExtConfig(configPath: string): Promise<ParsedExtensionsConfig> {
+  try {
+    const raw = await fs.readFile(configPath, 'utf8');
+    const parsed = parseExtensionsConfig(raw);
+    if (!parsed.ok) {
+      throw new Error(`Invalid extensions config at ${configPath}: ${parsed.issues.map((i) => `${i.field}: ${i.message}`).join('; ')}`);
+    }
+    return parsed.config;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      return { enabledIds: [...DEFAULT_ENABLED_EXTENSION_IDS], extensions: [] };
+    }
+    throw err;
+  }
+}
 
 function textResult(data: unknown) {
   return { content: [{ type: 'text' as const, text: JSON.stringify(data, null, 2) }] };
@@ -422,6 +445,85 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
         ...result,
         guardrails: ATLAS_TERMINOLOGY_GUARDRAILS,
       });
+    }
+  );
+
+  server.registerTool(
+    'haha_list_extensions',
+    {
+      description: 'List built-in default/optional workbench extensions and external extensions from haha.extensions.json.',
+      inputSchema: z.object({ configPath: z.string().default('haha.extensions.json') }),
+    },
+    async ({ configPath }) => {
+      const resolved = path.resolve(configPath);
+      const cfg = await readExtConfig(resolved);
+      const enabled = new Set(cfg.enabledIds);
+      return textResult({
+        configPath: resolved,
+        enabledIds: cfg.enabledIds,
+        extensions: [
+          ...BUILTIN_EXTENSION_MANIFESTS.map((m) => ({ source: 'builtin', enabled: enabled.has(m.id), manifest: m })),
+          ...cfg.extensions.map((m) => ({ source: 'external', enabled: enabled.has(m.id), manifest: m })),
+        ],
+      });
+    }
+  );
+
+  server.registerTool(
+    'haha_validate_extension',
+    {
+      description: 'Validate a HahaExtensionManifest JSON object (supports builtin, npm, github, local-path, remote-http, cli-stdio, data-pack).',
+      inputSchema: z.object({ manifest: z.record(z.string(), z.unknown()) }),
+    },
+    async ({ manifest }) => textResult(validateExtensionManifest(manifest))
+  );
+
+  server.registerTool(
+    'haha_add_extension',
+    {
+      description: 'Validate and register an external extension manifest into haha.extensions.json.',
+      inputSchema: z.object({
+        manifest: z.record(z.string(), z.unknown()),
+        configPath: z.string().default('haha.extensions.json'),
+        enable: z.boolean().default(false),
+        replace: z.boolean().default(false),
+      }),
+    },
+    async ({ manifest, configPath, enable, replace }) => {
+      const check = validateExtensionManifest(manifest);
+      if (!check.ok) return textResult(check);
+      const resolved = path.resolve(configPath);
+      const cfg = await readExtConfig(resolved);
+      if (cfg.extensions.some((e) => e.id === check.manifest.id) && !replace) {
+        return textResult({ ok: false, error: `Extension "${check.manifest.id}" already exists. Set replace=true to overwrite.` });
+      }
+      const nextExtensions: HahaExtensionManifest[] = [
+        ...cfg.extensions.filter((e) => e.id !== check.manifest.id),
+        check.manifest,
+      ];
+      const nextEnabled = enable ? [...new Set([...cfg.enabledIds, check.manifest.id])] : cfg.enabledIds;
+      await writeCanonicalJsonFile(resolved, { enabledIds: nextEnabled, extensions: nextExtensions });
+      return textResult({ ok: true, configPath: resolved, id: check.manifest.id, enabled: nextEnabled.includes(check.manifest.id) });
+    }
+  );
+
+  server.registerTool(
+    'haha_remove_extension',
+    {
+      description: 'Remove an external extension manifest from haha.extensions.json by ID.',
+      inputSchema: z.object({
+        id: z.string(),
+        configPath: z.string().default('haha.extensions.json'),
+      }),
+    },
+    async ({ id, configPath }) => {
+      const resolved = path.resolve(configPath);
+      const cfg = await readExtConfig(resolved);
+      const nextExtensions = cfg.extensions.filter((e) => e.id !== id);
+      const nextEnabled = cfg.enabledIds.filter((x) => x !== id);
+      const removed = nextExtensions.length !== cfg.extensions.length;
+      await writeCanonicalJsonFile(resolved, { enabledIds: nextEnabled, extensions: nextExtensions });
+      return textResult({ ok: removed, configPath: resolved, id });
     }
   );
 

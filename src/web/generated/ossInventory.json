@@ -69,6 +69,14 @@
       "url": "https://zod.dev"
     },
     {
+      "name": "@axe-core/playwright",
+      "version": "4.14.1",
+      "license": "MPL-2.0",
+      "scope": "Dev / Tooling",
+      "role": "Provides a method to inject and analyze web pages using axe",
+      "url": "https://github.com/dequelabs/axe-core-npm"
+    },
+    {
       "name": "@types/node",
       "version": "26.6.12",
       "license": "MIT",
@@ -115,6 +123,22 @@
       "scope": "Dev / Tooling",
       "role": "Validate and visualize dependencies. With your rules. JavaScript, TypeScript, CoffeeScript. ES6, CommonJS, AMD.",
       "url": "https://github.com/sverweij/dependency-cruiser"
+    },
+    {
+      "name": "playwright",
+      "version": "1.66.1",
+      "license": "Apache-2.0",
+      "scope": "Dev / Tooling",
+      "role": "A high-level API to automate web browsers",
+      "url": "https://playwright.dev"
+    },
+    {
+      "name": "style-dictionary",
+      "version": "5.8.1",
+      "license": "Apache-2.0",
+      "scope": "Dev / Tooling",
+      "role": "Style once, use everywhere. A build system for creating cross-platform styles.",
+      "url": "https://styledictionary.com"
     },
     {
       "name": "tsx",

@@ -53,6 +53,18 @@
       "types": "./dist/core/capabilityGraph.d.ts",
       "import": "./dist/core/capabilityGraph.js"
     },
+    "./port-registry": {
+      "types": "./dist/core/portRegistry.d.ts",
+      "import": "./dist/core/portRegistry.js"
+    },
+    "./extensions": {
+      "types": "./dist/core/extensions.d.ts",
+      "import": "./dist/core/extensions.js"
+    },
+    "./extensions/adapters": {
+      "types": "./dist/adapters/extensions/index.d.ts",
+      "import": "./dist/adapters/extensions/index.js"
+    },
     "./runtime": {
       "types": "./dist/cartridges/runtime.d.ts",
       "import": "./dist/cartridges/runtime.js"

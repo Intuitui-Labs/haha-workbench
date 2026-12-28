@@ -1,11 +1,12 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
-import type { BlastRadiusResult } from '../../cartridges/placid-sdlc/index.js';
 import type { DocDiff } from '../../core/diff.js';
 import type { Diagnostic } from '../../core/envelope.js';
+import type { ExtensionRecord, MissingDocRequirements } from '../../core/extensions.js';
 import { formatAgentRef, type NudgeAction, type NudgeDoc } from '../../core/nudges.js';
 import type { PatchReceipt } from '../../core/patch.js';
 import { isGraphDoc, type AnyHahaDoc } from '../../core/payloads.js';
 import type { CartridgeRegistry } from '../../core/registry.js';
+import type { InspectorPanelSlot } from '../extensionSlots.js';
 import { buildModuleDocEntry, type DocEntry } from '../moduleDocs.js';
 import { ChevronRightIcon, InfoIcon } from './Icons.js';
 import { Button, Card, Pill, SectionHeading, Select, ToggleRow } from './ui.js';
@@ -24,7 +25,9 @@ export function TrayPanel({
   selectedIds,
   nudgeAction,
   nudgeText,
-  blastRadius,
+  inspectorSlots = [],
+  extensionRecords = [],
+  missingRequirements,
   docDiff,
   undoCount,
   lastReceipt,
@@ -38,6 +41,8 @@ export function TrayPanel({
   onPinBaseline,
   onUndo,
   onToggleModule,
+  onToggleExtension,
+  onRetryExtension,
   onOpenDocs,
   onChangeNudgeAction,
   onChangeNudgeText,
@@ -57,7 +62,9 @@ export function TrayPanel({
   selectedIds: string[];
   nudgeAction: NudgeAction;
   nudgeText: string;
-  blastRadius: BlastRadiusResult | null;
+  inspectorSlots?: InspectorPanelSlot[];
+  extensionRecords?: ExtensionRecord[];
+  missingRequirements?: MissingDocRequirements;
   docDiff: DocDiff;
   undoCount: number;
   lastReceipt: PatchReceipt | null;
@@ -71,6 +78,8 @@ export function TrayPanel({
   onPinBaseline: () => void;
   onUndo: () => void;
   onToggleModule: (id: string) => void;
+  onToggleExtension?: (id: string) => void;
+  onRetryExtension?: (id: string) => void;
   onOpenDocs: (entry: DocEntry) => void;
   onChangeNudgeAction: (action: NudgeAction) => void;
   onChangeNudgeText: (text: string) => void;
@@ -128,13 +137,31 @@ export function TrayPanel({
                 )}
               </Card>
 
-              {blastRadius && (
-                <Card tone="info">
-                  <SectionHeading>Blast Radius (2-hop): <code>@{blastRadius.centerId}</code></SectionHeading>
-                  <div className="ui-muted">Upstream ({blastRadius.upstream.length}): {blastRadius.upstream.map((u) => u.id).join(', ') || 'none'}</div>
-                  <div className="ui-muted">Downstream ({blastRadius.downstream.length}): {blastRadius.downstream.map((d) => d.id).join(', ') || 'none'}</div>
+              {missingRequirements && missingRequirements.suggestions.length > 0 && (
+                <Card tone="warn">
+                  <SectionHeading aside={<Pill tone="warning">fallback</Pill>}>
+                    Optional Extension Needed
+                  </SectionHeading>
+                  {missingRequirements.suggestions.map((s) => (
+                    <div key={s.cartridgeId} className="ui-muted" style={{ marginTop: '0.25rem' }}>
+                      {s.message}
+                      {s.extensionId && onToggleExtension && (
+                        <div style={{ marginTop: '0.3rem' }}>
+                          <Button onClick={() => onToggleExtension(s.extensionId!)}>
+                            {s.status === 'failed' ? 'Retry' : 'Enable'} {s.extensionId}
+                          </Button>
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </Card>
               )}
+
+              {inspectorSlots.map((slot) => (
+                <div key={slot.id}>
+                  {slot.render({ doc, selectedIds, enabledModules })}
+                </div>
+              ))}
 
               <div style={{ display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
                 <Button onClick={onOpenRawJson}>Raw JSON</Button>
@@ -204,6 +231,50 @@ export function TrayPanel({
                   />
                 );
               })}
+
+              {extensionRecords.length > 0 && (
+                <>
+                  <div className="ui-muted" style={{ marginTop: '0.75rem' }}>
+                    <strong>Extensions</strong> (default &amp; optional):
+                  </div>
+                  {extensionRecords.map((rec) => {
+                    const m = rec.manifest;
+                    const tone =
+                      rec.status === 'active'
+                        ? 'success'
+                        : rec.status === 'failed' || rec.status === 'incompatible'
+                          ? 'danger'
+                          : rec.status === 'degraded' || rec.status === 'missing'
+                            ? 'warning'
+                            : 'neutral';
+                    return (
+                      <Card key={m.id}>
+                        <SectionHeading aside={<Pill tone={tone}>{rec.status}</Pill>}>
+                          {m.name}
+                        </SectionHeading>
+                        <div className="ui-muted">
+                          <code>{m.tier}</code> · origin: <code>{m.origin.kind}</code> · v{m.version}
+                        </div>
+                        {rec.lastError && (
+                          <div className="ui-muted" style={{ marginTop: '0.25rem' }}>
+                            [{rec.lastError.code}] {rec.lastError.message}
+                          </div>
+                        )}
+                        <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.35rem', flexWrap: 'wrap' }}>
+                          {onToggleExtension && (
+                            <Button onClick={() => onToggleExtension(m.id)}>
+                              {rec.status === 'active' ? 'Disable' : 'Enable'}
+                            </Button>
+                          )}
+                          {onRetryExtension && (rec.status === 'failed' || rec.status === 'degraded' || rec.status === 'missing') && (
+                            <Button onClick={() => onRetryExtension(m.id)}>Retry</Button>
+                          )}
+                        </div>
+                      </Card>
+                    );
+                  })}
+                </>
+              )}
             </>
           )}
 

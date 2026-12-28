@@ -15,3 +15,4 @@ export * from './IUiCriticPort.js';
 export * from './IUiPinStorePort.js';
 export * from './ITokenBridgePort.js';
 export * from './IStateCatalogPort.js';
+export * from './IExtensionHostPort.js';

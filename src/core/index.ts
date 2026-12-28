@@ -19,3 +19,5 @@ export * from './interactionDynamics.js';
 export * from './directedTemporalGraph.js';
 export * from './simulationSpec.js';
 export * from './directedTemporalHypergraph.js';
+export * from './portRegistry.js';
+export * from './extensions.js';

@@ -32,6 +32,13 @@ import {
 } from '../core/atlas.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout } from '../core/envelope.js';
+import {
+  BUILTIN_EXTENSION_MANIFESTS,
+  DEFAULT_ENABLED_EXTENSION_IDS,
+  parseExtensionsConfig,
+  type ParsedExtensionsConfig,
+} from '../adapters/extensions/index.js';
+import { createExtensionHost, validateExtensionManifest, type HahaExtensionManifest } from '../core/extensions.js';
 import { createEmptyNudges, resolveNudge } from '../core/nudges.js';
 import { applyPatchBatch, type PatchOp } from '../core/patch.js';
 import { isGraphDoc, type AnyHahaDoc } from '../core/payloads.js';
@@ -42,6 +49,22 @@ function getFlag(args: string[], name: string): string | undefined {
   const idx = args.indexOf(name);
   if (idx === -1) return undefined;
   return args[idx + 1];
+}
+
+async function readExtConfig(configPath: string): Promise<ParsedExtensionsConfig> {
+  try {
+    const raw = await fs.readFile(configPath, 'utf8');
+    const parsed = parseExtensionsConfig(raw);
+    if (!parsed.ok) {
+      throw new Error(`Invalid extensions config at ${configPath}: ${parsed.issues.map((i) => `${i.field}: ${i.message}`).join('; ')}`);
+    }
+    return parsed.config;
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException)?.code === 'ENOENT') {
+      return { enabledIds: [...DEFAULT_ENABLED_EXTENSION_IDS], extensions: [] };
+    }
+    throw err;
+  }
 }
 
 async function readStdin(): Promise<string> {
@@ -67,6 +90,7 @@ Commands:
   nudges <model.json>
   resolve-nudge <model.json> --id <nudgeId> --patch <patchId> [--by <author>] [--note <text>]
   export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]
+  extensions list|validate|add|remove|check-doc [...] [--config haha.extensions.json]
   atlas [domainId] [--workbench <id>] [--query <text>] [--guardrails] [--md]`);
     return 0;
   }
@@ -541,6 +565,109 @@ Commands:
       ),
     }, null, 2));
     return 0;
+  }
+
+  if (cmd === 'extensions') {
+    const [sub, ...subArgs] = rest;
+    const configPath = path.resolve(getFlag(subArgs, '--config') ?? 'haha.extensions.json');
+
+    if (!sub || sub === 'list') {
+      const cfg = await readExtConfig(configPath);
+      const enabled = new Set(cfg.enabledIds);
+      const merged = [
+        ...BUILTIN_EXTENSION_MANIFESTS.map((m) => ({ source: 'builtin', enabled: enabled.has(m.id), manifest: m })),
+        ...cfg.extensions.map((m) => ({ source: 'external', enabled: enabled.has(m.id), manifest: m })),
+      ];
+      console.log(JSON.stringify({ configPath, enabledIds: cfg.enabledIds, extensions: merged }, null, 2));
+      return 0;
+    }
+
+    if (sub === 'validate') {
+      const target = subArgs[0];
+      if (!target) throw new Error('Usage: haha extensions validate <manifest.json|config.json>');
+      const raw = await fs.readFile(path.resolve(target), 'utf8');
+      const parsed = JSON.parse(raw) as Record<string, unknown>;
+      if (Array.isArray(parsed.extensions) || Array.isArray(parsed.enabledIds)) {
+        const res = parseExtensionsConfig(raw);
+        console.log(JSON.stringify(res, null, 2));
+        return res.ok ? 0 : 1;
+      }
+      const res = validateExtensionManifest(parsed);
+      console.log(JSON.stringify(res, null, 2));
+      return res.ok ? 0 : 1;
+    }
+
+    if (sub === 'add') {
+      const manifestPath = subArgs[0];
+      if (!manifestPath) throw new Error('Usage: haha extensions add <manifest.json> [--config <path>] [--enable] [--replace]');
+      const raw = JSON.parse(await fs.readFile(path.resolve(manifestPath), 'utf8')) as unknown;
+      const check = validateExtensionManifest(raw);
+      if (!check.ok) {
+        console.error(JSON.stringify(check, null, 2));
+        return 1;
+      }
+      const cfg = await readExtConfig(configPath);
+      const replace = subArgs.includes('--replace');
+      const exists = cfg.extensions.some((e) => e.id === check.manifest.id);
+      if (exists && !replace) {
+        console.error(JSON.stringify({ ok: false, error: `Extension "${check.manifest.id}" already exists in ${configPath}. Pass --replace to overwrite.` }, null, 2));
+        return 1;
+      }
+      const nextExtensions: HahaExtensionManifest[] = [
+        ...cfg.extensions.filter((e) => e.id !== check.manifest.id),
+        check.manifest,
+      ];
+      const nextEnabled = subArgs.includes('--enable')
+        ? [...new Set([...cfg.enabledIds, check.manifest.id])]
+        : cfg.enabledIds;
+      await writeCanonicalJsonFile(configPath, { enabledIds: nextEnabled, extensions: nextExtensions });
+      console.log(JSON.stringify({ ok: true, configPath, id: check.manifest.id, enabled: nextEnabled.includes(check.manifest.id) }, null, 2));
+      return 0;
+    }
+
+    if (sub === 'remove') {
+      const id = subArgs[0];
+      if (!id) throw new Error('Usage: haha extensions remove <id> [--config <path>]');
+      const cfg = await readExtConfig(configPath);
+      const nextExtensions = cfg.extensions.filter((e) => e.id !== id);
+      const nextEnabled = cfg.enabledIds.filter((x) => x !== id);
+      const removed = nextExtensions.length !== cfg.extensions.length;
+      await writeCanonicalJsonFile(configPath, { enabledIds: nextEnabled, extensions: nextExtensions });
+      console.log(JSON.stringify({ ok: removed, configPath, id }, null, 2));
+      return removed ? 0 : 1;
+    }
+
+    if (sub === 'check-doc') {
+      const file = subArgs[0];
+      if (!file) throw new Error('Usage: haha extensions check-doc <model.json> [--config <path>]');
+      const { doc } = await loadDocByFilePath(file);
+      const cfg = await readExtConfig(configPath);
+      const host = createExtensionHost({ coreApiVersion: '0.1.0' });
+      host.declareMany(BUILTIN_EXTENSION_MANIFESTS);
+      for (const m of cfg.extensions) host.declare(m, 'replace');
+      host.registerLoader({
+        name: 'check-stub',
+        canLoad: () => true,
+        load: async (m) => ({
+          id: m.id,
+          version: m.version,
+          cartridges: (m.provides?.cartridges ?? []).map((cid) => ({
+            id: cid,
+            label: cid,
+            version: m.version,
+            description: m.description ?? cid,
+          })),
+        }),
+      });
+      for (const id of cfg.enabledIds) {
+        if (host.getRecord(id)) await host.activate(id);
+      }
+      const missing = host.resolveMissingForDoc(doc);
+      console.log(JSON.stringify({ ok: missing.missingCartridgeIds.length === 0, ...missing }, null, 2));
+      return missing.missingCartridgeIds.length === 0 ? 0 : 1;
+    }
+
+    throw new Error(`Unknown extensions subcommand "${sub}". Use list|validate|add|remove|check-doc.`);
   }
 
   throw new Error(`Unknown command "${cmd}". Run "haha --help".`);

@@ -207,6 +207,23 @@ workbench: {
 			nonClaims: "Schema discipline reduces ambiguity and bans silent defaults; does not guarantee reproducibility of external LLM providers.",
 			verifiedBy: ["tests/simulationSpec.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
+		"core:portRegistry": {
+			id: "core:portRegistry", name: "Universal Port Registry", kind: "core_module", layer: "L0",
+			repoPath: "src/core/portRegistry.ts", inventoryKey: "portRegistry",
+			summary: "Zero-dep registry supporting all built-in HAHA ports and arbitrary custom port IDs with priority and duplicate-ID conflict policies.",
+			inputs: ["PortBinding", "PortConflictPolicy"], outputs: ["resolved PortBinding", "PortRegistryResult"],
+			nonClaims: "In-process binding registry only; does not enforce runtime sandboxing across untrusted code.",
+			verifiedBy: ["tests/extensions.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"core:extensions": {
+			id: "core:extensions", name: "Extension Manifest & Lifecycle Host", kind: "core_module", layer: "L0",
+			repoPath: "src/core/extensions.ts", inventoryKey: "extensions",
+			summary: "Zero-dep manifest validator, semver checker, and async ExtensionHost supporting builtin, npm, GitHub, local-path, remote-http, cli-stdio, and data-pack origins with atomic rollback and timeout.",
+			inputs: ["HahaExtensionManifest", "ExtensionLoaderEntry"], outputs: ["ExtensionHostSnapshot", "MissingDocRequirements", "ExtensionDiagnostic[]"],
+			portsUsed: ["port:IExtensionHostPort"],
+			nonClaims: "Does not auto-download or execute untrusted remote code without a host-registered loader.",
+			verifiedBy: ["tests/extensions.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
 
 		// ── L0 Ports (zero-dep hexagonal seams) ──
 		"port:IAgentBridgePort": {
@@ -240,6 +257,14 @@ workbench: {
 			inputs: ["raw text", "HahaDoc"], outputs: ["HahaDoc", "encoded text"],
 			nonClaims: "Lossy text formats (e.g. Mermaid) disclose dropped metadata.",
 			verifiedBy: ["tests/haha.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
+		}
+		"port:IExtensionHostPort": {
+			id: "port:IExtensionHostPort", name: "IExtensionHostPort", kind: "port", layer: "L0",
+			repoPath: "src/ports/IExtensionHostPort.ts", inventoryKey: "IExtensionHostPort",
+			summary: "Hexagonal config persistence and dynamic loader seams (IExtensionConfigPort, IExtensionLoaderPort) for modular default/optional extensions.",
+			inputs: ["HahaExtensionManifest"], outputs: ["HahaExtensionModule", "enabled IDs"],
+			nonClaims: "Interface contracts only; loader security depends on host wiring.",
+			verifiedBy: ["tests/extensions.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
 		"port:ILayoutPort": {
 			id: "port:ILayoutPort", name: "ILayoutPort", kind: "port", layer: "L0",
@@ -695,6 +720,25 @@ workbench: {
 		{ from: "adp:codecs/MermaidCodec", to: "port:ICodecPort", type: "implements_port" },
 		{ from: "adp:codecs/YamlOntologyCodec", to: "port:ICodecPort", type: "implements_port" },
 		{ from: "adp:layout/ElkLayoutAdapter", to: "port:ILayoutPort", type: "implements_port" },
+		{ from: "adp:layout/ManualPinnedLayoutAdapter", to: "port:ILayoutPort", type: "implements_port" },
+		{ from: "adp:schema/StandardSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
+		{ from: "adp:schema/PureSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
+		{ from: "adp:storage/FsGitStorageAdapter", to: "port:IStoragePort", type: "implements_port" },
+		{ from: "adp:storage/LocalStorageAdapter", to: "port:IStoragePort", type: "implements_port" },
+		{ from: "core:atlasGraph", to: "core:skinScene", type: "projects_into" },
+		{ from: "core:visualSkin", to: "core:skinScene", type: "composes" },
+		{ from: "view:SkinnedModelView", to: "core:skinScene", type: "renders_via" },
+		{ from: "exp:htmlExport", to: "core:skinScene", type: "exports_via" },
+		{ from: "view:SkinnedModelView", to: "exp:htmlExport", type: "exports_via" },
+		{ from: "view:AtlasExplorerView", to: "view:SkinnedModelView", type: "projects_into" },
+		{ from: "view:GraphView", to: "adp:layout/ElkLayoutAdapter", type: "uses_port" },
+		{ from: "view:SkinnedModelView", to: "cart:stock-flow", type: "composes" },
+		{ from: "exp:htmlExport", to: "core:nudges", type: "exports_via" },
+		{ from: "cli:index", to: "adp:storage/FsGitStorageAdapter", type: "uses_port" },
+		{ from: "mcp:index", to: "adp:storage/FsGitStorageAdapter", type: "uses_port" },
+	]
+}
+Port", type: "implements_port" },
 		{ from: "adp:layout/ManualPinnedLayoutAdapter", to: "port:ILayoutPort", type: "implements_port" },
 		{ from: "adp:schema/StandardSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
 		{ from: "adp:schema/PureSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
