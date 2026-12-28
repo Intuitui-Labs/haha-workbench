@@ -147,6 +147,7 @@ export interface RequirementData {
   decisionTable?: unknown;
   processFlow?: string;
   adr?: unknown;
+  qaCases?: unknown;
   history: CycleHistoryEntry[];
 }
 
@@ -215,6 +216,7 @@ export function readRequirement(node: GraphNode): RequirementItem {
       decisionTable: m.decisionTable,
       processFlow: typeof m.processFlow === 'string' ? m.processFlow : undefined,
       adr: m.adr,
+      qaCases: m.qaCases,
       history: rawHistory,
     },
   };

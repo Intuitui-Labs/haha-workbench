@@ -135,6 +135,26 @@ export {
 };
 
 import {
+  normalizeQaCases,
+  seedQaCasesFromBa,
+  summarizeQaMatrix,
+  type QaCaseSource,
+  type QaCaseStatus,
+  type QaMatrixSummary,
+  type QaTestCase,
+} from './qaWorkbench.js';
+
+export {
+  normalizeQaCases,
+  seedQaCasesFromBa,
+  summarizeQaMatrix,
+  type QaCaseSource,
+  type QaCaseStatus,
+  type QaMatrixSummary,
+  type QaTestCase,
+};
+
+import {
   PROCESS_PRESETS,
   buildRequirementRtm,
   createStarterDecisionTable,

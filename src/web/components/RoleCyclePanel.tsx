@@ -19,6 +19,7 @@ import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
 import { ArchWorkbench } from './ArchWorkbench.js';
 import { BaWorkbench } from './BaWorkbench.js';
+import { QaWorkbench } from './QaWorkbench.js';
 import type { ActiveStageView } from './TopBar.js';
 import { Button, Pill, Select } from './ui.js';
 
@@ -557,6 +558,55 @@ export function RoleCyclePanel({
                     );
                     onApplyOps(ops, `Attached arch receipt on ${activeReq.id}`);
                     setStatusNote('Attached receipt');
+                  }}
+                />
+              ) : activeRole === 'qa' ? (
+                <QaWorkbench
+                  key={activeReq.id}
+                  req={activeReq}
+                  verificationEvidence={Array.isArray(draft.verificationEvidence) ? (draft.verificationEvidence as string[]) : []}
+                  qaPassed={Boolean(draft.qaPassed)}
+                  canMutate={canMutate}
+                  onChangeEvidence={(next) =>
+                    setDraft((prev) => ({ ...prev, verificationEvidence: next }))
+                  }
+                  onChangeQaPassed={(next) =>
+                    setDraft((prev) => ({ ...prev, qaPassed: next }))
+                  }
+                  onSaveMatrix={(cases) => {
+                    if (!onApplyOps) return;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { ...buildPatchFromDraft(), qaCases: cases },
+                      { role: 'qa', actor: 'human:qa', note: `Saved QA matrix (${cases.length} cases)` }
+                    );
+                    onApplyOps(ops, `Saved QA matrix on ${activeReq.id}`);
+                    setStatusNote(`Saved ${cases.length} test cases`);
+                  }}
+                  onAttachReceipt={(receiptLine, ok) => {
+                    if (!onApplyOps) return;
+                    const currentEvidence = Array.isArray(draft.verificationEvidence)
+                      ? (draft.verificationEvidence as string[])
+                      : activeReq.data.verificationEvidence;
+                    const nextEvidence = [...currentEvidence, receiptLine];
+                    const nextQaPassed = ok ? Boolean(draft.qaPassed) : false;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { ...buildPatchFromDraft(), verificationEvidence: nextEvidence, qaPassed: nextQaPassed },
+                      { role: 'qa', actor: 'human:qa', note: ok ? 'Attached passing receipt' : 'Attached failing receipt (cleared qaPassed)' }
+                    );
+                    onApplyOps(ops, `Attached QA receipt on ${activeReq.id}`);
+                    setStatusNote(ok ? 'Attached receipt' : 'FAIL receipt — cleared qaPassed');
+                  }}
+                  onReworkToDev={(reason) => {
+                    if (!onApplyOps) return;
+                    const ops = reworkRequirementOps(activeReq, 'dev', {
+                      actor: 'human:qa',
+                      reason,
+                    });
+                    onApplyOps(ops, `Rework ${activeReq.id} → dev`);
+                    setActiveRole('dev');
+                    setStatusNote('Sent back to Dev');
                   }}
                 />
               ) : (
