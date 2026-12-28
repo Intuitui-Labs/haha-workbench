@@ -12,7 +12,7 @@ import type { PatchOp } from '../core/patch.js';
 import { isGraphDoc, type AnyHahaDoc, type GraphPayload } from '../core/payloads.js';
 import { RoleCyclePanel } from './components/RoleCyclePanel.js';
 import type { ActiveStageView } from './components/TopBar.js';
-import { Button, Card, Pill, SectionHeading } from './components/ui.js';
+import { Button, Pill, Select } from './components/ui.js';
 import workbenchJsonRaw from './generated/workbench.json' with { type: 'json' };
 
 type LatticeLayoutMode = 'cycle' | 'planes' | 'rollup' | 'impact';
@@ -43,17 +43,75 @@ function toggleItem<T>(list: T[], item: T): T[] {
   return list.includes(item) ? list.filter((x) => x !== item) : [...list, item];
 }
 
+function shortNodeLabel(id: string, label?: string): string {
+  const trimmed = label?.trim();
+  if (trimmed) return trimmed;
+  if (id.startsWith('sym:')) {
+    return id.slice(4).split('/').slice(-2).join('/') || id;
+  }
+  return id;
+}
+
+const segGroupStyle: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: '2px',
+  padding: '3px',
+  borderRadius: '8px',
+  background: 'rgba(15, 23, 42, 0.05)',
+  border: '1px solid rgba(15, 23, 42, 0.08)',
+};
+
+const segBtnBase: React.CSSProperties = {
+  border: 'none',
+  background: 'transparent',
+  padding: '5px 11px',
+  borderRadius: '6px',
+  fontSize: '0.8rem',
+  fontWeight: 500,
+  cursor: 'pointer',
+  color: 'inherit',
+  opacity: 0.72,
+  transition: 'all 120ms ease',
+};
+
+const segBtnActive: React.CSSProperties = {
+  ...segBtnBase,
+  background: 'var(--bg-elevated, #ffffff)',
+  opacity: 1,
+  fontWeight: 600,
+  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.08), 0 0 0 1px rgba(15, 23, 42, 0.06)',
+};
+
+const chipStyle = (active: boolean): React.CSSProperties => ({
+  border: active ? '1px solid var(--accent, #1d5b93)' : '1px solid rgba(15, 23, 42, 0.12)',
+  background: active ? 'rgba(29, 91, 147, 0.1)' : 'transparent',
+  color: active ? 'var(--accent, #1d5b93)' : 'inherit',
+  borderRadius: '999px',
+  padding: '3px 9px',
+  fontSize: '0.74rem',
+  fontWeight: active ? 600 : 500,
+  cursor: 'pointer',
+  lineHeight: 1.4,
+});
+
+const surfaceStyle: React.CSSProperties = {
+  background: 'var(--bg-elevated, #ffffff)',
+  border: '1px solid rgba(15, 23, 42, 0.09)',
+  borderRadius: '10px',
+  padding: '0.85rem 1rem',
+  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)',
+};
+
 /**
  * First-class Placid (SDLC) Lattice stage view inside HAHA Workbench.
- * Projects the active Graph doc, HAHA Workbench's own compiled `workbench.json`,
- * or a live extracted Placid snapshot (`/api/haha/placid`) across overlapping
- * Role × Layer × Tool axes.
+ * Calm, single-toolbar layout pivoting across Role Cycle, Lattice Planes,
+ * Directory Rollup, and Impact Focus over one canonical graph.
  */
 export function PlacidLatticeView({
   doc,
   selectedIds,
   onSelect,
-  onChangeView,
   onLoadDoc,
   onApplyOps,
 }: {
@@ -67,7 +125,7 @@ export function PlacidLatticeView({
   const [source, setSource] = useState<LatticeDataSource>(() =>
     isGraphDoc(doc) && doc.payload.nodes.length > 0 ? 'active' : 'self-dogfood'
   );
-  const [mode, setMode] = useState<LatticeLayoutMode>('planes');
+  const [mode, setMode] = useState<LatticeLayoutMode>('cycle');
   const [roles, setRoles] = useState<LatticeRole[]>([]);
   const [layers, setLayers] = useState<LatticeLayer[]>([]);
   const [tools, setTools] = useState<string[]>([]);
@@ -94,7 +152,7 @@ export function PlacidLatticeView({
       const res = await fetch('/api/haha/placid?path=../placid');
       const contentType = res.headers.get('content-type') ?? '';
       if (!contentType.includes('application/json')) {
-        setLiveStatus('Live API (/api/haha/placid) requires "pnpm run dev" or "pnpm run preview".');
+        setLiveStatus('Live API requires "pnpm run dev" or "pnpm run preview".');
         return;
       }
       const data = (await res.json()) as LivePlacidResponse;
@@ -103,18 +161,26 @@ export function PlacidLatticeView({
         return;
       }
       if (!data.doc) {
-        setLiveStatus(data.hints?.join(' ') || 'No extracted Placid snapshots found yet. Run "pnpm run extract" in ../placid.');
+        setLiveStatus(data.hints?.join(' ') || 'No extracted snapshots found in ../placid/.tmp/graph-output.');
         return;
       }
       setLiveDoc(data.doc);
       setLiveFile(data.activeFile ?? null);
       setSource('live-placid');
-      setLiveStatus(`Loaded ${data.activeFile ?? 'snapshot'}${data.provenance ? ' (with provenance)' : ''}.`);
+      setLiveStatus(`${data.activeFile ?? 'snapshot'}${data.provenance ? ' · provenance verified' : ''}`);
     } catch (err) {
       setLiveStatus(err instanceof Error ? err.message : String(err));
     } finally {
       setLoadingLive(false);
     }
+  };
+
+  const handleSourceChange = (next: LatticeDataSource) => {
+    if (next === 'live-placid' && !liveDoc) {
+      void handleLoadLivePlacid();
+      return;
+    }
+    setSource(next);
   };
 
   const effectiveDoc: AnyHahaDoc | null =
@@ -167,7 +233,7 @@ export function PlacidLatticeView({
   }, [fullGraph, focusedNodeId, depth]);
 
   const nodesByLayer = useMemo(() => {
-    const grouped: Record<LatticeLayer, typeof slice extends null ? never : NonNullable<typeof slice>['nodes']> = {
+    const grouped: Record<LatticeLayer, NonNullable<typeof slice>['nodes']> = {
       intent: [],
       spec: [],
       work: [],
@@ -193,83 +259,103 @@ export function PlacidLatticeView({
     setGroupPrefix('');
   };
 
-  const handleLoadSelfAsWorkspace = () => {
-    setSource('self-dogfood');
-    onLoadDoc?.(selfDogfoodDoc, 'Loaded HAHA Workbench Self-Lattice');
+  const handleLoadAsWorkspace = () => {
+    if (source === 'self-dogfood') {
+      onLoadDoc?.(selfDogfoodDoc, 'Loaded HAHA Workbench Self-Lattice');
+      setSource('active');
+    } else if (source === 'live-placid' && liveDoc) {
+      onLoadDoc?.(liveDoc, `Loaded ${liveFile ?? 'Placid snapshot'}`);
+      setSource('active');
+    }
   };
+
+  const canPromoteSource =
+    Boolean(onLoadDoc) &&
+    ((source === 'self-dogfood' && doc.envelope.id !== selfDogfoodDoc.envelope.id) ||
+      (source === 'live-placid' && liveDoc !== null && doc.envelope.id !== liveDoc.envelope.id));
 
   return (
     <div
       className="haha-table-wrap"
-      style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', padding: '0.85rem', overflowY: 'auto' }}
+      style={{
+        display: 'flex',
+        flexDirection: 'column',
+        gap: '0.85rem',
+        padding: '0.9rem 1.1rem 1.5rem',
+        overflowY: 'auto',
+        maxWidth: '1400px',
+        width: '100%',
+        margin: '0 auto',
+        boxSizing: 'border-box',
+      }}
     >
-      {/* Header & Layout Controls */}
-      <Card>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div>
-            <SectionHeading>Placid SDLC Lattice</SectionHeading>
-            <div className="ui-muted">
-              Multi-axis view over one canonical graph — pivot by Role, Layer, Tool Bridge, or directory group.
-            </div>
-          </div>
-
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-            <Button
-              active={source === 'active'}
-              disabled={!isGraphDoc(doc)}
-              onClick={() => setSource('active')}
-            >
-              Active Doc
+      {/* Single calm top bar */}
+      <div
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.65rem',
+          paddingBottom: '0.65rem',
+          borderBottom: '1px solid rgba(15, 23, 42, 0.09)',
+        }}
+      >
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>
+          <h2 style={{ margin: 0, fontSize: '1.02rem', fontWeight: 700, letterSpacing: '-0.01em' }}>
+            Placid
+          </h2>
+          <span style={{ opacity: 0.25 }}>|</span>
+          <Select
+            aria-label="Data source"
+            value={source}
+            onChange={(e) => handleSourceChange(e.target.value as LatticeDataSource)}
+          >
+            <option value="active" disabled={!isGraphDoc(doc)}>
+              Active: {doc.envelope.title}
+            </option>
+            <option value="self-dogfood">HAHA Self-Lattice (dogfood)</option>
+            <option value="live-placid">
+              {loadingLive ? 'Loading ../placid…' : liveFile ? `Live: ${liveFile}` : 'Load ../placid snapshot…'}
+            </option>
+          </Select>
+          {canPromoteSource && (
+            <Button onClick={handleLoadAsWorkspace}>
+              Open as Workspace
             </Button>
-            <Button active={source === 'self-dogfood'} onClick={() => setSource('self-dogfood')}>
-              HAHA Self-Lattice
-            </Button>
-            <Button
-              active={source === 'live-placid'}
-              disabled={loadingLive}
-              onClick={() => void handleLoadLivePlacid()}
-            >
-              {loadingLive ? 'Loading…' : liveFile ? `Live: ${liveFile}` : 'Load ../placid'}
-            </Button>
-            {onLoadDoc && source === 'self-dogfood' && doc.envelope.id !== selfDogfoodDoc.envelope.id && (
-              <Button variant="primary" onClick={handleLoadSelfAsWorkspace}>
-                Open as Workspace
-              </Button>
-            )}
-            {onLoadDoc && source === 'live-placid' && liveDoc && doc.envelope.id !== liveDoc.envelope.id && (
-              <Button variant="primary" onClick={() => onLoadDoc(liveDoc, `Loaded ${liveFile ?? 'Placid snapshot'}`)}>
-                Open as Workspace
-              </Button>
-            )}
-          </div>
+          )}
+          {liveStatus && (source === 'live-placid' || !liveDoc) && (
+            <span className="ui-muted" style={{ fontSize: '0.75rem' }}>
+              {liveStatus}
+            </span>
+          )}
         </div>
-        {liveStatus && (source === 'live-placid' || !liveDoc) && (
-          <div className="ui-muted" style={{ marginTop: '0.45rem', fontSize: '0.78rem' }}>
-            {liveStatus}
-          </div>
-        )}
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', marginTop: '0.65rem' }}>
-          <Pill tone="accent">Layout</Pill>
-          <Button active={mode === 'cycle'} onClick={() => setMode('cycle')}>
-            Role Cycle
-          </Button>
-          <Button active={mode === 'planes'} onClick={() => setMode('planes')}>
-            Lattice Planes
-          </Button>
-          <Button active={mode === 'rollup'} onClick={() => setMode('rollup')}>
-            Directory Rollup
-          </Button>
-          <Button active={mode === 'impact'} onClick={() => setMode('impact')}>
-            Impact Focus
-          </Button>
-          <span style={{ flex: 1 }} />
-          <Button onClick={() => onChangeView('graph')}>Open Graph</Button>
-          <Button onClick={() => onChangeView('matrix')}>Open Matrix</Button>
+        {/* Segmented mode switcher */}
+        <div style={segGroupStyle} role="tablist" aria-label="Lattice mode">
+          {(
+            [
+              ['cycle', 'Role Cycle'],
+              ['planes', 'Planes'],
+              ['rollup', 'Rollup'],
+              ['impact', 'Impact'],
+            ] as Array<[LatticeLayoutMode, string]>
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={mode === id}
+              style={mode === id ? segBtnActive : segBtnBase}
+              onClick={() => setMode(id)}
+            >
+              {label}
+            </button>
+          ))}
         </div>
-      </Card>
+      </div>
 
-      {/* Mode 0: Role Cycle Switcher */}
+      {/* Mode: Role Cycle (no duplicate bottom facet bar!) */}
       {fullGraph && mode === 'cycle' && (
         <RoleCyclePanel
           graph={fullGraph}
@@ -279,254 +365,283 @@ export function PlacidLatticeView({
         />
       )}
 
-      {/* Multi-axis Facet Filter Bar */}
-      {fullFacets && (
-        <Card>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', alignItems: 'center' }}>
-              <span className="ui-muted" style={{ minWidth: '4.5rem', fontWeight: 600 }}>Roles</span>
-              {ALL_ROLES.map((r) => (
-                <Button
-                  key={r}
-                  active={roles.includes(r)}
-                  onClick={() => setRoles((prev) => toggleItem(prev, r))}
-                >
-                  {r} ({fullFacets.roles[r] ?? 0})
-                </Button>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', alignItems: 'center' }}>
-              <span className="ui-muted" style={{ minWidth: '4.5rem', fontWeight: 600 }}>Layers</span>
-              {ALL_LAYERS.map((l) => (
-                <Button
-                  key={l}
-                  active={layers.includes(l)}
-                  onClick={() => setLayers((prev) => toggleItem(prev, l))}
-                >
-                  {LAYER_LABELS[l]} ({fullFacets.layers[l] ?? 0})
-                </Button>
-              ))}
-            </div>
-
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem', alignItems: 'center' }}>
-              <span className="ui-muted" style={{ minWidth: '4.5rem', fontWeight: 600 }}>Tools</span>
-              {activeToolsList.map((t) => (
-                <Button
-                  key={t}
-                  active={tools.includes(t)}
-                  onClick={() => setTools((prev) => toggleItem(prev, t))}
-                >
-                  {t} ({fullFacets.tools[t] ?? 0})
-                </Button>
-              ))}
-              {groupPrefix && (
-                <Pill tone="warning">
-                  group: {groupPrefix}
-                </Pill>
-              )}
-              {hasFilters && (
-                <Button onClick={clearFilters}>Clear Filters</Button>
-              )}
-            </div>
+      {/* Facet filters ONLY for Planes / Rollup / Impact */}
+      {mode !== 'cycle' && fullFacets && (
+        <div style={{ ...surfaceStyle, padding: '0.6rem 0.85rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+            <span className="ui-muted" style={{ fontSize: '0.72rem', fontWeight: 600, minWidth: '3.2rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Roles
+            </span>
+            {ALL_ROLES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                style={chipStyle(roles.includes(r))}
+                onClick={() => setRoles((prev) => toggleItem(prev, r))}
+              >
+                {r} <span style={{ opacity: 0.6 }}>{fullFacets.roles[r] ?? 0}</span>
+              </button>
+            ))}
           </div>
-        </Card>
-      )}
 
-      {/* Status summary */}
-      {slice && fullGraph && (
-        <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', alignItems: 'center' }}>
-          <Pill tone="neutral">
-            Nodes: {slice.nodes.length} / {fullGraph.nodes.length}
-          </Pill>
-          <Pill tone="neutral">
-            Edges: {slice.edges.length} / {fullGraph.edges.length}
-          </Pill>
-          <Pill tone="accent">
-            Source: {effectiveDoc?.envelope.title ?? '—'}
-          </Pill>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+            <span className="ui-muted" style={{ fontSize: '0.72rem', fontWeight: 600, minWidth: '3.2rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Layers
+            </span>
+            {ALL_LAYERS.map((l) => (
+              <button
+                key={l}
+                type="button"
+                style={chipStyle(layers.includes(l))}
+                onClick={() => setLayers((prev) => toggleItem(prev, l))}
+              >
+                {LAYER_LABELS[l]} <span style={{ opacity: 0.6 }}>{fullFacets.layers[l] ?? 0}</span>
+              </button>
+            ))}
+          </div>
+
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
+            <span className="ui-muted" style={{ fontSize: '0.72rem', fontWeight: 600, minWidth: '3.2rem', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+              Tools
+            </span>
+            {activeToolsList.map((t) => (
+              <button
+                key={t}
+                type="button"
+                style={chipStyle(tools.includes(t))}
+                onClick={() => setTools((prev) => toggleItem(prev, t))}
+              >
+                {t} <span style={{ opacity: 0.6 }}>{fullFacets.tools[t] ?? 0}</span>
+              </button>
+            ))}
+            {groupPrefix && <Pill tone="warning">group: {groupPrefix}</Pill>}
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                style={{
+                  border: 'none',
+                  background: 'transparent',
+                  color: 'var(--accent, #1d5b93)',
+                  fontSize: '0.75rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  padding: '2px 6px',
+                }}
+              >
+                Clear
+              </button>
+            )}
+            <span style={{ flex: 1 }} />
+            {slice && fullGraph && (
+              <span className="ui-muted" style={{ fontSize: '0.74rem' }}>
+                {slice.nodes.length}/{fullGraph.nodes.length} nodes · {slice.edges.length} edges
+              </span>
+            )}
+          </div>
         </div>
       )}
 
       {/* Empty state if active doc isn't a graph */}
       {!slice && (
-        <Card>
-          Active document is not a graph. Switch to <strong>HAHA Self-Lattice</strong> above or import a Placid graph JSON.
-        </Card>
+        <div style={surfaceStyle}>
+          Active document is not a graph. Pick <strong>HAHA Self-Lattice</strong> or <strong>Load ../placid</strong> from the source menu above.
+        </div>
       )}
 
-      {/* Mode 1: Lattice Planes */}
+      {/* Mode: Lattice Planes (no nested box-scrollbar traps) */}
       {slice && mode === 'planes' && (
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '0.65rem',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+            gap: '0.75rem',
             alignItems: 'start',
           }}
         >
           {ALL_LAYERS.filter((l) => nodesByLayer[l].length > 0).map((layer) => (
-            <Card key={layer}>
-              <SectionHeading
-                aside={<Pill tone="neutral">{nodesByLayer[layer].length}</Pill>}
-              >
-                {LAYER_LABELS[layer]}
-              </SectionHeading>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem', maxHeight: '420px', overflowY: 'auto' }}>
-                {nodesByLayer[layer].slice(0, 60).map((node) => {
+            <div key={layer} style={{ ...surfaceStyle, padding: '0.75rem 0.85rem' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.55rem', paddingBottom: '0.4rem', borderBottom: '1px solid rgba(15, 23, 42, 0.07)' }}>
+                <span style={{ fontSize: '0.8rem', fontWeight: 700 }}>{LAYER_LABELS[layer]}</span>
+                <span className="ui-muted" style={{ fontSize: '0.72rem', fontWeight: 600 }}>{nodesByLayer[layer].length}</span>
+              </div>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                {nodesByLayer[layer].slice(0, 40).map((node) => {
                   const coords = slice.coordinatesById[node.id];
                   const isSelected = selectedIds.includes(node.id);
                   return (
                     <button
                       key={node.id}
                       type="button"
+                      title={node.id}
                       onClick={() => onSelect([node.id], 'node')}
                       style={{
                         textAlign: 'left',
-                        padding: '0.45rem 0.55rem',
+                        padding: '0.4rem 0.5rem',
                         borderRadius: '6px',
-                        border: isSelected ? '1px solid var(--accent, #2563eb)' : '1px solid var(--border, #d1d5db)',
-                        background: isSelected ? 'var(--accent-soft, rgba(37,99,235,0.08))' : 'transparent',
+                        border: 'none',
+                        borderLeft: isSelected ? '2px solid var(--accent, #1d5b93)' : '2px solid transparent',
+                        background: isSelected ? 'rgba(29, 91, 147, 0.08)' : 'transparent',
                         cursor: 'pointer',
                         color: 'inherit',
                       }}
                     >
-                      <div style={{ fontWeight: 600, fontSize: '0.82rem', wordBreak: 'break-word' }}>
-                        {node.label?.trim() || (node.id.startsWith('sym:') ? node.id.slice(4).split('/').pop() || node.id : node.id)}
+                      <div style={{ fontWeight: 600, fontSize: '0.8rem', wordBreak: 'break-word' }}>
+                        {shortNodeLabel(node.id, node.label)}
                       </div>
-                      <div className="ui-muted" style={{ fontSize: '0.72rem', marginTop: '0.15rem' }}>
-                        {coords?.group} · {coords?.tool} · {coords?.roles.join(', ')}
+                      <div className="ui-muted" style={{ fontSize: '0.7rem', marginTop: '1px' }}>
+                        {coords?.group} · {coords?.tool}
                       </div>
                     </button>
                   );
                 })}
-                {nodesByLayer[layer].length > 60 && (
-                  <div className="ui-muted" style={{ fontSize: '0.75rem' }}>
-                    Showing first 60 of {nodesByLayer[layer].length}. Narrow filters above to inspect more.
+                {nodesByLayer[layer].length > 40 && (
+                  <div className="ui-muted" style={{ fontSize: '0.72rem', padding: '0.3rem 0.5rem' }}>
+                    +{nodesByLayer[layer].length - 40} more — filter above to narrow.
                   </div>
                 )}
               </div>
-            </Card>
+            </div>
           ))}
         </div>
       )}
 
-      {/* Mode 2: Directory Rollup */}
+      {/* Mode: Directory Rollup */}
       {slice && mode === 'rollup' && (
-        <Card>
-          <SectionHeading>Directory Rollup (Click group to slice)</SectionHeading>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))', gap: '0.45rem' }}>
-            {rollupGroups.map((g) => (
-              <Button
-                key={g.group}
-                active={groupPrefix === g.group}
-                onClick={() => {
-                  setGroupPrefix((prev) => (prev === g.group ? '' : g.group));
-                  setMode('planes');
-                }}
-              >
-                {g.group} ({g.nodeCount})
-              </Button>
-            ))}
+        <div style={surfaceStyle}>
+          <div style={{ fontSize: '0.82rem', fontWeight: 700, marginBottom: '0.55rem' }}>
+            Directory &amp; Package Rollup
           </div>
-        </Card>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '0.35rem' }}>
+            {rollupGroups.map((g) => {
+              const active = groupPrefix === g.group;
+              return (
+                <button
+                  key={g.group}
+                  type="button"
+                  onClick={() => {
+                    setGroupPrefix((prev) => (prev === g.group ? '' : g.group));
+                    setMode('planes');
+                  }}
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
+                    padding: '0.45rem 0.65rem',
+                    borderRadius: '7px',
+                    border: active ? '1px solid var(--accent, #1d5b93)' : '1px solid rgba(15, 23, 42, 0.08)',
+                    background: active ? 'rgba(29, 91, 147, 0.08)' : 'rgba(15, 23, 42, 0.02)',
+                    cursor: 'pointer',
+                    color: 'inherit',
+                    fontSize: '0.79rem',
+                  }}
+                >
+                  <span style={{ fontWeight: 500, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{g.group}</span>
+                  <span className="ui-muted" style={{ fontSize: '0.72rem', fontWeight: 600 }}>{g.nodeCount}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       )}
 
-      {/* Mode 3: Multi-axis Impact Focus */}
+      {/* Mode: Impact Focus */}
       {slice && mode === 'impact' && impact && (
-        <Card>
+        <div style={{ ...surfaceStyle, display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            <SectionHeading>
-              Lattice Impact: <code style={{ wordBreak: 'break-all' }}>{impact.centerId}</code>
-            </SectionHeading>
-            <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
-              <span className="ui-muted">Hops:</span>
+            <div>
+              <div className="ui-muted" style={{ fontSize: '0.7rem', textTransform: 'uppercase', letterSpacing: '0.04em', fontWeight: 600 }}>
+                Blast Radius Center
+              </div>
+              <code style={{ fontSize: '0.84rem', fontWeight: 600, wordBreak: 'break-all' }}>{impact.centerId}</code>
+            </div>
+            <div style={segGroupStyle}>
               {[1, 2, 3, 4].map((h) => (
-                <Button key={h} active={depth === h} onClick={() => setDepth(h)}>
-                  {h}
-                </Button>
+                <button
+                  key={h}
+                  type="button"
+                  style={depth === h ? segBtnActive : segBtnBase}
+                  onClick={() => setDepth(h)}
+                >
+                  {h}h
+                </button>
               ))}
             </div>
           </div>
 
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', margin: '0.5rem 0' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem' }}>
             <Pill tone="accent">Roles: {impact.affectedRoles.join(', ') || 'none'}</Pill>
-            <Pill tone="accent">Layers: {impact.affectedLayers.join(', ') || 'none'}</Pill>
+            <Pill tone="neutral">Layers: {impact.affectedLayers.join(', ') || 'none'}</Pill>
             <Pill tone="neutral">Tools: {impact.affectedTools.join(', ') || 'none'}</Pill>
             {impact.boundaryCrossings.length > 0 && (
               <Pill tone="warning">Crossings: {impact.boundaryCrossings.join(', ')}</Pill>
             )}
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.65rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '0.85rem' }}>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.82rem', marginBottom: '0.35rem' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.78rem', marginBottom: '0.35rem' }}>
                 Upstream ({impact.upstream.length})
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                {impact.upstream.length === 0 && <div className="ui-muted">No upstream nodes within {depth} hop(s).</div>}
-                {impact.upstream.map((u) => {
-                  const display = u.id.startsWith('sym:') ? u.id.slice(4).split('/').slice(-2).join('/') || u.id : u.id;
-                  return (
-                    <button
-                      key={u.id}
-                      type="button"
-                      title={u.id}
-                      onClick={() => onSelect([u.id], 'node')}
-                      style={{
-                        textAlign: 'left',
-                        padding: '0.35rem 0.5rem',
-                        borderRadius: '6px',
-                        border: '1px solid var(--border, #d1d5db)',
-                        background: 'transparent',
-                        cursor: 'pointer',
-                        color: 'inherit',
-                        fontSize: '0.78rem',
-                        wordBreak: 'break-word',
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
-                      h{u.depth} · {display} ({u.coordinates.layer})
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                {impact.upstream.length === 0 && <div className="ui-muted" style={{ fontSize: '0.78rem' }}>None within {depth} hop(s).</div>}
+                {impact.upstream.map((u) => (
+                  <button
+                    key={u.id}
+                    type="button"
+                    title={u.id}
+                    onClick={() => onSelect([u.id], 'node')}
+                    style={{
+                      textAlign: 'left',
+                      padding: '0.32rem 0.45rem',
+                      borderRadius: '6px',
+                      border: 'none',
+                      background: 'rgba(15, 23, 42, 0.03)',
+                      cursor: 'pointer',
+                      color: 'inherit',
+                      fontSize: '0.77rem',
+                      wordBreak: 'break-word',
+                      overflowWrap: 'anywhere',
+                    }}
+                  >
+                    <span className="ui-muted">h{u.depth}</span> · {shortNodeLabel(u.id)} <span className="ui-muted">({u.coordinates.layer})</span>
+                  </button>
+                ))}
               </div>
             </div>
             <div>
-              <div style={{ fontWeight: 600, fontSize: '0.82rem', marginBottom: '0.35rem' }}>
+              <div style={{ fontWeight: 700, fontSize: '0.78rem', marginBottom: '0.35rem' }}>
                 Downstream ({impact.downstream.length})
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                {impact.downstream.length === 0 && <div className="ui-muted">No downstream nodes within {depth} hop(s).</div>}
-                {impact.downstream.map((d) => {
-                  const display = d.id.startsWith('sym:') ? d.id.slice(4).split('/').slice(-2).join('/') || d.id : d.id;
-                  return (
-                    <button
-                      key={d.id}
-                      type="button"
-                      title={d.id}
-                      onClick={() => onSelect([d.id], 'node')}
-                      style={{
-                        textAlign: 'left',
-                        padding: '0.35rem 0.5rem',
-                        borderRadius: '6px',
-                        border: '1px solid var(--border, #d1d5db)',
-                        background: 'transparent',
-                        cursor: 'pointer',
-                        color: 'inherit',
-                        fontSize: '0.78rem',
-                        wordBreak: 'break-word',
-                        overflowWrap: 'anywhere',
-                      }}
-                    >
-                      h{d.depth} · {display} ({d.coordinates.layer})
-                    </button>
-                  );
-                })}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                {impact.downstream.length === 0 && <div className="ui-muted" style={{ fontSize: '0.78rem' }}>None within {depth} hop(s).</div>}
+                {impact.downstream.map((d) => (
+                  <button
+                    key={d.id}
+                    type="button"
+                    title={d.id}
+                    onClick={() => onSelect([d.id], 'node')}
+                    style={{
+                      textAlign: 'left',
+                      padding: '0.32rem 0.45rem',
+                      borderRadius: '6px',
+                      border: 'none',
+                      background: 'rgba(15, 23, 42, 0.03)',
+                      cursor: 'pointer',
+                      color: 'inherit',
+                      fontSize: '0.77rem',
+                      wordBreak: 'break-word',
+                      overflowWrap: 'anywhere',
+                    }}
+                  >
+                    <span className="ui-muted">h{d.depth}</span> · {shortNodeLabel(d.id)} <span className="ui-muted">({d.coordinates.layer})</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
-        </Card>
+        </div>
       )}
     </div>
   );
