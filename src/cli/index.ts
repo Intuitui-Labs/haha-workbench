@@ -7,6 +7,25 @@ import { PureSchemaAdapter } from '../adapters/schema/PureSchemaAdapter.js';
 import { loadDocByFilePath, writeCanonicalJsonFile } from '../adapters/storage/FsGitStorageAdapter.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
 import {
+  CYCLE_ROLE_DEFS,
+  CYCLE_ROLE_ORDER,
+  ROLE_TOOL_REGISTRY,
+  advanceRequirementOps,
+  buildRoleAgentPrompt,
+  countRequirementsByRole,
+  createRequirementOps,
+  evaluateRoleGate,
+  listRequirements,
+  listRequirementsForRole,
+  listToolsForRole,
+  readRequirement,
+  reworkRequirementOps,
+  startNextRoundOps,
+  summarizeRoleTools,
+  type CycleRoleId,
+  type ToolIntegrationMode,
+} from '../cartridges/placid-sdlc/index.js';
+import {
   ATLAS_TERMINOLOGY_GUARDRAILS,
   filterAtlasEntries,
   getAllAtlasDomains,
@@ -91,6 +110,7 @@ Commands:
   resolve-nudge <model.json> --id <nudgeId> --patch <patchId> [--by <author>] [--note <text>]
   export <model.json> --format html|json-canvas|mermaid|table-json [--out <path>]
   extensions list|validate|add|remove|check-doc [...] [--config haha.extensions.json]
+  role queue|gate|create|advance|rework|next-round|handoff|tools [...]
   atlas [domainId] [--workbench <id>] [--query <text>] [--guardrails] [--md]`);
     return 0;
   }
@@ -668,6 +688,148 @@ Commands:
     }
 
     throw new Error(`Unknown extensions subcommand "${sub}". Use list|validate|add|remove|check-doc.`);
+  }
+
+  if (cmd === 'role') {
+    const [sub, ...subArgs] = rest;
+    const isRole = (v?: string): v is CycleRoleId =>
+      Boolean(v && (CYCLE_ROLE_ORDER as readonly string[]).includes(v));
+
+    if (!sub || sub === 'help') {
+      console.log(`haha role — Cyclical SDLC Role Workflow CLI
+Subcommands:
+  queue <model.json> [--role <pm|ba|architect|dev|qa|ops>]
+  gate <model.json> --id <reqId> [--role <role>]
+  create <model.json> --title <text> [--goal <text>] [--role <role>] [--actor <name>]
+  advance <model.json> --id <reqId> [--actor <name>] [--note <text>] [--force]
+  rework <model.json> --id <reqId> --to <role> [--reason <text>] [--actor <name>]
+  next-round <model.json> --id <reqId> [--feedback <text>] [--to <role>] [--actor <name>]
+  handoff <model.json> --id <reqId> [--role <role>]
+  tools [--role <role>] [--mode <inline|embed|bridge>]`);
+      return 0;
+    }
+
+    if (sub === 'tools') {
+      const roleFlag = getFlag(subArgs, '--role');
+      const modeFlag = getFlag(subArgs, '--mode');
+      const role = isRole(roleFlag) ? roleFlag : undefined;
+      const mode: ToolIntegrationMode | undefined =
+        modeFlag === 'inline' || modeFlag === 'embed' || modeFlag === 'bridge' ? modeFlag : undefined;
+      const tools = role
+        ? listToolsForRole(role, mode)
+        : mode
+          ? ROLE_TOOL_REGISTRY.filter((t) => t.mode === mode)
+          : ROLE_TOOL_REGISTRY;
+      console.log(JSON.stringify({ summary: summarizeRoleTools(), tools }, null, 2));
+      return 0;
+    }
+
+    const file = subArgs[0];
+    if (!file) throw new Error(`Usage: haha role ${sub} <model.json> ...`);
+    const loaded = await loadDocByFilePath(file);
+    if (!isGraphDoc(loaded.doc)) {
+      throw new Error(`haha role ${sub} requires a graph document (${file} is ${loaded.doc.envelope.kind}).`);
+    }
+
+    if (sub === 'queue') {
+      const roleFlag = getFlag(subArgs, '--role');
+      const role = isRole(roleFlag) ? roleFlag : undefined;
+      const items = role ? listRequirementsForRole(loaded.doc.payload, role) : listRequirements(loaded.doc.payload);
+      console.log(
+        JSON.stringify(
+          {
+            counts: countRequirementsByRole(loaded.doc.payload),
+            items: items.map((item) => ({
+              id: item.id,
+              title: item.data.title,
+              activeRole: item.data.activeRole,
+              round: item.data.round,
+              status: item.data.status,
+              gate: evaluateRoleGate(item),
+            })),
+          },
+          null,
+          2
+        )
+      );
+      return 0;
+    }
+
+    if (sub === 'create') {
+      const title = getFlag(subArgs, '--title');
+      if (!title?.trim()) throw new Error('Usage: haha role create <model.json> --title <text> [--goal <text>] [--role <role>]');
+      const roleFlag = getFlag(subArgs, '--role');
+      const initialRole: CycleRoleId = isRole(roleFlag) ? roleFlag : 'pm';
+      const goal = getFlag(subArgs, '--goal');
+      const actor = getFlag(subArgs, '--actor') ?? 'human:cli';
+      const created = createRequirementOps(loaded.doc.payload, { title, goal, initialRole, actor });
+      const res = applyPatchBatch(loaded.doc, created.ops, { author: actor, note: `Created ${created.id}` });
+      await writeCanonicalJsonFile(file, res.nextDoc);
+      console.log(JSON.stringify({ ok: true, id: created.id, role: initialRole, receipt: res.receipt }, null, 2));
+      return 0;
+    }
+
+    const reqId = getFlag(subArgs, '--id');
+    if (!reqId) throw new Error(`Usage: haha role ${sub} <model.json> --id <reqId> ...`);
+    const node = loaded.doc.payload.nodes.find((n) => n.id === reqId);
+    if (!node) throw new Error(`Requirement "${reqId}" not found in ${file}.`);
+    const req = readRequirement(node);
+
+    if (sub === 'gate') {
+      const roleFlag = getFlag(subArgs, '--role');
+      const role = isRole(roleFlag) ? roleFlag : req.data.activeRole;
+      const gate = evaluateRoleGate(req, role);
+      console.log(JSON.stringify({ reqId: req.id, ...gate }, null, 2));
+      return gate.ok ? 0 : 1;
+    }
+
+    if (sub === 'handoff') {
+      const roleFlag = getFlag(subArgs, '--role');
+      const role = isRole(roleFlag) ? roleFlag : req.data.activeRole;
+      console.log(buildRoleAgentPrompt(req, role));
+      return 0;
+    }
+
+    if (sub === 'advance') {
+      const actor = getFlag(subArgs, '--actor') ?? 'human:cli';
+      const note = getFlag(subArgs, '--note');
+      const force = subArgs.includes('--force');
+      const adv = advanceRequirementOps(req, { actor, note, force });
+      if (!adv.ok) {
+        console.log(JSON.stringify({ ok: false, reason: adv.reason, gate: adv.gate }, null, 2));
+        return 1;
+      }
+      const res = applyPatchBatch(loaded.doc, adv.ops, { author: actor, note: note ?? `Advanced ${req.id} -> ${adv.toRole}` });
+      await writeCanonicalJsonFile(file, res.nextDoc);
+      console.log(JSON.stringify({ ok: true, id: req.id, toRole: adv.toRole, receipt: res.receipt }, null, 2));
+      return 0;
+    }
+
+    if (sub === 'rework') {
+      const toFlag = getFlag(subArgs, '--to');
+      const toRole: CycleRoleId = isRole(toFlag) ? toFlag : CYCLE_ROLE_DEFS[req.data.activeRole].defaultReworkRole;
+      const reason = getFlag(subArgs, '--reason');
+      const actor = getFlag(subArgs, '--actor') ?? 'human:cli';
+      const ops = reworkRequirementOps(req, toRole, { actor, reason });
+      const res = applyPatchBatch(loaded.doc, ops, { author: actor, note: reason ?? `Rework ${req.id} -> ${toRole}` });
+      await writeCanonicalJsonFile(file, res.nextDoc);
+      console.log(JSON.stringify({ ok: true, id: req.id, toRole, receipt: res.receipt }, null, 2));
+      return 0;
+    }
+
+    if (sub === 'next-round') {
+      const toFlag = getFlag(subArgs, '--to');
+      const startRole: CycleRoleId = isRole(toFlag) ? toFlag : 'pm';
+      const feedback = getFlag(subArgs, '--feedback');
+      const actor = getFlag(subArgs, '--actor') ?? 'human:cli';
+      const ops = startNextRoundOps(req, { actor, startRole, feedback });
+      const res = applyPatchBatch(loaded.doc, ops, { author: actor, note: `Started round ${req.data.round + 1}` });
+      await writeCanonicalJsonFile(file, res.nextDoc);
+      console.log(JSON.stringify({ ok: true, id: req.id, round: req.data.round + 1, startRole, receipt: res.receipt }, null, 2));
+      return 0;
+    }
+
+    throw new Error(`Unknown role subcommand "${sub}". Use queue|gate|create|advance|rework|next-round|handoff|tools.`);
   }
 
   throw new Error(`Unknown command "${cmd}". Run "haha --help".`);

@@ -96,6 +96,14 @@ export function RoleCyclePanel({
   const [showMoreActions, setShowMoreActions] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
   const [showTools, setShowTools] = useState(false);
+  const [runningToolId, setRunningToolId] = useState<string | null>(null);
+  const [toolReceipt, setToolReceipt] = useState<{
+    ok: boolean;
+    toolId: string;
+    label: string;
+    summary: string;
+    outputTail: string;
+  } | null>(null);
   const [newTitle, setNewTitle] = useState('');
   const [newGoal, setNewGoal] = useState('');
   const [newStartRole, setNewStartRole] = useState<CycleRoleId>('pm');
@@ -105,6 +113,10 @@ export function RoleCyclePanel({
   const [draft, setDraft] = useState<Record<string, unknown>>({});
 
   const roleTools = useMemo(() => listToolsForRole(activeRole), [activeRole]);
+  const runnableToolIds = useMemo(
+    () => new Set(['dev:tsc-check', 'qa:vitest', 'arch:depcruise-archunit', 'dev:placid-scip']),
+    []
+  );
 
   const requirements = useMemo(() => listRequirements(graph), [graph]);
   const counts = useMemo(() => countRequirementsByRole(graph), [graph]);
@@ -585,6 +597,50 @@ export function RoleCyclePanel({
                       </div>
                     </div>
                     <div style={{ display: 'flex', gap: '0.3rem' }}>
+                      {runnableToolIds.has(tool.id) && (
+                        <Button
+                          variant="primary"
+                          disabled={runningToolId !== null}
+                          onClick={async () => {
+                            setRunningToolId(tool.id);
+                            setToolReceipt(null);
+                            try {
+                              const res = await fetch(`/api/haha/placid/run-tool?toolId=${encodeURIComponent(tool.id)}`);
+                              const ct = res.headers.get('content-type') ?? '';
+                              if (!ct.includes('application/json')) {
+                                setStatusNote('Live tool runner requires "pnpm run dev" or "pnpm run preview".');
+                                return;
+                              }
+                              const data = (await res.json()) as {
+                                ok?: boolean;
+                                toolId?: string;
+                                label?: string;
+                                summary?: string;
+                                outputTail?: string;
+                                error?: string;
+                              };
+                              if (!res.ok) {
+                                setStatusNote(data.error || `HTTP ${res.status}`);
+                                return;
+                              }
+                              setToolReceipt({
+                                ok: Boolean(data.ok),
+                                toolId: data.toolId ?? tool.id,
+                                label: data.label ?? tool.label,
+                                summary: data.summary ?? (data.ok ? 'Passed' : 'Failed'),
+                                outputTail: data.outputTail ?? '',
+                              });
+                              setStatusNote(data.summary ?? null);
+                            } catch (err) {
+                              setStatusNote(err instanceof Error ? err.message : String(err));
+                            } finally {
+                              setRunningToolId(null);
+                            }
+                          }}
+                        >
+                          {runningToolId === tool.id ? 'Running…' : 'Run'}
+                        </Button>
+                      )}
                       {tool.viewId && onChangeView && (
                         <Button onClick={() => onChangeView(tool.viewId!)}>Open</Button>
                       )}
@@ -605,6 +661,62 @@ export function RoleCyclePanel({
                     </div>
                   </div>
                 ))}
+                {toolReceipt && (
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.35rem',
+                      padding: '0.5rem 0.65rem',
+                      borderRadius: '6px',
+                      background: 'var(--bg-elevated, #ffffff)',
+                      border: `1px solid ${toolReceipt.ok ? 'rgba(21, 128, 61, 0.35)' : 'rgba(185, 28, 28, 0.35)'}`,
+                      fontSize: '0.75rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                        <Pill tone={toolReceipt.ok ? 'success' : 'danger'}>
+                          {toolReceipt.ok ? 'PASS' : 'FAIL'}
+                        </Pill>
+                        <strong>{toolReceipt.summary}</strong>
+                      </div>
+                      {canMutate && activeReq && (
+                        <Button
+                          onClick={() => {
+                            const line = `[${toolReceipt.ok ? 'PASS' : 'FAIL'}] ${toolReceipt.summary} (${toolReceipt.toolId})`;
+                            const nextEvidence = [...activeReq.data.verificationEvidence, line];
+                            const ops = updateRequirementOps(
+                              activeReq,
+                              { verificationEvidence: nextEvidence, ...(toolReceipt.toolId === 'qa:vitest' && toolReceipt.ok ? { qaPassed: true } : {}) },
+                              { role: activeRole, actor: `tool:${toolReceipt.toolId}`, note: `Attached receipt: ${toolReceipt.summary}` }
+                            );
+                            onApplyOps?.(ops, `Attached ${toolReceipt.toolId} receipt to ${activeReq.id}`);
+                            setStatusNote(`Attached receipt to ${activeReq.id}`);
+                          }}
+                        >
+                          Attach Receipt
+                        </Button>
+                      )}
+                    </div>
+                    {toolReceipt.outputTail && (
+                      <pre
+                        style={{
+                          margin: 0,
+                          padding: '0.4rem 0.5rem',
+                          borderRadius: '5px',
+                          background: 'rgba(15, 23, 42, 0.04)',
+                          overflowX: 'auto',
+                          maxHeight: '140px',
+                          fontSize: '0.7rem',
+                          lineHeight: 1.35,
+                        }}
+                      >
+                        {toolReceipt.outputTail}
+                      </pre>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 

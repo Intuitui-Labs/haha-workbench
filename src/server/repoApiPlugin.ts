@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import type { Plugin } from 'vite';
@@ -7,6 +8,103 @@ import { RepoScanError, scanLocalRepo } from '../idp/scanRepo.js';
 
 const REPO_MARKERS = ['package.json', 'pyproject.toml', 'pubspec.yaml', '.git'];
 const placidCodec = new PlacidImportCodec();
+
+interface AllowedToolSpec {
+  cmd: string;
+  args: string[];
+  cwdRelative: string;
+  label: string;
+}
+
+const ALLOWLISTED_ROLE_TOOLS: Record<string, AllowedToolSpec> = {
+  'dev:tsc-check': {
+    cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    args: ['run', 'check-types'],
+    cwdRelative: '.',
+    label: 'TypeScript Check',
+  },
+  'qa:vitest': {
+    cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    args: ['exec', 'vitest', 'run', 'tests/placid.cycle.test.ts', 'tests/placid.lattice.test.ts', 'tests/purity.test.ts'],
+    cwdRelative: '.',
+    label: 'Vitest Suites',
+  },
+  'arch:depcruise-archunit': {
+    cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    args: ['exec', 'vitest', 'run', 'tests/arch/arch.dual.test.ts'],
+    cwdRelative: '.',
+    label: 'ArchUnit & depcruise',
+  },
+  'dev:placid-scip': {
+    cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    args: ['run', 'extract'],
+    cwdRelative: '../placid',
+    label: 'SCIP Code Extract',
+  },
+};
+
+function runAllowlistedTool(toolId: string): Promise<{
+  ok: boolean;
+  toolId: string;
+  label: string;
+  exitCode: number;
+  durationMs: number;
+  summary: string;
+  outputTail: string;
+}> {
+  const spec = ALLOWLISTED_ROLE_TOOLS[toolId];
+  if (!spec) {
+    throw new Error(`Tool "${toolId}" is not allowlisted for live execution. Allowed: ${Object.keys(ALLOWLISTED_ROLE_TOOLS).join(', ')}`);
+  }
+  const cwd = path.resolve(process.cwd(), spec.cwdRelative);
+  const started = Date.now();
+  return new Promise((resolve) => {
+    const child = spawn(spec.cmd, spec.args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
+    const chunks: string[] = [];
+    let killed = false;
+    const timer = setTimeout(() => {
+      killed = true;
+      child.kill('SIGTERM');
+    }, 90000);
+    const push = (buf: Buffer) => {
+      chunks.push(buf.toString('utf8'));
+      if (chunks.length > 80) chunks.shift();
+    };
+    child.stdout.on('data', push);
+    child.stderr.on('data', push);
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      const durationMs = Date.now() - started;
+      resolve({
+        ok: false,
+        toolId,
+        label: spec.label,
+        exitCode: -1,
+        durationMs,
+        summary: `${spec.label} failed to spawn (${durationMs}ms): ${err.message}`,
+        outputTail: err.message,
+      });
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      const exitCode = code ?? -1;
+      const durationMs = Date.now() - started;
+      const tail = chunks.join('').trim().slice(-1200);
+      const ok = !killed && exitCode === 0;
+      resolve({
+        ok,
+        toolId,
+        label: spec.label,
+        exitCode,
+        durationMs,
+        summary: killed
+          ? `${spec.label} timed out after ${durationMs}ms`
+          : `${spec.label} ${ok ? 'passed' : `failed (exit ${exitCode})`} in ${durationMs}ms`,
+        outputTail: tail,
+      });
+    });
+  });
+}
 
 async function loadPlacidSnapshots(targetPath: string, requestedFile?: string) {
   const repoDir = path.resolve(process.cwd(), targetPath || '.');
@@ -182,12 +280,21 @@ export function hahaRepoApiPlugin(): Plugin {
         res.end(JSON.stringify(payload));
         return;
       }
+      if (u.pathname === '/api/haha/placid/run-tool') {
+        const toolId = u.searchParams.get('toolId')?.trim() || '';
+        const receipt = await runAllowlistedTool(toolId);
+        res.statusCode = 200;
+        res.end(JSON.stringify(receipt));
+        return;
+      }
       res.statusCode = 404;
       res.end(
         JSON.stringify({
           error: `Unknown endpoint ${u.pathname}`,
           code: 'ENDPOINT_NOT_FOUND',
-          hints: ['Available endpoints: /api/haha/repos, /api/haha/idp?path=., /api/haha/placid?path=../placid'],
+          hints: [
+            'Available endpoints: /api/haha/repos, /api/haha/idp?path=., /api/haha/placid?path=../placid, /api/haha/placid/run-tool?toolId=qa:vitest',
+          ],
         })
       );
     } catch (err) {
