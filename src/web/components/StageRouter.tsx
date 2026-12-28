@@ -19,6 +19,7 @@ import { GraphView } from '../GraphView.js';
 import { IdpPortalView } from '../IdpPortalView.js';
 import { MatrixTableView } from '../MatrixTableView.js';
 import { OssLicensesView } from '../OssLicensesView.js';
+import { PlacidLatticeView } from '../PlacidLatticeView.js';
 import { SettingsView } from '../SettingsView.js';
 import { SkinnedModelView, type SkinSourceId } from '../SkinnedModelView.js';
 import { SimulationTraceView } from '../SimulationTraceView.js';
@@ -67,6 +68,7 @@ export function StageRouter({
   onNodeMoved,
   onToggleTableCell,
   onOpenIdpSample,
+  onLoadDoc,
 }: {
   view: ActiveStageView;
   defaultView: WorkbenchViewId;
@@ -107,6 +109,7 @@ export function StageRouter({
   onNodeMoved: (nodeId: string, x: number, y: number) => void;
   onToggleTableCell: (rowId: string, colKey: string, nextValue: number) => void;
   onOpenIdpSample: (id: string) => void;
+  onLoadDoc?: (nextDoc: AnyHahaDoc, label?: string) => void;
 }) {
   const nudgesByTarget: Record<string, NudgeItem[]> = {};
   for (const item of nudgeItems) {
@@ -234,6 +237,16 @@ export function StageRouter({
         <IdpPortalView
           defaultRepoPath={defaultRepoPath}
           onOpenSample={onOpenIdpSample}
+        />
+      )}
+
+      {view === 'placid' && (
+        <PlacidLatticeView
+          doc={doc}
+          selectedIds={selectedIds}
+          onSelect={onSelect}
+          onChangeView={onChangeView}
+          onLoadDoc={onLoadDoc}
         />
       )}
 

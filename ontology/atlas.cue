@@ -1022,6 +1022,7 @@ catalog: {
 			"IdpPortalView",
 			"MatrixTableView",
 			"OssLicensesView",
+			"PlacidLatticeView",
 			"SettingsView",
 			"SimulationTraceView",
 			"SkinnedModelView",
