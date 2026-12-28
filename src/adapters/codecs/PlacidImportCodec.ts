@@ -8,8 +8,10 @@ interface PlacidCodeNode {
   kind?: string;
   layer?: string;
   pkg?: string;
+  package_name?: string;
   path?: string;
   parent_id?: string | null;
+  source?: string;
 }
 
 interface PlacidCodeEdge {
@@ -21,6 +23,9 @@ interface PlacidCodeEdge {
   relation?: string;
   label?: string;
   layer?: string;
+  confidence?: string;
+  circular?: boolean;
+  rule_violation?: string;
 }
 
 interface PlacidPackLike {
@@ -35,7 +40,10 @@ interface PlacidGraphLike {
   nodes?: PlacidCodeNode[];
   edges?: PlacidCodeEdge[];
   targetId?: string;
+  target_id?: string;
   schemaVersion?: string;
+  schema_version?: string;
+  analyzers_used?: string | string[];
 }
 
 /**
@@ -54,7 +62,15 @@ export class PlacidImportCodec implements ICodecPort {
       if (Array.isArray(p.holons) || Array.isArray(p.impact_edges)) return true;
       if (Array.isArray(p.nodes) && Array.isArray(p.edges)) {
         const e0 = (p.edges[0] ?? {}) as Record<string, unknown>;
-        return 'source' in e0 || 'target' in e0 || 'relation' in e0 || 'targetId' in p;
+        return (
+          'from' in e0 ||
+          'to' in e0 ||
+          'source' in e0 ||
+          'target' in e0 ||
+          'relation' in e0 ||
+          'targetId' in p ||
+          'target_id' in p
+        );
       }
       return false;
     } catch {
@@ -107,17 +123,24 @@ export class PlacidImportCodec implements ICodecPort {
       }
     } else {
       for (const n of parsed.nodes ?? []) {
+        const pkg = n.package_name ?? n.pkg;
         nodes.push({
           id: n.id,
           kind: `placid:${n.kind ?? 'node'}`,
           label: n.label ?? n.name ?? n.id,
-          subtitle: n.layer ?? n.pkg,
+          subtitle: n.layer ?? pkg,
           parentId: n.parent_id ?? undefined,
-          meta: { path: n.path, layer: n.layer, pkg: n.pkg },
+          meta: {
+            path: n.path,
+            layer: n.layer,
+            pkg,
+            package_name: pkg,
+            analyzer: n.source,
+          },
         });
       }
       (parsed.edges ?? []).forEach((e, idx) => {
-        // Note: in Placid graphs, `source` is often the analyzer name (e.g. "scip") while `from`/`to` hold node IDs!
+        // In Placid's LinkML CodeGraphDocument, `from`/`to` hold node IDs and `source` holds the analyzer name (e.g. "scip").
         const from = e.from ?? e.source ?? '';
         const to = e.to ?? e.target ?? '';
         if (!from || !to) return;
@@ -127,7 +150,13 @@ export class PlacidImportCodec implements ICodecPort {
           to,
           kind: `placid:${e.relation ?? 'edge'}`,
           label: e.label ?? e.relation,
-          meta: { analyzer: e.from ? e.source : undefined, layer: e.layer },
+          meta: {
+            analyzer: e.from ? e.source : undefined,
+            layer: e.layer,
+            confidence: e.confidence,
+            circular: e.circular,
+            rule_violation: e.rule_violation,
+          },
         });
       });
     }
@@ -135,14 +164,16 @@ export class PlacidImportCodec implements ICodecPort {
     const validIds = new Set(nodes.map((n) => n.id));
     const filteredEdges = edges.filter((e) => validIds.has(e.from) && validIds.has(e.to));
     const suggestedView = nodes.length > GRAPH_DOM_SCALE_THRESHOLD ? 'matrix' : 'graph';
+    const targetId = parsed.pack_id ?? parsed.target_id ?? parsed.targetId ?? 'placid-import';
+    const schemaVersion = parsed.schema_version ?? parsed.schemaVersion;
 
     return {
       envelope: {
         schemaVersion: '0.1',
-        id: context?.id ?? parsed.pack_id ?? parsed.targetId ?? 'placid-import',
+        id: context?.id ?? targetId,
         title: context?.title ?? parsed.title ?? `Placid Import (${nodes.length} nodes)`,
         kind: 'graph',
-        cartridges: ['generic'],
+        cartridges: ['generic', 'placid-sdlc'],
         time: { recordedAt: now },
         evidence: [],
         source: {
@@ -154,7 +185,15 @@ export class PlacidImportCodec implements ICodecPort {
               ? `Auto-routed to Matrix/Table view (${nodes.length} > ${GRAPH_DOM_SCALE_THRESHOLD} DOM threshold)`
               : undefined,
         },
-        meta: { originalNodeCount: nodes.length, originalEdgeCount: edges.length },
+        meta: {
+          originalNodeCount: nodes.length,
+          originalEdgeCount: edges.length,
+          placidTargetId: targetId,
+          placidSchemaVersion: schemaVersion,
+          analyzersUsed: parsed.analyzers_used,
+          circularEdgeCount: filteredEdges.filter((e) => e.meta?.circular === true).length,
+          violationEdgeCount: filteredEdges.filter((e) => Boolean(e.meta?.rule_violation)).length,
+        },
       },
       payload: { kind: 'graph', nodes, edges: filteredEdges, suggestedView },
     };

@@ -88,8 +88,17 @@ export function rollupByDirectory(graph: GraphPayload, depth = 2): Array<{ group
   const counts = new Map<string, number>();
   for (const n of graph.nodes) {
     const rawPath = typeof n.meta?.path === 'string' ? n.meta.path : n.id;
-    const parts = rawPath.replace(/\\/g, '/').split('/').filter(Boolean);
-    const group = parts.length > 1 ? parts.slice(0, Math.min(depth, parts.length - 1)).join('/') : 'root';
+    let group: string;
+    if (rawPath.startsWith('sym:')) {
+      const symParts = rawPath.slice(4).trim().split(/\s+/);
+      group =
+        symParts[0] === 'scip-typescript' && symParts[1] === 'npm' && symParts[2]
+          ? `external/${symParts[2]}`
+          : 'external/symbols';
+    } else {
+      const parts = rawPath.replace(/\\/g, '/').split('/').filter(Boolean);
+      group = parts.length > 1 ? parts.slice(0, Math.min(depth, parts.length - 1)).join('/') : 'root';
+    }
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
   return [...counts.entries()]

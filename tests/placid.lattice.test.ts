@@ -91,7 +91,7 @@ describe('placid-sdlc lattice projection & dual-repo dogfooding', () => {
       'src/viewer/App.tsx',
     ]);
     expect(impact.downstream.map((d) => d.id)).toEqual(['ontology/meta-kernel.linkml.yaml']);
-    expect(impact.affectedLayers).toEqual(['code', 'spec', 'verify']);
+    expect(impact.affectedLayers).toEqual(['arch', 'code', 'spec', 'verify']);
 
     // Verify all cartridge MCP tools execute cleanly against the imported doc
     const byName = new Map((placidSdlcCartridge.mcpTools ?? []).map((t) => [t.name, t]));
@@ -109,5 +109,57 @@ describe('placid-sdlc lattice projection & dual-repo dogfooding', () => {
       result: Array<{ group: string; nodeCount: number }>;
     };
     expect(mcpRollup.result.some((r) => r.group === 'services/engine-py')).toBe(true);
+  });
+
+  it('normalizes SCIP external symbols and preserves CodeGraphDocument edge signals', () => {
+    const codec = new PlacidImportCodec();
+    const raw = JSON.stringify({
+      schema_version: '1.0.0',
+      target_id: 'full',
+      analyzers_used: ['scip'],
+      nodes: [
+        { id: 'src/pipeline/query/rollup.ts', label: 'rollup.ts', kind: 'file', path: 'src/pipeline/query/rollup.ts', source: 'scip' },
+        { id: 'src/pipeline/generated/ontology.types.ts', label: 'ontology.types.ts', kind: 'file', path: 'src/pipeline/generated/ontology.types.ts', source: 'scip' },
+        { id: 'sym:scip-typescript npm @types/react 19.3.0 `index.d.ts`/FC#', label: 'FC', kind: 'symbol', source: 'scip' },
+      ],
+      edges: [
+        {
+          id: 'e1',
+          from: 'src/pipeline/query/rollup.ts',
+          to: 'src/pipeline/generated/ontology.types.ts',
+          relation: 'IMPORTS',
+          layer: 'import',
+          source: 'scip',
+          confidence: 'exact',
+          circular: true,
+          rule_violation: 'no-cycles',
+        },
+        {
+          id: 'e2',
+          from: 'src/pipeline/query/rollup.ts',
+          to: 'sym:scip-typescript npm @types/react 19.3.0 `index.d.ts`/FC#',
+          relation: 'REFERENCES',
+          layer: 'symbol',
+          source: 'scip',
+          confidence: 'exact',
+        },
+      ],
+    });
+
+    const doc = codec.decode(raw);
+    expect(doc.envelope.meta?.placidTargetId).toBe('full');
+    expect(doc.envelope.meta?.analyzersUsed).toEqual(['scip']);
+    expect(doc.envelope.meta?.circularEdgeCount).toBe(1);
+    expect(doc.envelope.meta?.violationEdgeCount).toBe(1);
+    if (!isGraphDoc(doc)) return;
+
+    const extCoords = inferLatticeCoordinates(doc.payload.nodes[2]!);
+    expect(extCoords.group).toBe('external/@types/react');
+
+    const archSlice = projectLatticeSlice(doc.payload, { layers: ['arch'] });
+    expect(archSlice.nodes.map((n) => n.id)).toEqual(['src/pipeline/query/rollup.ts']);
+
+    const specSlice = projectLatticeSlice(doc.payload, { layers: ['spec'] });
+    expect(specSlice.nodes.map((n) => n.id)).toEqual(['src/pipeline/generated/ontology.types.ts']);
   });
 });

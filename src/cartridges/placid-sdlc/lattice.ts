@@ -90,8 +90,20 @@ const VALID_LAYERS = new Set<LatticeLayer>(['intent', 'spec', 'work', 'arch', 'c
 
 const WORKSPACE_CONTAINERS = new Set(['packages', 'apps', 'services', 'crates', 'libs', 'modules']);
 
+function normalizeExternalSymbolGroup(raw: string): string | null {
+  if (!raw.startsWith('sym:')) return null;
+  // Example: sym:scip-typescript npm @types/react 19.3.0 `index.d.ts`/...
+  const parts = raw.slice(4).trim().split(/\s+/);
+  if (parts[0] === 'scip-typescript' && parts[1] === 'npm' && parts[2]) {
+    return `external/${parts[2]}`;
+  }
+  return 'external/symbols';
+}
+
 function resolveGroup(node: GraphNode): string {
   const raw = typeof node.meta?.path === 'string' ? node.meta.path : node.id;
+  const extGroup = normalizeExternalSymbolGroup(raw);
+  if (extGroup) return extGroup;
   const normalized = raw.replace(/\\/g, '/').replace(/^\.\//, '');
   const parts = normalized.split('/').filter(Boolean);
   if (parts.length <= 1) return 'root';
@@ -118,6 +130,7 @@ function inferLayerFromNode(node: GraphNode): LatticeLayer {
     kind.includes('verify') ||
     kind.includes('receipt') ||
     pathStr.startsWith('tests/') ||
+    pathStr.includes('/__tests__/') ||
     pathStr.includes('.test.') ||
     pathStr.includes('.spec.')
   ) {
@@ -149,7 +162,9 @@ function inferLayerFromNode(node: GraphNode): LatticeLayer {
     pathStr.startsWith('docs/') ||
     pathStr.endsWith('.cue') ||
     pathStr.endsWith('.ttl') ||
-    pathStr.endsWith('.linkml.yaml')
+    pathStr.endsWith('.linkml.yaml') ||
+    pathStr.includes('/generated/ontology') ||
+    pathStr.includes('contract')
   ) {
     return 'spec';
   }
@@ -163,7 +178,12 @@ function inferLayerFromNode(node: GraphNode): LatticeLayer {
     kind.includes('holon') ||
     kind.includes('relator') ||
     pathStr.startsWith('src/ports/') ||
-    pathStr.startsWith('src/core/')
+    pathStr.startsWith('src/core/') ||
+    pathStr.startsWith('src/pipeline/query/') ||
+    pathStr.includes('operationcontracts') ||
+    pathStr.includes('roleprofiles') ||
+    pathStr.includes('catalog.ts') ||
+    pathStr.startsWith('src/perspectives/')
   ) {
     return 'arch';
   }
