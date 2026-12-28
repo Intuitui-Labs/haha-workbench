@@ -9,14 +9,15 @@ import { RepoScanError, scanLocalRepo } from '../idp/scanRepo.js';
 const REPO_MARKERS = ['package.json', 'pyproject.toml', 'pubspec.yaml', '.git'];
 const placidCodec = new PlacidImportCodec();
 
-interface AllowedToolSpec {
+export interface AllowedToolSpec {
   cmd: string;
   args: string[];
   cwdRelative: string;
+  cwdEnvVar?: string;
   label: string;
 }
 
-const ALLOWLISTED_ROLE_TOOLS: Record<string, AllowedToolSpec> = {
+export const ALLOWLISTED_ROLE_TOOLS: Record<string, AllowedToolSpec> = {
   'dev:tsc-check': {
     cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
     args: ['run', 'check-types'],
@@ -39,11 +40,12 @@ const ALLOWLISTED_ROLE_TOOLS: Record<string, AllowedToolSpec> = {
     cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
     args: ['run', 'extract'],
     cwdRelative: '../placid',
+    cwdEnvVar: 'HAHA_PLACID_REPO',
     label: 'SCIP Code Extract',
   },
 };
 
-function runAllowlistedTool(toolId: string): Promise<{
+export async function runAllowlistedTool(toolId: string): Promise<{
   ok: boolean;
   toolId: string;
   label: string;
@@ -56,8 +58,41 @@ function runAllowlistedTool(toolId: string): Promise<{
   if (!spec) {
     throw new Error(`Tool "${toolId}" is not allowlisted for live execution. Allowed: ${Object.keys(ALLOWLISTED_ROLE_TOOLS).join(', ')}`);
   }
-  const cwd = path.resolve(process.cwd(), spec.cwdRelative);
+  const rawCwd = spec.cwdEnvVar && process.env[spec.cwdEnvVar]?.trim()
+    ? process.env[spec.cwdEnvVar]!.trim()
+    : spec.cwdRelative;
+  const cwd = path.resolve(process.cwd(), rawCwd);
   const started = Date.now();
+  try {
+    const stat = await fs.stat(cwd);
+    if (!stat.isDirectory()) {
+      const durationMs = Date.now() - started;
+      return {
+        ok: false,
+        toolId,
+        label: spec.label,
+        exitCode: -1,
+        durationMs,
+        summary: `${spec.label} skipped: target path is not a directory (${rawCwd})`,
+        outputTail: spec.cwdEnvVar
+          ? `Hint: Point ${spec.cwdEnvVar} to a valid repo directory.`
+          : `Expected directory at ${rawCwd}.`,
+      };
+    }
+  } catch {
+    const durationMs = Date.now() - started;
+    return {
+      ok: false,
+      toolId,
+      label: spec.label,
+      exitCode: -1,
+      durationMs,
+      summary: `${spec.label} skipped: directory not found (${rawCwd})`,
+      outputTail: spec.cwdEnvVar
+        ? `Hint: Clone the sibling repo at ${rawCwd} or set ${spec.cwdEnvVar} to its path.`
+        : `Directory not found: ${rawCwd}.`,
+    };
+  }
   return new Promise((resolve) => {
     const child = spawn(spec.cmd, spec.args, { cwd, stdio: ['ignore', 'pipe', 'pipe'] });
     const chunks: string[] = [];

@@ -724,6 +724,11 @@ Subcommands:
       return 0;
     }
 
+    const validRoleSubs = new Set(['queue', 'gate', 'create', 'advance', 'rework', 'next-round', 'handoff']);
+    if (!validRoleSubs.has(sub)) {
+      throw new Error(`Unknown role subcommand "${sub}". Use queue|gate|create|advance|rework|next-round|handoff|tools.`);
+    }
+
     const file = subArgs[0];
     if (!file) throw new Error(`Usage: haha role ${sub} <model.json> ...`);
     const loaded = await loadDocByFilePath(file);
