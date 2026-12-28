@@ -384,10 +384,10 @@ workbench: {
 		"cart:placid-sdlc": {
 			id: "cart:placid-sdlc", name: "placid-sdlc", kind: "cartridge", layer: "L2",
 			repoPath: "src/cartridges/placid-sdlc/index.ts", inventoryKey: "placid-sdlc",
-			summary: "Blast-radius traversal and SDLC graph validation.",
-			inputs: ["GraphPayload", "selected node ID"], outputs: ["blastRadius nodes/edges"],
-			nonClaims: "Topological reachability only, not semantic regression certainty.",
-			verifiedBy: ["tests/haha.test.ts"], rationaleStatus: "verified",
+			summary: "Pure-TS multi-axis SDLC lattice (Role × Layer × Tool), directory-depth rollup, blast-radius traversal, and workbench.json dogfood bridge.",
+			inputs: ["GraphPayload", "selected node ID", "LatticeFilter", "workbench.json"], outputs: ["blastRadius nodes/edges", "LatticeSliceResult", "LatticeImpactResult"],
+			nonClaims: "Topological reachability and heuristic role/layer mapping only, not semantic regression certainty.",
+			verifiedBy: ["tests/haha.test.ts", "tests/placid.lattice.test.ts", "tests/purity.test.ts"], rationaleStatus: "verified",
 		}
 		"cart:qca-sets": {
 			id: "cart:qca-sets", name: "qca-sets", kind: "cartridge", layer: "L2",
@@ -657,6 +657,14 @@ workbench: {
 			inputs: ["generated OSS inventory"], outputs: ["license attribution table"],
 			nonClaims: "Informational inventory; not formal legal clearance.",
 			verifiedBy: ["tests/ontology.completeness.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"view:PlacidLatticeView": {
+			id: "view:PlacidLatticeView", name: "PlacidLatticeView", kind: "view", layer: "Shell",
+			repoPath: "src/web/PlacidLatticeView.tsx", inventoryKey: "PlacidLatticeView",
+			summary: "Multi-axis SDLC lattice stage view pivoting across Role × Layer × Tool bridges, directory rollup, 1–4 hop impact focus, and live /api/haha/placid snapshots.",
+			inputs: ["Active HahaDoc<GraphPayload>", "src/web/generated/workbench.json", "/api/haha/placid"], outputs: ["filtered lattice planes", "directory rollup", "multi-axis impact view"],
+			nonClaims: "Read-only projection surface; does not mutate extracted Placid graphs or source repositories.",
+			verifiedBy: ["tests/placid.lattice.test.ts", "tests/ontology.completeness.test.ts"], rationaleStatus: "verified",
 		}
 		"view:SettingsView": {
 			id: "view:SettingsView", name: "SettingsView", kind: "view", layer: "Shell",

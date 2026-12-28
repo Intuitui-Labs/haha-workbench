@@ -3,7 +3,7 @@
  * Zero external deps — pure core composition engine.
  */
 
-export type WorkbenchViewId = 'graph' | 'draw' | 'matrix' | 'field' | 'idp' | 'json';
+export type WorkbenchViewId = 'graph' | 'draw' | 'matrix' | 'field' | 'idp' | 'placid' | 'json';
 
 export interface WorkbenchDataSource {
   label: string;
@@ -90,11 +90,11 @@ export const BUILTIN_WORKBENCH_PROFILES: WorkbenchProfile[] = [
   {
     id: 'placid',
     label: 'Placid (SDLC)',
-    description: 'Code topology, directory-depth rollup, 1–3 hop blast radius & DSM matrix over large graphs.',
+    description: 'Multi-axis SDLC lattice (Role × Layer × Tool), directory-depth rollup, 1–6 hop blast radius & DSM matrix.',
     cartridges: ['generic', 'placid-sdlc', 'ontology-dag'],
     codecs: ['placid-import', 'yaml-ontology'],
-    views: ['graph', 'draw', 'matrix', 'json'],
-    defaultView: 'matrix',
+    views: ['placid', 'graph', 'draw', 'matrix', 'json'],
+    defaultView: 'placid',
     commands: ['import-file', 'relayout', 'open-inspector', 'export-html'],
     dataSources: [{ label: 'Placid Pack', kind: 'sample', ref: 'placid-sdlc-pack' }],
     defaultTrayTab: 'inspector',

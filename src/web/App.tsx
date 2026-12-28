@@ -613,6 +613,7 @@ export function App() {
     { id: 'matrix', label: 'Matrix/Table' },
     { id: 'field', label: 'Field/Sim' },
     { id: 'idp', label: 'IDP' },
+    { id: 'placid', label: 'Lattice' },
     { id: 'json', label: 'JSON' },
   ].filter((t) => composed.views.includes(t.id as WorkbenchViewId)) as Array<{ id: WorkbenchViewId; label: string }>;
 
@@ -736,6 +737,16 @@ export function App() {
             onOpenIdpSample={(id) => {
               setActiveWorkbenchId('ontology');
               loadSample(id, true);
+            }}
+            onLoadDoc={(nextDoc, label) => {
+              setDoc(nextDoc);
+              setBaselineDoc(nextDoc);
+              setLayout(createEmptyLayout(nextDoc.envelope.id));
+              setNudges({ schemaVersion: '0.1', artifactId: nextDoc.envelope.id, items: [] });
+              setSelectedIds([]);
+              setUndoStack([]);
+              setLastReceipt(null);
+              if (label) notify(label);
             }}
           />
 

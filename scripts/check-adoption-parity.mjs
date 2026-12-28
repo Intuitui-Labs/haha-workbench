@@ -38,6 +38,9 @@ const NON_ARENA_DEPS = {
   tsx: 'TS dev runner',
   typescript: 'Language compiler',
   vite: 'Build bundler',
+  '@axe-core/playwright': 'UI workbench accessibility critic runner',
+  playwright: 'UI workbench browser capture & E2E runner',
+  'style-dictionary': 'UI workbench design token compiler',
 };
 
 // Direct code-level protocol / standard signatures mapped to Arena #1 tool IDs.

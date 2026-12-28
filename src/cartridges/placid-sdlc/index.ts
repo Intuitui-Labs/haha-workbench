@@ -1,5 +1,38 @@
 import { isGraphDoc, type AnyHahaDoc, type GraphPayload } from '../../core/payloads.js';
 import type { HahaCartridge } from '../../core/registry.js';
+import {
+  buildWorkbenchLatticeDoc,
+  inferLatticeCoordinates,
+  projectLatticeSlice,
+  queryLatticeImpact,
+  type LatticeCoordinates,
+  type LatticeFacetCounts,
+  type LatticeFilter,
+  type LatticeImpactResult,
+  type LatticeLayer,
+  type LatticeRole,
+  type LatticeSliceResult,
+  type WorkbenchJsonComponent,
+  type WorkbenchJsonEdge,
+  type WorkbenchJsonInput,
+} from './lattice.js';
+
+export {
+  buildWorkbenchLatticeDoc,
+  inferLatticeCoordinates,
+  projectLatticeSlice,
+  queryLatticeImpact,
+  type LatticeCoordinates,
+  type LatticeFacetCounts,
+  type LatticeFilter,
+  type LatticeImpactResult,
+  type LatticeLayer,
+  type LatticeRole,
+  type LatticeSliceResult,
+  type WorkbenchJsonComponent,
+  type WorkbenchJsonEdge,
+  type WorkbenchJsonInput,
+};
 
 export interface BlastRadiusResult {
   centerId: string;
@@ -55,8 +88,17 @@ export function rollupByDirectory(graph: GraphPayload, depth = 2): Array<{ group
   const counts = new Map<string, number>();
   for (const n of graph.nodes) {
     const rawPath = typeof n.meta?.path === 'string' ? n.meta.path : n.id;
-    const parts = rawPath.replace(/\\/g, '/').split('/').filter(Boolean);
-    const group = parts.length > 1 ? parts.slice(0, Math.min(depth, parts.length - 1)).join('/') : 'root';
+    let group: string;
+    if (rawPath.startsWith('sym:')) {
+      const symParts = rawPath.slice(4).trim().split(/\s+/);
+      group =
+        symParts[0] === 'scip-typescript' && symParts[1] === 'npm' && symParts[2]
+          ? `external/${symParts[2]}`
+          : 'external/symbols';
+    } else {
+      const parts = rawPath.replace(/\\/g, '/').split('/').filter(Boolean);
+      group = parts.length > 1 ? parts.slice(0, Math.min(depth, parts.length - 1)).join('/') : 'root';
+    }
     counts.set(group, (counts.get(group) ?? 0) + 1);
   }
   return [...counts.entries()]
@@ -67,17 +109,24 @@ export function rollupByDirectory(graph: GraphPayload, depth = 2): Array<{ group
 export const placidSdlcCartridge: HahaCartridge = {
   id: 'placid-sdlc',
   label: 'Placid (SDLC & Code Graph)',
-  version: '0.1.0',
-  description: 'Pure-TS 1–3 hop blast radius & directory-depth rollup over imported Placid graphs and SDLC packs.',
+  version: '0.2.0',
+  description: 'Pure-TS multi-axis SDLC lattice (Role × Layer × Tool), blast radius & directory-depth rollup over imported Placid graphs and workbench packs.',
   handlesKinds: ['graph'],
   validate(doc: AnyHahaDoc) {
     if (!isGraphDoc(doc)) return [];
     const groups = rollupByDirectory(doc.payload);
+    const slice = projectLatticeSlice(doc.payload);
+    const toolCount = Object.keys(slice.facets.tools).length;
     return [
       {
         severity: 'info',
         code: 'placid:dir_rollup',
         message: `Rolled up ${doc.payload.nodes.length} nodes across ${groups.length} directory groups (top: ${groups[0]?.group ?? 'none'}=${groups[0]?.nodeCount ?? 0}).`,
+      },
+      {
+        severity: 'info',
+        code: 'placid:lattice_summary',
+        message: `Lattice spans ${toolCount} tool bridge(s) across ${Object.values(slice.facets.layers).filter((n) => n > 0).length} active layer(s).`,
       },
     ];
   },
@@ -91,6 +140,43 @@ export const placidSdlcCartridge: HahaCartridge = {
         const nodeId = typeof args.nodeId === 'string' ? args.nodeId : doc.payload.nodes[0]?.id ?? '';
         const maxDepth = typeof args.maxDepth === 'number' ? Math.max(1, Math.min(6, args.maxDepth)) : 2;
         return { result: queryBlastRadius(doc.payload, nodeId, maxDepth) };
+      },
+    },
+    {
+      name: 'placid_directory_rollup',
+      description: 'Group graph nodes by directory depth for any repository layout.',
+      inputDescription: '{ depth?: number }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_directory_rollup requires a graph payload');
+        const depth = typeof args.depth === 'number' ? Math.max(1, Math.min(6, args.depth)) : 2;
+        return { result: rollupByDirectory(doc.payload, depth) };
+      },
+    },
+    {
+      name: 'placid_lattice_slice',
+      description: 'Slice the active graph across overlapping SDLC roles, layers, tool sources, or directory group.',
+      inputDescription: '{ roles?: LatticeRole[], layers?: LatticeLayer[], tools?: string[], groupPrefix?: string, strictEdges?: boolean }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_lattice_slice requires a graph payload');
+        const filter: LatticeFilter = {
+          roles: Array.isArray(args.roles) ? (args.roles as LatticeRole[]) : undefined,
+          layers: Array.isArray(args.layers) ? (args.layers as LatticeLayer[]) : undefined,
+          tools: Array.isArray(args.tools) ? (args.tools as string[]) : undefined,
+          groupPrefix: typeof args.groupPrefix === 'string' ? args.groupPrefix : undefined,
+          strictEdges: typeof args.strictEdges === 'boolean' ? args.strictEdges : undefined,
+        };
+        return { result: projectLatticeSlice(doc.payload, filter) };
+      },
+    },
+    {
+      name: 'placid_lattice_impact',
+      description: 'Compute multi-axis blast radius showing affected roles, lattice layers, tool bridges, and boundary crossings.',
+      inputDescription: '{ nodeId: string, maxDepth?: number }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_lattice_impact requires a graph payload');
+        const nodeId = typeof args.nodeId === 'string' ? args.nodeId : doc.payload.nodes[0]?.id ?? '';
+        const maxDepth = typeof args.maxDepth === 'number' ? Math.max(1, Math.min(6, args.maxDepth)) : 2;
+        return { result: queryLatticeImpact(doc.payload, nodeId, { maxDepth }) };
       },
     },
   ],
