@@ -281,10 +281,12 @@ export function PlacidLatticeView({
       style={{
         display: 'flex',
         flexDirection: 'column',
-        gap: '0.85rem',
-        padding: '0.9rem 1.1rem 1.5rem',
-        overflowY: 'auto',
-        maxWidth: '1400px',
+        gap: mode === 'cycle' ? '0.5rem' : '0.85rem',
+        padding: mode === 'cycle' ? '0.55rem 0.85rem 0.65rem' : '0.9rem 1.1rem 1.5rem',
+        overflowY: mode === 'cycle' ? 'hidden' : 'auto',
+        height: '100%',
+        minHeight: 0,
+        maxWidth: mode === 'cycle' ? 'none' : '1400px',
         width: '100%',
         margin: '0 auto',
         boxSizing: 'border-box',
@@ -298,8 +300,9 @@ export function PlacidLatticeView({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '0.65rem',
-          paddingBottom: '0.65rem',
+          paddingBottom: mode === 'cycle' ? '0.45rem' : '0.65rem',
           borderBottom: '1px solid rgba(15, 23, 42, 0.09)',
+          flexShrink: 0,
         }}
       >
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.6rem' }}>

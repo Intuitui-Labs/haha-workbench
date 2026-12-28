@@ -17,8 +17,8 @@ import {
 } from '../../cartridges/placid-sdlc/index.js';
 import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
-import type { ActiveStageView } from './TopBar.js';
 import { BaWorkbench } from './BaWorkbench.js';
+import type { ActiveStageView } from './TopBar.js';
 import { Button, Pill, Select } from './ui.js';
 
 function toLines(v: unknown): string {
@@ -31,14 +31,6 @@ function fromLines(raw: string): string[] {
     .map((s) => s.trim())
     .filter(Boolean);
 }
-
-const surface: React.CSSProperties = {
-  background: 'var(--bg-elevated, #ffffff)',
-  border: '1px solid rgba(15, 23, 42, 0.09)',
-  borderRadius: '10px',
-  padding: '0.95rem 1.05rem',
-  boxShadow: '0 1px 2px rgba(15, 23, 42, 0.03)',
-};
 
 const fieldInputStyle: React.CSSProperties = {
   width: '100%',
@@ -53,31 +45,49 @@ const fieldInputStyle: React.CSSProperties = {
   lineHeight: 1.45,
 };
 
+const railSection: React.CSSProperties = {
+  padding: '0.7rem 0.85rem',
+  borderBottom: '1px solid rgba(15, 23, 42, 0.08)',
+  display: 'flex',
+  flexDirection: 'column',
+  gap: '0.45rem',
+};
+
+const railHeading: React.CSSProperties = {
+  fontSize: '0.69rem',
+  fontWeight: 700,
+  textTransform: 'uppercase',
+  letterSpacing: '0.05em',
+  opacity: 0.62,
+};
+
 function renderCarryOverContext(data: RequirementData, role: CycleRoleId): Array<{ label: string; value: string }> {
   const items: Array<{ label: string; value: string }> = [];
   if (role !== 'pm' && data.goal.trim()) items.push({ label: 'Goal', value: data.goal });
   if (role === 'ba' && data.kpis.length > 0) items.push({ label: 'KPIs', value: data.kpis.join(' · ') });
   if ((role === 'architect' || role === 'dev' || role === 'qa') && data.acceptanceCriteria.length > 0) {
-    items.push({ label: 'Acceptance Criteria', value: data.acceptanceCriteria.join(' · ') });
+    items.push({ label: 'Criteria', value: data.acceptanceCriteria.join(' · ') });
   }
   if ((role === 'dev' || role === 'qa') && data.impactedModules.length > 0) {
-    items.push({ label: 'Impacted Modules', value: data.impactedModules.join(', ') });
+    items.push({ label: 'Modules', value: data.impactedModules.join(', ') });
   }
   if (role === 'qa' && data.changedFiles.length > 0) {
-    items.push({ label: 'Changed Files', value: data.changedFiles.join(', ') });
+    items.push({ label: 'Files', value: data.changedFiles.join(', ') });
   }
   if (role === 'ops' && data.verificationEvidence.length > 0) {
-    items.push({ label: 'Verification', value: data.verificationEvidence.join(' · ') });
+    items.push({ label: 'Evidence', value: data.verificationEvidence.join(' · ') });
   }
   if (data.feedback.trim() && data.round > 1) {
-    items.push({ label: `Round ${data.round} Feedback`, value: data.feedback });
+    items.push({ label: `R${data.round} Feedback`, value: data.feedback });
   }
   return items;
 }
 
 /**
- * Focused cyclical SDLC role workspace over the shared HAHA GraphPayload + PatchOp substrate.
- * Uses a connected stage stepper, carry-over context strip, and calm action hierarchy.
+ * Full-height 3-pane cyclical SDLC role workspace:
+ *   - Left rail:   compact requirements queue + intake
+ *   - Center pane: slim title/stepper header + focused active role workspace
+ *   - Right rail:  contextual Exit Gate, Carry-Over Context, Tools, Rework & History
  */
 export function RoleCyclePanel({
   graph,
@@ -94,9 +104,8 @@ export function RoleCyclePanel({
 }) {
   const [activeRole, setActiveRole] = useState<CycleRoleId>('pm');
   const [showIntake, setShowIntake] = useState(false);
-  const [showMoreActions, setShowMoreActions] = useState(false);
-  const [showHistory, setShowHistory] = useState(false);
-  const [showTools, setShowTools] = useState(false);
+  const [showInspector, setShowInspector] = useState(true);
+  const [inspectorTab, setInspectorTab] = useState<'context' | 'tools' | 'history'>('context');
   const [runningToolId, setRunningToolId] = useState<string | null>(null);
   const [toolReceipt, setToolReceipt] = useState<{
     ok: boolean;
@@ -189,7 +198,7 @@ export function RoleCyclePanel({
       actor: 'human:dev',
     });
     onApplyOps(ops, `Updated ${activeReq.id} (${roleDef.shortLabel})`);
-    setStatusNote(`Saved ${roleDef.shortLabel} draft`);
+    setStatusNote(`Saved ${roleDef.shortLabel}`);
   };
 
   const handleAdvance = () => {
@@ -200,16 +209,14 @@ export function RoleCyclePanel({
     };
     const res = advanceRequirementOps(patchedReq, { actor: 'human:dev' });
     if (!res.ok) {
-      setStatusNote(res.reason ?? 'Complete exit gates before advancing.');
+      setStatusNote(res.reason ?? 'Complete exit gates first.');
+      setInspectorTab('context');
+      setShowInspector(true);
       return;
     }
     onApplyOps(res.ops, `Advanced ${activeReq.id} → ${res.toRole}`);
     setActiveRole(res.toRole);
-    setStatusNote(
-      roleDef.nextRole
-        ? `Moved to ${CYCLE_ROLE_DEFS[res.toRole].shortLabel}`
-        : 'Released'
-    );
+    setStatusNote(roleDef.nextRole ? `Moved to ${CYCLE_ROLE_DEFS[res.toRole].shortLabel}` : 'Released');
   };
 
   const handleRework = () => {
@@ -221,7 +228,6 @@ export function RoleCyclePanel({
     onApplyOps(ops, `Rework ${activeReq.id} → ${reworkTarget}`);
     setActiveRole(reworkTarget);
     setReworkReason('');
-    setShowMoreActions(false);
     setStatusNote(`Sent back to ${CYCLE_ROLE_DEFS[reworkTarget].shortLabel}`);
   };
 
@@ -234,8 +240,7 @@ export function RoleCyclePanel({
     });
     onApplyOps(ops, `Started Round ${activeReq.data.round + 1} for ${activeReq.id}`);
     setActiveRole('pm');
-    setShowMoreActions(false);
-    setStatusNote(`Started Round ${activeReq.data.round + 1}`);
+    setStatusNote(`Round ${activeReq.data.round + 1} started`);
   };
 
   const handleCopyPrompt = async () => {
@@ -243,153 +248,138 @@ export function RoleCyclePanel({
     const prompt = buildRoleAgentPrompt(activeReq, activeRole);
     try {
       await navigator.clipboard.writeText(prompt);
-      setStatusNote(`Copied ${roleDef.shortLabel} agent prompt`);
+      setStatusNote(`Copied ${roleDef.shortLabel} prompt`);
     } catch {
       setStatusNote(prompt);
     }
   };
 
+  const handleRunTool = async (toolId: string, label: string) => {
+    setRunningToolId(toolId);
+    setToolReceipt(null);
+    try {
+      const res = await fetch(`/api/haha/placid/run-tool?toolId=${encodeURIComponent(toolId)}`);
+      const ct = res.headers.get('content-type') ?? '';
+      if (!ct.includes('application/json')) {
+        setStatusNote('Runner requires "pnpm run dev" or "pnpm run preview".');
+        return;
+      }
+      const data = (await res.json()) as {
+        ok?: boolean;
+        toolId?: string;
+        label?: string;
+        summary?: string;
+        outputTail?: string;
+        error?: string;
+      };
+      if (!res.ok) {
+        setStatusNote(data.error || `HTTP ${res.status}`);
+        return;
+      }
+      setToolReceipt({
+        ok: Boolean(data.ok),
+        toolId: data.toolId ?? toolId,
+        label: data.label ?? label,
+        summary: data.summary ?? (data.ok ? 'Passed' : 'Failed'),
+        outputTail: data.outputTail ?? '',
+      });
+      setStatusNote(data.summary ?? null);
+    } catch (err) {
+      setStatusNote(err instanceof Error ? err.message : String(err));
+    } finally {
+      setRunningToolId(null);
+    }
+  };
+
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-      {/* Connected Role Pipeline Stepper */}
-      <div
+    <div
+      style={{
+        display: 'flex',
+        flex: 1,
+        minHeight: 0,
+        border: '1px solid rgba(15, 23, 42, 0.09)',
+        borderRadius: '10px',
+        background: 'var(--bg-elevated, #ffffff)',
+        overflow: 'hidden',
+      }}
+    >
+      {/* Pane 1: Left Queue Rail */}
+      <aside
         style={{
-          ...surface,
-          padding: '0.6rem 0.85rem',
+          width: '190px',
+          flexShrink: 0,
+          borderRight: '1px solid rgba(15, 23, 42, 0.08)',
+          background: 'rgba(15, 23, 42, 0.015)',
           display: 'flex',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.6rem',
+          flexDirection: 'column',
+          minHeight: 0,
         }}
       >
-        <nav aria-label="SDLC Role Cycle" style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.2rem' }}>
-          {CYCLE_ROLE_ORDER.map((r, idx) => {
-            const isSelected = activeRole === r;
-            const isPassed = activeReq ? (activeReq.data.status === 'released' || idx < reqStageIndex) : false;
-            const count = counts[r];
-            return (
-              <div key={r} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}>
-                <button
-                  type="button"
-                  onClick={() => setActiveRole(r)}
-                  style={{
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '0.35rem',
-                    padding: '5px 10px',
-                    borderRadius: '999px',
-                    border: isSelected ? '1px solid var(--accent, #1d5b93)' : '1px solid transparent',
-                    background: isSelected ? 'rgba(29, 91, 147, 0.1)' : 'transparent',
-                    color: isSelected ? 'var(--accent, #1d5b93)' : 'inherit',
-                    fontSize: '0.8rem',
-                    fontWeight: isSelected ? 700 : 500,
-                    cursor: 'pointer',
-                  }}
-                >
-                  <span
-                    style={{
-                      width: '7px',
-                      height: '7px',
-                      borderRadius: '999px',
-                      background: isPassed
-                        ? '#15803d'
-                        : isSelected
-                          ? 'var(--accent, #1d5b93)'
-                          : 'rgba(15, 23, 42, 0.2)',
-                    }}
-                  />
-                  {CYCLE_ROLE_DEFS[r].shortLabel}
-                  {count > 0 && (
-                    <span
-                      style={{
-                        fontSize: '0.68rem',
-                        fontWeight: 700,
-                        padding: '0 5px',
-                        borderRadius: '999px',
-                        background: isSelected ? 'var(--accent, #1d5b93)' : 'rgba(15, 23, 42, 0.08)',
-                        color: isSelected ? '#fff' : 'inherit',
-                      }}
-                    >
-                      {count}
-                    </span>
-                  )}
-                </button>
-                {idx < CYCLE_ROLE_ORDER.length - 1 && (
-                  <span style={{ opacity: 0.25, fontSize: '0.78rem', userSelect: 'none' }}>→</span>
-                )}
-              </div>
-            );
-          })}
-        </nav>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0.6rem 0.7rem', borderBottom: '1px solid rgba(15, 23, 42, 0.07)' }}>
+          <span style={railHeading}>Items ({requirements.length})</span>
+          <button
+            type="button"
+            disabled={!canMutate}
+            onClick={() => setShowIntake((v) => !v)}
+            style={{
+              border: '1px solid rgba(15, 23, 42, 0.14)',
+              background: 'var(--bg-elevated, #ffffff)',
+              borderRadius: '5px',
+              padding: '2px 7px',
+              fontSize: '0.73rem',
+              fontWeight: 600,
+              cursor: canMutate ? 'pointer' : 'not-allowed',
+              opacity: canMutate ? 1 : 0.5,
+              color: 'inherit',
+            }}
+          >
+            {showIntake ? 'Cancel' : '+ New'}
+          </button>
+        </div>
 
-        <Button
-          variant="primary"
-          disabled={!canMutate}
-          onClick={() => setShowIntake((v) => !v)}
-        >
-          {showIntake ? 'Close' : '+ New Requirement'}
-        </Button>
-      </div>
-
-      {/* Inline Intake Sheet */}
-      {showIntake && (
-        <div style={{ ...surface, display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
-          <div style={{ fontWeight: 700, fontSize: '0.88rem' }}>New Requirement</div>
-          <input
-            type="text"
-            placeholder="Title (e.g. Support offline export receipts)"
-            value={newTitle}
-            onChange={(e) => setNewTitle(e.target.value)}
-            style={fieldInputStyle}
-          />
-          <textarea
-            rows={2}
-            placeholder="Goal or user context…"
-            value={newGoal}
-            onChange={(e) => setNewGoal(e.target.value)}
-            style={fieldInputStyle}
-          />
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            <label style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.8rem' }}>
-              <span className="ui-muted">Enter at</span>
+        {showIntake && (
+          <div style={{ padding: '0.6rem 0.65rem', borderBottom: '1px solid rgba(15, 23, 42, 0.08)', display: 'flex', flexDirection: 'column', gap: '0.4rem', background: 'var(--bg-elevated, #ffffff)' }}>
+            <input
+              type="text"
+              placeholder="Title…"
+              value={newTitle}
+              onChange={(e) => setNewTitle(e.target.value)}
+              style={{ ...fieldInputStyle, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
+            />
+            <textarea
+              rows={2}
+              placeholder="Goal / context…"
+              value={newGoal}
+              onChange={(e) => setNewGoal(e.target.value)}
+              style={{ ...fieldInputStyle, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
+            />
+            <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
               <Select
                 value={newStartRole}
                 onChange={(e) => setNewStartRole(e.target.value as CycleRoleId)}
               >
                 {CYCLE_ROLE_ORDER.map((r) => (
-                  <option key={r} value={r}>{CYCLE_ROLE_DEFS[r].label}</option>
+                  <option key={r} value={r}>{CYCLE_ROLE_DEFS[r].shortLabel}</option>
                 ))}
               </Select>
-            </label>
-            <Button variant="primary" disabled={!newTitle.trim() || !canMutate} onClick={handleCreate}>
-              Create
-            </Button>
+              <Button variant="primary" disabled={!newTitle.trim() || !canMutate} onClick={handleCreate}>
+                Add
+              </Button>
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Main Split Workspace */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(210px, 260px) minmax(0, 1fr)', gap: '0.85rem', alignItems: 'start' }}>
-        {/* Left Queue */}
-        <div style={{ ...surface, padding: '0.75rem' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.5rem', padding: '0 0.25rem' }}>
-            <span style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', opacity: 0.7 }}>
-              Items
-            </span>
-            <span className="ui-muted" style={{ fontSize: '0.74rem' }}>{requirements.length}</span>
-          </div>
+        <div style={{ flex: 1, overflowY: 'auto', padding: '0.4rem' }}>
           {requirements.length === 0 ? (
-            <div className="ui-muted" style={{ fontSize: '0.8rem', padding: '0.35rem 0.25rem', lineHeight: 1.45 }}>
+            <div className="ui-muted" style={{ fontSize: '0.76rem', padding: '0.45rem', lineHeight: 1.45 }}>
               {canMutate
-                ? 'No requirements yet. Start one with + New Requirement.'
-                : 'Switch source to Active Doc or click Open as Workspace to start adding requirements.'}
+                ? 'Click + New to add a requirement.'
+                : 'Pick Active Doc or Open as Workspace to add items.'}
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
               {requirements.map((r) => {
                 const isSel = activeReq?.id === r.id;
-                const inRole = r.data.activeRole === activeRole && r.data.status !== 'released';
                 return (
                   <button
                     key={r.id}
@@ -397,19 +387,18 @@ export function RoleCyclePanel({
                     onClick={() => onSelect([r.id], 'node')}
                     style={{
                       textAlign: 'left',
-                      padding: '0.5rem 0.6rem',
-                      borderRadius: '7px',
+                      padding: '0.45rem 0.55rem',
+                      borderRadius: '6px',
                       border: 'none',
                       borderLeft: isSel ? '2px solid var(--accent, #1d5b93)' : '2px solid transparent',
-                      background: isSel ? 'rgba(29, 91, 147, 0.08)' : 'transparent',
+                      background: isSel ? 'rgba(29, 91, 147, 0.09)' : 'transparent',
                       cursor: 'pointer',
                       color: 'inherit',
                     }}
                   >
-                    <div style={{ fontWeight: 600, fontSize: '0.83rem', lineHeight: 1.3 }}>{r.data.title}</div>
-                    <div className="ui-muted" style={{ fontSize: '0.72rem', marginTop: '2px' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.8rem', lineHeight: 1.3 }}>{r.data.title}</div>
+                    <div className="ui-muted" style={{ fontSize: '0.7rem', marginTop: '2px' }}>
                       R{r.data.round} · {r.data.status === 'released' ? 'Released' : CYCLE_ROLE_DEFS[r.data.activeRole].shortLabel}
-                      {inRole ? ' · active' : ''}
                     </div>
                   </button>
                 );
@@ -417,256 +406,329 @@ export function RoleCyclePanel({
             </div>
           )}
         </div>
+      </aside>
 
-        {/* Right Focused Role Editor */}
+      {/* Pane 2: Center Focus Canvas */}
+      <main style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', minHeight: 0 }}>
         {activeReq && gate ? (
-          <div style={{ ...surface, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-            {/* Header */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: '0.5rem', paddingBottom: '0.65rem', borderBottom: '1px solid rgba(15, 23, 42, 0.07)' }}>
-              <div>
-                <div style={{ fontSize: '1rem', fontWeight: 700, letterSpacing: '-0.01em' }}>{activeReq.data.title}</div>
-                <div className="ui-muted" style={{ fontSize: '0.78rem', marginTop: '2px' }}>
-                  <code>{activeReq.id}</code> · Round {activeReq.data.round} · Editing as <strong>{roleDef.label}</strong>
+          <>
+            {/* Slim single-line canvas header */}
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                padding: '0.6rem 1rem',
+                borderBottom: '1px solid rgba(15, 23, 42, 0.08)',
+                flexShrink: 0,
+              }}
+            >
+              <div style={{ minWidth: 0 }}>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem', letterSpacing: '-0.01em' }}>
+                  {activeReq.data.title}
+                </div>
+                <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.15rem', marginTop: '2px' }}>
+                  {CYCLE_ROLE_ORDER.map((r, idx) => {
+                    const isSel = activeRole === r;
+                    const isPassed = activeReq.data.status === 'released' || idx < reqStageIndex;
+                    return (
+                      <span key={r} style={{ display: 'inline-flex', alignItems: 'center', gap: '0.15rem' }}>
+                        <button
+                          type="button"
+                          onClick={() => setActiveRole(r)}
+                          style={{
+                            border: 'none',
+                            background: isSel ? 'rgba(29, 91, 147, 0.12)' : 'transparent',
+                            color: isSel ? 'var(--accent, #1d5b93)' : isPassed ? '#15803d' : 'inherit',
+                            fontWeight: isSel ? 700 : 500,
+                            fontSize: '0.72rem',
+                            padding: '2px 6px',
+                            borderRadius: '999px',
+                            cursor: 'pointer',
+                            opacity: isSel || isPassed ? 1 : 0.6,
+                          }}
+                        >
+                          {isPassed ? '● ' : isSel ? '◉ ' : ''}{CYCLE_ROLE_DEFS[r].shortLabel}
+                          {counts[r] > 0 ? ` ${counts[r]}` : ''}
+                        </button>
+                        {idx < CYCLE_ROLE_ORDER.length - 1 && (
+                          <span style={{ fontSize: '0.65rem', opacity: 0.28 }}>→</span>
+                        )}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: '0.35rem', alignItems: 'center' }}>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
                 {statusNote && (
-                  <span style={{ fontSize: '0.74rem', color: 'var(--accent, #1d5b93)', fontWeight: 500 }}>
+                  <span style={{ fontSize: '0.72rem', color: 'var(--accent, #1d5b93)', fontWeight: 500, maxWidth: '180px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={statusNote}>
                     {statusNote}
                   </span>
                 )}
-                <Pill tone={activeReq.data.status === 'released' ? 'success' : 'accent'}>
-                  {activeReq.data.status === 'released' ? 'Released' : CYCLE_ROLE_DEFS[activeReq.data.activeRole].shortLabel}
-                </Pill>
+                <Button disabled={!canMutate} onClick={handleSave}>Save</Button>
+                <Button variant="primary" disabled={!canMutate || activeReq.data.activeRole !== activeRole} onClick={handleAdvance}>
+                  {roleDef.nextRole ? `Advance → ${CYCLE_ROLE_DEFS[roleDef.nextRole].shortLabel}` : 'Release'}
+                </Button>
+                <button
+                  type="button"
+                  onClick={() => setShowInspector((v) => !v)}
+                  title={showInspector ? 'Hide details rail' : 'Show details rail'}
+                  style={{
+                    border: '1px solid rgba(15,23,42,0.12)',
+                    background: 'transparent',
+                    borderRadius: '6px',
+                    padding: '4px 8px',
+                    fontSize: '0.74rem',
+                    cursor: 'pointer',
+                    color: 'inherit',
+                  }}
+                >
+                  {showInspector ? 'Rail ▸' : '◂ Rail'}
+                </button>
               </div>
             </div>
 
-            {/* Carry-over Context from Earlier Roles */}
-            {carryOver.length > 0 && (
-              <div
-                style={{
-                  background: 'rgba(15, 23, 42, 0.025)',
-                  borderRadius: '8px',
-                  padding: '0.6rem 0.75rem',
-                  display: 'flex',
-                  flexDirection: 'column',
-                  gap: '0.28rem',
-                  fontSize: '0.79rem',
-                }}
-              >
-                {carryOver.map((item) => (
-                  <div key={item.label} style={{ lineHeight: 1.4 }}>
-                    <span className="ui-muted" style={{ fontWeight: 600 }}>{item.label}: </span>
-                    <span>{item.value}</span>
+            {/* Active role full-canvas body */}
+            <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '0.85rem 1rem', display: 'flex', flexDirection: 'column' }}>
+              {activeRole === 'ba' ? (
+                <BaWorkbench
+                  req={activeReq}
+                  acceptanceCriteria={Array.isArray(draft.acceptanceCriteria) ? (draft.acceptanceCriteria as string[]) : activeReq.data.acceptanceCriteria}
+                  businessRules={Array.isArray(draft.businessRules) ? (draft.businessRules as string[]) : activeReq.data.businessRules}
+                  canMutate={canMutate}
+                  onChangeAcceptanceCriteria={(next) => setDraft((prev) => ({ ...prev, acceptanceCriteria: next }))}
+                  onChangeBusinessRules={(next) => setDraft((prev) => ({ ...prev, businessRules: next }))}
+                  onSaveDecisionTable={(table) => {
+                    if (!onApplyOps) return;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { decisionTable: table },
+                      { role: 'ba', actor: 'human:ba', note: `Saved decision table (${table.rules.length} rules)` }
+                    );
+                    onApplyOps(ops, `Saved decision table on ${activeReq.id}`);
+                    setStatusNote(`Saved ${table.rules.length} rules`);
+                  }}
+                  onSaveProcessFlow={(source) => {
+                    if (!onApplyOps) return;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { processFlow: source },
+                      { role: 'ba', actor: 'human:ba', note: 'Saved process flow diagram' }
+                    );
+                    onApplyOps(ops, `Saved process diagram on ${activeReq.id}`);
+                    setStatusNote('Saved process diagram');
+                  }}
+                />
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', maxWidth: '720px' }}>
+                  <div className="ui-muted" style={{ fontSize: '0.8rem' }}>
+                    <strong>{roleDef.label}</strong> — {roleDef.summary}
                   </div>
-                ))}
-              </div>
-            )}
-
-            {/* Exit Gate Checklist */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center' }}>
-              <span className="ui-muted" style={{ fontSize: '0.7rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em', marginRight: '0.15rem' }}>
-                Exit gate
-              </span>
-              {gate.checks.map((c) => (
-                <Pill key={c.id} tone={c.passed ? 'success' : 'warning'}>
-                  {c.passed ? '✓' : '○'} {c.label}
-                </Pill>
-              ))}
-            </div>
-
-            {/* Role-Owned Fields */}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-              {roleDef.ownedFields.map((field) => {
-                if (field.kind === 'boolean') {
-                  return (
-                    <label key={field.key} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.84rem', fontWeight: 500 }}>
-                      <input
-                        type="checkbox"
-                        checked={Boolean(draft[field.key])}
-                        disabled={!canMutate}
-                        onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.checked }))}
-                      />
-                      <span>{field.label}</span>
-                    </label>
-                  );
-                }
-                if (field.kind === 'list') {
-                  return (
-                    <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                      <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
-                      <textarea
-                        rows={3}
-                        disabled={!canMutate}
-                        value={toLines(draft[field.key])}
-                        onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: fromLines(e.target.value) }))}
-                        style={fieldInputStyle}
-                      />
-                    </label>
-                  );
-                }
-                if (field.kind === 'textarea') {
-                  return (
-                    <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                      <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
-                      <textarea
-                        rows={2}
-                        disabled={!canMutate}
-                        value={typeof draft[field.key] === 'string' ? (draft[field.key] as string) : ''}
-                        onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.value }))}
-                        style={fieldInputStyle}
-                      />
-                    </label>
-                  );
-                }
-                return (
-                  <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
-                    <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
-                    <input
-                      type="text"
-                      disabled={!canMutate}
-                      value={typeof draft[field.key] === 'string' ? (draft[field.key] as string) : ''}
-                      onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.value }))}
-                      style={fieldInputStyle}
-                    />
-                  </label>
-                );
-              })}
-            </div>
-
-            {/* Interactive BA Mini-Workbench */}
-            {activeRole === 'ba' && (
-              <BaWorkbench
-                req={activeReq}
-                acceptanceCriteria={Array.isArray(draft.acceptanceCriteria) ? (draft.acceptanceCriteria as string[]) : activeReq.data.acceptanceCriteria}
-                canMutate={canMutate}
-                onSaveDecisionTable={(table) => {
-                  if (!onApplyOps) return;
-                  const ops = updateRequirementOps(
-                    activeReq,
-                    { decisionTable: table },
-                    { role: 'ba', actor: 'human:ba', note: `Saved decision table (${table.rules.length} rules)` }
-                  );
-                  onApplyOps(ops, `Saved decision table on ${activeReq.id}`);
-                  setStatusNote(`Saved ${table.rules.length} decision rules`);
-                }}
-                onSaveProcessFlow={(source) => {
-                  if (!onApplyOps) return;
-                  const ops = updateRequirementOps(
-                    activeReq,
-                    { processFlow: source },
-                    { role: 'ba', actor: 'human:ba', note: 'Saved process flow diagram' }
-                  );
-                  onApplyOps(ops, `Saved process diagram on ${activeReq.id}`);
-                  setStatusNote('Saved process diagram');
-                }}
-              />
-            )}
-
-            {/* Calm Action Bar */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', paddingTop: '0.65rem', borderTop: '1px solid rgba(15, 23, 42, 0.07)' }}>
-              <Button variant="primary" disabled={!canMutate || activeReq.data.activeRole !== activeRole} onClick={handleAdvance}>
-                {roleDef.nextRole ? `Advance → ${CYCLE_ROLE_DEFS[roleDef.nextRole].shortLabel}` : 'Mark Released'}
-              </Button>
-              <Button disabled={!canMutate} onClick={handleSave}>Save</Button>
-              <Button onClick={() => void handleCopyPrompt()}>Agent Prompt</Button>
-              <span style={{ flex: 1 }} />
-              <button
-                type="button"
-                onClick={() => setShowTools((v) => !v)}
-                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
-              >
-                Tools ({roleTools.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowMoreActions((v) => !v)}
-                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
-              >
-                {showMoreActions ? 'Hide Rework' : 'Rework ▾'}
-              </button>
-              <button
-                type="button"
-                onClick={() => setShowHistory((v) => !v)}
-                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
-              >
-                History ({activeReq.data.history.length})
-              </button>
-            </div>
-
-            {/* Collapsible Role Tool Stack */}
-            {showTools && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.025)' }}>
-                <div className="ui-muted" style={{ fontSize: '0.71rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                  {roleDef.shortLabel} Tool Stack ({roleTools.length})
+                  {roleDef.ownedFields.map((field) => {
+                    if (field.kind === 'boolean') {
+                      return (
+                        <label key={field.key} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', fontSize: '0.84rem', fontWeight: 500 }}>
+                          <input
+                            type="checkbox"
+                            checked={Boolean(draft[field.key])}
+                            disabled={!canMutate}
+                            onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.checked }))}
+                          />
+                          <span>{field.label}</span>
+                        </label>
+                      );
+                    }
+                    if (field.kind === 'list') {
+                      return (
+                        <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                          <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
+                          <textarea
+                            rows={4}
+                            disabled={!canMutate}
+                            value={toLines(draft[field.key])}
+                            onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: fromLines(e.target.value) }))}
+                            style={fieldInputStyle}
+                          />
+                        </label>
+                      );
+                    }
+                    if (field.kind === 'textarea') {
+                      return (
+                        <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                          <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
+                          <textarea
+                            rows={3}
+                            disabled={!canMutate}
+                            value={typeof draft[field.key] === 'string' ? (draft[field.key] as string) : ''}
+                            onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.value }))}
+                            style={fieldInputStyle}
+                          />
+                        </label>
+                      );
+                    }
+                    return (
+                      <label key={field.key} style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+                        <span className="ui-muted" style={{ fontSize: '0.77rem', fontWeight: 600 }}>{field.label}</span>
+                        <input
+                          type="text"
+                          disabled={!canMutate}
+                          value={typeof draft[field.key] === 'string' ? (draft[field.key] as string) : ''}
+                          onChange={(e) => setDraft((prev) => ({ ...prev, [field.key]: e.target.value }))}
+                          style={fieldInputStyle}
+                        />
+                      </label>
+                    );
+                  })}
                 </div>
+              )}
+            </div>
+          </>
+        ) : (
+          <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1.5rem' }} className="ui-muted">
+            <div style={{ textAlign: 'center', fontSize: '0.86rem' }}>
+              Select a requirement from the left rail, or click <strong>+ New</strong> to start a PM → BA → Architect → Dev → QA → Ops cycle.
+            </div>
+          </div>
+        )}
+      </main>
+
+      {/* Pane 3: Contextual Right Rail */}
+      {showInspector && activeReq && gate && (
+        <aside
+          style={{
+            width: '225px',
+            flexShrink: 0,
+            borderLeft: '1px solid rgba(15, 23, 42, 0.08)',
+            background: 'rgba(15, 23, 42, 0.015)',
+            display: 'flex',
+            flexDirection: 'column',
+            minHeight: 0,
+          }}
+        >
+          {/* Compact rail tabs */}
+          <div style={{ display: 'flex', borderBottom: '1px solid rgba(15, 23, 42, 0.08)', flexShrink: 0 }}>
+            {(
+              [
+                ['context', 'Gate'],
+                ['tools', `Tools (${roleTools.length})`],
+                ['history', `Log (${activeReq.data.history.length})`],
+              ] as Array<['context' | 'tools' | 'history', string]>
+            ).map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setInspectorTab(id)}
+                style={{
+                  flex: 1,
+                  border: 'none',
+                  borderBottom: inspectorTab === id ? '2px solid var(--accent, #1d5b93)' : '2px solid transparent',
+                  background: 'transparent',
+                  padding: '0.5rem 0.2rem',
+                  fontSize: '0.73rem',
+                  fontWeight: inspectorTab === id ? 700 : 500,
+                  cursor: 'pointer',
+                  color: inspectorTab === id ? 'var(--accent, #1d5b93)' : 'inherit',
+                  opacity: inspectorTab === id ? 1 : 0.7,
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+
+          <div style={{ flex: 1, overflowY: 'auto' }}>
+            {inspectorTab === 'context' && (
+              <>
+                <div style={railSection}>
+                  <span style={railHeading}>Exit Gate ({roleDef.shortLabel})</span>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
+                    {gate.checks.map((c) => (
+                      <div key={c.id} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', fontSize: '0.77rem' }}>
+                        <span style={{ color: c.passed ? '#15803d' : '#b45309', fontWeight: 700 }}>
+                          {c.passed ? '✓' : '○'}
+                        </span>
+                        <span>{c.label}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {carryOver.length > 0 && (
+                  <div style={railSection}>
+                    <span style={railHeading}>Context</span>
+                    {carryOver.map((item) => (
+                      <div key={item.label} style={{ fontSize: '0.76rem', lineHeight: 1.4 }}>
+                        <div className="ui-muted" style={{ fontWeight: 600, fontSize: '0.7rem' }}>{item.label}</div>
+                        <div>{item.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                <div style={railSection}>
+                  <span style={railHeading}>Agent &amp; Cycle</span>
+                  <Button onClick={() => void handleCopyPrompt()}>Copy Agent Prompt</Button>
+                  <Button disabled={!canMutate} onClick={handleNextRound}>
+                    Start Round {activeReq.data.round + 1}
+                  </Button>
+                </div>
+
+                <div style={railSection}>
+                  <span style={railHeading}>Send Back (Rework)</span>
+                  <Select
+                    value={reworkTarget}
+                    onChange={(e) => setReworkTarget(e.target.value as CycleRoleId)}
+                  >
+                    {CYCLE_ROLE_ORDER.map((r) => (
+                      <option key={r} value={r}>{CYCLE_ROLE_DEFS[r].label}</option>
+                    ))}
+                  </Select>
+                  <input
+                    type="text"
+                    placeholder="Reason…"
+                    value={reworkReason}
+                    onChange={(e) => setReworkReason(e.target.value)}
+                    style={{ ...fieldInputStyle, padding: '0.35rem 0.5rem', fontSize: '0.78rem' }}
+                  />
+                  <Button disabled={!canMutate} onClick={handleRework}>Send Back</Button>
+                </div>
+              </>
+            )}
+
+            {inspectorTab === 'tools' && (
+              <div style={{ padding: '0.65rem 0.7rem', display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
                 {roleTools.map((tool) => (
                   <div
                     key={tool.id}
                     style={{
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      gap: '0.45rem',
-                      padding: '0.4rem 0.5rem',
-                      borderRadius: '6px',
+                      padding: '0.5rem 0.55rem',
+                      borderRadius: '7px',
                       background: 'var(--bg-elevated, #ffffff)',
-                      border: '1px solid rgba(15, 23, 42, 0.06)',
+                      border: '1px solid rgba(15, 23, 42, 0.08)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.3rem',
                     }}
                   >
-                    <div style={{ flex: 1, minWidth: '180px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 600 }}>
-                        <span>{tool.label}</span>
-                        <Pill tone={tool.mode === 'inline' ? 'success' : tool.mode === 'embed' ? 'accent' : 'neutral'}>
-                          {tool.mode}
-                        </Pill>
-                      </div>
-                      <div className="ui-muted" style={{ fontSize: '0.73rem', marginTop: '2px' }}>
-                        {tool.summary} · emits <code>{tool.emits}</code>
-                      </div>
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.3rem' }}>
+                      <span style={{ fontSize: '0.78rem', fontWeight: 600 }}>{tool.label}</span>
+                      <Pill tone={tool.mode === 'inline' ? 'success' : tool.mode === 'embed' ? 'accent' : 'neutral'}>
+                        {tool.mode}
+                      </Pill>
                     </div>
-                    <div style={{ display: 'flex', gap: '0.3rem' }}>
+                    <div className="ui-muted" style={{ fontSize: '0.71rem', lineHeight: 1.35 }}>
+                      {tool.summary}
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap' }}>
                       {runnableToolIds.has(tool.id) && (
                         <Button
                           variant="primary"
                           disabled={runningToolId !== null}
-                          onClick={async () => {
-                            setRunningToolId(tool.id);
-                            setToolReceipt(null);
-                            try {
-                              const res = await fetch(`/api/haha/placid/run-tool?toolId=${encodeURIComponent(tool.id)}`);
-                              const ct = res.headers.get('content-type') ?? '';
-                              if (!ct.includes('application/json')) {
-                                setStatusNote('Live tool runner requires "pnpm run dev" or "pnpm run preview".');
-                                return;
-                              }
-                              const data = (await res.json()) as {
-                                ok?: boolean;
-                                toolId?: string;
-                                label?: string;
-                                summary?: string;
-                                outputTail?: string;
-                                error?: string;
-                              };
-                              if (!res.ok) {
-                                setStatusNote(data.error || `HTTP ${res.status}`);
-                                return;
-                              }
-                              setToolReceipt({
-                                ok: Boolean(data.ok),
-                                toolId: data.toolId ?? tool.id,
-                                label: data.label ?? tool.label,
-                                summary: data.summary ?? (data.ok ? 'Passed' : 'Failed'),
-                                outputTail: data.outputTail ?? '',
-                              });
-                              setStatusNote(data.summary ?? null);
-                            } catch (err) {
-                              setStatusNote(err instanceof Error ? err.message : String(err));
-                            } finally {
-                              setRunningToolId(null);
-                            }
-                          }}
+                          onClick={() => void handleRunTool(tool.id, tool.label)}
                         >
                           {runningToolId === tool.id ? 'Running…' : 'Run'}
                         </Button>
@@ -691,108 +753,68 @@ export function RoleCyclePanel({
                     </div>
                   </div>
                 ))}
+
                 {toolReceipt && (
                   <div
                     style={{
+                      padding: '0.5rem',
+                      borderRadius: '7px',
+                      background: 'var(--bg-elevated, #ffffff)',
+                      border: `1px solid ${toolReceipt.ok ? 'rgba(21,128,61,0.35)' : 'rgba(185,28,28,0.35)'}`,
+                      fontSize: '0.72rem',
                       display: 'flex',
                       flexDirection: 'column',
-                      gap: '0.35rem',
-                      padding: '0.5rem 0.65rem',
-                      borderRadius: '6px',
-                      background: 'var(--bg-elevated, #ffffff)',
-                      border: `1px solid ${toolReceipt.ok ? 'rgba(21, 128, 61, 0.35)' : 'rgba(185, 28, 28, 0.35)'}`,
-                      fontSize: '0.75rem',
+                      gap: '0.3rem',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                        <Pill tone={toolReceipt.ok ? 'success' : 'danger'}>
-                          {toolReceipt.ok ? 'PASS' : 'FAIL'}
-                        </Pill>
-                        <strong>{toolReceipt.summary}</strong>
-                      </div>
-                      {canMutate && activeReq && (
-                        <Button
-                          onClick={() => {
-                            const line = `[${toolReceipt.ok ? 'PASS' : 'FAIL'}] ${toolReceipt.summary} (${toolReceipt.toolId})`;
-                            const nextEvidence = [...activeReq.data.verificationEvidence, line];
-                            const ops = updateRequirementOps(
-                              activeReq,
-                              { verificationEvidence: nextEvidence, ...(toolReceipt.toolId === 'qa:vitest' && toolReceipt.ok ? { qaPassed: true } : {}) },
-                              { role: activeRole, actor: `tool:${toolReceipt.toolId}`, note: `Attached receipt: ${toolReceipt.summary}` }
-                            );
-                            onApplyOps?.(ops, `Attached ${toolReceipt.toolId} receipt to ${activeReq.id}`);
-                            setStatusNote(`Attached receipt to ${activeReq.id}`);
-                          }}
-                        >
-                          Attach Receipt
-                        </Button>
-                      )}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                      <Pill tone={toolReceipt.ok ? 'success' : 'danger'}>
+                        {toolReceipt.ok ? 'PASS' : 'FAIL'}
+                      </Pill>
+                      <strong>{toolReceipt.label}</strong>
                     </div>
-                    {toolReceipt.outputTail && (
-                      <pre
-                        style={{
-                          margin: 0,
-                          padding: '0.4rem 0.5rem',
-                          borderRadius: '5px',
-                          background: 'rgba(15, 23, 42, 0.04)',
-                          overflowX: 'auto',
-                          maxHeight: '140px',
-                          fontSize: '0.7rem',
-                          lineHeight: 1.35,
+                    <div className="ui-muted">{toolReceipt.summary}</div>
+                    {canMutate && (
+                      <Button
+                        onClick={() => {
+                          const line = `[${toolReceipt.ok ? 'PASS' : 'FAIL'}] ${toolReceipt.summary} (${toolReceipt.toolId})`;
+                          const ops = updateRequirementOps(
+                            activeReq,
+                            {
+                              verificationEvidence: [...activeReq.data.verificationEvidence, line],
+                              ...(toolReceipt.toolId === 'qa:vitest' && toolReceipt.ok ? { qaPassed: true } : {}),
+                            },
+                            { role: activeRole, actor: `tool:${toolReceipt.toolId}`, note: toolReceipt.summary }
+                          );
+                          onApplyOps?.(ops, `Attached ${toolReceipt.toolId} receipt`);
+                          setStatusNote('Receipt attached');
                         }}
                       >
-                        {toolReceipt.outputTail}
-                      </pre>
+                        Attach Receipt
+                      </Button>
                     )}
                   </div>
                 )}
               </div>
             )}
 
-            {/* Collapsible Rework & Round N+1 */}
-            {showMoreActions && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', alignItems: 'center', padding: '0.6rem 0.75rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.025)' }}>
-                <span className="ui-muted" style={{ fontSize: '0.78rem' }}>Send back to</span>
-                <Select
-                  value={reworkTarget}
-                  onChange={(e) => setReworkTarget(e.target.value as CycleRoleId)}
-                >
-                  {CYCLE_ROLE_ORDER.map((r) => (
-                    <option key={r} value={r}>{CYCLE_ROLE_DEFS[r].shortLabel}</option>
-                  ))}
-                </Select>
-                <input
-                  type="text"
-                  placeholder="Reason…"
-                  value={reworkReason}
-                  onChange={(e) => setReworkReason(e.target.value)}
-                  style={{ ...fieldInputStyle, flex: 1, minWidth: '140px', padding: '0.32rem 0.5rem' }}
-                />
-                <Button disabled={!canMutate} onClick={handleRework}>Send Back</Button>
-                <Button disabled={!canMutate} onClick={handleNextRound}>
-                  Start Round {activeReq.data.round + 1}
-                </Button>
-              </div>
-            )}
-
-            {/* Collapsible History */}
-            {showHistory && activeReq.data.history.length > 0 && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', padding: '0.55rem 0.75rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.025)', fontSize: '0.75rem' }}>
-                {[...activeReq.data.history].reverse().slice(0, 15).map((h, idx) => (
-                  <div key={`${h.at}-${idx}`} className="ui-muted">
-                    <strong>R{h.round} · {CYCLE_ROLE_DEFS[h.role].shortLabel}</strong> ({h.action}) — {h.note || h.actor}
-                  </div>
-                ))}
+            {inspectorTab === 'history' && (
+              <div style={{ padding: '0.65rem 0.75rem', display: 'flex', flexDirection: 'column', gap: '0.4rem', fontSize: '0.74rem' }}>
+                {activeReq.data.history.length === 0 ? (
+                  <div className="ui-muted">No activity yet.</div>
+                ) : (
+                  [...activeReq.data.history].reverse().slice(0, 20).map((h, idx) => (
+                    <div key={`${h.at}-${idx}`} style={{ paddingBottom: '0.35rem', borderBottom: '1px solid rgba(15,23,42,0.06)' }}>
+                      <div style={{ fontWeight: 600 }}>R{h.round} · {CYCLE_ROLE_DEFS[h.role].shortLabel} ({h.action})</div>
+                      <div className="ui-muted">{h.note || h.actor}</div>
+                    </div>
+                  ))
+                )}
               </div>
             )}
           </div>
-        ) : (
-          <div style={{ ...surface, fontSize: '0.84rem' }} className="ui-muted">
-            Select a requirement on the left, or click <strong>+ New Requirement</strong> to begin a cycle.
-          </div>
-        )}
-      </div>
+        </aside>
+      )}
     </div>
   );
 }
