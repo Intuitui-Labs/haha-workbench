@@ -239,7 +239,7 @@ export function PlacidLatticeView({
             )}
           </div>
         </div>
-        {liveStatus && (
+        {liveStatus && (source === 'live-placid' || !liveDoc) && (
           <div className="ui-muted" style={{ marginTop: '0.45rem', fontSize: '0.78rem' }}>
             {liveStatus}
           </div>
@@ -375,7 +375,7 @@ export function PlacidLatticeView({
                       }}
                     >
                       <div style={{ fontWeight: 600, fontSize: '0.82rem', wordBreak: 'break-word' }}>
-                        {node.label}
+                        {node.label?.trim() || (node.id.startsWith('sym:') ? node.id.slice(4).split('/').pop() || node.id : node.id)}
                       </div>
                       <div className="ui-muted" style={{ fontSize: '0.72rem', marginTop: '0.15rem' }}>
                         {coords?.group} · {coords?.tool} · {coords?.roles.join(', ')}
@@ -420,7 +420,7 @@ export function PlacidLatticeView({
         <Card>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center', justifyContent: 'space-between' }}>
             <SectionHeading>
-              Lattice Impact: <code>{impact.centerId}</code>
+              Lattice Impact: <code style={{ wordBreak: 'break-all' }}>{impact.centerId}</code>
             </SectionHeading>
             <div style={{ display: 'flex', gap: '0.3rem', alignItems: 'center' }}>
               <span className="ui-muted">Hops:</span>
@@ -448,11 +448,31 @@ export function PlacidLatticeView({
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                 {impact.upstream.length === 0 && <div className="ui-muted">No upstream nodes within {depth} hop(s).</div>}
-                {impact.upstream.map((u) => (
-                  <Button key={u.id} onClick={() => onSelect([u.id], 'node')}>
-                    h{u.depth} · {u.id} ({u.coordinates.layer})
-                  </Button>
-                ))}
+                {impact.upstream.map((u) => {
+                  const display = u.id.startsWith('sym:') ? u.id.slice(4).split('/').slice(-2).join('/') || u.id : u.id;
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      title={u.id}
+                      onClick={() => onSelect([u.id], 'node')}
+                      style={{
+                        textAlign: 'left',
+                        padding: '0.35rem 0.5rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--border, #d1d5db)',
+                        background: 'transparent',
+                        cursor: 'pointer',
+                        color: 'inherit',
+                        fontSize: '0.78rem',
+                        wordBreak: 'break-word',
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      h{u.depth} · {display} ({u.coordinates.layer})
+                    </button>
+                  );
+                })}
               </div>
             </div>
             <div>
@@ -461,11 +481,31 @@ export function PlacidLatticeView({
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
                 {impact.downstream.length === 0 && <div className="ui-muted">No downstream nodes within {depth} hop(s).</div>}
-                {impact.downstream.map((d) => (
-                  <Button key={d.id} onClick={() => onSelect([d.id], 'node')}>
-                    h{d.depth} · {d.id} ({d.coordinates.layer})
-                  </Button>
-                ))}
+                {impact.downstream.map((d) => {
+                  const display = d.id.startsWith('sym:') ? d.id.slice(4).split('/').slice(-2).join('/') || d.id : d.id;
+                  return (
+                    <button
+                      key={d.id}
+                      type="button"
+                      title={d.id}
+                      onClick={() => onSelect([d.id], 'node')}
+                      style={{
+                        textAlign: 'left',
+                        padding: '0.35rem 0.5rem',
+                        borderRadius: '6px',
+                        border: '1px solid var(--border, #d1d5db)',
+                        background: 'transparent',
+                        cursor: 'pointer',
+                        color: 'inherit',
+                        fontSize: '0.78rem',
+                        wordBreak: 'break-word',
+                        overflowWrap: 'anywhere',
+                      }}
+                    >
+                      h{d.depth} · {display} ({d.coordinates.layer})
+                    </button>
+                  );
+                })}
               </div>
             </div>
           </div>
