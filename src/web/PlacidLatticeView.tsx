@@ -112,6 +112,7 @@ export function PlacidLatticeView({
   doc,
   selectedIds,
   onSelect,
+  onChangeView,
   onLoadDoc,
   onApplyOps,
 }: {
@@ -362,6 +363,7 @@ export function PlacidLatticeView({
           selectedIds={selectedIds}
           onSelect={onSelect}
           onApplyOps={source === 'active' ? onApplyOps : undefined}
+          onChangeView={onChangeView}
         />
       )}
 

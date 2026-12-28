@@ -187,5 +187,17 @@ describe('placid-sdlc cyclical role workflow (full dogfood round)', () => {
       result: { prompt: string };
     };
     expect(handoffRes.result.prompt).toContain('Business Analyst');
+
+    expect(byName.has('placid_role_tools')).toBe(true);
+    const toolsRes = byName.get('placid_role_tools')!.execute(doc, { role: 'architect', mode: 'bridge' }) as {
+      result: {
+        summary: Record<string, { inline: number; embed: number; bridge: number }>;
+        tools: Array<{ id: string; role: string; mode: string }>;
+      };
+    };
+    expect(toolsRes.result.tools.length).toBeGreaterThanOrEqual(2);
+    expect(toolsRes.result.tools.every((t) => t.role === 'architect' && t.mode === 'bridge')).toBe(true);
+    expect(toolsRes.result.summary.pm!.inline).toBeGreaterThanOrEqual(1);
+    expect(toolsRes.result.summary.dev!.bridge).toBeGreaterThanOrEqual(1);
   });
 });

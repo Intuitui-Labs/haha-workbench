@@ -82,6 +82,24 @@ export {
   type RoleGateResult,
 };
 
+import {
+  ROLE_TOOL_REGISTRY,
+  listToolsForRole,
+  summarizeRoleTools,
+  type RoleToolEntry,
+  type ToolIntegrationMode,
+  type ToolSourceRepo,
+} from './roleToolRegistry.js';
+
+export {
+  ROLE_TOOL_REGISTRY,
+  listToolsForRole,
+  summarizeRoleTools,
+  type RoleToolEntry,
+  type ToolIntegrationMode,
+  type ToolSourceRepo,
+};
+
 export interface BlastRadiusResult {
   centerId: string;
   maxDepth: number;
@@ -326,6 +344,31 @@ export const placidSdlcCartridge: HahaCartridge = {
           ? (args.role as CycleRoleId)
           : req.data.activeRole;
         return { result: { reqId: req.id, role, prompt: buildRoleAgentPrompt(req, role) } };
+      },
+    },
+    {
+      name: 'placid_role_tools',
+      description: 'List the inline, embedded, and bridged tools available for a given SDLC role (pm|ba|architect|dev|qa|ops).',
+      inputDescription: '{ role?: CycleRoleId, mode?: "inline"|"embed"|"bridge" }',
+      execute(_doc, args) {
+        const mode =
+          args.mode === 'inline' || args.mode === 'embed' || args.mode === 'bridge'
+            ? args.mode
+            : undefined;
+        const role =
+          typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+            ? (args.role as CycleRoleId)
+            : undefined;
+        return {
+          result: {
+            summary: summarizeRoleTools(),
+            tools: role
+              ? listToolsForRole(role, mode)
+              : mode
+                ? ROLE_TOOL_REGISTRY.filter((t) => t.mode === mode)
+                : ROLE_TOOL_REGISTRY,
+          },
+        };
       },
     },
   ],

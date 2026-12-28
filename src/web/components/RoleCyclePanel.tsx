@@ -8,6 +8,7 @@ import {
   createRequirementOps,
   evaluateRoleGate,
   listRequirements,
+  listToolsForRole,
   reworkRequirementOps,
   startNextRoundOps,
   updateRequirementOps,
@@ -16,6 +17,7 @@ import {
 } from '../../cartridges/placid-sdlc/index.js';
 import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
+import type { ActiveStageView } from './TopBar.js';
 import { Button, Pill, Select } from './ui.js';
 
 function toLines(v: unknown): string {
@@ -81,16 +83,19 @@ export function RoleCyclePanel({
   selectedIds,
   onSelect,
   onApplyOps,
+  onChangeView,
 }: {
   graph: GraphPayload;
   selectedIds: string[];
   onSelect: (ids: string[], type: 'node' | 'edge' | 'row' | 'entity') => void;
   onApplyOps?: (ops: PatchOp[], note: string) => void;
+  onChangeView?: (view: ActiveStageView) => void;
 }) {
   const [activeRole, setActiveRole] = useState<CycleRoleId>('pm');
   const [showIntake, setShowIntake] = useState(false);
   const [showMoreActions, setShowMoreActions] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [showTools, setShowTools] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newGoal, setNewGoal] = useState('');
   const [newStartRole, setNewStartRole] = useState<CycleRoleId>('pm');
@@ -98,6 +103,8 @@ export function RoleCyclePanel({
   const [reworkReason, setReworkReason] = useState('');
   const [statusNote, setStatusNote] = useState<string | null>(null);
   const [draft, setDraft] = useState<Record<string, unknown>>({});
+
+  const roleTools = useMemo(() => listToolsForRole(activeRole), [activeRole]);
 
   const requirements = useMemo(() => listRequirements(graph), [graph]);
   const counts = useMemo(() => countRequirementsByRole(graph), [graph]);
@@ -524,6 +531,13 @@ export function RoleCyclePanel({
               <span style={{ flex: 1 }} />
               <button
                 type="button"
+                onClick={() => setShowTools((v) => !v)}
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
+              >
+                Tools ({roleTools.length})
+              </button>
+              <button
+                type="button"
                 onClick={() => setShowMoreActions((v) => !v)}
                 style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
               >
@@ -537,6 +551,62 @@ export function RoleCyclePanel({
                 History ({activeReq.data.history.length})
               </button>
             </div>
+
+            {/* Collapsible Role Tool Stack */}
+            {showTools && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem', padding: '0.65rem 0.75rem', borderRadius: '8px', background: 'rgba(15, 23, 42, 0.025)' }}>
+                <div className="ui-muted" style={{ fontSize: '0.71rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.04em' }}>
+                  {roleDef.shortLabel} Tool Stack ({roleTools.length})
+                </div>
+                {roleTools.map((tool) => (
+                  <div
+                    key={tool.id}
+                    style={{
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '0.45rem',
+                      padding: '0.4rem 0.5rem',
+                      borderRadius: '6px',
+                      background: 'var(--bg-elevated, #ffffff)',
+                      border: '1px solid rgba(15, 23, 42, 0.06)',
+                    }}
+                  >
+                    <div style={{ flex: 1, minWidth: '180px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.35rem', fontSize: '0.8rem', fontWeight: 600 }}>
+                        <span>{tool.label}</span>
+                        <Pill tone={tool.mode === 'inline' ? 'success' : tool.mode === 'embed' ? 'accent' : 'neutral'}>
+                          {tool.mode}
+                        </Pill>
+                      </div>
+                      <div className="ui-muted" style={{ fontSize: '0.73rem', marginTop: '2px' }}>
+                        {tool.summary} · emits <code>{tool.emits}</code>
+                      </div>
+                    </div>
+                    <div style={{ display: 'flex', gap: '0.3rem' }}>
+                      {tool.viewId && onChangeView && (
+                        <Button onClick={() => onChangeView(tool.viewId!)}>Open</Button>
+                      )}
+                      {tool.command && (
+                        <Button
+                          onClick={async () => {
+                            try {
+                              await navigator.clipboard.writeText(tool.command!);
+                              setStatusNote(`Copied: ${tool.command}`);
+                            } catch {
+                              setStatusNote(tool.command!);
+                            }
+                          }}
+                        >
+                          Copy
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
 
             {/* Collapsible Rework & Round N+1 */}
             {showMoreActions && (
