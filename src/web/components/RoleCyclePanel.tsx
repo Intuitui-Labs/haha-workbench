@@ -547,6 +547,17 @@ export function RoleCyclePanel({
                     onApplyOps(ops, `Saved ADR on ${activeReq.id}`);
                     setStatusNote(`Saved ADR (${adr.status})`);
                   }}
+                  onAttachReceipt={(receiptLine) => {
+                    if (!onApplyOps) return;
+                    const nextEvidence = [...activeReq.data.verificationEvidence, receiptLine];
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { ...buildPatchFromDraft(), verificationEvidence: nextEvidence },
+                      { role: 'architect', actor: 'human:architect', note: `Attached arch receipt` }
+                    );
+                    onApplyOps(ops, `Attached arch receipt on ${activeReq.id}`);
+                    setStatusNote('Attached receipt');
+                  }}
                 />
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem', maxWidth: '720px' }}>

@@ -145,3 +145,173 @@ export function computeModuleBlastRadius(
   if (!match || !match.nodeId) return null;
   return queryLatticeImpact(graph, match.nodeId, { maxDepth: cappedDepth });
 }
+
+// ── 4. Inline Architecture Rule Enforcement Engine ───────────────────────────
+
+export type ArchRuleSeverity = 'error' | 'warning';
+
+export interface ArchRuleCheckResult {
+  id: string;
+  label: string;
+  severity: ArchRuleSeverity;
+  passed: boolean;
+  violations: string[];
+  hint: string;
+}
+
+export interface ArchRuleReport {
+  verdict: 'solid' | 'violated';
+  passedCount: number;
+  failedCount: number;
+  total: number;
+  scorePct: number;
+  results: ArchRuleCheckResult[];
+}
+
+function findCycleSamples(graph: GraphPayload, maxSamples = 5): string[] {
+  const adj = new Map<string, string[]>();
+  for (const e of graph.edges) {
+    if (e.from === e.to) continue; // handled separately by no-self-loops
+    const list = adj.get(e.from) ?? [];
+    list.push(e.to);
+    adj.set(e.from, list);
+  }
+
+  const state = new Map<string, 0 | 1 | 2>(); // 0=unvisited, 1=visiting, 2=done
+  const stack: string[] = [];
+  const cycles: string[] = [];
+  const seenKey = new Set<string>();
+
+  const dfs = (u: string) => {
+    if (cycles.length >= maxSamples) return;
+    state.set(u, 1);
+    stack.push(u);
+    for (const v of adj.get(u) ?? []) {
+      if (cycles.length >= maxSamples) break;
+      const st = state.get(v) ?? 0;
+      if (st === 1) {
+        const idx = stack.indexOf(v);
+        if (idx >= 0) {
+          const cyclePath = [...stack.slice(idx), v];
+          const key = cyclePath.join('->');
+          if (!seenKey.has(key)) {
+            seenKey.add(key);
+            cycles.push(cyclePath.join(' → '));
+          }
+        }
+      } else if (st === 0) {
+        dfs(v);
+      }
+    }
+    stack.pop();
+    state.set(u, 2);
+  };
+
+  for (const node of graph.nodes) {
+    if (cycles.length >= maxSamples) break;
+    if ((state.get(node.id) ?? 0) === 0) dfs(node.id);
+  }
+  return cycles;
+}
+
+/**
+ * Pure-TS inline architecture validator over the active `GraphPayload`.
+ * Surfaces self-loops, dangling edges, dependency cycles, explicit graph
+ * rule violations (`rule_violation` / `circular`), and unmatched module paths.
+ */
+export function evaluateArchitectureRules(
+  graph: GraphPayload,
+  impactedModules: readonly string[] = []
+): ArchRuleReport {
+  const nodeIds = new Set(graph.nodes.map((n) => n.id));
+
+  // 1. No self-loops
+  const selfLoops = graph.edges
+    .filter((e) => e.from === e.to)
+    .map((e) => `${e.from} (${e.id})`);
+
+  // 2. No dangling edges
+  const dangling = graph.edges
+    .filter((e) => !nodeIds.has(e.from) || !nodeIds.has(e.to))
+    .map((e) => `${e.id}: ${e.from} → ${e.to}`);
+
+  // 3. No dependency cycles
+  const cycles = findCycleSamples(graph, 5);
+
+  // 4. No explicit rule_violation / circular edges (e.g. from Placid extractors)
+  const explicitViolations = graph.edges
+    .filter((e) => {
+      const kind = (e.kind ?? '').toLowerCase();
+      const m = e.meta as Record<string, unknown> | undefined;
+      return (
+        kind === 'rule_violation' ||
+        kind === 'violation' ||
+        kind === 'circular' ||
+        m?.rule_violation === true ||
+        m?.circular === true
+      );
+    })
+    .map((e) => `${e.from} → ${e.to} [${e.kind}]`);
+
+  // 5. All declared impactedModules resolve to real graph nodes
+  const moduleMatches = impactedModules.length > 0 ? validateModulePaths(graph, impactedModules) : [];
+  const unmatchedModules = moduleMatches.filter((m) => !m.matched).map((m) => m.path);
+
+  const results: ArchRuleCheckResult[] = [
+    {
+      id: 'no-self-loops',
+      label: 'No self-loop edges',
+      severity: 'error',
+      passed: selfLoops.length === 0,
+      violations: selfLoops.slice(0, 8),
+      hint: 'Remove edges where source and target refer to the same node.',
+    },
+    {
+      id: 'no-dangling-edges',
+      label: 'No dangling references',
+      severity: 'error',
+      passed: dangling.length === 0,
+      violations: dangling.slice(0, 8),
+      hint: 'Ensure every edge endpoint exists in graph.nodes.',
+    },
+    {
+      id: 'no-cycles',
+      label: 'Acyclic dependency graph',
+      severity: 'error',
+      passed: cycles.length === 0,
+      violations: cycles,
+      hint: 'Break circular dependencies with an interface/port boundary.',
+    },
+    {
+      id: 'no-rule-violations',
+      label: 'No flagged rule_violation / circular edges',
+      severity: 'error',
+      passed: explicitViolations.length === 0,
+      violations: explicitViolations.slice(0, 8),
+      hint: 'Inspect flagged edges reported by Placid / static analyzers.',
+    },
+    {
+      id: 'impacted-modules-grounded',
+      label: 'Impacted modules match graph nodes',
+      severity: 'warning',
+      passed: unmatchedModules.length === 0,
+      violations: unmatchedModules.slice(0, 8),
+      hint: 'Match declared paths to real nodes or promote the full repo lattice.',
+    },
+  ];
+
+  const passedCount = results.filter((r) => r.passed).length;
+  const failedCount = results.length - passedCount;
+  const hasErrorFailure = results.some((r) => r.severity === 'error' && !r.passed);
+  const scorePct = Math.round((passedCount / results.length) * 100);
+
+  return {
+    verdict: hasErrorFailure || failedCount > 0 ? 'violated' : 'solid',
+    passedCount,
+    failedCount,
+    total: results.length,
+    scorePct,
+    results,
+  };
+}
+

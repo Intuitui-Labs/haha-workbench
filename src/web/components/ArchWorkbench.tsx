@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   INVARIANT_PRESETS,
   computeModuleBlastRadius,
+  evaluateArchitectureRules,
   normalizeAdr,
   validateAdr,
   validateModulePaths,
@@ -12,7 +13,25 @@ import {
 import type { GraphPayload } from '../../core/payloads.js';
 import { Button, Pill, Select } from './ui.js';
 
-type ArchTab = 'modules' | 'adr' | 'invariants';
+type ArchTab = 'modules' | 'checks' | 'adr' | 'invariants';
+
+const RUNNABLE_ARCH_TOOLS: Array<{ id: string; label: string; summary: string }> = [
+  {
+    id: 'arch:depcruise-archunit',
+    label: 'ArchUnit & depcruise',
+    summary: 'Dual-port static import/cycle verification over the real repo.',
+  },
+  {
+    id: 'arch:purity-gate',
+    label: 'Zero-Dep Purity Gate',
+    summary: 'Enforce zero UI/layout/schema/Node imports inside core & cartridges.',
+  },
+  {
+    id: 'dev:tsc-check',
+    label: 'TypeScript Check',
+    summary: 'Strict workspace-wide type boundary verification.',
+  },
+];
 
 const fieldBox: React.CSSProperties = {
   width: '100%',
@@ -69,6 +88,7 @@ export function ArchWorkbench({
   onChangeImpactedModules,
   onChangeInvariants,
   onSaveAdr,
+  onAttachReceipt,
 }: {
   req: RequirementItem;
   graph: GraphPayload;
@@ -78,14 +98,29 @@ export function ArchWorkbench({
   onChangeImpactedModules: (next: string[]) => void;
   onChangeInvariants: (next: string[]) => void;
   onSaveAdr: (adr: ArchAdr) => void;
+  onAttachReceipt?: (receiptLine: string) => void;
 }) {
   const [tab, setTab] = useState<ArchTab>('modules');
   const [selectedPath, setSelectedPath] = useState<string>('');
   const [depth, setDepth] = useState<number>(2);
   const [adr, setAdr] = useState<ArchAdr>(() => normalizeAdr(req.data.adr, req.data.title));
+  const [runningToolId, setRunningToolId] = useState<string | null>(null);
+  const [toolResult, setToolResult] = useState<{
+    toolId: string;
+    label: string;
+    ok: boolean;
+    summary: string;
+    durationMs: number;
+    outputTail: string;
+  } | null>(null);
 
   const matches = useMemo(
     () => validateModulePaths(graph, impactedModules),
+    [graph, impactedModules]
+  );
+
+  const ruleReport = useMemo(
+    () => evaluateArchitectureRules(graph, impactedModules),
     [graph, impactedModules]
   );
 
@@ -108,12 +143,62 @@ export function ArchWorkbench({
     onChangeInvariants([...invariants, preset]);
   };
 
+  const handleRunArchTool = async (toolId: string, label: string) => {
+    setRunningToolId(toolId);
+    setToolResult(null);
+    try {
+      const res = await fetch(`/api/haha/placid/run-tool?toolId=${encodeURIComponent(toolId)}`);
+      const contentType = res.headers.get('content-type') ?? '';
+      if (!contentType.includes('application/json')) {
+        setToolResult({
+          toolId,
+          label,
+          ok: false,
+          durationMs: 0,
+          summary: 'Live tool runner requires "pnpm run dev" or "pnpm run preview".',
+          outputTail: '',
+        });
+        return;
+      }
+      const data = (await res.json()) as {
+        ok?: boolean;
+        label?: string;
+        durationMs?: number;
+        summary?: string;
+        outputTail?: string;
+        error?: string;
+      };
+      setToolResult({
+        toolId,
+        label: data.label ?? label,
+        ok: Boolean(data.ok),
+        durationMs: data.durationMs ?? 0,
+        summary: data.summary ?? data.error ?? `HTTP ${res.status}`,
+        outputTail: data.outputTail ?? '',
+      });
+    } catch (err) {
+      setToolResult({
+        toolId,
+        label,
+        ok: false,
+        durationMs: 0,
+        summary: err instanceof Error ? err.message : String(err),
+        outputTail: '',
+      });
+    } finally {
+      setRunningToolId(null);
+    }
+  };
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minHeight: 0 }}>
       {/* Clean single-line underline tab bar */}
       <div style={{ display: 'flex', gap: '0.15rem', borderBottom: '1px solid rgba(15, 23, 42, 0.08)', marginBottom: '0.75rem', flexShrink: 0 }}>
         <button type="button" style={tabBtn(tab === 'modules')} onClick={() => setTab('modules')}>
           Modules ({impactedModules.length})
+        </button>
+        <button type="button" style={tabBtn(tab === 'checks')} onClick={() => setTab('checks')}>
+          Checks ({ruleReport.passedCount}/{ruleReport.total})
         </button>
         <button type="button" style={tabBtn(tab === 'adr')} onClick={() => setTab('adr')}>
           ADR ({adr.status})
@@ -225,6 +310,145 @@ export function ArchWorkbench({
               )}
             </div>
           </>
+        )}
+
+        {tab === 'checks' && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+            {/* Overall Architecture Verdict Banner */}
+            <div
+              style={{
+                ...cardStyle,
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                gap: '0.5rem',
+                background:
+                  ruleReport.verdict === 'solid'
+                    ? 'rgba(21, 128, 61, 0.08)'
+                    : 'rgba(180, 83, 9, 0.08)',
+                borderColor:
+                  ruleReport.verdict === 'solid'
+                    ? 'rgba(21, 128, 61, 0.28)'
+                    : 'rgba(180, 83, 9, 0.28)',
+              }}
+            >
+              <div style={{ fontSize: '0.82rem', fontWeight: 700 }}>
+                Architecture: {ruleReport.verdict === 'solid' ? 'Solid' : 'Violated'}
+                <span style={{ fontWeight: 400, marginLeft: '0.4rem', fontSize: '0.76rem' }}>
+                  {ruleReport.passedCount}/{ruleReport.total} rules passing ({ruleReport.scorePct}%)
+                </span>
+              </div>
+              <Pill tone={ruleReport.verdict === 'solid' ? 'success' : 'warning'}>
+                {ruleReport.verdict === 'solid' ? 'solid' : `${ruleReport.failedCount} failing`}
+              </Pill>
+            </div>
+
+            {/* Inline Graph Rules */}
+            <div style={{ ...cardStyle, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <span style={{ fontSize: '0.76rem', fontWeight: 700 }}>Inline Graph Rules</span>
+              {ruleReport.results.map((r) => (
+                <div
+                  key={r.id}
+                  style={{
+                    padding: '0.45rem 0.55rem',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    background: 'var(--bg-elevated, #ffffff)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.25rem',
+                    fontSize: '0.77rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem' }}>
+                    <span style={{ fontWeight: 600 }}>{r.label}</span>
+                    <Pill tone={r.passed ? 'success' : r.severity === 'error' ? 'danger' : 'warning'}>
+                      {r.passed ? 'pass' : `${r.violations.length} fail`}
+                    </Pill>
+                  </div>
+                  {!r.passed && (
+                    <>
+                      <div className="ui-muted" style={{ fontSize: '0.72rem' }}>{r.hint}</div>
+                      <div style={{ fontSize: '0.72rem', fontFamily: 'monospace', opacity: 0.88 }}>
+                        {r.violations.slice(0, 4).join(' · ')}
+                      </div>
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            {/* Runnable External Enforcement Tools */}
+            <div style={{ ...cardStyle, display: 'flex', flexDirection: 'column', gap: '0.45rem' }}>
+              <span style={{ fontSize: '0.76rem', fontWeight: 700 }}>Architect Verification Tools</span>
+              {RUNNABLE_ARCH_TOOLS.map((tool) => (
+                <div
+                  key={tool.id}
+                  style={{
+                    padding: '0.45rem 0.55rem',
+                    borderRadius: '6px',
+                    border: '1px solid rgba(15, 23, 42, 0.08)',
+                    background: 'var(--bg-elevated, #ffffff)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '0.5rem',
+                    fontSize: '0.76rem',
+                  }}
+                >
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontWeight: 600 }}>{tool.label}</div>
+                    <div className="ui-muted" style={{ fontSize: '0.71rem' }}>{tool.summary}</div>
+                  </div>
+                  <Button
+                    disabled={runningToolId !== null}
+                    onClick={() => void handleRunArchTool(tool.id, tool.label)}
+                  >
+                    {runningToolId === tool.id ? 'Running…' : 'Run'}
+                  </Button>
+                </div>
+              ))}
+
+              {toolResult && (
+                <div
+                  style={{
+                    padding: '0.5rem 0.6rem',
+                    borderRadius: '6px',
+                    border: toolResult.ok ? '1px solid rgba(21, 128, 61, 0.25)' : '1px solid rgba(185, 28, 28, 0.25)',
+                    background: toolResult.ok ? 'rgba(21, 128, 61, 0.05)' : 'rgba(185, 28, 28, 0.05)',
+                    fontSize: '0.74rem',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: '0.3rem',
+                  }}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem', flexWrap: 'wrap' }}>
+                    <strong>
+                      {toolResult.label}: {toolResult.ok ? 'PASS' : 'FAIL'}
+                      {toolResult.durationMs ? ` (${toolResult.durationMs}ms)` : ''}
+                    </strong>
+                    {canMutate && onAttachReceipt && (
+                      <Button
+                        onClick={() =>
+                          onAttachReceipt(
+                            `${toolResult.toolId} ${toolResult.ok ? 'PASS' : 'FAIL'} (${toolResult.durationMs}ms) — ${toolResult.summary}`
+                          )
+                        }
+                      >
+                        Attach Receipt
+                      </Button>
+                    )}
+                  </div>
+                  <div>{toolResult.summary}</div>
+                  {toolResult.outputTail && (
+                    <pre style={{ margin: 0, maxHeight: '110px', overflow: 'auto', fontSize: '0.68rem', whiteSpace: 'pre-wrap' }}>
+                      {toolResult.outputTail.replace(/\x1b\[[0-9;]*m/g, '')}
+                    </pre>
+                  )}
+                </div>
+              )}
+            </div>
+          </div>
         )}
 
         {tab === 'adr' && (

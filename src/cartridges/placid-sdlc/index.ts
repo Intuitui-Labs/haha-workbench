@@ -104,12 +104,16 @@ import {
   INVARIANT_PRESETS,
   computeModuleBlastRadius,
   createStarterAdr,
+  evaluateArchitectureRules,
   normalizeAdr,
   validateAdr,
   validateModulePaths,
   type AdrStatus,
   type AdrValidationResult,
   type ArchAdr,
+  type ArchRuleCheckResult,
+  type ArchRuleReport,
+  type ArchRuleSeverity,
   type ModulePathMatch,
 } from './archWorkbench.js';
 
@@ -117,12 +121,16 @@ export {
   INVARIANT_PRESETS,
   computeModuleBlastRadius,
   createStarterAdr,
+  evaluateArchitectureRules,
   normalizeAdr,
   validateAdr,
   validateModulePaths,
   type AdrStatus,
   type AdrValidationResult,
   type ArchAdr,
+  type ArchRuleCheckResult,
+  type ArchRuleReport,
+  type ArchRuleSeverity,
   type ModulePathMatch,
 };
 

@@ -36,6 +36,12 @@ export const ALLOWLISTED_ROLE_TOOLS: Record<string, AllowedToolSpec> = {
     cwdRelative: '.',
     label: 'ArchUnit & depcruise',
   },
+  'arch:purity-gate': {
+    cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
+    args: ['exec', 'vitest', 'run', 'tests/purity.test.ts'],
+    cwdRelative: '.',
+    label: 'Zero-Dep Purity Gate',
+  },
   'dev:placid-scip': {
     cmd: process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm',
     args: ['run', 'extract'],

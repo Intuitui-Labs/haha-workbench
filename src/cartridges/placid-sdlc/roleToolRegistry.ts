@@ -133,6 +133,16 @@ export const ROLE_TOOL_REGISTRY: readonly RoleToolEntry[] = [
     command: 'uv run --with pyshacl --with rdflib python3 ./scripts/verify-ontology-shacl.py',
     emits: 'ShaclReport',
   },
+  {
+    id: 'arch:purity-gate',
+    role: 'architect',
+    label: 'Zero-Dep Purity Gate',
+    mode: 'bridge',
+    repo: 'haha-workbench',
+    summary: 'Enforce that core, ports, and cartridges import zero UI/layout/schema/Node deps.',
+    command: 'pnpm exec vitest run tests/purity.test.ts',
+    emits: 'PurityReport',
+  },
 
   // Dev
   {

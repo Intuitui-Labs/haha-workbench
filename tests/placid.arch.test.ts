@@ -3,6 +3,7 @@ import {
   INVARIANT_PRESETS,
   computeModuleBlastRadius,
   createStarterAdr,
+  evaluateArchitectureRules,
   normalizeAdr,
   validateAdr,
   validateModulePaths,
@@ -65,5 +66,36 @@ describe('archWorkbench engine', () => {
     expect(blast!.downstream.length).toBe(1);
     expect(computeModuleBlastRadius(sampleGraph, 'missing/path.ts')).toBeNull();
     expect(INVARIANT_PRESETS.length).toBeGreaterThan(0);
+  });
+
+  it('evaluates a clean graph as solid', () => {
+    const report = evaluateArchitectureRules(sampleGraph, ['src/cartridges/placid-sdlc/cycle.ts']);
+    expect(report.verdict).toBe('solid');
+    expect(report.failedCount).toBe(0);
+    expect(report.scorePct).toBe(100);
+  });
+
+  it('detects self-loops, dangling edges, cycles, rule violations, and unmatched modules', () => {
+    const badGraph: GraphPayload = {
+      kind: 'graph',
+      nodes: [
+        { id: 'a', label: 'A', kind: 'module' },
+        { id: 'b', label: 'B', kind: 'module' },
+      ],
+      edges: [
+        { id: 'self', from: 'a', to: 'a', kind: 'depends_on' },
+        { id: 'cyc1', from: 'a', to: 'b', kind: 'depends_on' },
+        { id: 'cyc2', from: 'b', to: 'a', kind: 'rule_violation' },
+        { id: 'dang', from: 'a', to: 'ghost', kind: 'depends_on' },
+      ],
+    };
+    const report = evaluateArchitectureRules(badGraph, ['missing.ts']);
+    expect(report.verdict).toBe('violated');
+    expect(report.failedCount).toBe(5);
+    expect(report.results.find((r) => r.id === 'no-self-loops')?.passed).toBe(false);
+    expect(report.results.find((r) => r.id === 'no-dangling-edges')?.passed).toBe(false);
+    expect(report.results.find((r) => r.id === 'no-cycles')?.passed).toBe(false);
+    expect(report.results.find((r) => r.id === 'no-rule-violations')?.passed).toBe(false);
+    expect(report.results.find((r) => r.id === 'impacted-modules-grounded')?.passed).toBe(false);
   });
 });
