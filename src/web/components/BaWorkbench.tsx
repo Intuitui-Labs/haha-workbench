@@ -321,7 +321,7 @@ export function BaWorkbench({
                         background: matched ? 'rgba(21, 128, 61, 0.09)' : 'transparent',
                       }}
                     >
-                      <td style={{ padding: '4px 6px', fontWeight: matched ? 700 : 500 }}>
+                      <td style={{ padding: '4px 6px', fontWeight: matched ? 700 : 500, whiteSpace: 'nowrap' }}>
                         {matched ? `▶ ${row.id}` : row.id}
                       </td>
                       {table.inputColumns.map((c) => (
@@ -368,7 +368,7 @@ export function BaWorkbench({
           <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
             <Button disabled={!canMutate} onClick={addRuleRow}>+ Add Rule</Button>
             <Button variant="primary" disabled={!canMutate} onClick={() => onSaveDecisionTable(table)}>
-              Save Table to {req.id}
+              Save Table
             </Button>
           </div>
         </div>

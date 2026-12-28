@@ -583,7 +583,7 @@ export function RoleCyclePanel({
                 onClick={() => setShowMoreActions((v) => !v)}
                 style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: 'inherit', fontSize: '0.78rem', fontWeight: 500, opacity: 0.72 }}
               >
-                {showMoreActions ? 'Hide Rework / Round' : 'Rework / Next Round ▾'}
+                {showMoreActions ? 'Hide Rework' : 'Rework ▾'}
               </button>
               <button
                 type="button"
