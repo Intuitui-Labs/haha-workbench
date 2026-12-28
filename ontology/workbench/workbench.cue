@@ -738,22 +738,3 @@ workbench: {
 		{ from: "mcp:index", to: "adp:storage/FsGitStorageAdapter", type: "uses_port" },
 	]
 }
-Port", type: "implements_port" },
-		{ from: "adp:layout/ManualPinnedLayoutAdapter", to: "port:ILayoutPort", type: "implements_port" },
-		{ from: "adp:schema/StandardSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
-		{ from: "adp:schema/PureSchemaAdapter", to: "port:ISchemaValidator", type: "implements_port" },
-		{ from: "adp:storage/FsGitStorageAdapter", to: "port:IStoragePort", type: "implements_port" },
-		{ from: "adp:storage/LocalStorageAdapter", to: "port:IStoragePort", type: "implements_port" },
-		{ from: "core:atlasGraph", to: "core:skinScene", type: "projects_into" },
-		{ from: "core:visualSkin", to: "core:skinScene", type: "composes" },
-		{ from: "view:SkinnedModelView", to: "core:skinScene", type: "renders_via" },
-		{ from: "exp:htmlExport", to: "core:skinScene", type: "exports_via" },
-		{ from: "view:SkinnedModelView", to: "exp:htmlExport", type: "exports_via" },
-		{ from: "view:AtlasExplorerView", to: "view:SkinnedModelView", type: "projects_into" },
-		{ from: "view:GraphView", to: "adp:layout/ElkLayoutAdapter", type: "uses_port" },
-		{ from: "view:SkinnedModelView", to: "cart:stock-flow", type: "composes" },
-		{ from: "exp:htmlExport", to: "core:nudges", type: "exports_via" },
-		{ from: "cli:index", to: "adp:storage/FsGitStorageAdapter", type: "uses_port" },
-		{ from: "mcp:index", to: "adp:storage/FsGitStorageAdapter", type: "uses_port" },
-	]
-}

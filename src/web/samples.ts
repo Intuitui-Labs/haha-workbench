@@ -1,5 +1,5 @@
 import { YamlOntologyCodec } from '../adapters/codecs/YamlOntologyCodec.js';
-import { createDefaultRegistry } from '../cartridges/runtime.js';
+import { BUILTIN_EXTENSION_MANIFESTS } from '../adapters/extensions/BuiltinManifests.js';
 import { buildHahaCapabilityGraph } from '../core/capabilityGraph.js';
 import type { LayoutDoc } from '../core/envelope.js';
 import type { NudgeDoc } from '../core/nudges.js';
@@ -152,8 +152,25 @@ const placidPackDoc = yamlCodec.decode(PLACID_PACK_DEMO_YAML, {
   now: '2026-12-22T12:00:00.000Z',
 });
 
+const manifestModules = (() => {
+  const seen = new Map<string, { id: string; label: string; version: string; description: string }>();
+  for (const m of BUILTIN_EXTENSION_MANIFESTS) {
+    for (const cid of m.provides?.cartridges ?? []) {
+      if (!seen.has(cid)) {
+        seen.set(cid, {
+          id: cid,
+          label: cid,
+          version: m.version,
+          description: m.description ?? cid,
+        });
+      }
+    }
+  }
+  return [...seen.values()];
+})();
+
 const capabilityAtlasDoc = buildHahaCapabilityGraph({
-  modules: createDefaultRegistry().list(),
+  modules: manifestModules,
   now: '2026-12-22T12:00:00.000Z',
 });
 

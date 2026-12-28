@@ -15,7 +15,9 @@ import {
   LocalStorageExtensionConfigAdapter,
   RemoteHttpProbeLoader,
 } from '../adapters/extensions/index.js';
-import { createDefaultRegistry } from '../cartridges/runtime.js';
+import { cyberneticsFrameCartridge } from '../cartridges/cybernetics-frame/index.js';
+import { genericCartridge } from '../cartridges/generic/index.js';
+import { ontologyDagCartridge } from '../cartridges/ontology-dag/index.js';
 import type { AtlasGraphScope } from '../core/atlasGraph.js';
 import { diffDocs } from '../core/diff.js';
 import { createEmptyLayout, type LayoutDoc } from '../core/envelope.js';
@@ -24,6 +26,7 @@ import { addNudge, buildNudgeBundle, dismissNudge, formatAgentRef, type NudgeAct
 import { applyPatchBatch, type PatchOp, type PatchReceipt } from '../core/patch.js';
 import { isGraphDoc, isTableDoc, recommendedViewForDoc, type AnyHahaDoc } from '../core/payloads.js';
 import { createPortRegistry } from '../core/portRegistry.js';
+import { createCartridgeRegistry, type HahaCartridge } from '../core/registry.js';
 import { canonicalStringify } from '../core/serialize.js';
 import { validateVisualSkin, type VisualSkin } from '../core/visualSkin.js';
 import {
@@ -59,7 +62,11 @@ const EXPORT_SKINS: Record<string, VisualSkin> = {
 };
 
 export function App() {
-  const registry = useMemo(() => createDefaultRegistry(), []);
+  const [extraCartridges, setExtraCartridges] = useState<HahaCartridge[]>([]);
+  const registry = useMemo(
+    () => createCartridgeRegistry([cyberneticsFrameCartridge, ontologyDagCartridge, ...extraCartridges], genericCartridge),
+    [extraCartridges]
+  );
   const codecs = useMemo(() => createDefaultCodecs(), []);
   const elkLayout = useMemo(() => new ElkLayoutAdapter(), []);
   const manualLayout = useMemo(() => new ManualPinnedLayoutAdapter(), []);
@@ -113,16 +120,42 @@ export function App() {
     host.registerLoader({
       name: 'builtin-workbench-loader',
       canLoad: (m) => m.origin.kind === 'builtin',
-      load: async (m) => ({
-        id: m.id,
-        version: m.version,
-        cartridges: (m.provides?.cartridges ?? [])
-          .map((cid) => registry.get(cid))
-          .filter((c): c is NonNullable<typeof c> => Boolean(c)),
-      }),
+      load: async (m) => {
+        const loaded: HahaCartridge[] = [];
+        if (m.id === 'placid') {
+          const { placidSdlcCartridge } = await import('../cartridges/placid-sdlc/index.js');
+          loaded.push(placidSdlcCartridge);
+        } else if (m.id === 'math') {
+          const [{ qcaSetsCartridge }, { oscillatorsCartridge }] = await Promise.all([
+            import('../cartridges/qca-sets/index.js'),
+            import('../cartridges/oscillators/index.js'),
+          ]);
+          loaded.push(qcaSetsCartridge, oscillatorsCartridge);
+        } else if (m.id === 'idp') {
+          const { idpPortalCartridge } = await import('../cartridges/idp-portal/index.js');
+          loaded.push(idpPortalCartridge);
+        } else {
+          const defaults: Record<string, HahaCartridge> = {
+            generic: genericCartridge,
+            'cybernetics-frame': cyberneticsFrameCartridge,
+            'ontology-dag': ontologyDagCartridge,
+          };
+          for (const cid of m.provides?.cartridges ?? []) {
+            if (defaults[cid]) loaded.push(defaults[cid]!);
+          }
+        }
+        if (loaded.length > 0) {
+          setExtraCartridges((prev) => {
+            const byId = new Map(prev.map((c) => [c.id, c]));
+            for (const c of loaded) byId.set(c.id, c);
+            return [...byId.values()];
+          });
+        }
+        return { id: m.id, version: m.version, cartridges: loaded };
+      },
     });
     return host;
-  }, [portRegistry, registry]);
+  }, [portRegistry]);
   const [extensionRecords, setExtensionRecords] = useState<ExtensionRecord[]>(() => extensionHost.getSnapshot().extensions);
   const [inspectorSlots, setInspectorSlots] = useState<InspectorPanelSlot[]>([]);
 
