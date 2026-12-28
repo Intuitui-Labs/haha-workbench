@@ -15,9 +15,9 @@
 [![Zod](https://img.shields.io/badge/Zod-4.6.7-3e67b1.svg)](https://zod.dev/)
 [![Vitest](https://img.shields.io/badge/Vitest-5.1.2-6e9f18.svg)](https://vitest.dev/)
 
-The general, domain-free, deterministic, executable middle ground between human prompting and agent CLI — built as a **modular, hexagonal, tree-shakable TypeScript workbench** (`@intuitui-labs/haha-workbench`, 27 verified subpath exports).
+The general, domain-free, deterministic, executable middle ground between human prompting and agent CLI — built as a **modular, hexagonal, tree-shakable TypeScript workbench** (`@intuitui-labs/haha-workbench`, 39 verified subpath exports).
 
-> **Status:** `v0.1.0` active (`2026-12-23`). Cross-OS portable (`ubuntu-latest` + `windows-latest` CI), zero hardcoded machine paths, zero-dep hexagonal core, split shell UI, multi-arena CUE/SKOS/SHACL ontology (`83` Arena #1 tools · `28` Arena #2 modeling systems · `30` registered sources · `6` compiled JSON-LD graphs validated via dual-port `CUE` + `pySHACL/rdflib`), pluggable domain-free `VisualSkin` + animated `stock-flow` + bitemporal `timeline`, W3C `oa:Annotation` anchored pins/popovers, `AG-UI 1.0` bridge adapter seam, dynamic OSS inventory, `Search… (Ctrl+K)`, inline WYSIWYG `DocsPanel`, Visual PR Diff overlay, N×N DSM Matrix, live clickable csQCA cells, and built-in local IDP scanner (`/api/haha/idp`).
+> **Status:** `v0.1.0` active (`2026-12-23`). Cross-OS portable (`ubuntu-latest` + `windows-latest` CI), zero hardcoded machine paths, zero-dep hexagonal core, split shell UI, multi-arena CUE/SKOS/SHACL ontology (`84` Arena #1 tools · `36` Arena #2 modeling systems · `38` registered sources · `11` compiled JSON-LD graphs validated via dual-port `CUE` + `pySHACL/rdflib`), pluggable domain-free `VisualSkin` + animated `stock-flow` + bitemporal `timeline`, W3C `oa:Annotation` anchored pins/popovers, `AG-UI 1.0` bridge adapter seam, dynamic OSS inventory, `Search… (Ctrl+K)`, inline WYSIWYG `DocsPanel`, Visual PR Diff overlay, N×N DSM Matrix, live clickable csQCA cells, and built-in local IDP scanner (`/api/haha/idp`).
 
 ---
 

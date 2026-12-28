@@ -1,6 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { projectAtlasGraph, type AtlasGraphInput } from '../src/core/atlasGraph.js';
 import { validateVisualSkin } from '../src/core/visualSkin.js';
@@ -94,10 +94,18 @@ describe('Self-Ontology Bijection & Grounding Guards', () => {
   });
 
   it('rejects a skin pack missing nonClaims via CUE schema (negative proof)', () => {
-    const badPath = join(REPO_ROOT, 'ontology/skins/neg_proof_missing_nonclaims.cue');
-    writeFileSync(
-      badPath,
-      `package skins
+    const ontologyDir = join(REPO_ROOT, 'ontology');
+    const skinsDir = join(ontologyDir, 'skins');
+    const tmpDir = mkdtempSync(join(ontologyDir, '.tmp-neg-skins-'));
+    try {
+      for (const file of readdirSync(skinsDir)) {
+        if (file.endsWith('.cue')) {
+          copyFileSync(join(skinsDir, file), join(tmpDir, file));
+        }
+      }
+      writeFileSync(
+        join(tmpDir, 'neg_proof_missing_nonclaims.cue'),
+        `package skins
 registry: packs: "bad-skin": {
   id: "bad-skin"
   schemaVersion: "0.2"
@@ -111,17 +119,16 @@ registry: packs: "bad-skin": {
   rationaleStatus: "unverified_seed"
 }
 `,
-      'utf8'
-    );
-    try {
+        'utf8'
+      );
       expect(() =>
-        execFileSync('cue', ['vet', '-c', '.'], {
-          cwd: join(REPO_ROOT, 'ontology/skins'),
+        execFileSync('cue', ['vet', '-c', `./${basename(tmpDir)}`], {
+          cwd: ontologyDir,
           stdio: 'pipe',
         })
       ).toThrow();
     } finally {
-      rmSync(badPath, { force: true });
+      rmSync(tmpDir, { recursive: true, force: true });
     }
   });
 });

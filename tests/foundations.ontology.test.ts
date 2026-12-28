@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
-import { existsSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const REPO_ROOT = join(import.meta.dirname, '..');
@@ -60,17 +60,23 @@ function loadFoundationsCatalog() {
 }
 
 function expectCueRejects(fileName: string, body: string) {
-  const badPath = join(FOUNDATIONS_DIR, fileName);
-  writeFileSync(badPath, body, 'utf8');
+  const ontologyDir = join(REPO_ROOT, 'ontology');
+  const tmpDir = mkdtempSync(join(ontologyDir, '.tmp-neg-foundations-'));
   try {
+    for (const file of readdirSync(FOUNDATIONS_DIR)) {
+      if (file.endsWith('.cue')) {
+        copyFileSync(join(FOUNDATIONS_DIR, file), join(tmpDir, file));
+      }
+    }
+    writeFileSync(join(tmpDir, fileName), body, 'utf8');
     expect(() =>
-      execFileSync(CUE_BIN, ['vet', '-c', '.'], {
-        cwd: FOUNDATIONS_DIR,
+      execFileSync(CUE_BIN, ['vet', '-c', `./${basename(tmpDir)}`], {
+        cwd: ontologyDir,
         stdio: 'pipe',
       })
     ).toThrow();
   } finally {
-    rmSync(badPath, { force: true });
+    rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 

@@ -26,16 +26,22 @@ function findCue(): string {
 
 function vetNegativeModelingCue(snippet: string): { ok: boolean; error: string } {
   const cueBin = findCue();
-  const tmpFile = path.join(ONTOLOGY_DIR, 'arenas', 'modeling-systems', `neg_test_${process.pid}_${Date.now()}.cue`);
-  fs.writeFileSync(tmpFile, `package modelingsystems\n\n${snippet}\n`, 'utf8');
+  const srcDir = path.join(ONTOLOGY_DIR, 'arenas', 'modeling-systems');
+  const tmpDir = fs.mkdtempSync(path.join(ONTOLOGY_DIR, '.tmp-neg-modeling-'));
   try {
-    execFileSync(cueBin, ['vet', '-c', './arenas/modeling-systems'], { cwd: ONTOLOGY_DIR, stdio: 'pipe' });
+    for (const file of fs.readdirSync(srcDir)) {
+      if (file.endsWith('.cue')) {
+        fs.copyFileSync(path.join(srcDir, file), path.join(tmpDir, file));
+      }
+    }
+    fs.writeFileSync(path.join(tmpDir, 'bad.cue'), `package modelingsystems\n\n${snippet}\n`, 'utf8');
+    execFileSync(cueBin, ['vet', '-c', `./${path.basename(tmpDir)}`], { cwd: ONTOLOGY_DIR, stdio: 'pipe' });
     return { ok: true, error: '' };
   } catch (err: unknown) {
     const stderr = (err as { stderr?: Buffer }).stderr?.toString() ?? String(err);
     return { ok: false, error: stderr };
   } finally {
-    fs.rmSync(tmpFile, { force: true });
+    fs.rmSync(tmpDir, { recursive: true, force: true });
   }
 }
 
