@@ -8,12 +8,14 @@ import {
   type LatticeRole,
   type WorkbenchJsonInput,
 } from '../cartridges/placid-sdlc/index.js';
+import type { PatchOp } from '../core/patch.js';
 import { isGraphDoc, type AnyHahaDoc, type GraphPayload } from '../core/payloads.js';
+import { RoleCyclePanel } from './components/RoleCyclePanel.js';
 import type { ActiveStageView } from './components/TopBar.js';
 import { Button, Card, Pill, SectionHeading } from './components/ui.js';
 import workbenchJsonRaw from './generated/workbench.json' with { type: 'json' };
 
-type LatticeLayoutMode = 'planes' | 'rollup' | 'impact';
+type LatticeLayoutMode = 'cycle' | 'planes' | 'rollup' | 'impact';
 type LatticeDataSource = 'active' | 'self-dogfood' | 'live-placid';
 
 interface LivePlacidResponse {
@@ -53,12 +55,14 @@ export function PlacidLatticeView({
   onSelect,
   onChangeView,
   onLoadDoc,
+  onApplyOps,
 }: {
   doc: AnyHahaDoc;
   selectedIds: string[];
   onSelect: (ids: string[], type: 'node' | 'edge' | 'row' | 'entity') => void;
   onChangeView: (view: ActiveStageView) => void;
   onLoadDoc?: (nextDoc: AnyHahaDoc, label?: string) => void;
+  onApplyOps?: (ops: PatchOp[], note: string) => void;
 }) {
   const [source, setSource] = useState<LatticeDataSource>(() =>
     isGraphDoc(doc) && doc.payload.nodes.length > 0 ? 'active' : 'self-dogfood'
@@ -247,6 +251,9 @@ export function PlacidLatticeView({
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.35rem', alignItems: 'center', marginTop: '0.65rem' }}>
           <Pill tone="accent">Layout</Pill>
+          <Button active={mode === 'cycle'} onClick={() => setMode('cycle')}>
+            Role Cycle
+          </Button>
           <Button active={mode === 'planes'} onClick={() => setMode('planes')}>
             Lattice Planes
           </Button>
@@ -261,6 +268,16 @@ export function PlacidLatticeView({
           <Button onClick={() => onChangeView('matrix')}>Open Matrix</Button>
         </div>
       </Card>
+
+      {/* Mode 0: Role Cycle Switcher */}
+      {fullGraph && mode === 'cycle' && (
+        <RoleCyclePanel
+          graph={fullGraph}
+          selectedIds={selectedIds}
+          onSelect={onSelect}
+          onApplyOps={source === 'active' ? onApplyOps : undefined}
+        />
+      )}
 
       {/* Multi-axis Facet Filter Bar */}
       {fullFacets && (

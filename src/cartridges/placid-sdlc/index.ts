@@ -34,6 +34,54 @@ export {
   type WorkbenchJsonInput,
 };
 
+import {
+  CYCLE_ROLE_DEFS,
+  CYCLE_ROLE_ORDER,
+  advanceRequirementOps,
+  buildRoleAgentPrompt,
+  countRequirementsByRole,
+  createRequirementOps,
+  evaluateRoleGate,
+  isRequirementNode,
+  listRequirements,
+  listRequirementsForRole,
+  readRequirement,
+  reworkRequirementOps,
+  startNextRoundOps,
+  updateRequirementOps,
+  type CycleHistoryEntry,
+  type CycleRoleDefinition,
+  type CycleRoleId,
+  type RequirementData,
+  type RequirementItem,
+  type RoleGateCheck,
+  type RoleGateResult,
+} from './cycle.js';
+
+export {
+  CYCLE_ROLE_DEFS,
+  CYCLE_ROLE_ORDER,
+  advanceRequirementOps,
+  buildRoleAgentPrompt,
+  countRequirementsByRole,
+  createRequirementOps,
+  evaluateRoleGate,
+  isRequirementNode,
+  listRequirements,
+  listRequirementsForRole,
+  readRequirement,
+  reworkRequirementOps,
+  startNextRoundOps,
+  updateRequirementOps,
+  type CycleHistoryEntry,
+  type CycleRoleDefinition,
+  type CycleRoleId,
+  type RequirementData,
+  type RequirementItem,
+  type RoleGateCheck,
+  type RoleGateResult,
+};
+
 export interface BlastRadiusResult {
   centerId: string;
   maxDepth: number;
@@ -109,7 +157,7 @@ export function rollupByDirectory(graph: GraphPayload, depth = 2): Array<{ group
 export const placidSdlcCartridge: HahaCartridge = {
   id: 'placid-sdlc',
   label: 'Placid (SDLC & Code Graph)',
-  version: '0.2.0',
+  version: '0.3.0',
   description: 'Pure-TS multi-axis SDLC lattice (Role × Layer × Tool), blast radius & directory-depth rollup over imported Placid graphs and workbench packs.',
   handlesKinds: ['graph'],
   validate(doc: AnyHahaDoc) {
@@ -177,6 +225,107 @@ export const placidSdlcCartridge: HahaCartridge = {
         const nodeId = typeof args.nodeId === 'string' ? args.nodeId : doc.payload.nodes[0]?.id ?? '';
         const maxDepth = typeof args.maxDepth === 'number' ? Math.max(1, Math.min(6, args.maxDepth)) : 2;
         return { result: queryLatticeImpact(doc.payload, nodeId, { maxDepth }) };
+      },
+    },
+    {
+      name: 'placid_role_queue',
+      description: 'List requirement items queued for a specific SDLC role (pm|ba|architect|dev|qa|ops) with exit-gate status.',
+      inputDescription: '{ role?: CycleRoleId }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_role_queue requires a graph payload');
+        const role = typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+          ? (args.role as CycleRoleId)
+          : undefined;
+        const items = role ? listRequirementsForRole(doc.payload, role) : listRequirements(doc.payload);
+        return {
+          result: {
+            counts: countRequirementsByRole(doc.payload),
+            items: items.map((item) => ({
+              id: item.id,
+              title: item.data.title,
+              activeRole: item.data.activeRole,
+              round: item.data.round,
+              status: item.data.status,
+              gate: evaluateRoleGate(item),
+            })),
+          },
+        };
+      },
+    },
+    {
+      name: 'placid_role_gate',
+      description: 'Evaluate deterministic exit-gate checks for a requirement in its active or specified role.',
+      inputDescription: '{ reqId: string, role?: CycleRoleId }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_role_gate requires a graph payload');
+        const reqId = typeof args.reqId === 'string' ? args.reqId : '';
+        const node = doc.payload.nodes.find((n) => n.id === reqId);
+        if (!node) throw new Error(`Requirement "${reqId}" not found.`);
+        const req = readRequirement(node);
+        const role = typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+          ? (args.role as CycleRoleId)
+          : req.data.activeRole;
+        return { result: evaluateRoleGate(req, role) };
+      },
+    },
+    {
+      name: 'placid_role_patch',
+      description: 'Emit deterministic PatchOps to create, update, advance, rework, or start a new cyclical round on a requirement.',
+      inputDescription: '{ action: "create"|"update"|"advance"|"rework"|"next_round", reqId?: string, title?: string, role?: CycleRoleId, toRole?: CycleRoleId, patch?: object, reason?: string, feedback?: string, actor?: string, force?: boolean }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_role_patch requires a graph payload');
+        const action = typeof args.action === 'string' ? args.action : 'update';
+        const actor = typeof args.actor === 'string' ? args.actor : 'agent:mcp';
+        if (action === 'create') {
+          const title = typeof args.title === 'string' && args.title.trim() ? args.title.trim() : 'Untitled Requirement';
+          const initialRole = typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+            ? (args.role as CycleRoleId)
+            : 'pm';
+          return { result: createRequirementOps(doc.payload, { title, initialRole, actor, summary: typeof args.reason === 'string' ? args.reason : undefined }) };
+        }
+        const reqId = typeof args.reqId === 'string' ? args.reqId : '';
+        const node = doc.payload.nodes.find((n) => n.id === reqId);
+        if (!node) throw new Error(`Requirement "${reqId}" not found.`);
+        const req = readRequirement(node);
+        if (action === 'update') {
+          const patch = typeof args.patch === 'object' && args.patch !== null ? (args.patch as Partial<Omit<RequirementData, 'history'>>) : {};
+          const role = typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+            ? (args.role as CycleRoleId)
+            : req.data.activeRole;
+          return { result: { id: req.id, ops: updateRequirementOps(req, patch, { role, actor, note: typeof args.reason === 'string' ? args.reason : undefined }) } };
+        }
+        if (action === 'advance') {
+          return { result: advanceRequirementOps(req, { actor, note: typeof args.reason === 'string' ? args.reason : undefined, force: Boolean(args.force) }) };
+        }
+        if (action === 'rework') {
+          const toRole = typeof args.toRole === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.toRole)
+            ? (args.toRole as CycleRoleId)
+            : CYCLE_ROLE_DEFS[req.data.activeRole].defaultReworkRole;
+          return { result: { id: req.id, toRole, ops: reworkRequirementOps(req, toRole, { actor, reason: typeof args.reason === 'string' ? args.reason : undefined }) } };
+        }
+        if (action === 'next_round') {
+          const startRole = typeof args.toRole === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.toRole)
+            ? (args.toRole as CycleRoleId)
+            : 'pm';
+          return { result: { id: req.id, startRole, ops: startNextRoundOps(req, { actor, startRole, feedback: typeof args.feedback === 'string' ? args.feedback : undefined }) } };
+        }
+        throw new Error(`Unknown action "${action}"`);
+      },
+    },
+    {
+      name: 'placid_agent_handoff',
+      description: 'Generate a scoped agent prompt for any SDLC role on a requirement over the shared substrate.',
+      inputDescription: '{ reqId: string, role?: CycleRoleId }',
+      execute(doc, args) {
+        if (!isGraphDoc(doc)) throw new Error('placid_agent_handoff requires a graph payload');
+        const reqId = typeof args.reqId === 'string' ? args.reqId : '';
+        const node = doc.payload.nodes.find((n) => n.id === reqId);
+        if (!node) throw new Error(`Requirement "${reqId}" not found.`);
+        const req = readRequirement(node);
+        const role = typeof args.role === 'string' && (CYCLE_ROLE_ORDER as readonly string[]).includes(args.role)
+          ? (args.role as CycleRoleId)
+          : req.data.activeRole;
+        return { result: { reqId: req.id, role, prompt: buildRoleAgentPrompt(req, role) } };
       },
     },
   ],

@@ -1042,6 +1042,7 @@ catalog: {
 			"Icons",
 			"JsonTreeView",
 			"MenuDrawer",
+			"RoleCyclePanel",
 			"SearchPalette",
 			"SidePanelHost",
 			"StageRouter",

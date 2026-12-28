@@ -738,6 +738,9 @@ export function App() {
               setActiveWorkbenchId('ontology');
               loadSample(id, true);
             }}
+            onApplyOps={(ops, note) => {
+              applyDocOps(ops, note);
+            }}
             onLoadDoc={(nextDoc, label) => {
               setDoc(nextDoc);
               setBaselineDoc(nextDoc);

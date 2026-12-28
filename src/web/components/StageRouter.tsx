@@ -69,6 +69,7 @@ export function StageRouter({
   onToggleTableCell,
   onOpenIdpSample,
   onLoadDoc,
+  onApplyOps,
 }: {
   view: ActiveStageView;
   defaultView: WorkbenchViewId;
@@ -110,6 +111,7 @@ export function StageRouter({
   onToggleTableCell: (rowId: string, colKey: string, nextValue: number) => void;
   onOpenIdpSample: (id: string) => void;
   onLoadDoc?: (nextDoc: AnyHahaDoc, label?: string) => void;
+  onApplyOps?: (ops: import('../../core/patch.js').PatchOp[], note: string) => void;
 }) {
   const nudgesByTarget: Record<string, NudgeItem[]> = {};
   for (const item of nudgeItems) {
@@ -247,6 +249,7 @@ export function StageRouter({
           onSelect={onSelect}
           onChangeView={onChangeView}
           onLoadDoc={onLoadDoc}
+          onApplyOps={onApplyOps}
         />
       )}
 
