@@ -1038,6 +1038,7 @@ catalog: {
 		webComponents: [
 			"AccessibilityControls",
 			"AtlasBrowser",
+			"ArchWorkbench",
 			"BaWorkbench",
 			"DocsPanel",
 			"Icons",

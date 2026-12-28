@@ -17,6 +17,7 @@ import {
 } from '../../cartridges/placid-sdlc/index.js';
 import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
+import { ArchWorkbench } from './ArchWorkbench.js';
 import { BaWorkbench } from './BaWorkbench.js';
 import type { ActiveStageView } from './TopBar.js';
 import { Button, Pill, Select } from './ui.js';
@@ -520,6 +521,31 @@ export function RoleCyclePanel({
                     );
                     onApplyOps(ops, `Saved process diagram on ${activeReq.id}`);
                     setStatusNote('Saved process diagram');
+                  }}
+                />
+              ) : activeRole === 'architect' ? (
+                <ArchWorkbench
+                  key={activeReq.id}
+                  req={activeReq}
+                  graph={graph}
+                  impactedModules={Array.isArray(draft.impactedModules) ? (draft.impactedModules as string[]) : []}
+                  invariants={Array.isArray(draft.invariants) ? (draft.invariants as string[]) : []}
+                  canMutate={canMutate}
+                  onChangeImpactedModules={(next) =>
+                    setDraft((prev) => ({ ...prev, impactedModules: next }))
+                  }
+                  onChangeInvariants={(next) =>
+                    setDraft((prev) => ({ ...prev, invariants: next }))
+                  }
+                  onSaveAdr={(adr) => {
+                    if (!onApplyOps) return;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { ...buildPatchFromDraft(), adr },
+                      { role: 'architect', actor: 'human:architect', note: `Saved ADR (${adr.status})` }
+                    );
+                    onApplyOps(ops, `Saved ADR on ${activeReq.id}`);
+                    setStatusNote(`Saved ADR (${adr.status})`);
                   }}
                 />
               ) : (

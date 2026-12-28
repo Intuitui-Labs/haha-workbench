@@ -101,6 +101,32 @@ export {
 };
 
 import {
+  INVARIANT_PRESETS,
+  computeModuleBlastRadius,
+  createStarterAdr,
+  normalizeAdr,
+  validateAdr,
+  validateModulePaths,
+  type AdrStatus,
+  type AdrValidationResult,
+  type ArchAdr,
+  type ModulePathMatch,
+} from './archWorkbench.js';
+
+export {
+  INVARIANT_PRESETS,
+  computeModuleBlastRadius,
+  createStarterAdr,
+  normalizeAdr,
+  validateAdr,
+  validateModulePaths,
+  type AdrStatus,
+  type AdrValidationResult,
+  type ArchAdr,
+  type ModulePathMatch,
+};
+
+import {
   PROCESS_PRESETS,
   buildRequirementRtm,
   createStarterDecisionTable,
