@@ -1,10 +1,26 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MesaSidecarAdapter } from '../../src/adapters/simulation/MesaSidecarAdapter.js';
 import { TsInteractionTraceAdapter } from '../../src/adapters/simulation/TsInteractionTraceAdapter.js';
 import { validateOddVisaSpec, type OddVisaSpec } from '../../src/core/simulationSpec.js';
 
+function findUvBinary(): string | null {
+  const candidates = ['uv', '/opt/pipx/bin/uv', path.join(os.homedir(), '.local', 'bin', 'uv')];
+  for (const bin of candidates) {
+    try {
+      execFileSync(bin, ['--version'], { stdio: 'ignore' });
+      return bin;
+    } catch {
+      // try next candidate
+    }
+  }
+  return null;
+}
+
+const UV_BIN = findUvBinary();
 const REPO_ROOT = path.resolve(import.meta.dirname, '..', '..');
 const BASE_SPEC = JSON.parse(
   fs.readFileSync(path.join(REPO_ROOT, 'examples/education-system-demo/classroom.odd-visa.json'), 'utf8')
@@ -18,7 +34,7 @@ const SCENARIOS = [
 ] as const;
 
 describe('Dual-Engine ABM Comparison (TypeScript Core vs. Real Mesa 3.5.5 Sidecar)', () => {
-  it('agrees within 1e-6 on conserved budget, Gini, front-zone share, rapport gap, and missed streaks across 4 scenarios', async () => {
+  it.skipIf(!UV_BIN)('agrees within 1e-6 on conserved budget, Gini, front-zone share, rapport gap, and missed streaks across 4 scenarios', async () => {
     expect(validateOddVisaSpec(BASE_SPEC).ok).toBe(true);
     const tsAdapter = new TsInteractionTraceAdapter();
     const mesaAdapter = new MesaSidecarAdapter(REPO_ROOT, '3.5.5');
