@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import type { AtlasGraphScope } from '../../core/atlasGraph.js';
 import type { DocDiff } from '../../core/diff.js';
 import type { LayoutDoc } from '../../core/envelope.js';
@@ -11,22 +12,24 @@ import {
 } from '../../core/payloads.js';
 import type { WorkbenchViewId } from '../../core/workbenches.js';
 import type { VisualSkin } from '../../core/visualSkin.js';
-import { AtlasExplorerView } from '../AtlasExplorerView.js';
 import type { DesignConfig } from '../designTokens.js';
-import { DrawView } from '../DrawView.js';
-import { FieldSimView } from '../FieldSimView.js';
-import { GraphView } from '../GraphView.js';
-import { IdpPortalView } from '../IdpPortalView.js';
-import { MatrixTableView } from '../MatrixTableView.js';
-import { OssLicensesView } from '../OssLicensesView.js';
-import { PlacidLatticeView } from '../PlacidLatticeView.js';
-import { SettingsView } from '../SettingsView.js';
-import { SkinnedModelView, type SkinSourceId } from '../SkinnedModelView.js';
-import { SimulationTraceView } from '../SimulationTraceView.js';
+import type { SkinSourceId } from '../SkinnedModelView.js';
 import { CloseIcon } from './Icons.js';
 import { JsonTreeView } from './JsonTreeView.js';
 import type { ActiveStageView } from './TopBar.js';
 import { Button, Card } from './ui.js';
+
+const AtlasExplorerView = lazy(() => import('../AtlasExplorerView.js').then((m) => ({ default: m.AtlasExplorerView })));
+const DrawView = lazy(() => import('../DrawView.js').then((m) => ({ default: m.DrawView })));
+const FieldSimView = lazy(() => import('../FieldSimView.js').then((m) => ({ default: m.FieldSimView })));
+const GraphView = lazy(() => import('../GraphView.js').then((m) => ({ default: m.GraphView })));
+const IdpPortalView = lazy(() => import('../IdpPortalView.js').then((m) => ({ default: m.IdpPortalView })));
+const MatrixTableView = lazy(() => import('../MatrixTableView.js').then((m) => ({ default: m.MatrixTableView })));
+const OssLicensesView = lazy(() => import('../OssLicensesView.js').then((m) => ({ default: m.OssLicensesView })));
+const PlacidLatticeView = lazy(() => import('../PlacidLatticeView.js').then((m) => ({ default: m.PlacidLatticeView })));
+const SettingsView = lazy(() => import('../SettingsView.js').then((m) => ({ default: m.SettingsView })));
+const SkinnedModelView = lazy(() => import('../SkinnedModelView.js').then((m) => ({ default: m.SkinnedModelView })));
+const SimulationTraceView = lazy(() => import('../SimulationTraceView.js').then((m) => ({ default: m.SimulationTraceView })));
 
 export function StageRouter({
   view,
@@ -120,6 +123,7 @@ export function StageRouter({
 
   return (
     <section className="haha-stage">
+      <Suspense fallback={<div className="haha-table-wrap"><Card>Loading view…</Card></div>}>
       {showObserverBanner && view !== 'settings' && view !== 'oss' && view !== 'atlas' && view !== 'skin' && doc.envelope.observer && (
         <div className="haha-observer-banner">
           <div className="haha-observer-chip">
@@ -254,6 +258,7 @@ export function StageRouter({
       )}
 
       {view === 'json' && <JsonTreeView data={doc} title={`${doc.envelope.title} — JSON`} />}
+      </Suspense>
     </section>
   );
 }

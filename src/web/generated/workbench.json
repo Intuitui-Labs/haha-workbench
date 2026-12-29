@@ -486,6 +486,56 @@
       ],
       "rationaleStatus": "verified"
     },
+    "core:portRegistry": {
+      "id": "core:portRegistry",
+      "name": "Universal Port Registry",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/portRegistry.ts",
+      "inventoryKey": "portRegistry",
+      "summary": "Zero-dep registry supporting all built-in HAHA ports and arbitrary custom port IDs with priority and duplicate-ID conflict policies.",
+      "inputs": [
+        "PortBinding",
+        "PortConflictPolicy"
+      ],
+      "outputs": [
+        "resolved PortBinding",
+        "PortRegistryResult"
+      ],
+      "nonClaims": "In-process binding registry only; does not enforce runtime sandboxing across untrusted code.",
+      "verifiedBy": [
+        "tests/extensions.test.ts",
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "verified"
+    },
+    "core:extensions": {
+      "id": "core:extensions",
+      "name": "Extension Manifest & Lifecycle Host",
+      "kind": "core_module",
+      "layer": "L0",
+      "repoPath": "src/core/extensions.ts",
+      "inventoryKey": "extensions",
+      "summary": "Zero-dep manifest validator, semver checker, and async ExtensionHost supporting builtin, npm, GitHub, local-path, remote-http, cli-stdio, and data-pack origins with atomic rollback and timeout.",
+      "inputs": [
+        "HahaExtensionManifest",
+        "ExtensionLoaderEntry"
+      ],
+      "outputs": [
+        "ExtensionHostSnapshot",
+        "MissingDocRequirements",
+        "ExtensionDiagnostic[]"
+      ],
+      "portsUsed": [
+        "port:IExtensionHostPort"
+      ],
+      "nonClaims": "Does not auto-download or execute untrusted remote code without a host-registered loader.",
+      "verifiedBy": [
+        "tests/extensions.test.ts",
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "verified"
+    },
     "port:IAgentBridgePort": {
       "id": "port:IAgentBridgePort",
       "name": "IAgentBridgePort",
@@ -569,6 +619,28 @@
       "nonClaims": "Lossy text formats (e.g. Mermaid) disclose dropped metadata.",
       "verifiedBy": [
         "tests/haha.test.ts",
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "verified"
+    },
+    "port:IExtensionHostPort": {
+      "id": "port:IExtensionHostPort",
+      "name": "IExtensionHostPort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/IExtensionHostPort.ts",
+      "inventoryKey": "IExtensionHostPort",
+      "summary": "Hexagonal config persistence and dynamic loader seams (IExtensionConfigPort, IExtensionLoaderPort) for modular default/optional extensions.",
+      "inputs": [
+        "HahaExtensionManifest"
+      ],
+      "outputs": [
+        "HahaExtensionModule",
+        "enabled IDs"
+      ],
+      "nonClaims": "Interface contracts only; loader security depends on host wiring.",
+      "verifiedBy": [
+        "tests/extensions.test.ts",
         "tests/purity.test.ts"
       ],
       "rationaleStatus": "verified"
@@ -761,6 +833,106 @@
       ],
       "rationaleStatus": "verified"
     },
+    "port:IStateCatalogPort": {
+      "id": "port:IStateCatalogPort",
+      "name": "IStateCatalogPort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/IStateCatalogPort.ts",
+      "inventoryKey": "IStateCatalogPort",
+      "summary": "Port contract for UI state-catalog fixtures and evidence status.",
+      "inputs": [
+        "component state spec"
+      ],
+      "outputs": [
+        "catalog entries"
+      ],
+      "nonClaims": "Contract only; marked unverified_seed awaiting dedicated port audit.",
+      "verifiedBy": [
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "port:ITokenBridgePort": {
+      "id": "port:ITokenBridgePort",
+      "name": "ITokenBridgePort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/ITokenBridgePort.ts",
+      "inventoryKey": "ITokenBridgePort",
+      "summary": "Port contract bridging design tokens across UI workbench surfaces.",
+      "inputs": [
+        "token config"
+      ],
+      "outputs": [
+        "normalized token bundle"
+      ],
+      "nonClaims": "Contract only; marked unverified_seed awaiting dedicated port audit.",
+      "verifiedBy": [
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "port:IUiCapturePort": {
+      "id": "port:IUiCapturePort",
+      "name": "IUiCapturePort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/IUiCapturePort.ts",
+      "inventoryKey": "IUiCapturePort",
+      "summary": "Port contract for headless browser screenshot/DOM capture adapters.",
+      "inputs": [
+        "capture target"
+      ],
+      "outputs": [
+        "image/DOM artifact"
+      ],
+      "nonClaims": "Contract only; marked unverified_seed awaiting dedicated port audit.",
+      "verifiedBy": [
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "port:IUiCriticPort": {
+      "id": "port:IUiCriticPort",
+      "name": "IUiCriticPort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/IUiCriticPort.ts",
+      "inventoryKey": "IUiCriticPort",
+      "summary": "Port contract for automated UI critic/accessibility checks.",
+      "inputs": [
+        "capture artifact"
+      ],
+      "outputs": [
+        "critic diagnostics"
+      ],
+      "nonClaims": "Contract only; marked unverified_seed awaiting dedicated port audit.",
+      "verifiedBy": [
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "port:IUiPinStorePort": {
+      "id": "port:IUiPinStorePort",
+      "name": "IUiPinStorePort",
+      "kind": "port",
+      "layer": "L0",
+      "repoPath": "src/ports/IUiPinStorePort.ts",
+      "inventoryKey": "IUiPinStorePort",
+      "summary": "Port contract for storing UI inspector pins and annotations.",
+      "inputs": [
+        "pin payload"
+      ],
+      "outputs": [
+        "persisted pin records"
+      ],
+      "nonClaims": "Contract only; marked unverified_seed awaiting dedicated port audit.",
+      "verifiedBy": [
+        "tests/purity.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
     "cart:cybernetics-frame": {
       "id": "cart:cybernetics-frame",
       "name": "cybernetics-frame",
@@ -875,17 +1047,23 @@
       "layer": "L2",
       "repoPath": "src/cartridges/placid-sdlc/index.ts",
       "inventoryKey": "placid-sdlc",
-      "summary": "Blast-radius traversal and SDLC graph validation.",
+      "summary": "Pure-TS multi-axis SDLC lattice (Role × Layer × Tool), directory-depth rollup, blast-radius traversal, and workbench.json dogfood bridge.",
       "inputs": [
         "GraphPayload",
-        "selected node ID"
+        "selected node ID",
+        "LatticeFilter",
+        "workbench.json"
       ],
       "outputs": [
-        "blastRadius nodes/edges"
+        "blastRadius nodes/edges",
+        "LatticeSliceResult",
+        "LatticeImpactResult"
       ],
-      "nonClaims": "Topological reachability only, not semantic regression certainty.",
+      "nonClaims": "Topological reachability and heuristic role/layer mapping only, not semantic regression certainty.",
       "verifiedBy": [
-        "tests/haha.test.ts"
+        "tests/haha.test.ts",
+        "tests/placid.lattice.test.ts",
+        "tests/purity.test.ts"
       ],
       "rationaleStatus": "verified"
     },
@@ -960,6 +1138,69 @@
         "tests/agui.adapter.test.ts"
       ],
       "rationaleStatus": "verified"
+    },
+    "adp:extensions/BuiltinManifests": {
+      "id": "adp:extensions/BuiltinManifests",
+      "name": "BuiltinManifests",
+      "kind": "adapter",
+      "layer": "L2",
+      "repoPath": "src/adapters/extensions/BuiltinManifests.ts",
+      "inventoryKey": "extensions/BuiltinManifests",
+      "summary": "Declares built-in default and optional HAHA extension manifests.",
+      "inputs": [
+        "none"
+      ],
+      "outputs": [
+        "HahaExtensionManifest[]"
+      ],
+      "nonClaims": "Static manifest declarations only.",
+      "verifiedBy": [
+        "tests/extensions.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "adp:extensions/ConfigAdapters": {
+      "id": "adp:extensions/ConfigAdapters",
+      "name": "ConfigAdapters",
+      "kind": "adapter",
+      "layer": "L2",
+      "repoPath": "src/adapters/extensions/ConfigAdapters.ts",
+      "inventoryKey": "extensions/ConfigAdapters",
+      "summary": "Parses and validates haha.extensions.json configuration files.",
+      "inputs": [
+        "JSON config text"
+      ],
+      "outputs": [
+        "ParsedExtensionsConfig"
+      ],
+      "nonClaims": "Schema/config validation only; does not load remote code.",
+      "verifiedBy": [
+        "tests/extensions.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
+    },
+    "adp:extensions/RemoteHttpProbeLoader": {
+      "id": "adp:extensions/RemoteHttpProbeLoader",
+      "name": "RemoteHttpProbeLoader",
+      "kind": "adapter",
+      "layer": "L2",
+      "repoPath": "src/adapters/extensions/RemoteHttpProbeLoader.ts",
+      "inventoryKey": "extensions/RemoteHttpProbeLoader",
+      "summary": "HTTP sidecar health-probe loader exposing fetchJson handles for remote extensions.",
+      "inputs": [
+        "HahaExtensionManifest (remote-http)"
+      ],
+      "outputs": [
+        "RemoteHttpEndpointHandle"
+      ],
+      "portsUsed": [
+        "port:IExtensionHostPort"
+      ],
+      "nonClaims": "Health-probe HTTP handle only; not sandboxed remote plugin execution.",
+      "verifiedBy": [
+        "tests/extensions.test.ts"
+      ],
+      "rationaleStatus": "unverified_seed"
     },
     "adp:codecs/CsvCodec": {
       "id": "adp:codecs/CsvCodec",
@@ -1404,6 +1645,30 @@
       ],
       "rationaleStatus": "verified"
     },
+    "adp:workbenches/FsProfileAdapter": {
+      "id": "adp:workbenches/FsProfileAdapter",
+      "name": "FsProfileAdapter",
+      "kind": "adapter",
+      "layer": "L2",
+      "repoPath": "src/adapters/workbenches/FsProfileAdapter.ts",
+      "inventoryKey": "workbenches/FsProfileAdapter",
+      "summary": "Node-only Git-persisted workbench profile adapter storing .haha/workbenches/*.profile.json and active.json.",
+      "inputs": [
+        "WorkbenchProfile",
+        "active workbench IDs"
+      ],
+      "outputs": [
+        "persisted profile JSON files"
+      ],
+      "portsUsed": [
+        "port:IWorkbenchProfilePort"
+      ],
+      "nonClaims": "Local filesystem persistence only; not synced across remote clients or browser-side.",
+      "verifiedBy": [
+        "tests/fs-profile-and-mcp.test.ts"
+      ],
+      "rationaleStatus": "verified"
+    },
     "adp:workbenches/ProfileAdapters": {
       "id": "adp:workbenches/ProfileAdapters",
       "name": "ProfileAdapters",
@@ -1578,6 +1843,31 @@
         "tests/ontology.completeness.test.ts"
       ],
       "rationaleStatus": "unverified_seed"
+    },
+    "view:PlacidLatticeView": {
+      "id": "view:PlacidLatticeView",
+      "name": "PlacidLatticeView",
+      "kind": "view",
+      "layer": "Shell",
+      "repoPath": "src/web/PlacidLatticeView.tsx",
+      "inventoryKey": "PlacidLatticeView",
+      "summary": "Multi-axis SDLC lattice stage view pivoting across Role × Layer × Tool bridges, directory rollup, 1–4 hop impact focus, and live /api/haha/placid snapshots.",
+      "inputs": [
+        "Active HahaDoc<GraphPayload>",
+        "src/web/generated/workbench.json",
+        "/api/haha/placid"
+      ],
+      "outputs": [
+        "filtered lattice planes",
+        "directory rollup",
+        "multi-axis impact view"
+      ],
+      "nonClaims": "Read-only projection surface; does not mutate extracted Placid graphs or source repositories.",
+      "verifiedBy": [
+        "tests/placid.lattice.test.ts",
+        "tests/ontology.completeness.test.ts"
+      ],
+      "rationaleStatus": "verified"
     },
     "view:SettingsView": {
       "id": "view:SettingsView",

@@ -1077,6 +1077,7 @@ catalog: {
 			"storage/FsGitStorageAdapter",
 			"storage/LocalStorageAdapter",
 			"storage/MemoryStorageAdapter",
+			"workbenches/FsProfileAdapter",
 			"workbenches/ProfileAdapters",
 		]
 		exportModules: [

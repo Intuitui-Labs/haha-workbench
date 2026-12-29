@@ -208,6 +208,16 @@ function opticalTracking(fontSizePx) {
 
 function ensureGoogleFonts() {
   if (document.getElementById('typelab-fonts-link')) return;
+  const optIn =
+    (typeof window !== 'undefined' && window.__HAHA_ENABLE_GOOGLE_FONTS__ === true) ||
+    (() => {
+      try {
+        return typeof localStorage !== 'undefined' && localStorage.getItem('haha.allowExternalFonts') === '1';
+      } catch {
+        return false;
+      }
+    })();
+  if (!optIn) return;
   const link = document.createElement('link');
   link.id = 'typelab-fonts-link';
   link.rel = 'stylesheet';

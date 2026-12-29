@@ -5,9 +5,12 @@ import { McpServer } from '@modelcontextprotocol/server';
 import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 import { createDefaultCodecs, detectCodec } from '../adapters/codecs/index.js';
+import { ElkLayoutAdapter } from '../adapters/layout/ElkLayoutAdapter.js';
 import { PureSchemaAdapter } from '../adapters/schema/PureSchemaAdapter.js';
 import { loadDocByFilePath, writeCanonicalJsonFile } from '../adapters/storage/FsGitStorageAdapter.js';
 import { createDefaultRegistry } from '../cartridges/runtime.js';
+import { isGraphDoc } from '../core/payloads.js';
+import { scanLocalRepo } from '../idp/scanRepo.js';
 import {
   ATLAS_TERMINOLOGY_GUARDRAILS,
   filterAtlasEntries,
@@ -194,6 +197,66 @@ export function createHahaMcpServer(enabledCartridges?: string[]): McpServer {
       inputSchema: z.object({}),
     },
     async () => textResult(registry.list().map((c) => ({ id: c.id, label: c.label, version: c.version, crossCutting: Boolean(c.crossCutting), hasRuntime: Boolean(c.runtime), toolCount: c.mcpTools?.length ?? 0 })))
+  );
+
+  server.registerTool(
+    'haha_run',
+    {
+      description: 'Run a module runtime (e.g. qca-sets, oscillators, stock-flow) on a HAHA artifact.',
+      inputSchema: z.object({
+        modelPath: z.string(),
+        moduleId: z.string().optional(),
+        params: z.record(z.string(), z.number()).default({}),
+      }),
+    },
+    async ({ modelPath, moduleId, params }) => {
+      const { doc } = await loadDocByFilePath(modelPath);
+      const targetId =
+        moduleId ?? (doc.envelope.kind === 'table' ? 'qca-sets' : doc.envelope.kind === 'field' ? 'oscillators' : undefined);
+      if (!targetId) {
+        return textResult({ ok: false, error: `No default runtime for kind "${doc.envelope.kind}". Pass moduleId.` });
+      }
+      const runtime = registry.getRuntime(targetId);
+      if (!runtime) {
+        return textResult({ ok: false, error: `Runtime "${targetId}" not found.` });
+      }
+      return textResult({ ok: true, moduleId: targetId, result: runtime.evaluate(doc, params) });
+    }
+  );
+
+  server.registerTool(
+    'haha_layout',
+    {
+      description: 'Compute deterministic ELK layout for a graph artifact and persist its companion .layout.json.',
+      inputSchema: z.object({
+        modelPath: z.string(),
+        direction: z.enum(['RIGHT', 'DOWN']).default('RIGHT'),
+      }),
+    },
+    async ({ modelPath, direction }) => {
+      const { doc, layout, layoutPath } = await loadDocByFilePath(modelPath);
+      if (!isGraphDoc(doc)) {
+        return textResult({ ok: false, error: `Layout only applies to graph docs, got "${doc.envelope.kind}".` });
+      }
+      const engine = new ElkLayoutAdapter();
+      const nextLayout = await engine.computeLayout(doc.envelope.id, doc.payload, layout, { direction });
+      await writeCanonicalJsonFile(layoutPath, nextLayout);
+      return textResult({ ok: true, layoutPath, nodeCount: Object.keys(nextLayout.nodes).length, direction });
+    }
+  );
+
+  server.registerTool(
+    'haha_idp_scan',
+    {
+      description: 'Scan a local repository for IDP metadata (frameworks, scripts, deps, doc staleness, git status).',
+      inputSchema: z.object({
+        repoPath: z.string().default('.'),
+      }),
+    },
+    async ({ repoPath }) => {
+      const report = await scanLocalRepo(repoPath);
+      return textResult(report);
+    }
   );
 
   server.registerTool(

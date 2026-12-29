@@ -338,6 +338,46 @@ workbench: {
 			nonClaims: "Local preference storage only.",
 			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "verified",
 		}
+		"port:IStateCatalogPort": {
+			id: "port:IStateCatalogPort", name: "IStateCatalogPort", kind: "port", layer: "L0",
+			repoPath: "src/ports/IStateCatalogPort.ts", inventoryKey: "IStateCatalogPort",
+			summary: "Port contract for UI state-catalog fixtures and evidence status.",
+			inputs: ["component state spec"], outputs: ["catalog entries"],
+			nonClaims: "Contract only; marked unverified_seed awaiting dedicated port audit.",
+			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"port:ITokenBridgePort": {
+			id: "port:ITokenBridgePort", name: "ITokenBridgePort", kind: "port", layer: "L0",
+			repoPath: "src/ports/ITokenBridgePort.ts", inventoryKey: "ITokenBridgePort",
+			summary: "Port contract bridging design tokens across UI workbench surfaces.",
+			inputs: ["token config"], outputs: ["normalized token bundle"],
+			nonClaims: "Contract only; marked unverified_seed awaiting dedicated port audit.",
+			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"port:IUiCapturePort": {
+			id: "port:IUiCapturePort", name: "IUiCapturePort", kind: "port", layer: "L0",
+			repoPath: "src/ports/IUiCapturePort.ts", inventoryKey: "IUiCapturePort",
+			summary: "Port contract for headless browser screenshot/DOM capture adapters.",
+			inputs: ["capture target"], outputs: ["image/DOM artifact"],
+			nonClaims: "Contract only; marked unverified_seed awaiting dedicated port audit.",
+			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"port:IUiCriticPort": {
+			id: "port:IUiCriticPort", name: "IUiCriticPort", kind: "port", layer: "L0",
+			repoPath: "src/ports/IUiCriticPort.ts", inventoryKey: "IUiCriticPort",
+			summary: "Port contract for automated UI critic/accessibility checks.",
+			inputs: ["capture artifact"], outputs: ["critic diagnostics"],
+			nonClaims: "Contract only; marked unverified_seed awaiting dedicated port audit.",
+			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"port:IUiPinStorePort": {
+			id: "port:IUiPinStorePort", name: "IUiPinStorePort", kind: "port", layer: "L0",
+			repoPath: "src/ports/IUiPinStorePort.ts", inventoryKey: "IUiPinStorePort",
+			summary: "Port contract for storing UI inspector pins and annotations.",
+			inputs: ["pin payload"], outputs: ["persisted pin records"],
+			nonClaims: "Contract only; marked unverified_seed awaiting dedicated port audit.",
+			verifiedBy: ["tests/purity.test.ts"], rationaleStatus: "unverified_seed",
+		}
 
 		// ── L2 Cartridges ──
 		"cart:cybernetics-frame": {
@@ -417,6 +457,31 @@ workbench: {
 			portsUsed: ["port:IAgentBridgePort"],
 			nonClaims: "Preview protocol bridge; upstream spec remains unverified_seed in Arena #1.",
 			verifiedBy: ["tests/agui.adapter.test.ts"], rationaleStatus: "verified",
+		}
+		"adp:extensions/BuiltinManifests": {
+			id: "adp:extensions/BuiltinManifests", name: "BuiltinManifests", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/extensions/BuiltinManifests.ts", inventoryKey: "extensions/BuiltinManifests",
+			summary: "Declares built-in default and optional HAHA extension manifests.",
+			inputs: ["none"], outputs: ["HahaExtensionManifest[]"],
+			nonClaims: "Static manifest declarations only.",
+			verifiedBy: ["tests/extensions.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"adp:extensions/ConfigAdapters": {
+			id: "adp:extensions/ConfigAdapters", name: "ConfigAdapters", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/extensions/ConfigAdapters.ts", inventoryKey: "extensions/ConfigAdapters",
+			summary: "Parses and validates haha.extensions.json configuration files.",
+			inputs: ["JSON config text"], outputs: ["ParsedExtensionsConfig"],
+			nonClaims: "Schema/config validation only; does not load remote code.",
+			verifiedBy: ["tests/extensions.test.ts"], rationaleStatus: "unverified_seed",
+		}
+		"adp:extensions/RemoteHttpProbeLoader": {
+			id: "adp:extensions/RemoteHttpProbeLoader", name: "RemoteHttpProbeLoader", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/extensions/RemoteHttpProbeLoader.ts", inventoryKey: "extensions/RemoteHttpProbeLoader",
+			summary: "HTTP sidecar health-probe loader exposing fetchJson handles for remote extensions.",
+			inputs: ["HahaExtensionManifest (remote-http)"], outputs: ["RemoteHttpEndpointHandle"],
+			portsUsed: ["port:IExtensionHostPort"],
+			nonClaims: "Health-probe HTTP handle only; not sandboxed remote plugin execution.",
+			verifiedBy: ["tests/extensions.test.ts"], rationaleStatus: "unverified_seed",
 		}
 		"adp:codecs/CsvCodec": {
 			id: "adp:codecs/CsvCodec", name: "CsvCodec", kind: "adapter", layer: "L2",
@@ -588,6 +653,15 @@ workbench: {
 			portsUsed: ["port:ISimulationTracePort"],
 			nonClaims: "Stylized grid mechanism scaffold; does not model continuous physics or calibrated exam outcomes.",
 			verifiedBy: ["tests/sim/simulation.dual.test.ts"], rationaleStatus: "verified",
+		}
+		"adp:workbenches/FsProfileAdapter": {
+			id: "adp:workbenches/FsProfileAdapter", name: "FsProfileAdapter", kind: "adapter", layer: "L2",
+			repoPath: "src/adapters/workbenches/FsProfileAdapter.ts", inventoryKey: "workbenches/FsProfileAdapter",
+			summary: "Node-only Git-persisted workbench profile adapter storing .haha/workbenches/*.profile.json and active.json.",
+			inputs: ["WorkbenchProfile", "active workbench IDs"], outputs: ["persisted profile JSON files"],
+			portsUsed: ["port:IWorkbenchProfilePort"],
+			nonClaims: "Local filesystem persistence only; not synced across remote clients or browser-side.",
+			verifiedBy: ["tests/fs-profile-and-mcp.test.ts"], rationaleStatus: "verified",
 		}
 		"adp:workbenches/ProfileAdapters": {
 			id: "adp:workbenches/ProfileAdapters", name: "ProfileAdapters", kind: "adapter", layer: "L2",

@@ -49,6 +49,10 @@
       "types": "./dist/adapters/workbenches/ProfileAdapters.d.ts",
       "import": "./dist/adapters/workbenches/ProfileAdapters.js"
     },
+    "./workbenches/fs": {
+      "types": "./dist/adapters/workbenches/FsProfileAdapter.d.ts",
+      "import": "./dist/adapters/workbenches/FsProfileAdapter.js"
+    },
     "./capability-graph": {
       "types": "./dist/core/capabilityGraph.d.ts",
       "import": "./dist/core/capabilityGraph.js"

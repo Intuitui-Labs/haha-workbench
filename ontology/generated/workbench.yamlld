@@ -210,6 +210,26 @@
     repoPath: src/core/simulationSpec.ts
     nonClaims: Schema discipline reduces ambiguity and bans silent defaults; does not guarantee reproducibility of external
       LLM providers.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:portRegistry
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:portRegistry
+    name: Universal Port Registry
+    summary: Zero-dep registry supporting all built-in HAHA ports and arbitrary custom port IDs with priority and
+      duplicate-ID conflict policies.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/portRegistry.ts
+    nonClaims: In-process binding registry only; does not enforce runtime sandboxing across untrusted code.
+  - "@id": https://intuituilabs.dev/haha/workbench#core:extensions
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: core:extensions
+    name: Extension Manifest & Lifecycle Host
+    summary: Zero-dep manifest validator, semver checker, and async ExtensionHost supporting builtin, npm, GitHub,
+      local-path, remote-http, cli-stdio, and data-pack origins with atomic rollback and timeout.
+    kind: core_module
+    layer: L0
+    repoPath: src/core/extensions.ts
+    nonClaims: Does not auto-download or execute untrusted remote code without a host-registered loader.
   - "@id": https://intuituilabs.dev/haha/workbench#port:IAgentBridgePort
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: port:IAgentBridgePort
@@ -246,6 +266,16 @@
     layer: L0
     repoPath: src/ports/ICodecPort.ts
     nonClaims: Lossy text formats (e.g. Mermaid) disclose dropped metadata.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IExtensionHostPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IExtensionHostPort
+    name: IExtensionHostPort
+    summary: Hexagonal config persistence and dynamic loader seams (IExtensionConfigPort, IExtensionLoaderPort) for modular
+      default/optional extensions.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IExtensionHostPort.ts
+    nonClaims: Interface contracts only; loader security depends on host wiring.
   - "@id": https://intuituilabs.dev/haha/workbench#port:ILayoutPort
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: port:ILayoutPort
@@ -328,6 +358,51 @@
     layer: L0
     repoPath: src/ports/IWorkbenchProfilePort.ts
     nonClaims: Local preference storage only.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IStateCatalogPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IStateCatalogPort
+    name: IStateCatalogPort
+    summary: Port contract for UI state-catalog fixtures and evidence status.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IStateCatalogPort.ts
+    nonClaims: Contract only; marked unverified_seed awaiting dedicated port audit.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:ITokenBridgePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:ITokenBridgePort
+    name: ITokenBridgePort
+    summary: Port contract bridging design tokens across UI workbench surfaces.
+    kind: port
+    layer: L0
+    repoPath: src/ports/ITokenBridgePort.ts
+    nonClaims: Contract only; marked unverified_seed awaiting dedicated port audit.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IUiCapturePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IUiCapturePort
+    name: IUiCapturePort
+    summary: Port contract for headless browser screenshot/DOM capture adapters.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IUiCapturePort.ts
+    nonClaims: Contract only; marked unverified_seed awaiting dedicated port audit.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IUiCriticPort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IUiCriticPort
+    name: IUiCriticPort
+    summary: Port contract for automated UI critic/accessibility checks.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IUiCriticPort.ts
+    nonClaims: Contract only; marked unverified_seed awaiting dedicated port audit.
+  - "@id": https://intuituilabs.dev/haha/workbench#port:IUiPinStorePort
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: port:IUiPinStorePort
+    name: IUiPinStorePort
+    summary: Port contract for storing UI inspector pins and annotations.
+    kind: port
+    layer: L0
+    repoPath: src/ports/IUiPinStorePort.ts
+    nonClaims: Contract only; marked unverified_seed awaiting dedicated port audit.
   - "@id": https://intuituilabs.dev/haha/workbench#cart:cybernetics-frame
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: cart:cybernetics-frame
@@ -377,11 +452,12 @@
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: cart:placid-sdlc
     name: placid-sdlc
-    summary: Blast-radius traversal and SDLC graph validation.
+    summary: Pure-TS multi-axis SDLC lattice (Role × Layer × Tool), directory-depth rollup, blast-radius traversal, and
+      workbench.json dogfood bridge.
     kind: cartridge
     layer: L2
     repoPath: src/cartridges/placid-sdlc/index.ts
-    nonClaims: Topological reachability only, not semantic regression certainty.
+    nonClaims: Topological reachability and heuristic role/layer mapping only, not semantic regression certainty.
   - "@id": https://intuituilabs.dev/haha/workbench#cart:qca-sets
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: cart:qca-sets
@@ -409,6 +485,33 @@
     layer: L2
     repoPath: src/adapters/agent/AgUiBridgeAdapter.ts
     nonClaims: "Preview protocol bridge; upstream spec remains unverified_seed in Arena #1."
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:extensions/BuiltinManifests
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:extensions/BuiltinManifests
+    name: BuiltinManifests
+    summary: Declares built-in default and optional HAHA extension manifests.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/extensions/BuiltinManifests.ts
+    nonClaims: Static manifest declarations only.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:extensions/ConfigAdapters
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:extensions/ConfigAdapters
+    name: ConfigAdapters
+    summary: Parses and validates haha.extensions.json configuration files.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/extensions/ConfigAdapters.ts
+    nonClaims: Schema/config validation only; does not load remote code.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:extensions/RemoteHttpProbeLoader
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:extensions/RemoteHttpProbeLoader
+    name: RemoteHttpProbeLoader
+    summary: HTTP sidecar health-probe loader exposing fetchJson handles for remote extensions.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/extensions/RemoteHttpProbeLoader.ts
+    nonClaims: Health-probe HTTP handle only; not sandboxed remote plugin execution.
   - "@id": https://intuituilabs.dev/haha/workbench#adp:codecs/CsvCodec
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: adp:codecs/CsvCodec
@@ -580,6 +683,15 @@
     layer: L2
     repoPath: src/adapters/simulation/TsInteractionTraceAdapter.ts
     nonClaims: Stylized grid mechanism scaffold; does not model continuous physics or calibrated exam outcomes.
+  - "@id": https://intuituilabs.dev/haha/workbench#adp:workbenches/FsProfileAdapter
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: adp:workbenches/FsProfileAdapter
+    name: FsProfileAdapter
+    summary: Node-only Git-persisted workbench profile adapter storing .haha/workbenches/*.profile.json and active.json.
+    kind: adapter
+    layer: L2
+    repoPath: src/adapters/workbenches/FsProfileAdapter.ts
+    nonClaims: Local filesystem persistence only; not synced across remote clients or browser-side.
   - "@id": https://intuituilabs.dev/haha/workbench#adp:workbenches/ProfileAdapters
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: adp:workbenches/ProfileAdapters
@@ -652,6 +764,16 @@
     layer: Shell
     repoPath: src/web/OssLicensesView.tsx
     nonClaims: Informational inventory; not formal legal clearance.
+  - "@id": https://intuituilabs.dev/haha/workbench#view:PlacidLatticeView
+    "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
+    skos:notation: view:PlacidLatticeView
+    name: PlacidLatticeView
+    summary: Multi-axis SDLC lattice stage view pivoting across Role × Layer × Tool bridges, directory rollup, 1–4 hop
+      impact focus, and live /api/haha/placid snapshots.
+    kind: view
+    layer: Shell
+    repoPath: src/web/PlacidLatticeView.tsx
+    nonClaims: Read-only projection surface; does not mutate extracted Placid graphs or source repositories.
   - "@id": https://intuituilabs.dev/haha/workbench#view:SettingsView
     "@type": https://intuituilabs.dev/haha/vocab#WorkbenchComponent
     skos:notation: view:SettingsView
