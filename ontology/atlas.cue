@@ -1042,6 +1042,7 @@ catalog: {
 			"BaWorkbench",
 			"DocsPanel",
 			"Icons",
+			"PmWorkbench",
 			"QaWorkbench",
 			"JsonTreeView",
 			"MenuDrawer",

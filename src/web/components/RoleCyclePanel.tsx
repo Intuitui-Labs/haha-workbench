@@ -19,6 +19,7 @@ import type { PatchOp } from '../../core/patch.js';
 import type { GraphPayload } from '../../core/payloads.js';
 import { ArchWorkbench } from './ArchWorkbench.js';
 import { BaWorkbench } from './BaWorkbench.js';
+import { PmWorkbench } from './PmWorkbench.js';
 import { QaWorkbench } from './QaWorkbench.js';
 import type { ActiveStageView } from './TopBar.js';
 import { Button, Pill, Select } from './ui.js';
@@ -607,6 +608,30 @@ export function RoleCyclePanel({
                     onApplyOps(ops, `Rework ${activeReq.id} → dev`);
                     setActiveRole('dev');
                     setStatusNote('Sent back to Dev');
+                  }}
+                />
+              ) : activeRole === 'pm' ? (
+                <PmWorkbench
+                  key={activeReq.id}
+                  req={activeReq}
+                  goal={typeof draft.goal === 'string' ? draft.goal : ''}
+                  kpis={Array.isArray(draft.kpis) ? (draft.kpis as string[]) : []}
+                  priority={typeof draft.priority === 'string' ? draft.priority : 'p1'}
+                  scopeApproved={Boolean(draft.scopeApproved)}
+                  canMutate={canMutate}
+                  onChangeGoal={(next) => setDraft((prev) => ({ ...prev, goal: next }))}
+                  onChangeKpis={(next) => setDraft((prev) => ({ ...prev, kpis: next }))}
+                  onChangePriority={(next) => setDraft((prev) => ({ ...prev, priority: next }))}
+                  onChangeScopeApproved={(next) => setDraft((prev) => ({ ...prev, scopeApproved: next }))}
+                  onSavePriority={(rice, nextPriority) => {
+                    if (!onApplyOps) return;
+                    const ops = updateRequirementOps(
+                      activeReq,
+                      { ...buildPatchFromDraft(), rice, priority: nextPriority },
+                      { role: 'pm', actor: 'human:pm', note: `Saved priority (${nextPriority})` }
+                    );
+                    onApplyOps(ops, `Saved priority on ${activeReq.id}`);
+                    setStatusNote(`Saved ${nextPriority}`);
                   }}
                 />
               ) : (

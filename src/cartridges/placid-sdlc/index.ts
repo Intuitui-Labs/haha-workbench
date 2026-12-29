@@ -155,6 +155,32 @@ export {
 };
 
 import {
+  DEFAULT_RICE,
+  KPI_PRESETS,
+  computeRiceScore,
+  normalizePriority,
+  normalizeRiceScore,
+  validatePmScope,
+  type PmPriority,
+  type PmScopeValidation,
+  type RiceScoreInput,
+  type RiceScoreResult,
+} from './pmWorkbench.js';
+
+export {
+  DEFAULT_RICE,
+  KPI_PRESETS,
+  computeRiceScore,
+  normalizePriority,
+  normalizeRiceScore,
+  validatePmScope,
+  type PmPriority,
+  type PmScopeValidation,
+  type RiceScoreInput,
+  type RiceScoreResult,
+};
+
+import {
   PROCESS_PRESETS,
   buildRequirementRtm,
   createStarterDecisionTable,
